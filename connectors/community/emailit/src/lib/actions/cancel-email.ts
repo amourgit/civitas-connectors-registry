@@ -11,7 +11,7 @@ export const cancelEmailAction = createAction({
   description: 'Cancel an email that is scheduled, queued or waiting to retry.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels an Emailit email that is still scheduled, accepted (queued) or attempted (retrying); sent emails cannot be recalled and the credit is not refunded. Best effort: in_flight=true means a delivery attempt may still complete. A repeat call on an already canceled email returns alreadyCanceled=true instead of failing.',
     idempotent: true,

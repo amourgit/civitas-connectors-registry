@@ -14,7 +14,7 @@ export const markMessageAsRead = createAction({
 	displayName: 'Mark Message As Read',
 	description: 'Shows the sender blue ticks for a received message, optionally with a typing indicator.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks an incoming WhatsApp message as read so the sender sees blue ticks, and can show a typing indicator for up to 25 seconds while you prepare a reply. Use it right after the New Incoming Message trigger, before sending a response. Idempotent — marking an already-read message again is a no-op.',
 		idempotent: true,

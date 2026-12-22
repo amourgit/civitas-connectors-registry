@@ -10,7 +10,7 @@ export const searchCampaignsAction = createAction({
   displayName: 'Search Campaigns',
   description: 'Finds campaigns whose name matches a search term.',
   audience: 'both',
-  aiMetadata: { description: 'Searches Instantly campaigns by name and returns all matching campaigns, paginating through every page of results. Use to look up a campaign and its ID before adding leads or referencing it elsewhere. A name is required; matching is by search term. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches Instantly campaigns by name and returns all matching campaigns, paginating through every page of results. Use to look up a campaign and its ID before adding leads or referencing it elsewhere. A name is required; matching is by search term. Read-only and idempotent.', idempotent: true },
   props: {
     name: Property.ShortText({
       displayName: 'Campaign Name',

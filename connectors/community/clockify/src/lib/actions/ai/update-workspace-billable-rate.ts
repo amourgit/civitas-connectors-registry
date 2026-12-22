@@ -13,7 +13,7 @@ export const updateWorkspaceBillableRateAction = createAction({
 	description: 'Sets the default billable rate of a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the workspace default billable (hourly) rate, in cents, and its currency. Users, projects and tasks without their own rate inherit it. Needs workspace admin. Returns the updated workspace.',
 		idempotent: true,

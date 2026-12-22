@@ -24,7 +24,7 @@ export const newEventMatchingSearch = createTrigger({
   displayName: 'New Event Matching Search',
   description:
     'Fires when a new event is created, or you are invited to one, that matches a specified search term.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a newly created event in the selected calendar, or a new invitation you have not answered yet (including an invitation to a single occurrence of someone else\'s recurring meeting), matches a required search term (matched across title, description, location, and attendees by default, or restricted to chosen fields). Edits, reschedules, cancellations and moved occurrences of your own events do not fire. Each fired item is the matching event; a new recurring series fires once, not once per occurrence. Can also be filtered by event type.',
   },
   propertyGroups: [
@@ -97,7 +97,7 @@ export const newEventMatchingSearch = createTrigger({
 
   async onEnable(context) {
     const watchKey = buildWatchKey({ propsValue: context.propsValue });
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await readCheckpoint({ store: context.store, watchKey });
       if (!isNil(existing)) {
         await context.store.put<MatchingSearchCheckpoint>(

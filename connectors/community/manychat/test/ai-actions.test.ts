@@ -14,8 +14,8 @@ describe('AI atomics metadata', () => {
     expect(manychatAiActions).toHaveLength(5);
     for (const action of manychatAiActions) {
       expect(action.audience).toBe('ai');
-      expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(40);
-      expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+      expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(40);
+      expect(typeof action.usageHints?.idempotent).toBe('boolean');
       expect(action.outputSchema).toBeDefined();
       for (const prop of Object.values(action.props)) {
         expect(['CHECKBOX', 'DROPDOWN', 'MULTI_SELECT_DROPDOWN', 'DYNAMIC']).not.toContain(Reflect.get(Object(prop), 'type'));

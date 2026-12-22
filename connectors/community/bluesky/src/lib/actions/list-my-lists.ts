@@ -14,7 +14,7 @@ export const listMyLists = createAction({
   description: 'List the lists an account created',
   audience: 'both',
   outputSchema: listListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the curation and moderation lists created by a Bluesky account (the connected account when left empty), optionally only one kind, with cursor pagination. Use Get List Members to read who is on a list. Read-only and idempotent.',
     idempotent: true,

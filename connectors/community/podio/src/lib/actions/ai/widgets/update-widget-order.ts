@@ -11,7 +11,7 @@ export const updateWidgetOrderAction = createAction({
   description: 'Reorders the widgets on an organization, space, app or user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the display order of the Podio widgets on an organization, space, app or user. Pass every widget id on the reference, from List Widgets, in the new order.',
     idempotent: true,

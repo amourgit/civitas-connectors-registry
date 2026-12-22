@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { copyFile } from './lib/actions/copy-file';
 import { downloadFile } from './lib/actions/download-file';
 import { listFiles } from './lib/actions/list-files';
@@ -44,13 +44,12 @@ import { onedriveUpdateItemPermission } from './lib/actions/onedrive-update-item
 import { onedriveUpdateItem } from './lib/actions/onedrive-update-item';
 import { onedriveUploadFile } from './lib/actions/onedrive-upload-file';
 
-export const microsoftOneDrive = createPiece({
+export const microsoftOneDrive = createConnector({
   displayName: 'Microsoft OneDrive',
   description: 'Cloud storage by Microsoft',
   auth: oneDriveAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/oneDrive.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   authors: ['BastienMe', 'kishanprmr', 'MoShizzle', 'abuaboud', 'ikus060'],
   actions: [
     uploadFile,

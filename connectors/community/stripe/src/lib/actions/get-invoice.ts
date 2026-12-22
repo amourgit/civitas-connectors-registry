@@ -15,7 +15,7 @@ export const stripeGetInvoice = createAction({
   displayName: 'Get Invoice (Agent)',
   description: 'Retrieve a Stripe invoice by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe invoice by its invoice ID (e.g., in_...). Use when you have the exact ID and need its current status, amounts, lines, or hosted/PDF links; use List/Search Invoices to discover IDs. Read-only and idempotent.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const listHolidaysAction = createAction({
 	description: 'Lists the holidays of a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the holidays set up in a workspace with their dates, who they apply to and whether they repeat yearly. Optionally only holidays assigned to one user. Use it to find a holiday ID.',
 		idempotent: true,

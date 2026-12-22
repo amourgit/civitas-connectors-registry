@@ -12,7 +12,7 @@ export const deleteDepositAction = createAction({
 	description: 'Permanently deletes a deposit.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one deposit; it cannot be restored. Reads the latest SyncToken first. Get the id from List Deposits.',
 		idempotent: false,

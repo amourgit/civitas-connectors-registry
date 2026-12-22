@@ -11,7 +11,7 @@ export const listFlowsAiAction = createAction({
 	displayName: 'List Flows',
 	description: 'Lists every flow and flow folder in the ManyChat account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every flow in the ManyChat account with its namespace (ns), name and folder path, plus the folder tree. Use it to find the ns for "Send Flow to Subscriber". The list includes unpublished drafts, which cannot be sent. Read-only.',
 		idempotent: true,

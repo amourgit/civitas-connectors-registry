@@ -1,17 +1,17 @@
-import { PieceAuth } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 import { validateGetResponseAuth } from './client';
 
 export const getresponseAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: 'Connect your GetResponse account using OAuth2.',
     authUrl: 'https://app.getresponse.com/oauth2_authorize.html',
     tokenUrl: 'https://api.getresponse.com/v3/token',
     required: true,
     scope: [],
   }),
-  PieceAuth.CustomAuth({
+  ConnectorAuth.CustomAuth({
     displayName: 'API Key',
     description: `Authenticate using a GetResponse API key.
 
@@ -22,7 +22,7 @@ To get your API key:
 4. Paste it below.`,
     required: true,
     props: {
-      apiKey: PieceAuth.SecretText({
+      apiKey: ConnectorAuth.SecretText({
         displayName: 'API Key',
         description: 'Your GetResponse API key.',
         required: true,
@@ -31,7 +31,7 @@ To get your API key:
     validate: async ({ auth }) => {
       try {
         await validateGetResponseAuth({
-          type: AppConnectionType.CUSTOM_AUTH,
+          type: CredentialType.CUSTOM_AUTH,
           props: { apiKey: auth.apiKey },
         });
         return { valid: true };
@@ -43,5 +43,5 @@ To get your API key:
 ];
 
 export type GetResponseAuthValue =
-  | { type: AppConnectionType.OAUTH2; access_token: string }
-  | { type: AppConnectionType.CUSTOM_AUTH; props: { apiKey: string } };
+  | { type: CredentialType.OAUTH2; access_token: string }
+  | { type: CredentialType.CUSTOM_AUTH; props: { apiKey: string } };

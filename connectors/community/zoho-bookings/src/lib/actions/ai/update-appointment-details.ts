@@ -13,7 +13,7 @@ export const zohoBookingsUpdateAppointmentDetailsAction = createAction({
 	description: "Update an appointment's notes or custom fields.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replace the notes and/or set custom booking fields on an appointment by its booking ID. Only the fields you pass change. Use Reschedule Appointment to change its time or staff.',
 		idempotent: true,

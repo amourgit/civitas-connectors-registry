@@ -12,7 +12,7 @@ export const updateNotification = createAction({
   displayName: 'Update Notification',
   description: 'Replace a sent or scheduled notification with new content. Needs ntfy v2.16+.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces an earlier notification on subscribed phones and web apps by publishing a new message with the same sequence ID; if the original is still scheduled, the server deletes it and schedules this one instead. The new message fully replaces the old one, so resend every field that should stay (title, tags, priority). Use for progress or status updates; use Publish Message for a new alert. Needs ntfy server v2.16.0+. Not idempotent: each call appends a new message to the topic.',
     idempotent: false,

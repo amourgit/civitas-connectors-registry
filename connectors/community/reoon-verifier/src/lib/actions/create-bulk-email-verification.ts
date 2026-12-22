@@ -10,7 +10,7 @@ export const createBulkEmailVerification = createAction({
   displayName: 'Create Bulk Email Verification',
   description: 'Creates an asynchronous bulk email verification task.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits a named batch of email addresses to Reoon for asynchronous bulk verification and returns a task_id used to poll for results. Use this instead of single-email verify when validating many addresses at once; results are not immediate — afterward call Get Bulk Email Verification Result with the returned task_id. Each address verified consumes Reoon credits.',
     idempotent: false,

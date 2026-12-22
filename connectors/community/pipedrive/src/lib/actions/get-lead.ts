@@ -12,7 +12,7 @@ export const getLeadAction = createAction({
 	displayName: 'Get Lead',
 	description: 'Retrieves a lead by its ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one lead by its UUID, including title, value, owner, linked person/organization and labels. Use when you already hold the lead ID; to locate a lead by text use Find Lead. Read-only and safe to retry.',
 		idempotent: true,

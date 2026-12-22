@@ -19,7 +19,7 @@ export const zohoBookingsListDateOverridesAction = createAction({
 		'List the date overrides (time off or extra hours) for the business, a staff member or a resource.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List date overrides (unavailability or additional availability) for the business, a staff member or a resource, optionally within a date range. Returns up to 50 per page; when next_page_available is true, call again with the next page and the same filters. Override IDs are needed by Update and Delete Date Overrides.',
 		idempotent: true,

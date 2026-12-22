@@ -13,7 +13,7 @@ export const runGraphqlQueryAction = createAction({
   description: 'Runs a GraphQL query against the database.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a GraphQL query and returns its data. Works only when the database has GraphQL enabled (DEFINE CONFIG GRAPHQL); table names become camelCase types (table "p3_person" is queried as p3Person / p3Persons). Fails with the GraphQL errors when the query is invalid. Read-only: SurrealDB GraphQL has no mutations.',
     idempotent: true,
   },

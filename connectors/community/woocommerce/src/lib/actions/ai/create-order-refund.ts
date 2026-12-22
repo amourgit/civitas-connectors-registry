@@ -11,7 +11,7 @@ export const wooAiCreateOrderRefund = createAction({
   displayName: 'Create Order Refund',
   description: 'Refund an amount on an order. By default the refund is only recorded in WooCommerce.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records an irreversible refund of an amount on one order and emails the customer about it; by default no money moves, but the order total drops and a full refund marks the order refunded. With Refund Via Gateway on, real money is sent back through the payment gateway, which fails on gateways without refund support (bank transfer, cheque, cash on delivery). Check list_order_refunds first, because each call adds another refund.',
     idempotent: false,

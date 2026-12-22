@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -9,7 +9,7 @@ Connect to HashiCorp Vault to securely manage secrets.
 - **AppRole**: Use Role ID and Secret ID for machine authentication
 `;
 
-export const hashiCorpVaultAuth = PieceAuth.CustomAuth({
+export const hashiCorpVaultAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   props: {
     url: Property.ShortText({
@@ -29,7 +29,7 @@ export const hashiCorpVaultAuth = PieceAuth.CustomAuth({
         ],
       },
     }),
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'Vault Token',
       description: 'Your Vault authentication token',
       required: false,
@@ -39,7 +39,7 @@ export const hashiCorpVaultAuth = PieceAuth.CustomAuth({
       description: 'The Role ID for AppRole authentication',
       required: false,
     }),
-    secretId: PieceAuth.SecretText({
+    secretId: ConnectorAuth.SecretText({
       displayName: 'Secret ID',
       description: 'The Secret ID for AppRole authentication',
       required: false,

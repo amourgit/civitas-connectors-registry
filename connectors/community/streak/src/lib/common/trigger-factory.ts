@@ -17,7 +17,7 @@ export function createPipelineWebhookTrigger({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   event,
   sampleData,
   outputSchema,
@@ -25,7 +25,7 @@ export function createPipelineWebhookTrigger({
   name: string;
   displayName: string;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   event: string;
   sampleData: Record<string, unknown>;
   outputSchema: OutputSchema;
@@ -36,7 +36,7 @@ export function createPipelineWebhookTrigger({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     type: TriggerStrategy.WEBHOOK,
     props: {
       pipelineKey: pipelineDropdown,
@@ -71,7 +71,7 @@ export function createTeamWebhookTrigger({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   event,
   sampleData,
   outputSchema,
@@ -79,7 +79,7 @@ export function createTeamWebhookTrigger({
   name: string;
   displayName: string;
   description: string;
-  aiMetadata?: { description: string };
+  usageHints?: { description: string };
   event: string;
   sampleData: Record<string, unknown>;
   outputSchema: OutputSchema;
@@ -90,7 +90,7 @@ export function createTeamWebhookTrigger({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     type: TriggerStrategy.WEBHOOK,
     props: {
       teamKey: teamDropdown,

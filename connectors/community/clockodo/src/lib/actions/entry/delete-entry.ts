@@ -12,7 +12,7 @@ export default createAction({
   description: 'Deletes an entry in Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Clockodo time-record entry identified by its numeric entry_id. Use to remove a logged entry; locate the entry_id first via Get Entries if unknown. Not idempotent: a second call for the same id fails because the entry no longer exists.',
     idempotent: false,

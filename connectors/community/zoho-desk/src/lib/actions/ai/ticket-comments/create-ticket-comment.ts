@@ -14,7 +14,7 @@ export const zohoDeskCreateTicketCommentAction = createAction({
 	description: 'Adds a comment to a ticket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a comment to one ticket; private by default so only agents see it, or public when Is Public is Yes. Not idempotent: each call adds another comment.',
 		idempotent: false,

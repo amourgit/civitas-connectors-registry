@@ -20,7 +20,7 @@ export const findRowAction = createAction({
   displayName: 'Find Row',
   description: 'Filter a table by a column you pick and return the matching rows.',
   audience: 'both',
-  aiMetadata: { description: 'Search a table for rows where a chosen column matches a given value, returning the matching rows. Pick this to look up rows by content rather than position (use Get Row by ID when the index is known). Matches the whole cell value, ignoring case, and never changes the table or its filters. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Search a table for rows where a chosen column matches a given value, returning the matching rows. Pick this to look up rows by content rather than position (use Get Row by ID when the index is known). Matches the whole cell value, ignoring case, and never changes the table or its filters. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     {
       key: 'workbook',

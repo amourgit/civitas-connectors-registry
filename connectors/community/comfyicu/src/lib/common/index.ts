@@ -5,7 +5,7 @@ import {
   HttpRequest,
   AuthenticationType,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { comfyIcuAuth } from '../auth';
 
 export async function comfyIcuApiCall({
@@ -15,7 +15,7 @@ export async function comfyIcuApiCall({
   qparams,
   body,
 }: {
-  apiKey: AppConnectionValueForAuthProperty<typeof comfyIcuAuth>;
+  apiKey: CredentialValueForAuthProperty<typeof comfyIcuAuth>;
   endpoint: string;
   method: HttpMethod;
   qparams?: QueryParams;

@@ -14,7 +14,7 @@ export const deleteEntityRecord = createAction({
       { key: 'id', label: 'Deleted Record ID' },
     ],
   },
-  aiMetadata: { description: 'Permanently deletes one record of a given entity type from a Base44 app by record ID. Use only when the user clearly wants the record removed; it cannot be undone. Deleting an ID that no longer exists fails with a not-found error, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Permanently deletes one record of a given entity type from a Base44 app by record ID. Use only when the user clearly wants the record removed; it cannot be undone. Deleting an ID that no longer exists fails with a not-found error, so it is not idempotent.', idempotent: false },
   props: {
     entityType: Property.ShortText({
       displayName: 'Entity Type',

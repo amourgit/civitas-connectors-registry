@@ -13,7 +13,7 @@ export const gristAddRecordsAction = createAction({
   description: 'Adds one or more rows to a Grist table.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Appends rows to a Grist table in one call. Each item maps column IDs to values (use **List Columns** for the column IDs; reference-list and choice-list cells take `["L", ...]`). Returns the new row IDs. Not idempotent: every call inserts new rows.',
     idempotent: false,

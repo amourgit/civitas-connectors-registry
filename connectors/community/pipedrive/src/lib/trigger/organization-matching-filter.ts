@@ -80,7 +80,7 @@ export const organizationMatchingFilterTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Organization Matching Filter',
 	description: 'Triggers when an organization newly matches a Pipedrive filter for the first time.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when an organization (company) record first becomes a member of a selected Pipedrive filter — that is, the organization newly satisfies the filter conditions. Polls the filter and emits each organization the first time it appears; does not re-fire for organizations already in the filter.',
 	},
@@ -89,7 +89,7 @@ export const organizationMatchingFilterTrigger = createTrigger({
 		filterId: filterIdProp('org', true),
 	},
 	async onEnable(context) {
-		if (context.isRepublish && !isNil(await context.store.get('organizations'))) {
+		if (context.isResubscribe && !isNil(await context.store.get('organizations'))) {
 			return;
 		}
 		const ids: number[] = [];
@@ -112,7 +112,7 @@ export const organizationMatchingFilterTrigger = createTrigger({
 		await context.store.put('organizations', JSON.stringify(ids));
 	},
 	async onDisable(context) {
-		if (context.isRepublish) {
+		if (context.isResubscribe) {
 			return;
 		}
 		await context.store.delete('organizations');

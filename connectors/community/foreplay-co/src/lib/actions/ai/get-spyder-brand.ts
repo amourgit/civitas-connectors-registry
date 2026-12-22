@@ -12,7 +12,7 @@ const getSpyderBrand = createAction({
   displayName: 'Get Spyder Brand',
   description: 'Get one brand from your Spyder watchlist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one brand from the user\'s Spyder watchlist by Foreplay brand ID (from List Spyder Brands). Fails with 403/404 if the brand is not tracked. Costs 1 credit.',
     idempotent: true,
   },

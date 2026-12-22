@@ -13,7 +13,7 @@ export const listChannelCategoriesAction = createAction({
   description: 'Lists a user\'s sidebar categories in a team, with their channels.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a user\'s sidebar categories in one team (Favorites, Channels, Direct Messages and custom ones), each with its channel IDs in display order, plus the category order; pass "me" for the connected account. These are personal sidebar groupings, not team settings.',
     idempotent: true,

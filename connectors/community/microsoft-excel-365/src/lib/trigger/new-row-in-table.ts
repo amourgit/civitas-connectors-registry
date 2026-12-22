@@ -1,5 +1,5 @@
 import {
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     OAuth2PropertyValue,
     Property,
     createTrigger,
@@ -35,7 +35,7 @@ async function getTableRows(auth: OAuth2PropertyValue, workbookId: string, table
 }
 
 const polling: Polling<
-    AppConnectionValueForAuthProperty<typeof excelAuth>,
+    CredentialValueForAuthProperty<typeof excelAuth>,
     {
         storageSource: string;
         siteId?: string;
@@ -103,7 +103,7 @@ export const newRowInTableTrigger = createTrigger({
     classification: 'READ',
     displayName: 'New Row in Table',
     description: 'Fires when a new row is added to a table within a worksheet.',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new row is appended to a specific Excel table inside a worksheet. Each event represents one newly detected table row, returning its zero-based row index and the cell values (keyed by the table header names when headers are enabled, otherwise by column letters). Use this to react to records added to a structured Excel table.',
     },
     propertyGroups: [

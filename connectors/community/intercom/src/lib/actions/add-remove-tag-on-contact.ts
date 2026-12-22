@@ -11,7 +11,7 @@ export const addOrRemoveTagOnContactAction = createAction({
 	displayName: 'Add/Remove Tag on Contact',
 	description: 'Attach or remove a tag from a specific user.',
 	audience: 'human',
-	aiMetadata: { description: 'Tag or untag a contact by contact ID and tag ID; set the Untag flag to remove rather than add. Adding a tag that is already there changes nothing; removing a tag that is gone can fail, so it is not marked idempotent. Requires an existing tag ID (use List Tags to discover one).', idempotent: false },
+	usageHints: { description: 'Tag or untag a contact by contact ID and tag ID; set the Untag flag to remove rather than add. Adding a tag that is already there changes nothing; removing a tag that is gone can fail, so it is not marked idempotent. Requires an existing tag ID (use List Tags to discover one).', idempotent: false },
 	propertyGroups: [
 		{ key: 'contact', display: 'section', label: 'Contact', icon: 'user', props: ['contactId'] },
 		{ key: 'tag', display: 'section', label: 'Tag', icon: 'tag', props: ['tagId', 'untag'] },

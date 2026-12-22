@@ -17,7 +17,7 @@ export const shopifyAiUpdateBlog = createAction({
   displayName: 'Update Blog',
   description: 'Change a blog\'s title, handle, comment policy or template.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one blog and returns it. Only the fields you supply are sent; at least one is required. Changing the handle changes the blog URL; redirect_new_handle and redirect_articles decide whether redirects are created from the old blog and article URLs (leave empty for the Shopify default). Articles are not touched. Repeating the same update leaves the same state. Needs the write_content access scope.',
     idempotent: true,

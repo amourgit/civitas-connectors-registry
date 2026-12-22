@@ -14,7 +14,7 @@ export const listCommentReactionsAction = createAction({
   displayName: 'List Comment Reactions',
   description: 'Lists the emoji reactions on a comment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists emoji reactions on one Figma comment as {items, nextCursor, hasMore}; each item has emoji (shortcode like :heart:), user and created_at. Pass nextCursor back as Cursor for more. Read-only and idempotent.',
     idempotent: true,
@@ -51,7 +51,7 @@ export const addCommentReactionAction = createAction({
   displayName: 'Add Comment Reaction',
   description: 'Adds an emoji reaction to a comment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an emoji reaction (shortcode like :heart: or :+1:) from the connected user to a Figma comment. Idempotent: reacting again with the same emoji keeps one reaction.',
     idempotent: true,
@@ -86,7 +86,7 @@ export const removeCommentReactionAction = createAction({
   displayName: 'Remove Comment Reaction',
   description: 'Removes your emoji reaction from a comment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected user\'s emoji reaction (shortcode like :heart:) from a Figma comment. Only your own reactions can be removed.',
     idempotent: false,

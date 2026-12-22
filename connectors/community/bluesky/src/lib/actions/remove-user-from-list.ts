@@ -13,7 +13,7 @@ export const removeUserFromList = createAction({
   description: 'Remove an account from one of your lists',
   audience: 'both',
   outputSchema: removeListMemberOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes every membership of a Bluesky account (handle, DID or profile link) from a list owned by the connected account, given the list\'s link or AT-URI. Use to undo Add User to List. Idempotent: when the account is not on the list it changes nothing and returns removed=0.',
     idempotent: true,

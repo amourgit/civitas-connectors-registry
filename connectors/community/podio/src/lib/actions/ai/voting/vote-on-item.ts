@@ -11,7 +11,7 @@ export const voteOnItemAction = createAction({
   description: 'Casts the connected user\'s vote on an item in a voting.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Casts the connected user\'s vote on one Podio item in one voting: set Rating (1 to 5) for a fivestar voting, or Answer ID for an answer voting, exactly one of them. Remove Vote undoes it. The item id comes from Filter Items, the voting and answer ids from Get App Votings.',
     idempotent: false,

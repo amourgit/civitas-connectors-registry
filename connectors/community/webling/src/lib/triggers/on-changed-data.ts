@@ -21,7 +21,7 @@ export const onChangedData = createTrigger({
   displayName: 'On Changed Data',
   description:
     'Triggers when records were added, updated or deleted, or field definitions or settings changed, since the last check. Checks with no changes do not trigger.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when any Webling data changes since the last poll, covering creations, updates, and deletions across all object types, plus field definition and settings changes (members, accounts, calendar events, documents, and more). Represents a batch of changed and deleted record IDs since the previous run, not a single record event. Does not fire when nothing changed. If Webling resets its change history (for example after API key permission changes), changes from that gap are skipped.',
   },
@@ -79,7 +79,7 @@ export const onChangedData = createTrigger({
       store: context.store,
       storeKey: STORE_KEY,
       pendingKey: PENDING_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
     if (carried) {
       return;
@@ -88,7 +88,7 @@ export const onChangedData = createTrigger({
       auth: context.auth,
       store: context.store,
       storeKey: STORE_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       pendingKey: PENDING_KEY,
     });
   },

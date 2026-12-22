@@ -13,7 +13,7 @@ export const createPageAction = createAction({
 	description: 'Creates a page in a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Confluence page in a space, optionally under a parent page, published or as a draft. Get the space ID from List Spaces and a parent page ID from List Pages. Not idempotent: each call creates another page.',
 		idempotent: false,

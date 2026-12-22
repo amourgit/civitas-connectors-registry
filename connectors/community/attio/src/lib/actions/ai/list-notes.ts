@@ -13,7 +13,7 @@ export const attioListNotesAction = createAction({
 	description: 'Lists notes, optionally for one record.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists notes in the workspace, or only those on one record when Parent Object and Parent Record ID are given. Returns plaintext and markdown content.',
 		idempotent: true,
 	},

@@ -14,7 +14,7 @@ export const unsubscribeContactAction = createAction({
   displayName: 'Unsubscribe Contact',
   description: 'Remove a contact from a mailing list.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes a contact (matched by email) from a specified mailing list, optionally scoped to a particular topic. Use to opt a subscriber out of a list or topic. Idempotent: an already-unsubscribed contact stays unsubscribed on repeat calls.',
     idempotent: true,

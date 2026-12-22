@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import {
 	addBarcodeToPdf,
 	addImageToPdf,
@@ -40,13 +40,12 @@ import {
 } from './lib/actions';
 import { pdfCoAuth } from './lib/auth';
 
-export const pdfCo = createPiece({
+export const pdfCo = createConnector({
 	displayName: 'PDF.co',
 	description: 'Automate PDF conversion, editing, extraction',
-	categories: [PieceCategory.PRODUCTIVITY, PieceCategory.CONTENT_AND_FILES],
+	categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.CONTENT_AND_FILES],
 	logoUrl: 'https://cdn.activepieces.com/pieces/pdf-co.png',
 	auth: pdfCoAuth,
-	minimumSupportedRelease: '0.88.2',
 	authors: ['onyedikachi-david', 'kishanprmr'],
 	actions: [
 		addBarcodeToPdf,

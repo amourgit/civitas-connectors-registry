@@ -51,10 +51,10 @@ describe('piece surface', () => {
     expect(count('both')).toBe(0);
   });
 
-  it('ai aiMetadata never names a demoted action', () => {
+  it('ai usageHints never names a demoted action', () => {
     const ai = Object.values(nuelink.actions()).filter((action) => action.audience === 'ai');
     for (const action of ai) {
-      const text = action.aiMetadata?.description ?? '';
+      const text = action.usageHints?.description ?? '';
       expect(text).not.toMatch(/Create Post in Collection|List Posts\b|Upload Media\b/);
     }
   });

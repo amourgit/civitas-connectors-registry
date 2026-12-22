@@ -8,7 +8,7 @@ export const sendMessage = createAction({
   displayName: 'Send Message',
   description: 'Send an SMS message to a recipient',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an outbound SMS to a single recipient phone number via smsmode. Use to deliver a one-off text notification or alert. Requires the recipient number (international format, e.g. 33600000001) and the message text. Not idempotent: each call dispatches a new message.',
     idempotent: false,

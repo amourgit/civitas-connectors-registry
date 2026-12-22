@@ -9,7 +9,7 @@ export const projectJoinedTrigger = createTrigger({
 	displayName: 'Member Joined Project',
 	description: 'Fires when someone joins a project.',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when someone joins a Taskade project, with the project, its workspace and the new member\'s name and user ID. Deliveries are signature-checked. Taskade sends no delivery ID, so a delivery Taskade resends can run the flow again. Needs a Taskade Pro plan.',
 	},

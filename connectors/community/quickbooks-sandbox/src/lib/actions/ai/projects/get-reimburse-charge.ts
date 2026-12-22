@@ -12,7 +12,7 @@ export const getReimburseChargeAction = createAction({
 	description: 'Gets one reimburse charge by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one reimburse charge (a billable expense not yet invoiced) with its customer, amount and linked expense. Needs billable expense tracking on. Get the id from List Reimburse Charges.',
 		idempotent: true,
 	},

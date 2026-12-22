@@ -12,7 +12,7 @@ export const aiListObjectFieldsAction = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: fireberryOutputSchemas['listObjectFields'],
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the fields of one Fireberry object type: fieldName (the key to use in create/update/search), label, and a readable type (text, number, date, datetime, picklist, lookup, email, url, phone, longtext, html, unknown). Use it before creating, updating or searching so you send real field names. For picklist fields call List Picklist Values to get the allowed values.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const zendeskGetTicket = createAction({
   description: 'Get a ticket by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Zendesk ticket by numeric ID, including status, priority, requester, assignee, group, tags and custom field values. Use List Ticket Comments for the conversation and Get Many Tickets to read up to 100 tickets at once. Deleted tickets return not found; see List Deleted Tickets.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deleteIssueNoteAction = createAction({
   description: 'Permanently deletes a comment from an issue.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one comment from a GitLab issue; it cannot be restored. A second call for the same note fails with not found.',
     idempotent: false,

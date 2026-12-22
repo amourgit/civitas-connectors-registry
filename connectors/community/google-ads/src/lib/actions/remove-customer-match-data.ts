@@ -12,7 +12,7 @@ export const removeCustomerMatchData = createAction({
   displayName: 'Remove Customer Match Data',
   description: 'Remove members (by e-mail, phone or address) from a Customer Match audience list (Data Manager API)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove people from a CRM-based Customer Match audience list, matched by e-mail, phone or full address (e-mails, phones, first and last names are SHA-256 hashed; country code and postal code are sent unhashed). Use for opt-outs or deletion requests; to add people use Add customer match data. Processing is asynchronous; removing members that are not in the list is harmless, so retries are safe.',
     idempotent: true,

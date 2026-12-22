@@ -12,7 +12,7 @@ export const pineconeGetAssistantAction = createAction({
 	description: 'Gets one assistant and its status.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one assistant by name: status (Initializing, Ready, Failed\u2026), host, instructions and metadata.',
 		idempotent: true,

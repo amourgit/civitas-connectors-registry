@@ -19,7 +19,7 @@ export const createRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Create a new record in a specified table',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts a new row into any ServiceNow table (incident, sc_request, problem, change_request, custom tables, etc.) with the field values you supply. Use when you need to open a new record from an automation; for incidents specifically prefer this only when no more specialized action fits. Not idempotent — each call creates a distinct record, so guard against re-running. Requires the target table name and a field map matching that table\'s columns.',
     idempotent: false,

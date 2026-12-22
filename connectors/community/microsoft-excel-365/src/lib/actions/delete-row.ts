@@ -10,7 +10,7 @@ export const deleteRowAction = createAction({
     displayName: 'Delete Row',
     description: 'Delete a worksheet row. Rows below move up.',
     audience: 'both',
-    aiMetadata: { description: 'Delete an entire worksheet row by its 1-based row number and shift the rows below it up. Use when the row must be removed and the gap closed; to only blank a row in place without shifting use Clear Row by ID. Not idempotent — because deletion renumbers rows, re-running with the same number targets a different row.', idempotent: false },
+    usageHints: { description: 'Delete an entire worksheet row by its 1-based row number and shift the rows below it up. Use when the row must be removed and the gap closed; to only blank a row in place without shifting use Clear Row by ID. Not idempotent — because deletion renumbers rows, re-running with the same number targets a different row.', idempotent: false },
     propertyGroups: [
         {
             key: 'workbook',

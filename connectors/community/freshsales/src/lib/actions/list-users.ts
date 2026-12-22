@@ -10,7 +10,7 @@ export const listUsers = createAction({
   description: 'List Freshsales users (owners) with their IDs',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all Freshsales users who can own records, with id, name and email. Use it to resolve a person name or email to the Owner ID needed by create and update tools.',
     idempotent: true,

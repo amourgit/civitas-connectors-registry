@@ -16,7 +16,7 @@ export const googleContactsSearchContactsAction = createAction({
   classification: 'SEARCH',
   description: 'Find contacts by name, email, phone number or company.',
   audience: 'human',
-  aiMetadata: { description: 'Searches the authenticated Google Contacts account for people matching a plain-text query, which prefix-matches against contact fields. Use when an agent needs to find a contact or its resourceName before updating it; the query is required and a read mask selects which fields come back (max 30 results). Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Searches the authenticated Google Contacts account for people matching a plain-text query, which prefix-matches against contact fields. Use when an agent needs to find a contact or its resourceName before updating it; the query is required and a read mask selects which fields come back (max 30 results). Read-only and idempotent.', idempotent: true },
   displayName: 'Search Contacts',
   outputSchema: searchContactsOutputSchema,
   props: {

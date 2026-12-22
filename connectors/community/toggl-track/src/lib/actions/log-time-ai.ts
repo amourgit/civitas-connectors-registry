@@ -12,7 +12,7 @@ export const logTimeAi = createAction({
   displayName: 'Log Time (Agent)',
   description: 'Logs a completed time entry using a project name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a completed time entry. Agents: use this instead of Create Time Entry. Needs a description, a start ("now" or an ISO datetime) and a duration in minutes; the project is optional, by name or ID (ambiguous or unknown names fail with the candidates listed). Returns the created entry. Each call creates a new entry, so a retry makes a duplicate.',
     idempotent: false,

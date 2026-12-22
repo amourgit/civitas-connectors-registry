@@ -13,7 +13,7 @@ export const searchRecordsAction = createAction({
   displayName: 'Search Records',
   description: 'Lists records of any table with an optional OData filter, columns and sort order.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Dynamics 365 records with an OData filter. Read-only and safe to retry.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const unfollowTag = createAction({
   displayName: 'Unfollow Hashtag',
   description: 'Stop following a hashtag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops following a hashtag. Requires Mastodon 4.0 or later. Safe to retry. Returns the hashtag.',
     idempotent: true,

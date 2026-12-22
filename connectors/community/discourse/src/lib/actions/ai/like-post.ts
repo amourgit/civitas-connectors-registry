@@ -14,7 +14,7 @@ export const likePostAction = createAction({
   displayName: 'Like Post',
   description: 'Likes a Discourse post as the API user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Like a Discourse post by numeric post ID, as the connection API Username. The author is notified. Liking a post that is already liked is reported with already_liked true, so retries are safe.',
     idempotent: true,

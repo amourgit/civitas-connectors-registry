@@ -11,7 +11,7 @@ export const getSentences = createAction({
   displayName: 'Get Transcript Sentences',
   description: 'Get a transcript split into sentences.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the sentence-level segmentation of an existing transcript, identified by its ID, with per-sentence text and timestamps. Use this when you need the transcript broken into sentences rather than the raw text. Requires a valid transcript ID; read-only and idempotent.',
     idempotent: true,

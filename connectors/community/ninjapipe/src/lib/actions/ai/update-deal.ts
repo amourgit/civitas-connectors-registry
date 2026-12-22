@@ -13,7 +13,7 @@ export const aiUpdateDeal = createAction({
   displayName: 'Update Deal',
   description: 'Updates a deal.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change an existing NinjaPipe deal by deal_id: name, value, status (e.g. mark Won or Lost), owner, contact or company. Only the fields you give change; clear_fields unlinks contact_id or company_id. Custom fields are merged. Repeating the same call gives the same result.',
     idempotent: true,

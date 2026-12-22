@@ -13,7 +13,7 @@ export const deleteDomain = createAction({
   outputSchema: deleteDomainOutputSchema,
   description: 'Remove a domain from your Resend account',
   audience: 'both',
-  aiMetadata: { description: 'Permanently removes a sending domain from the Resend account, identified by its domain ID. Use this to decommission a domain you no longer send from. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
+  usageHints: { description: 'Permanently removes a sending domain from the Resend account, identified by its domain ID. Use this to decommission a domain you no longer send from. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
   props: {
     info: Property.MarkDown({
       value: 'You can no longer send from this domain once it is deleted.',

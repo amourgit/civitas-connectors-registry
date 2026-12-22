@@ -12,7 +12,7 @@ export const listTagsAction = createAction({
 	description: 'Lists the tags of the connected account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists all tags with their names and labels. Use to check whether a tag exists before ticktick_create_tag, or to find tag names for task filters. Read-only.',
 		idempotent: true,

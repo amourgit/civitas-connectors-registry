@@ -13,7 +13,7 @@ export const listContactFieldsAction = createAction({
   description: 'List the custom contact fields in your SendFox account',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of custom contact fields with their IDs, labels, names and types (text, number or date). Use the names as `contactFields` in Create Contact.',
     idempotent: true,

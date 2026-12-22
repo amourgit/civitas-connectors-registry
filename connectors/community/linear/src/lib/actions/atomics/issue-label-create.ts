@@ -13,7 +13,7 @@ export const linearIssueLabelCreateAtomic = createAction({
   displayName: 'Create Issue Label (AI)',
   description: 'Get a label by name, or create it if it does not exist yet (team or workspace label).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the issue label with this name (case-insensitive) that the given team can use (its own label first, else a workspace label), or the workspace label when no team is given, and creates it only if none exists yet; created tells which happened. Without a team it fails with a clear message when only a team label of that name exists (Linear does not allow the duplicate); pass that team instead. Use before labelling issues by name. Idempotent: repeat calls return the same label, though two calls at the same moment can still race.',
     idempotent: true,

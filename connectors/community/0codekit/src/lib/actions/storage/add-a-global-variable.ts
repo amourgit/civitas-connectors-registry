@@ -11,7 +11,7 @@ export const addAGlobalVariableAction = createAction({
     displayName: 'Add a Global Variable',
     description: 'Save a value in 0CodeKit so any of your flows can read it later.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Create a global variable stored in the connected 0CodeKit account and return its name and value. If no name is given, 0CodeKit generates one; use the returned variable_name to read or delete it later. Values are stored as text. Creates a new record on each call, so do not retry blindly.',
         idempotent: false,

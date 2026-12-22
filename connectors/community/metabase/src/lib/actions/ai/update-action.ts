@@ -12,7 +12,7 @@ export const updateActionAction = createAction({
   description: 'Change or archive a Metabase action.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a Metabase action. Archived = Yes hides it (recoverable).',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import {
   HttpMethod,
   httpClient,
@@ -8,7 +8,7 @@ import {
 export const VAPI_BASE_URL = 'https://api.vapi.ai';
 
 
-export const vapiAuth = PieceAuth.SecretText({
+export const vapiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
   To obtain your Vapi API key:

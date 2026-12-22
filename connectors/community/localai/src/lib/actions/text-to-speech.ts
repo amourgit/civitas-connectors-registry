@@ -11,7 +11,7 @@ export const textToSpeech = createAction({
   classification: 'READ',
   displayName: 'Text to Speech',
   description: 'Turn text into a spoken audio file.',
-  aiMetadata: { description: 'Converts text into a spoken audio file with a text-to-speech model installed on the connected self-hosted LocalAI server (for example a piper, kokoro, or bark voice), and saves it as a file in the flow, returning the file reference, name, format, and size. The model must be a speech model, not a chat model: call list_models when unsure. Voice is optional and model-specific, and only some backends honor the output format, so WAV is the safe choice. Each call writes a new file, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Converts text into a spoken audio file with a text-to-speech model installed on the connected self-hosted LocalAI server (for example a piper, kokoro, or bark voice), and saves it as a file in the flow, returning the file reference, name, format, and size. The model must be a speech model, not a chat model: call list_models when unsure. Voice is optional and model-specific, and only some backends honor the output format, so WAV is the safe choice. Each call writes a new file, so it is not idempotent.', idempotent: false },
   propertyGroups: [
     { key: 'speech', display: 'section', label: 'Speech', icon: 'text', props: ['model', 'text'] },
     { key: 'audio', display: 'section', label: 'Audio', icon: 'file', props: ['format', 'voice', 'fileName'] },

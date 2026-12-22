@@ -10,7 +10,7 @@ export const clickupAddTaskDependencyAi = createAction({
   classification: 'WRITE',
   description: 'Add a dependency between two tasks',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a dependency relationship for a ClickUp task. Provide exactly one of "Depends On" (the task that must finish first / blocks this task) or "Blocks" (the task that this task blocks). For a non-blocking association between tasks use Link Tasks instead; to remove a dependency use Delete Task Dependency. Each call creates a new dependency, so it is not idempotent.',
     idempotent: false,

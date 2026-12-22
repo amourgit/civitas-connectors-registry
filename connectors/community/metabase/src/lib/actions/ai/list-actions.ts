@@ -12,7 +12,7 @@ export const listActionsAction = createAction({
   description: 'List Metabase actions.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Metabase actions (saved write operations on a model, run with Execute Action), optionally for one model.',
     idempotent: true,

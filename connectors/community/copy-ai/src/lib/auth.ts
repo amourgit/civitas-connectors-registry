@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 To use Copy AI, you need to get an API key:
@@ -9,7 +9,7 @@ To use Copy AI, you need to get an API key:
 5. Click the Copy button below WORKSPACE API KEY.
 `;
 
-export const copyAiAuth = PieceAuth.SecretText({
+export const copyAiAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: markdownDescription,
 	required: true,

@@ -15,7 +15,7 @@ export const copyNotebookAction = createAction({
   description: 'Starts copying a OneNote notebook.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts copying a notebook (ID from List Notebooks) to your OneDrive. Returns the copy operation; poll Get Operation with its id until it succeeds to get the new notebook. Work or school accounts only.',
     idempotent: false,

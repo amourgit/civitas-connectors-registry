@@ -13,7 +13,7 @@ export const listAccountEmailsAiAction = createAction({
   displayName: 'List Sender Email Addresses',
   description: 'Lists the email addresses on the account. Set Confirm Status to CONFIRMED to get only the addresses that can send campaigns.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the sender email addresses of the Constant Contact account and whether each is CONFIRMED. Only a CONFIRMED address can be used as from_email or reply_to_email of a campaign draft. Needs the account_read permission (reconnect if missing).',
     idempotent: true,

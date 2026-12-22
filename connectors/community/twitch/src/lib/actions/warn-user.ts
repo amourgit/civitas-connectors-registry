@@ -10,7 +10,7 @@ export const warnUser = createAction({
   description: 'Send a warning that a chatter must acknowledge before chatting again.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Warn a user in a Twitch channel\'s chat (default channel: the connected account); they must acknowledge it before they can chat again. Requires moderator:manage:warnings; the connected account acts as the moderator and must have moderator rights. reason is required, max 500 characters. Returns broadcaster_id, user_id, moderator_id and reason. Not idempotent: each call issues a new warning.',
     idempotent: false,

@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { formbricksRequest, normalizeAppUrl, toFormbricksError } from './client';
 
-export const formBricksAuth = PieceAuth.CustomAuth({
+export const formBricksAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `
 **Create an API key:**
@@ -21,7 +21,7 @@ export const formBricksAuth = PieceAuth.CustomAuth({
       required: true,
       defaultValue: 'https://app.formbricks.com',
     }),
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
     }),

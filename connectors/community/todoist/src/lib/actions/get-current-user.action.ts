@@ -17,7 +17,7 @@ export const todoistGetCurrentUserAction = createAction({
   displayName: 'Get Current User',
   description: 'Retrieves the authenticated Todoist user profile.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the profile of the currently authenticated Todoist user (id, email, full name, timezone, etc.). Use to resolve the connected account\'s own user ID for assignee or collaborator workflows, or to read the user timezone before scheduling. Takes no input; read-only and idempotent.',
     idempotent: true,

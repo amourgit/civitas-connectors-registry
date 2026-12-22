@@ -9,7 +9,7 @@ export const phoneCallEnded = createTrigger({
     classification: 'READ',
     displayName: 'Phone Call Ended',
     description: 'Triggers when a phone call ends, with extracted variables.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires via webhook when a call handled by the selected Autocalls assistant ends, delivering the call outcome including duration, status, the input and extracted variables, and the full transcript.',
     },
     props: {

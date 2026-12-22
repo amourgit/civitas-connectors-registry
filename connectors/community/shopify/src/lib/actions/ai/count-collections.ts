@@ -15,7 +15,7 @@ export const shopifyAiCountCollections = createAction({
   displayName: 'Count Collections',
   description: 'Count collections, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts collections, optionally filtered with search syntax such as "collection_type:smart" or "title:Summer*". precision is AT_LEAST when Shopify stopped counting at its limit. Use search_collections to see them. Read-only.',
     idempotent: true,

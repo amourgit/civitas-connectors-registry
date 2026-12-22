@@ -78,7 +78,7 @@ export const upsertVendorAction = createAction({
   displayName: 'Upsert Vendor',
   description: 'Creates a vendor in QuickBooks Desktop, or updates it if one with the same name already exists.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create or update a QuickBooks Desktop vendor, matched by exact name. Use this before creating a bill or recording a bill payment for a vendor that may not exist yet — it looks the vendor up first and updates it instead of creating a duplicate. Safe to retry: calling it again with the same name always resolves to the same vendor record.',
     idempotent: true,

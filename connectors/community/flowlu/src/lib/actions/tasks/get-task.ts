@@ -11,7 +11,7 @@ export const getTaskAction = createAction({
   displayName: 'Get Task',
   description: 'Retrieves an existing task.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Retrieves a single task from Flowlu by its task id. Use to look up a task's current details before acting on it. Read-only and idempotent. For agents use flowlu_task_get.",
     idempotent: true,

@@ -11,7 +11,7 @@ export const requestRecordingDownload = createAction({
   displayName: 'Request Recording Download',
   description: "Ask Fathom to prepare a recording's video or audio file.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts generating a downloadable video or audio file for one Fathom recording and returns a download_id with status; audio-only recordings may complete immediately with the file URL. Then call Get Recording Download until status is completed; URLs expire after about 24 hours. Fails with 403 for limited-access shares and 422 when there is no media. Not idempotent: each call creates a new download job.',
     idempotent: false,

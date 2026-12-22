@@ -12,7 +12,7 @@ export const githubListOrganizationRepositoriesAction = createAction({
   displayName: 'List Organization Repositories (Agent)',
   description: 'Lists the repositories in an organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the repositories in an organization (GET /orgs/{org}/repos). Returns all pages. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const campaignSendFinishedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Campaign Sent',
   description: 'Triggers when a campaign has been sent to a contact. WARNING: This will fire for every contact the campaign is sent to, please be careful using this trigger.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per contact each time a campaign is delivered to them, optionally scoped to a specific audience, group, or tag. High volume: it fires for every recipient of the campaign.',
   },
   type: TriggerStrategy.WEBHOOK,

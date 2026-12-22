@@ -12,7 +12,7 @@ export const listRoomMembers = createAction({
   displayName: 'List Room Members',
   description: 'List the joined members of a room.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every joined member of a room (roomId !...) with user ID, display name and avatar mxc URI. Invited, left and banned users are not included. The account must be in the room. Read-only.',
     idempotent: true,
   },

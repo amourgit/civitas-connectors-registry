@@ -12,7 +12,7 @@ export const purgeQueue = createAction({
   description:
     'Deletes all messages in a queue. This cannot be undone and can run once every 60 seconds per queue.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Irreversibly deletes every message in an Amazon SQS queue (the queue itself stays). Only use when the user explicitly asks to empty a queue. SQS allows one purge per queue every 60 seconds; a second call within that window fails with PurgeQueueInProgress. Deletion can take up to 60 seconds to complete.',
     idempotent: false,

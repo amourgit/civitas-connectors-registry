@@ -15,7 +15,7 @@ export const zohoDeskListCallsAction = createAction({
 	description: 'Lists logged and scheduled calls.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists calls, optionally by department, view, assignee or completion. Needs the Desk.calls.ALL scope. Page with From and Limit.',
 		idempotent: true,

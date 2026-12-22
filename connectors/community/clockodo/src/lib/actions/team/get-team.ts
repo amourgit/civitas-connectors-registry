@@ -12,7 +12,7 @@ export default createAction({
   description: 'Retrieves a single team from Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.team,
-  aiMetadata: { description: 'Fetch one Clockodo team by its numeric team ID. Read-only and repeatable. Use when you already have the team ID; to browse teams or resolve a team ID by name use Get Teams instead.', idempotent: true },
+  usageHints: { description: 'Fetch one Clockodo team by its numeric team ID. Read-only and repeatable. Use when you already have the team ID; to browse teams or resolve a team ID by name use Get Teams instead.', idempotent: true },
   props: {
     team_id: clockodoCommon.team_id(),
   },

@@ -12,7 +12,7 @@ export const discardTableFieldValuesAction = createAction({
   description: 'Discard cached filter values for a table.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Deletes the distinct values Metabase cached for the table's filter dropdowns; they are rebuilt on the next scan. Needs an admin key.",
     idempotent: true,

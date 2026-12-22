@@ -13,7 +13,7 @@ export const listFoldersAction = createAction({
   description: 'List the link folders on a domain.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the link folders of a Short.io domain with their IDs and names, to use as Folder ID in other steps. Read-only.',
     idempotent: true,
   },

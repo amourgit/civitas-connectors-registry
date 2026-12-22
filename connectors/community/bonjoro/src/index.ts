@@ -1,16 +1,15 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addGreetAction } from './lib/actions/add-greet';
 import { bonjoroAuth } from './lib/auth';
 
-export const bonjoro = createPiece({
+export const bonjoro = createConnector({
   displayName: 'Bonjoro',
   description: 'Send personal video messages to delight customers',
   auth: bonjoroAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/bonjoro.png',
-  categories: [PieceCategory.CUSTOMER_SUPPORT],
+  categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   authors: ["joeworkman","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     addGreetAction,

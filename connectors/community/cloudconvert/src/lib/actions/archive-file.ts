@@ -12,7 +12,6 @@ const archiveFileProps = () => ({
       options: [
         { label: 'File Upload', value: 'upload' },
         { label: 'File URL', value: 'url' },
-        { label: 'Stored File ID', value: 'stored_file' },
       ]
     },
     defaultValue: 'upload'
@@ -30,11 +29,6 @@ const archiveFileProps = () => ({
       file: Property.File({
         displayName: 'File',
         description: 'File to upload and archive',
-        required: false,
-      }),
-      stored_file_id: Property.ShortText({
-        displayName: 'Stored File ID',
-        description: 'ID of a previously stored file in Activepieces to archive',
         required: false,
       }),
       filename: Property.ShortText({
@@ -106,7 +100,7 @@ export const archiveFile = createAction({
   displayName: 'Archive File',
   description: 'Creates a ZIP, RAR, 7Z, TAR, TAR.GZ or TAR.BZ2 archive',
   audience: 'both',
-  aiMetadata: { description: 'Bundles one or more files into a single archive (ZIP, RAR, 7Z, TAR, TAR.GZ, or TAR.BZ2) via CloudConvert. Choose this to compress or package multiple files together. Requires at least one input file supplied via the selected import method (file URL or previously stored Activepieces file ID; multi-file uploads are not supported) and an output archive format. Each call creates a new archive job, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Bundles one or more files into a single archive (ZIP, RAR, 7Z, TAR, TAR.GZ, or TAR.BZ2) via CloudConvert. Choose this to compress or package multiple files together. Requires at least one input file supplied via the selected import method (file URL or previously stored Activepieces file ID; multi-file uploads are not supported) and an output archive format. Each call creates a new archive job, so it is not idempotent.', idempotent: false },
   auth: cloudconvertAuth,
   requireAuth: true,
   props: archiveFileProps(),
@@ -133,26 +127,6 @@ export const archiveFile = createAction({
                     jobTasks[taskName] = {
                         operation: 'import/url',
                         url: file.url,
-                        ...(file.filename && { filename: file.filename })
-                    };
-                } else if (import_method === 'stored_file') {
-                    if (!file.stored_file_id) {
-                        throw new Error(`Stored File ID is required for file ${index + 1} when using stored file import method`);
-                    }
-                    if (!context.server?.apiUrl) {
-                        throw new Error('Server API URL is not available. Please check your Activepieces server configuration.');
-                    }
-                    const baseUrl = context.server.apiUrl.replace(/\/$/, '');
-                    const fileUrl = `${baseUrl}/v1/step-files/${file.stored_file_id}`;
-
-                    try {
-                        new URL(fileUrl);
-                    } catch (urlError) {
-                        throw new Error(`Invalid file URL constructed: ${fileUrl}. URL Error: ${urlError instanceof Error ? urlError.message : String(urlError)}`);
-                    }
-                    jobTasks[taskName] = {
-                        operation: 'import/url',
-                        url: fileUrl,
                         ...(file.filename && { filename: file.filename })
                     };
                 } else if (import_method === 'upload') {

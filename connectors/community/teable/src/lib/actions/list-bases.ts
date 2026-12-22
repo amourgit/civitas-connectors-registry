@@ -10,7 +10,7 @@ export const listBasesAction = createAction({
   displayName: 'List Bases',
   description: 'Lists all bases the connection has access to.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every Teable base this connection can access, with its ID, name, space ID, and role. Call this first to find the base ID the other actions need. Read-only.',
     idempotent: true,

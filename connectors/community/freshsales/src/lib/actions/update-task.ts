@@ -13,7 +13,7 @@ export const updateTask = createAction({
   description: 'Update a task or mark it completed',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Freshsales task by numeric ID; set Status to Completed to close it. Only the fields you provide are changed. Idempotent: repeating the call with the same values gives the same result.',
     idempotent: true,

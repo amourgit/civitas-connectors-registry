@@ -13,7 +13,7 @@ export const listObjectsAction = createAction({
 	description: 'Lists the standard and custom objects in the workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the workspace's objects (standard ones like people and companies, and custom ones) with their names and ids. Call it first to get the `namePlural` that every record action takes as Object, and the id Get Object needs. Needs the API key's role to have the Data Model settings permission.",
 		idempotent: true,

@@ -18,7 +18,7 @@ export const tarventCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: tarventOutputSchemas.customApiCall,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Tarvent API at https://api.tarvent.com (normally POST /graphql with a query and variables) using the connection API key and account ID, for operations the other actions do not cover. Returns the status, headers and body; GraphQL errors appear in body.errors with HTTP 200. Can change data when the query is a mutation.',
     idempotent: false,

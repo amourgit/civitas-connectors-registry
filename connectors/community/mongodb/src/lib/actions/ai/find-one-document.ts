@@ -15,7 +15,7 @@ export const findOneDocumentAction = createAction({
   description: 'Get a single document by its _id or by a filter.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one document, looked up by its _id (as returned by Find Documents or Insert Documents) or by the first match of a filter; pass exactly one of the two. A 24-character hex _id matches both an ObjectId and the plain string. The document is null when nothing matches.',
     idempotent: true,
   },

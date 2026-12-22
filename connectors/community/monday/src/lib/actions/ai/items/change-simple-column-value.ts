@@ -12,7 +12,7 @@ export const changeSimpleColumnValueAction = createAction({
   displayName: 'Change Simple Column Value',
   description: 'Sets one column of an item using a plain string.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Set a single column on a monday.com item from a plain string, e.g. a status or dropdown label ("Done"), text, a number, or a date ("2026-01-31"). Use Change Column Value for structured JSON values (people, timeline, link) and Set Item Column Values to change several columns at once. An empty string clears the column. Safe to retry.',
     idempotent: true,

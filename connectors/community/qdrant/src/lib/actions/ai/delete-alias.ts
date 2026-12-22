@@ -12,7 +12,7 @@ export const deleteAliasAction = createAction({
 	description: 'Deletes an alias.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Delete an alias. The collection it pointed to and its points are not affected.',
 		idempotent: false,
 	},

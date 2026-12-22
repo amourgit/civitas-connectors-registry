@@ -11,7 +11,7 @@ export const cancelEmergencyRetriesByTag = createAction({
   displayName: 'Cancel Emergency Retries by Tag',
   description: 'Stop the retry loops of every emergency notification carrying a tag',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stop the retries of every still-active emergency (priority 2) notification sent with this tag. The tag must have been supplied in the Tags parameter of Send Push Message at send time; tags cannot be attached afterwards. Use Cancel Emergency Retries when you hold a single receipt instead. Safe to retry: it is a no-op once nothing with the tag is retrying.',
     idempotent: true,

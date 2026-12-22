@@ -1,21 +1,20 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendTransactionalEmail } from './lib/actions/send-email';
 import { trackEvent } from './lib/actions/track-event';
 import { getContacts } from './lib/actions/get-contacts';
 import { getContact } from './lib/actions/get-contact';
 import { PLUNK_BASE_URL, plunkAuth } from './lib/auth';
 
-export const plunk = createPiece({
+export const plunk = createConnector({
   displayName: 'Plunk',
   description:
     'Open-source email platform for transactional emails, marketing campaigns, and contact management.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/plunk.png',
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   authors: ['fran-mora'],
   auth: plunkAuth,
   actions: [

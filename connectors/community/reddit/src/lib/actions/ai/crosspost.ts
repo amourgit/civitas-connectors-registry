@@ -13,7 +13,7 @@ export const redditCrosspost = createAction({
   description: 'Shares an existing post into another subreddit as a crosspost.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Crossposts an existing post into another subreddit under a new title, linking back to the original. The target subreddit must allow crossposts. Post ID comes from List Posts or Search Posts. Not idempotent: every call creates a new post.',
     idempotent: false,

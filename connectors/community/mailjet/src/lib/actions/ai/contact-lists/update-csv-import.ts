@@ -13,7 +13,7 @@ export const mailjetUpdateCsvImportAction = createAction({
 	description: 'Aborts a running CSV import job.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Aborts a CSV import job that is still running by setting its status to Abort. Jobs that already finished cannot be aborted.',
 		idempotent: true,

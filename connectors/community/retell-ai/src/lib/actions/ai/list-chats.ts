@@ -14,7 +14,7 @@ export const listChatsAction = createAction({
   displayName: 'List Chats',
   description: 'Lists chats newest first with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Retell chats newest first, one page at a time, filtered by agent, status or chat type. Items have no transcript; use Get Chat for it. Pass pagination_key for the next page. Read-only.',
     idempotent: true,

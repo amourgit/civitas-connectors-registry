@@ -10,7 +10,7 @@ export const listPoliciesAction = createAction({
   displayName: 'List Policies',
   description: 'Lists Fleet policies with how many hosts pass and fail each one.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Fleet policies (global, or one fleet with Fleet Premium) with their query, platform, critical flag and passing/failing host counts. Use it to find failing compliance checks or a policy ID. Read-only and safe to retry.',
     idempotent: true,

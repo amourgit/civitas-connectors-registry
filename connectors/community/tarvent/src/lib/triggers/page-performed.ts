@@ -10,7 +10,7 @@ export const pagePerformedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Landing Page CTA Performed',
   description: 'Triggers when a known or unknown contact performs a Call-To-Action within a landing page.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a known or unknown contact performs a call-to-action on a Tarvent landing page. Retried deliveries with the same event ID are ignored. Represents a landing-page CTA interaction.',
   },
   type: TriggerStrategy.WEBHOOK,

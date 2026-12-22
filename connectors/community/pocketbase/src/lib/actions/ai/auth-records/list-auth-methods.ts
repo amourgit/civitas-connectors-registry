@@ -13,7 +13,7 @@ export const listAuthMethodsAction = createAction({
   description: 'Lists the sign-in methods enabled for an auth collection.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns which sign-in methods (password, OAuth2 providers, MFA, OTP) an auth collection allows. The collection must be of type "auth", e.g. "users" or "_superusers"; List Collections shows each type.',
     idempotent: true,
   },

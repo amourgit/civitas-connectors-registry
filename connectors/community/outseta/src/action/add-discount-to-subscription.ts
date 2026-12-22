@@ -11,7 +11,7 @@ export const addDiscountToSubscriptionAction = createAction({
   description:
     'Apply a discount coupon to the current subscription of an account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a discount coupon to an account\'s current subscription, by account UID and discount UID. Use to grant a promotion to an existing subscriber; to create the coupon itself first use Create Discount. Requires an active subscription. Not idempotent: re-applying re-adds the discount.',
     idempotent: false,

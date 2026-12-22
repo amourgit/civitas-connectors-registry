@@ -12,7 +12,7 @@ export const getChannelHistory = createAction({
   displayName: 'Get Channel History',
   description: 'Lists messages in a channel, newest first, within a time window.',
   audience: 'human',
-  aiMetadata: { description: 'Retrieve top-level messages from a known channel, paging through the full range and optionally bounded by oldest/latest timestamps; read-only and repeatable. Use this to read a channel you already have the ID for; use Search messages to find messages by content across the workspace, or Retrieve Thread Messages to read replies within a thread.', idempotent: true },
+  usageHints: { description: 'Retrieve top-level messages from a known channel, paging through the full range and optionally bounded by oldest/latest timestamps; read-only and repeatable. Use this to read a channel you already have the ID for; use Search messages to find messages by content across the workspace, or Retrieve Thread Messages to read replies within a thread.', idempotent: true },
   outputSchema: channelHistoryActionOutputSchema,
   propertyGroups: [
     {

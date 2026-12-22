@@ -12,7 +12,7 @@ export const shopifyAiDeleteExternalMarketingActivity = createAction({
   displayName: 'Delete External Marketing Activity',
   description: 'Delete an external marketing activity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one external marketing activity, identified by exactly one of marketing_activity_id or remote_id, and returns the deleted id. Its reported engagement goes with it and cannot be restored; to keep the history and only mark it as over, use update_external_marketing_activity with an INACTIVE status instead. Shopify refuses to delete an activity that still has child events (code CANNOT_DELETE_ACTIVITY_WITH_CHILD_EVENTS). If Shopify answers that the deletion was queued (code DELETE_JOB_ENQUEUED, not yet confirmed on a store) the output says deletion_queued: true. A repeat call fails because the activity is gone. Needs the write_marketing_events access scope.',
     idempotent: false,

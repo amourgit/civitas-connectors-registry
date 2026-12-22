@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpError, HttpMethod } from '@civitas/connector-common';
 import { BASE_URL } from './constants';
 
-export const altTextAiAuth = PieceAuth.SecretText({
+export const altTextAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `You can obtain your API key from [Account Settings](https://alttext.ai/account/api_keys).`,

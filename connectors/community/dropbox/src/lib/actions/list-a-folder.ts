@@ -14,7 +14,7 @@ export const dropboxListAFolder = createAction({
   classification: 'SEARCH',
   description: 'List the files and subfolders in a folder',
   audience: 'both',
-  aiMetadata: { description: 'Lists the files and subfolders within the given Dropbox folder path (use an empty string for the root), optionally recursing into all subfolders. Use to enumerate folder contents and discover item paths/IDs. Read-only; safe to repeat and returns the same listing for unchanged folders.', idempotent: true },
+  usageHints: { description: 'Lists the files and subfolders within the given Dropbox folder path (use an empty string for the root), optionally recursing into all subfolders. Use to enumerate folder contents and discover item paths/IDs. Read-only; safe to repeat and returns the same listing for unchanged folders.', idempotent: true },
   displayName: 'List Folder',
   outputSchema: listFolderOutputSchema,
   propertyGroups: [

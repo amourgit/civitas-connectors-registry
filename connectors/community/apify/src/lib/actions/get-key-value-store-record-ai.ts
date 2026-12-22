@@ -15,7 +15,7 @@ export const apifyGetKeyValueStoreRecord = createAction({
   description: 'Retrieves a single record from an Apify key-value store by store ID and key.',
   audience: 'ai',
   outputSchema: getKeyValueStoreRecordActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one named record from an Apify key-value store by store ID and record key, returning JSON/text inline or binary content as a file. Use this for named outputs an Actor saved (e.g. OUTPUT, screenshots) rather than dataset rows (use Get Dataset Items for those). Resolve the store ID via List Key-Value Stores and the record key via List Key-Value Store Keys. Read-only and idempotent; errors if the key does not exist.',
     idempotent: true,

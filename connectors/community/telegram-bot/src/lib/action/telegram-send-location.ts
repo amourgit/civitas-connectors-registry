@@ -11,7 +11,7 @@ export const telegramSendLocation = createAction({
   displayName: 'Send Location',
   description: 'Send a geographic location (latitude/longitude) to a Telegram chat.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a point location (latitude + longitude) to a chat addressed by chat_id (a numeric id or @channelusername the bot can reach), optionally as a live location that updates for a set period. Use to share a place or track a moving position; both coordinates are required. Not idempotent: each call posts a new location message.',
     idempotent: false,

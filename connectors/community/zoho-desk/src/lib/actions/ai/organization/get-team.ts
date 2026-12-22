@@ -13,7 +13,7 @@ export const zohoDeskGetTeamAction = createAction({
 	description: 'Gets a team by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one team by ID with its department, roles, agents and sub-teams.',
 		idempotent: true,
 	},

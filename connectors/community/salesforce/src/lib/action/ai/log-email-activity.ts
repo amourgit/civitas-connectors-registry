@@ -12,7 +12,7 @@ export const logEmailActivity = createAction({
 	displayName: 'Log Email Activity',
 	description: 'Record an email on a Contact or Lead without sending it.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an EmailMessage record marked as sent for a Contact or Lead, optionally related to another record, so the email shows in the activity history. It only records the email and does NOT deliver anything; to actually send an email use Send Email Message. Not idempotent: every call logs another email.',
 		idempotent: false,

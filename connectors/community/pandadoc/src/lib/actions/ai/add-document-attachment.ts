@@ -14,7 +14,7 @@ export const addDocumentAttachmentAi = createAction({
   displayName: 'Add Document Attachment (AI)',
   description: 'Adds an attachment to a document by document ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attach a file to a PandaDoc document, either from a public URL or from a file produced by an earlier step. Attachments are extra files shown with the document, not pages of it. Not idempotent: each call adds another attachment.',
     idempotent: false,

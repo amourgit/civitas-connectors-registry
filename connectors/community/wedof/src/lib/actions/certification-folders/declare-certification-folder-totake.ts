@@ -12,7 +12,7 @@ export const declareCertificationFolderToTake = createAction({
   description:
     "Enregistre que le candidat peut passer l'examen, avec ses dates et son lieu.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'toTake' (ready-to-take) state, optionally recording enrollment/exam dates, exam type and place, and a third-time accommodation flag. Pick this when the candidate is cleared to sit the exam; it follows the certification-folder state machine (typically after 'registered') and is not idempotent — re-running re-posts the transition. Requires the folder's externalId.",
     idempotent: false,

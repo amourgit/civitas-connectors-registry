@@ -12,7 +12,7 @@ export const getMeetingAction = createAction({
   displayName: 'Get Meeting',
   description: 'Gets the details of one meeting, without its summary or transcript.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Fireflies meeting by ID: title, date, duration, privacy, organizer, participants, speakers, attendance, channels and summary status. Has no summary or transcript text; use Get Meeting Summary or Get Meeting Transcript for those. Read-only and safe to retry.',
     idempotent: true,

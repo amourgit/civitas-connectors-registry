@@ -12,7 +12,7 @@ export const lettaListArchivalMemory = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.passageList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists passages in a Letta agent\'s archival memory (long-term storage), optionally filtered by a text match. Embedding vectors are not returned. Returns one page plus next_cursor. Read-only.',
     idempotent: true,

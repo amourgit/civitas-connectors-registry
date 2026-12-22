@@ -11,7 +11,7 @@ export const listSubscriberCampaignsAction = createAction({
   description: 'Lists the Email Series one subscriber is on.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists one subscriber's Drip Email Series Campaign subscriptions (by email or subscriber ID): campaign ID, status, whether the series is complete and the last email sent. Use to check which sequences a contact is in before adding or removing them. Read-only and idempotent.",
     idempotent: true,

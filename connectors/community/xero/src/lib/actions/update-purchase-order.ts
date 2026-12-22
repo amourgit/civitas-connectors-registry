@@ -16,7 +16,7 @@ export const xeroUpdatePurchaseOrder = createAction({
   displayName: 'Update Purchase Order',
   description: 'Updates details of an existing purchase order.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update an existing Xero purchase order identified by its ID, changing fields such as status, delivery address/instructions, attention-to, telephone, or expected arrival date. Idempotent on a fixed purchase-order ID. To raise a new order use Create Purchase Order instead.',
     idempotent: true,

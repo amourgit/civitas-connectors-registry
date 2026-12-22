@@ -1,10 +1,10 @@
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { famulorAuth } from '../..';
 import { famulorCommon } from '../common';
 import dayjs from 'dayjs';
 
-const polling: Polling<PiecePropValueSchema<any>, { type?: string; per_page?: number }> = {
+const polling: Polling<ConnectorPropValueSchema<any>, { type?: string; per_page?: number }> = {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue }) => {
     const perPage = propsValue['per_page'] || 10;
@@ -50,7 +50,7 @@ export const getAssistants = createTrigger({
     classification: 'READ',
     displayName: 'New or Updated Assistant',
     description: 'Triggers when AI assistants are created or updated in your Famulor account.',
-    aiMetadata: {
+    usageHints: {
         description: 'Polls the Famulor account and fires when an AI assistant is newly created or updated, deduplicating by the assistant\'s updated/created timestamp. Optionally filter by assistant type (inbound or outbound). Each emitted item is the full assistant record, including id, name, type, status, phone number, voice and language, timezone, initial message, system prompt, max duration, recording flag, custom variables, webhook configuration, and create/update timestamps. Use to keep an external system in sync with assistant configuration changes.',
     },
     props: {

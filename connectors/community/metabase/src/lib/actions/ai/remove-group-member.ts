@@ -11,7 +11,7 @@ export const removeGroupMemberAction = createAction({
   description: 'Remove a user from a permission group.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one group membership. Takes the membership id (from the members of Get Group), not the user id. Needs an admin key.',
     idempotent: false,

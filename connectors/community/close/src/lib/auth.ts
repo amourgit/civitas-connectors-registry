@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { CloseApiError, closeClient } from './common/client';
 
-export const closeAuth = PieceAuth.SecretText({
+export const closeAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Close API key. In Close go to Settings → Developer → API Keys and create a key.',
   required: true,

@@ -10,7 +10,7 @@ export const asanaListWorkspaceMembershipsAction = createAction({
   displayName: 'List Workspace Memberships',
   description: 'List who belongs to an Asana workspace and with what role.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists workspace memberships: each user with is_active, is_admin, is_guest and is_view_only flags. Filter by one user to check whether they are an admin or a guest before workspace or team changes. Use List Users when only names and emails are needed. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

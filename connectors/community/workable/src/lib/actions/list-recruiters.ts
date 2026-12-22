@@ -14,7 +14,7 @@ export const listRecruiters = createAction({
   displayName: 'List Recruiters',
   description: 'Lists external recruiters of the account or of one job.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List the external recruiters (agencies) of the Workable account, or of one job when a job shortcode is given, with ID, name and email. Read-only.',
     idempotent: true,
   },

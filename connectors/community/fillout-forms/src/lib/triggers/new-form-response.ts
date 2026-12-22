@@ -15,7 +15,7 @@ export const newFormResponse = createTrigger({
   displayName: 'New Form Response',
   description:
     'Triggers when a Fillout form gets a new response.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new submission is received for the selected Fillout form, delivering the submitted answers, calculations, and metadata. Use to start a workflow whenever someone completes the form.',
   },
   outputSchema: newFormResponseTriggerOutputSchema,

@@ -10,7 +10,7 @@ export const asanaGetPortfolioAction = createAction({
   displayName: 'Get Portfolio',
   description: 'Get the details of an Asana portfolio (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one portfolio: name, owner, creator, members, dates, privacy, color, archived state, latest status update and link. For the projects inside it use List Portfolio Items. Portfolios need an Advanced or higher Asana plan. Read-only and safe to retry.',
     idempotent: true,

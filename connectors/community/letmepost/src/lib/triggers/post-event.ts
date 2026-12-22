@@ -68,7 +68,7 @@ export const postEvent = createTrigger({
   displayName: 'Post Event',
   description:
     'Triggers instantly when a post changes state (published, failed, rejected, and more), or on account, quota and billing events',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires the moment letmepost sends a webhook event, once per event id even when letmepost retries the delivery. Emits the event envelope: id, type (e.g. post.published, post.failed), createdAt, organizationId and the event-specific data. Subscribe to specific events or leave the selection empty to receive all of them, including token, quota, subscription and billing events.',
   },

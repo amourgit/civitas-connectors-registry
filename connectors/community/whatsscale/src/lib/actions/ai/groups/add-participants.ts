@@ -13,7 +13,7 @@ export const addGroupParticipantsAction = createAction({
   displayName: 'Add Participants to a Group (By ID)',
   description: 'Add one or more people to a WhatsApp group by group ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Adds one or more phone numbers to a WhatsApp group as members, given the raw group ID. Not idempotent: a number already in the group may error or no-op depending on how the group responds, so check List Group Participants first if you need to avoid duplicates.', idempotent: false },
+  usageHints: { description: 'Adds one or more phone numbers to a WhatsApp group as members, given the raw group ID. Not idempotent: a number already in the group may error or no-op depending on how the group responds, so check List Group Participants first if you need to avoid duplicates.', idempotent: false },
   outputSchema: groupParticipantResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

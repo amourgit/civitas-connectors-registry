@@ -12,7 +12,7 @@ export const githubListBranchesAction = createAction({
   displayName: 'List Branches (Agent)',
   description: 'Lists the branches in a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the branches in a repository (GET /repos/{owner}/{repo}/branches), each with its tip commit and protection flag. Use to resolve branch names for Create Branch, Create Pull Request, and file operations. Returns all pages. Read-only and idempotent.',
     idempotent: true,

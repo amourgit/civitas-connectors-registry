@@ -17,7 +17,7 @@ export const updateChannelNotifyPropsAction = createAction({
   description: 'Changes a user\'s notification settings for a channel.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes a user\'s email, push and desktop notification levels and unread marking for one channel; pass "me" for the connected account. Fields left empty stay as they are; "default" falls back to the user\'s global setting. Set at least one field.',
     idempotent: true,

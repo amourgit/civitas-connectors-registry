@@ -10,7 +10,7 @@ export const getFormFieldsAction = createAction({
   displayName: 'Get Form Fields',
   description: 'Lists the fields on a form. Run it before Fill Form to learn the field labels.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the fields on a form (PDF or image), with each field\'s label, type, page and position, including blank lines, boxes and tick boxes on flat and scanned forms. Call it before Fill Form to learn the labels to fill; it changes nothing. Waits up to 4 minutes (usually a few seconds); if Datalab is still working the step fails with the request ID to collect with Get Result. Each run spends Datalab credits.',
     idempotent: true,

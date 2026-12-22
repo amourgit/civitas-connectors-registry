@@ -42,7 +42,7 @@ describe('createCustomApiCallAction form data body', () => {
     vi.restoreAllMocks();
   });
 
-  test('does not load form-data when the piece is loaded or a JSON body is sent', async () => {
+  test('does not load form-data when the connector is loaded or a JSON body is sent', async () => {
     const sendRequest = vi.spyOn(httpClient, 'sendRequest').mockResolvedValue({ status: 200, headers: {}, body: { ok: true } });
     expect(isFormDataLoaded()).toBe(false);
 

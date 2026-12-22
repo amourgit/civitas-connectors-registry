@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const vidlab7Auth = PieceAuth.SecretText({
+export const vidlab7Auth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 To generate your API key:

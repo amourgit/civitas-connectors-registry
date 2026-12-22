@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const mysqlAuth = PieceAuth.CustomAuth({
+export const mysqlAuth = ConnectorAuth.CustomAuth({
   props: {
     host: Property.ShortText({
       displayName: 'Host',
@@ -19,7 +19,7 @@ export const mysqlAuth = PieceAuth.CustomAuth({
       required: true,
       description: 'The database user to sign in as.',
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'The password for that user.',
       required: true,

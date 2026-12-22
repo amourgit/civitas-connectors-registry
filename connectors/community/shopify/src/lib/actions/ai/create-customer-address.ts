@@ -17,7 +17,7 @@ export const shopifyAiCreateCustomerAddress = createAction({
   displayName: 'Create Customer Address',
   description: 'Add a new address to a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a new saved address to one customer and optionally makes it the default. Use update_customer_address to change an existing address instead. Each call adds another address, so retries create duplicates.',
     idempotent: false,

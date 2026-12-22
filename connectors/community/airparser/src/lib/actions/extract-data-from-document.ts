@@ -11,7 +11,7 @@ export const extractDataFromDocumentAction = createAction({
 	displayName: 'Get Data from Document',
 	description: 'Get the parsed data and details of one document.',
 	audience: 'human',
-	aiMetadata: { idempotent: true },
+	usageHints: { idempotent: true },
 	outputSchema: airparserOutputSchemas.document,
 	props: {
 		inboxId: inboxIdDropdown,

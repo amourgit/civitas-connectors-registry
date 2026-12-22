@@ -13,7 +13,7 @@ export const redditSearchPosts = createAction({
   description: 'Searches Reddit posts by keyword, across Reddit or within one subreddit.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches posts by keyword across all of Reddit, or only within one subreddit when given. Supports Reddit search syntax (e.g. author:name, title:word, flair:name). Pages with the returned `after` cursor. Use Search Subreddits to find communities instead of posts.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const renameBoardSection = createAction({
   displayName: 'Rename Board Section',
   description: 'Change the name of a board section.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames an existing board section. The name is the only field Pinterest allows to be changed on a section, so this is a rename rather than a general update, and it moves no Pins. Requires both the board id and the section id from List Board Sections; sending the same name again converges on the same state, so it is idempotent.',
     idempotent: true,

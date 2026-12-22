@@ -16,7 +16,7 @@ export const recordCreatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Record Created',
 	description: 'Triggers when a record of the chosen type is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new record is created in the selected Attio object type (e.g. a new person, company, deal, or custom object). Represents the creation of a CRM entity; scoped to one object type chosen per trigger.',
 	},
 	props: {

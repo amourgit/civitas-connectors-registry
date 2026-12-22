@@ -13,7 +13,7 @@ export const newSubscriberInGroupTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Subscriber in Group',
   description: 'Fires when a subscriber joins a specific group',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber is added to one specific group/list (identified by group ID) in the connected Sender account, representing that contact joining the monitored group.',
   },
   type: TriggerStrategy.WEBHOOK,

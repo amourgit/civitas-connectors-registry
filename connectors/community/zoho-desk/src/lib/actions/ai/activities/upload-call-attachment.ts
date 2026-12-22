@@ -13,7 +13,7 @@ export const zohoDeskUploadCallAttachmentAction = createAction({
 	description: 'Attaches a file to a call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file and attaches it to one call. Not idempotent: each call adds another copy.',
 		idempotent: false,

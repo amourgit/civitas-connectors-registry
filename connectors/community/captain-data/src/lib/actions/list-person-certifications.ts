@@ -13,7 +13,7 @@ export const listPersonCertifications = createAction({
   description:
     "Lists the certifications on a person's LinkedIn profile, by Person UID or LinkedIn profile URL. Costs 1 credit plus 1 credit per 20 results.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the certifications entries on one person's LinkedIn profile; when has_more is true, call again with cursor set to next_cursor. Identify the person with exactly one of people_uid (uid from Find Person, Search People or Find Company Employees) or li_profile_url (some profiles resolve only by people_uid; if the URL is not found, use people_uid from Find Person or Search People). Costs 1 credit plus 1 per 20 results.",
     idempotent: true,

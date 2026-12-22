@@ -10,10 +10,10 @@ describe('piece metadata', () => {
     expect({ human: count('human'), ai: count('ai'), both: count('both') }).toEqual({ human: 6, ai: 6, both: 4 });
   });
 
-  test('every action and trigger has outputSchema and aiMetadata', () => {
+  test('every action and trigger has outputSchema and usageHints', () => {
     for (const action of actions.filter((a) => a.name !== 'custom_api_call')) {
       expect(action.outputSchema?.fields.length, action.name).toBeGreaterThan(0);
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
     }
     for (const trigger of triggers) {
       expect(trigger.outputSchema?.fields.length, trigger.name).toBeGreaterThan(0);

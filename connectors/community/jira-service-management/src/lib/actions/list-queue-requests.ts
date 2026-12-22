@@ -12,7 +12,7 @@ export const listQueueRequestsAction = createAction({
 	displayName: 'List Queue Requests',
 	description: 'Lists the requests that sit in one of your service desk queues.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the requests currently in a Jira Service Management agent queue (for example "All open" or "Unassigned issues"), in the queue\'s own order. Use to work through what agents see; to search by text or status use Find Requests. Returns at most Max Results requests. Read-only, safe to retry.',
 		idempotent: true,

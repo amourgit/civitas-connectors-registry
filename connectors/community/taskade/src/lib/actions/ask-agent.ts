@@ -13,7 +13,7 @@ export const askAgentAction = createAction({
 	description: 'Sends a prompt to a Taskade AI agent and returns its answer. Uses Taskade AI credits.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a prompt to a Taskade AI agent and returns its written answer (can take up to a few minutes). Use to delegate research, writing or summaries to an agent the user set up; get agent IDs from List AI Agents. Uses Taskade AI credits and starts a new conversation each time, so it is not idempotent.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const assignSensitivityLabelAction = createAction({
   description: 'Starts assigning a sensitivity label to a file.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts assigning a Purview sensitivity label to a file; Microsoft applies it in the background and this returns the monitor URL without waiting. Use Extract Sensitivity Labels afterwards to check the label on the file. A protected, metered Microsoft API: the app registration needs Microsoft approval and billing set up. Downgrading a label needs a justification.',
     idempotent: false,

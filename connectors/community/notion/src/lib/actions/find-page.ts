@@ -11,7 +11,7 @@ export const findPage = createAction({
   displayName: 'Find Page',
   description: 'Find pages by title, with exact or partial matching.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the workspace for pages whose title matches a query, supporting exact or partial matching. Use when an agent needs to locate a page id by name before reading or modifying it; requires a title query and only searches pages shared with the integration. Idempotent read-only search.',
     idempotent: true,

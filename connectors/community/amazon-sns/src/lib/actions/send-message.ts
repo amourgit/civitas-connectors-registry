@@ -114,7 +114,7 @@ export const sendMessageAction = createAction({
   displayName: 'Send Message',
   description: 'Publishes a message to an Amazon SNS topic. Every subscriber receives it unless its filter policy excludes it.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Publishes a message to an Amazon SNS topic, fanning it out to all of the topic's subscribers (email, SMS, HTTP/S, SQS, Lambda, etc.). Needs the topic ARN and the message body; use List Topics to find the ARN. For FIFO topics (name ends in .fifo) Message Group ID is required, and Message Deduplication ID is needed unless the topic has content-based deduplication. Not idempotent: each call publishes and delivers a new message, except that on a FIFO topic a repeat with the same deduplication ID within 5 minutes is accepted but not delivered again. To text a single phone number directly, use Send SMS instead.",
     idempotent: false,

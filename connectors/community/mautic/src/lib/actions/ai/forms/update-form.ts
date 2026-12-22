@@ -13,7 +13,7 @@ export const mauticUpdateFormAction = createAction({
 	description: 'Updates fields of a Mautic form.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing form. Send After Submit on every update: Mautic resets it to "return" when it is left out. Remove fields or actions with Delete Form Fields or Delete Form Actions. Only the fields given are changed.',
 		idempotent: true,

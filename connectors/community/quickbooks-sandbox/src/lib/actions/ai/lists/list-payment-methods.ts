@@ -12,7 +12,7 @@ export const listPaymentMethodsAction = createAction({
 	description: 'Lists payment methods, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists payment methods (e.g. Cash, Check, Visa) one page at a time, with an optional QuickBooks query filter (e.g. "Type = \'CREDIT_CARD\'") and sort. Inactive payment methods are left out unless the filter asks for them (e.g. "Active = false"). Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const getTaskCalendarAsIcalAction = createAction({
   description: 'Gets a task as an iCal (.ics) event.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the due date of one Podio task as iCal (text/calendar) text, for adding it to another calendar tool. The task id comes from List Tasks or Get Task.',
     idempotent: true,

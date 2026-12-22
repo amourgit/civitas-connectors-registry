@@ -10,7 +10,7 @@ export const gmailListThreadsAction = createAction({
   displayName: 'List Threads',
   description: 'List email conversation threads in the mailbox.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists email conversation threads matching an optional Gmail search query and label filter, returning each thread ID and snippet. This is the resolver for obtaining thread IDs used by Get Thread and Reply to Thread. Resolve label IDs with List Labels. Idempotent: a read-only listing that does not modify the mailbox.',
     idempotent: true,

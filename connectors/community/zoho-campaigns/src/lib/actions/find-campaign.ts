@@ -17,7 +17,7 @@ export const findCampaignAction = createAction({
   displayName: 'Find Campaign',
   description: 'Locate an existing campaign by campaign name.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches recent campaigns in the account and returns those whose name contains the supplied value (case-insensitive partial match); an empty name effectively returns all campaigns, optionally filtered by status and paginated. Use to resolve a campaign key or browse campaigns. Read-only and idempotent; throws if no campaign matches.',
     idempotent: true,

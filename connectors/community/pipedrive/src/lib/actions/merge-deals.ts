@@ -12,7 +12,7 @@ export const mergeDealsAction = createAction({
 	displayName: 'Merge Deals',
 	description: 'Merges one deal into another, removing the first.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Merges one deal into another: the deal given as Deal ID To Merge Away is REMOVED, and its data, notes and activities move to the deal given as Surviving Deal ID, which is the only one that still exists afterwards. Irreversible - confirm both IDs with Get Deal before calling, and note the two deals must use the same currency. Not safe to retry.',
 		idempotent: false,

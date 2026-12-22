@@ -32,7 +32,7 @@ export const getCurrentMemberProfile = createAction({
   displayName: 'Get Current Member Profile',
   description: 'Get the profile of the LinkedIn member who owns the connection',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the OpenID profile of the LinkedIn member that authorized the connection, including the member URN needed as the author of a post or an image upload. Call this first whenever another action asks for an author URN. Safe to retry; it never changes anything.',
     idempotent: true,

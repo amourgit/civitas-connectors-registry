@@ -14,7 +14,7 @@ export const scrollPointsAction = createAction({
 	description: 'Lists points page by page, optionally filtered by payload.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Page through points in id order, optionally narrowed by a payload filter, without vector similarity (use Query Points for that). Returns next_page_offset: pass it as Offset with the same filter to get the next page; null means there are no more pages.',
 		idempotent: true,

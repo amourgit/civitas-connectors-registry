@@ -13,7 +13,7 @@ export const mailerooGetEmailLog = createAction({
   description: 'Gets the stored raw message for a message ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the sender, recipients, collection time and the raw RFC822 source of a stored email. Get the message ID from maileroo_search_email_logs; use maileroo_render_email_log for a browser-viewable URL instead. Requires an Account Key connection.',
     idempotent: true,
   },

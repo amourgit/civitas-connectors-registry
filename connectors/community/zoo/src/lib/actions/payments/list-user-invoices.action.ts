@@ -8,7 +8,7 @@ export const listUserInvoicesAction = createAction({
   displayName: 'List User Invoices',
   description: 'List all invoices for your user account',
   audience: 'both',
-  aiMetadata: { description: 'List billing invoices for the authenticated user\'s own account, with optional limit and offset paging. Use for individual-user invoices; the org-level equivalent is the list organization invoices action. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'List billing invoices for the authenticated user\'s own account, with optional limit and offset paging. Use for individual-user invoices; the org-level equivalent is the list organization invoices action. Read-only and idempotent.', idempotent: true },
   auth: zooAuth,
   // category: 'Payments',
   props: {

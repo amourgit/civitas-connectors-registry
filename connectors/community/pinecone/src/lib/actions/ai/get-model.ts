@@ -12,7 +12,7 @@ export const pineconeGetModelAction = createAction({
 	description: 'Gets details of one hosted model.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one hosted model by name: type, supported dimensions, metrics, parameters and limits.',
 		idempotent: true,

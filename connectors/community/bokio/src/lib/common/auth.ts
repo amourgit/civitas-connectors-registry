@@ -1,8 +1,8 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const bokioAuth = PieceAuth.CustomAuth({
+export const bokioAuth = ConnectorAuth.CustomAuth({
   displayName: 'Bokio API Key',
   description: 'Bokio API Key is required to authenticate requests to Bokio',
   required: true,

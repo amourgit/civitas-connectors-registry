@@ -12,7 +12,7 @@ export const deleteCustomerByIdAction = createAction({
   displayName: 'Delete Customer (by ID)',
   description: 'Permanently deletes a customer profile by customer ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Square customer by customer ID, including it from the Customer Directory. Cannot be undone; prefer Update Customer (by ID) when the user only wants to change details. A second call fails with not found.',
     idempotent: false,

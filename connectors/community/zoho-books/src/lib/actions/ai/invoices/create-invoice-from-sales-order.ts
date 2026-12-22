@@ -15,7 +15,7 @@ export const createInvoiceFromSalesOrderAction = createAction({
   description: 'Creates an invoice from a confirmed sales order in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an invoice for everything on a confirmed sales order and returns it with its invoice_id. Needs sales orders enabled in Zoho Books. Each call creates another invoice.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const sendWhatsappTemplateAction = createAction({
   description: 'Send an approved WhatsApp template. Works at any time, unlike free-form messages.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send an approved Bird WhatsApp template, filling in its variables. Templates can reach contacts at any time, unlike free-form messages. Leave From empty for Bird-managed templates (slugs starting with bird_), which choose their own sender. The response confirms acceptance, not delivery; use Get WhatsApp Message with the returned ID. This sends a message and may incur charges. A stable Idempotency key is needed for deliberate retries; do not assume repeated calls are idempotent.',
     idempotent: false,

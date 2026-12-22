@@ -13,7 +13,7 @@ export const mauticDeletePointActionAction = createAction({
 	description: 'Permanently deletes a Mautic point action.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a point action; points already given stay. Cannot be undone.',
 		idempotent: false,
 	},

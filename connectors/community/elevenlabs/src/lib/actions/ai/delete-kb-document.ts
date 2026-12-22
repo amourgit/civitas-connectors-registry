@@ -12,7 +12,7 @@ export const deleteKbDocument = createAction({
   description: 'Delete a knowledge base document or folder',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a knowledge base document or folder. Set force to delete it even when agents depend on it. A second call on the same id fails.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const githubStarRepositoryAction = createAction({
   displayName: 'Star Repository (Agent)',
   description: 'Stars a repository for the connected user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stars a repository for the connected user (PUT /user/starred/{owner}/{repo}). User-context — not available under GitHub App auth (a bot has no stars). Idempotent: re-starring an already-starred repo keeps it starred.',
     idempotent: true,

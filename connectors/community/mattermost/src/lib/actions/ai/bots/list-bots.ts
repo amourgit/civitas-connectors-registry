@@ -14,7 +14,7 @@ export const listBotsAction = createAction({
   description: 'Lists bot accounts.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of bot accounts with their user IDs, usernames and owners. Bots managed by other users need the read_others_bots permission. A bot\'s user_id is the Bot User ID the other bot actions take.',
     idempotent: true,

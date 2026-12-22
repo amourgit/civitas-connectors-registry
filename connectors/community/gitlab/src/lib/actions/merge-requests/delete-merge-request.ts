@@ -12,7 +12,7 @@ export const deleteMergeRequestAction = createAction({
     'Permanently deletes a merge request. Requires the Owner role or admin.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a GitLab merge request with its discussion; only project Owners or admins may do it. To stop a merge request without losing it, use Update Merge Request with State Change Close instead.',
     idempotent: false,

@@ -10,7 +10,7 @@ export const driveDeleteReply = createAction({
   displayName: 'Delete Reply',
   description: 'Permanently delete a reply on a Drive comment by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a reply by ID (resolve via drive_list_replies). Use to remove a reply you control; to edit it instead use drive_update_reply. A repeat call fails because the reply is already gone, so it is not safe to retry blindly.',
     idempotent: false,

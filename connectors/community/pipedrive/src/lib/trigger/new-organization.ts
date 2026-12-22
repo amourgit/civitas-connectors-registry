@@ -83,7 +83,7 @@ export const newOrganizationTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Organization',
 	description: 'Triggers when a new organization is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires the moment a new organization (company) record is created in Pipedrive, with its name, owner, address, labels, and custom fields. Use to start automations whenever a company is added to the CRM.',
 	},

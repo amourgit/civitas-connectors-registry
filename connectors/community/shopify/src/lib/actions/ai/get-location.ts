@@ -15,7 +15,7 @@ export const shopifyAiGetLocation = createAction({
   displayName: 'Get Location',
   description: 'Get one store location with its address and capabilities.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one location by id: name, address, whether it is active, fulfills online orders, ships inventory, has stock or unfulfilled orders, and whether it can be deactivated or deleted. Use list_locations to find location ids. Needs the read_locations access scope. Read-only.',
     idempotent: true,

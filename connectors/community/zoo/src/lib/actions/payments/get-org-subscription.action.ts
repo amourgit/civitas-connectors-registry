@@ -8,7 +8,7 @@ export const getOrgSubscriptionAction = createAction({
   displayName: 'Get Organization Subscription',
   description: 'Retrieve the current subscription for your organization',
   audience: 'both',
-  aiMetadata: { description: 'Read the current subscription for the organization tied to the authenticated account (plan, status, billing period). Use this for the org-level subscription; for the individual user use Get User Subscription instead. Read-only and safe to repeat.', idempotent: true },
+  usageHints: { description: 'Read the current subscription for the organization tied to the authenticated account (plan, status, billing period). Use this for the org-level subscription; for the individual user use Get User Subscription instead. Read-only and safe to repeat.', idempotent: true },
   auth: zooAuth,
   // category: 'Payments',
   props: {},

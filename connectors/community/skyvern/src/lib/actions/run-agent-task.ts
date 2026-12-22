@@ -10,7 +10,7 @@ export const runAgentTaskAction = createAction({
 	displayName: 'Run Agent Task',
 	description: 'Starts a browser agent that does a task you describe.',
 	audience: 'both',
-	aiMetadata: { description: 'Launches a Skyvern browser-automation agent task from a natural-language prompt to navigate and act on a website, optionally starting at a given URL and extracting structured data via a schema. Use to have an AI agent perform a web task (browse, fill forms, click) rather than running a predefined workflow. Each call starts a new asynchronous run, so it is not idempotent; the response returns a run identifier you poll separately with Get Run.', idempotent: false },
+	usageHints: { description: 'Launches a Skyvern browser-automation agent task from a natural-language prompt to navigate and act on a website, optionally starting at a given URL and extracting structured data via a schema. Use to have an AI agent perform a web task (browse, fill forms, click) rather than running a predefined workflow. Each call starts a new asynchronous run, so it is not idempotent; the response returns a run identifier you poll separately with Get Run.', idempotent: false },
 	props: {
 		runInfo: Property.MarkDown({
 			value:

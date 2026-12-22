@@ -12,7 +12,7 @@ export const listUsersAction = createAction({
   description: 'List Metabase users.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists users with their ids, emails and status, one page at a time, optionally matching a name or email or limited to one group. Needs an admin key to see other users.',
     idempotent: true,

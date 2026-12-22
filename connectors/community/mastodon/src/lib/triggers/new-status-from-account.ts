@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -42,7 +42,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof mastodonAuth>,
+  CredentialValueForAuthProperty<typeof mastodonAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -102,7 +102,7 @@ export const newStatusFromAccount = createTrigger({
   classification: 'READ',
   displayName: 'New Status from Account',
   description: 'Triggers when a chosen account publishes a new status.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per new status published by one watched account (by handle or Account ID), optionally skipping its replies and boosts; the payload is the full status. For remote accounts only statuses federated to the connected server are visible.',
   },

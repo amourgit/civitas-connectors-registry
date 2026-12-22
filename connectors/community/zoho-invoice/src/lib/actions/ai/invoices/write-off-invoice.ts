@@ -13,7 +13,7 @@ export const writeOffInvoiceAction = createAction({
 	description: 'Writes off the unpaid balance of an invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Writes off the remaining balance of an unpaid invoice as uncollectible. Reverse it with Cancel Invoice Write Off. Use List Invoices to find the ID.',
 		idempotent: true,

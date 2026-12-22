@@ -13,7 +13,7 @@ export const mailjetUpdateContactDataAction = createAction({
 	description: 'Sets contact property values on one contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets values for the given contact properties; properties not listed keep their value. Each property must exist first (see List Contact Properties / Create Contact Property).',
 		idempotent: true,

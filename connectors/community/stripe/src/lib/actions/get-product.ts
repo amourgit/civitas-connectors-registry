@@ -15,7 +15,7 @@ export const stripeGetProduct = createAction({
   displayName: 'Get Product (Agent)',
   description: 'Retrieve a Stripe product by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe product by its product ID (e.g., prod_...). Use List/Search Products to discover IDs. Read-only and idempotent.',
     idempotent: true,

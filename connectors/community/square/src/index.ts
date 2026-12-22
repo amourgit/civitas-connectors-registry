@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { squareAuth } from './lib/auth';
 import { squareClient } from './lib/common/client';
 import { squareShape } from './lib/common/shape';
@@ -44,13 +44,12 @@ import { updateItemVariationPriceAction } from './lib/actions/update-item-variat
 import { updateItemVariationPriceByIdAction } from './lib/actions/ai/update-item-variation-price-by-id';
 import { updateOrderStateAction } from './lib/actions/update-order-state';
 
-export const square = createPiece({
+export const square = createConnector({
   displayName: 'Square',
   description: 'Payment solutions for every business',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/square.png',
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
   auth: squareAuth,
   events: {

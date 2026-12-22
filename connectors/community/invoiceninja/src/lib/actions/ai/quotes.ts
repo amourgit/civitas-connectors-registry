@@ -15,7 +15,7 @@ export const getQuote = createAction({
   displayName: 'Get Quote',
   description: 'Get one quote by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja quote by its ID: status, amount, line items, portal links and, once converted, invoice_id. Read-only.',
     idempotent: true,
   },
@@ -33,7 +33,7 @@ export const listQuotes = createAction({
   displayName: 'List Quotes',
   description: 'List quotes with filters, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja quotes, optionally for one client, by quote state and free-text search. Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -83,7 +83,7 @@ export const createQuote = createAction({
   displayName: 'Create Quote',
   description: 'Create a draft quote for a client from line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a draft Invoice Ninja quote for client_id from line_items (product_key and/or notes, cost, quantity). due_date is the valid-until date (YYYY-MM-DD). Send it with Email Quote. Not idempotent: each call creates a new quote.',
     idempotent: false,
   },
@@ -112,7 +112,7 @@ export const updateQuote = createAction({
   displayName: 'Update Quote',
   description: 'Change fields of a quote. Empty fields are left unchanged.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an Invoice Ninja quote by ID. Only fields you pass change; clear_fields blanks the listed ones; line_items, when given, REPLACES all lines. Returns the updated quote. Idempotent.',
     idempotent: true,
   },
@@ -146,7 +146,7 @@ export const emailQuote = createAction({
   displayName: 'Email Quote',
   description: 'Email the quote to the client\'s contacts and mark it sent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Emails an Invoice Ninja quote to the client contacts that receive email and marks a draft as sent. Not idempotent: each call sends another email.',
     idempotent: false,
   },
@@ -164,7 +164,7 @@ export const approveQuote = createAction({
   displayName: 'Approve Quote',
   description: 'Mark a sent quote as approved on the client\'s behalf.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Approves an Invoice Ninja quote (status 3) on the client\'s behalf, including a draft quote. Idempotent.',
     idempotent: true,
   },
@@ -182,7 +182,7 @@ export const convertQuoteToInvoice = createAction({
   displayName: 'Convert Quote to Invoice',
   description: 'Create an invoice from a quote.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Converts an Invoice Ninja quote into a new draft invoice; the returned quote has status 4 and invoice_id set to the new invoice (fetch it with Get Invoice). Calling it again on a converted quote fails and creates nothing.',
     idempotent: false,
   },
@@ -200,7 +200,7 @@ export const deleteQuote = createAction({
   displayName: 'Delete Quote',
   description: 'Delete a quote (soft delete).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes an Invoice Ninja quote by ID (soft delete, is_deleted true). Ask the user before calling. Deleting an already deleted quote fails.',
     idempotent: false,
   },

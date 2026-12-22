@@ -13,7 +13,7 @@ export const pineconeCreateAssistantAction = createAction({
 	description: 'Creates a knowledge assistant.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an assistant that answers questions from files you add with Upload Assistant File. It starts initializing; check readiness with Get Assistant.',
 		idempotent: false,

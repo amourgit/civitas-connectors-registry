@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { moxieCreateClientAction } from './lib/actions/create-client';
 import { moxieCreateContactAction } from './lib/actions/create-contact';
 import { moxieCreateTaskAction } from './lib/actions/create-task';
@@ -62,14 +62,13 @@ import { moxieCRMAuth } from './lib/auth';
 import { assertMoxieRequestUrl, normalizeBaseUrl } from './lib/common/client';
 import { moxieCRMTriggers } from './lib/triggers';
 
-export const moxieCrm = createPiece({
+export const moxieCrm = createConnector({
   displayName: 'Moxie',
   description: 'CRM build for the freelancers.',
   auth: moxieCRMAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/moxie-crm.png',
   authors: ['kishanprmr', 'MoShizzle', 'abuaboud'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     moxieCreateClientAction,
     moxieCreateContactAction,

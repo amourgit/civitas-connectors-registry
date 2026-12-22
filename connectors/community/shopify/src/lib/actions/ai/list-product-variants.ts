@@ -20,7 +20,7 @@ export const shopifyAiListProductVariants = createAction({
   displayName: 'List Product Variants',
   description: 'List the variants of one product, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the variants of one product with price, SKU, stock, option values and inventory item id. Paged: pass end_cursor back as the cursor while has_next_page is true. Use get_product_variant_details for a single variant. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zohoDeskCreateEventCommentAction = createAction({
 	description: 'Adds a comment to a event.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an internal comment to one event. Not idempotent: each call adds another comment.',
 		idempotent: false,

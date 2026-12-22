@@ -13,7 +13,7 @@ export const newTask = createTrigger({
   classification: 'READ',
   displayName: 'New Task',
   description: 'Triggers when a task is created in the selected project.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each task newly created in the selected NinjaPipe project, found by polling the project tasks by created_at. The payload is the task: id, project_id, title, description, status, priority, assignee_id, due_date, parent_id, tags and timestamps.',
   },

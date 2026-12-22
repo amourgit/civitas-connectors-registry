@@ -1,5 +1,5 @@
 import {
-    AppConnectionType,
+    CredentialType,
     createMockActionContext,
     InputPropertyMap,
     StaticPropsValue,
@@ -463,6 +463,6 @@ describe('requests', () => {
 });
 
 const TEST_AUTH: SendyAuthType = {
-    type: AppConnectionType.CUSTOM_AUTH,
+    type: CredentialType.CUSTOM_AUTH,
     props: { domain: 'https://sendy.example.com', apiKey: 'key-1', brandId: '3' },
 };

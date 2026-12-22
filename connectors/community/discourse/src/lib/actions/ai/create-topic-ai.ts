@@ -10,7 +10,7 @@ export const createTopicAiAction = createAction({
   displayName: 'Create Topic (AI)',
   description: 'Creates a Discourse topic with optional category, tags and external ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Start a new public Discourse topic with a title and Markdown body, optionally in a category (numeric ID from List Categories) and with tags. Pass an External ID to make retries safe: if a topic with that external ID exists it is returned with already_existed true instead of creating a duplicate. Without it each call creates a new topic.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const createIssueLinkAiAction = createAction({
 	displayName: 'Create Issue Link',
 	description: 'Links two issues with a link type.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Link two issues with a named link type such as Blocks, Relates or Duplicates, with an optional comment on the inward issue. Direction matters: the outward issue gets the outward wording (e.g. "blocks") and the inward issue the inward wording (e.g. "is blocked by"); get valid names and wording from Get Issue Link Types. Not idempotent: Jira may add a duplicate link.',
 		idempotent: false,

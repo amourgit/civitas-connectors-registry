@@ -13,7 +13,7 @@ export const getAgent = createAction({
   displayName: 'Get Agent',
   description: 'Fetch details of a Retell AI agent by Agent ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the configuration of one Retell voice agent, optionally a specific version. Read-only.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const listPinnedChatMessages = createAction({
   description: 'Lists the pinned messages of a chat.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the pinned messages of a chat (chat ID from List Chats), each with its pinned message ID and the full message. The pinned message ID feeds Unpin Chat Message.',
     idempotent: true,

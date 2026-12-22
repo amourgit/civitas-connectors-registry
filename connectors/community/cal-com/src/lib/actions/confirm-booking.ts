@@ -12,7 +12,7 @@ export const calcomConfirmBooking = createAction({
   description: 'Confirm a Cal.com booking that is pending host confirmation.',
   audience: 'ai',
   outputSchema: bookingActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Confirms a pending booking, finalizing it. Only applies to bookings whose event type requires manual confirmation. Idempotent: confirming an already-confirmed booking is a no-op.',
     idempotent: true,

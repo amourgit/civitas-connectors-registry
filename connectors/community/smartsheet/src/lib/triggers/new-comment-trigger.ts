@@ -18,7 +18,7 @@ export const newCommentTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Comment Added',
 	description: 'Triggers when a new comment is added to a discussion on a sheet.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new comment is posted to a discussion within the configured Smartsheet sheet, delivering the comment event with fetched full comment details. The comment may belong to a discussion on a row or on the sheet.',
 	},
 	props: {

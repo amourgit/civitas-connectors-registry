@@ -38,7 +38,7 @@ export const publishPostAi = createAction({
   displayName: 'Publish or Schedule a Post',
   description: 'Publish a post now, or schedule it, on one or more connected accounts',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one text with optional media to one or more connected accounts. Leave Schedule at empty to publish now; to schedule, set it to a future ISO 8601 time with a timezone, e.g. 2026-11-07T09:00:00Z (other formats fail without publishing). Get account IDs from List Accounts (filter by platform if needed). Fails when every account fails; a partial failure returns per-account results. Use results[].postId or postIds with Get a Post, Reschedule a Post or Cancel a Scheduled Post; the top-level id is a batch id that Get a Post cannot fetch. For replies use Reply to a Post. Each call publishes again unless you pass the same Idempotency key, which makes a retry within 24 hours return the original result.',
     idempotent: false,

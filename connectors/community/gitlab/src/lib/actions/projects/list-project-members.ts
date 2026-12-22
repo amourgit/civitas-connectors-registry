@@ -12,7 +12,7 @@ export const listProjectMembersAction = createAction({
   description: 'Lists the members of a project, including members inherited from its groups.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every member of a GitLab project with their access level (10 Guest, 20 Reporter, 30 Developer, 40 Maintainer, 50 Owner), including members inherited from parent groups and shared groups. Optional name search. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

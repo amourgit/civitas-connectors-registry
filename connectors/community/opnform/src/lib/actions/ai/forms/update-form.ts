@@ -26,7 +26,7 @@ export const opnformUpdateFormAction = createAction({
 	description: 'Updates a form, keeping every setting you leave empty.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Updates a form. Reads the current form first and changes only the fields you set, since the API needs the full form on every update. Fields replaces all of the form's fields, so pass the complete list from Get Form with your edits. Not safe against a concurrent edit of the same form.",
 		idempotent: true,

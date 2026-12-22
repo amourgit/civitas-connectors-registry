@@ -13,7 +13,7 @@ export const updateContact = createAction({
   displayName: 'Update Contact',
   description: 'Update an existing contact\'s fields and language',
   audience: 'human',
-  aiMetadata: { description: 'Updates fields of an existing Systeme.io contact, identified by contact id, via a partial merge-patch of standard, account-defined, and manually-keyed custom fields (an empty value clears a field), plus an optional language change. Use to change a known contact\'s data such as name, phone, or custom attributes. Idempotent: applying the same field values yields the same result; only the provided fields are touched, and a call with no fields makes no change.', idempotent: true },
+  usageHints: { description: 'Updates fields of an existing Systeme.io contact, identified by contact id, via a partial merge-patch of standard, account-defined, and manually-keyed custom fields (an empty value clears a field), plus an optional language change. Use to change a known contact\'s data such as name, phone, or custom attributes. Idempotent: applying the same field values yields the same result; only the provided fields are touched, and a call with no fields makes no change.', idempotent: true },
   propertyGroups: [
     { key: 'contact', display: 'section', label: 'Contact to Update', icon: 'user', props: ['contactId'] },
     { key: 'changes', display: 'section', label: 'Changes', icon: 'sliders', props: ['changes_note', 'dynamicContactFields', 'customFields', 'locale'] },

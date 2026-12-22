@@ -13,7 +13,7 @@ export const attioWriteRecordAttributeValuesAction = createAction({
 	description: 'Replaces the full value history of one attribute on a record.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Replaces the entire value history of one attribute on a record, e.g. to backfill historic deal stages. Existing history for that attribute is overwritten. Use Update Record to just set the current value.',
 		idempotent: true,
 	},

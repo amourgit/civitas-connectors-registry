@@ -14,7 +14,7 @@ export const unlockUserAction = createAction({
     displayName: 'Unlock User',
     description: 'Unlock a user who was locked by an admin or by too many failed sign-in attempts.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Unlocks a JumpCloud user account, whether locked by an admin or by failed sign-ins, and returns the user as it is afterwards. Use Lock User to block access again. Safe to retry.',
         idempotent: true,

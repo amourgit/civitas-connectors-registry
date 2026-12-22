@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const sageIntacctAuth = PieceAuth.OAuth2({
+export const sageIntacctAuth = ConnectorAuth.OAuth2({
   description:
     'Connect with a Sage Intacct Web Services user. Your Sage Intacct REST client app must list this redirect URL, and the company must authorize your Web Services sender ID.',
   required: true,

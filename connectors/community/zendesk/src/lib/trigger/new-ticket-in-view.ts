@@ -2,7 +2,7 @@ import {
   TriggerStrategy,
   createTrigger,
   Property,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -22,7 +22,7 @@ export const newTicketInView = createTrigger({
   classification: 'READ',
   displayName: 'New Ticket in View',
   description: 'Fires when a newly created ticket appears in a view.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new ticket appears in a selected Zendesk view (polled on a schedule). Represents a ticket newly matching that view\'s criteria; the view to monitor is required.',
   },
   type: TriggerStrategy.POLLING,
@@ -122,7 +122,7 @@ export const newTicketInView = createTrigger({
 
 
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof zendeskAuth>, { view_id: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof zendeskAuth>, { view_id: string }> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth, propsValue }) => {
     const items = await getTickets(auth, propsValue.view_id);
@@ -133,7 +133,7 @@ const polling: Polling<AppConnectionValueForAuthProperty<typeof zendeskAuth>, { 
   },
 };
 
-async function getTickets(authentication: AppConnectionValueForAuthProperty<typeof zendeskAuth>, view_id: string) {
+async function getTickets(authentication: CredentialValueForAuthProperty<typeof zendeskAuth>, view_id: string) {
   const response = await httpClient.sendRequest<{ tickets: any[] }>({
     url: `${getZendeskBaseUrl(authentication)}/views/${view_id}/tickets.json?sort_order=desc&sort_by=created_at&per_page=100`,
     method: HttpMethod.GET,

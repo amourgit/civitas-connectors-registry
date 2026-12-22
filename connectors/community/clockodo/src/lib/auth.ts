@@ -1,8 +1,8 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { ClockodoClient, ClockodoError, clockodoHeaders } from './common/client';
 
 
-export const clockodoAuth = PieceAuth.CustomAuth({
+export const clockodoAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     email: Property.ShortText({
@@ -10,7 +10,7 @@ export const clockodoAuth = PieceAuth.CustomAuth({
       required: true,
       description: 'The email of your clockodo user',
     }),
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'API-Token',
       description: 'Your api token (can be found in profile settings)',
       required: true,

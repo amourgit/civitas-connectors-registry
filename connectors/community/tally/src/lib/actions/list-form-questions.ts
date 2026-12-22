@@ -13,7 +13,7 @@ export const listFormQuestionsAction = createAction({
 	description: 'List the questions on a form, with their ids and titles',
 	audience: 'ai',
 	outputSchema: listFormQuestionsActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists a form\'s questions with their ids, titles, and types. Use to resolve a questionId to its label before reading List Submissions / Get Submission responses, since raw submission answers are keyed by questionId, not by label. Read-only, safe to retry.',
 		idempotent: true,

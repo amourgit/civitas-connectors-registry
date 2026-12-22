@@ -10,7 +10,7 @@ export const companyAdded = createTrigger({
   classification: 'READ',
   displayName: 'Company Added',
   description: 'Fires when a new company is added to your Folk workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new company is created in the connected Folk workspace, optionally scoped to a single group. The event payload carries the new company ID and a URL to fetch its full details. Deliveries are signature-checked and retried deliveries are de-duplicated.',
   },
   props: {

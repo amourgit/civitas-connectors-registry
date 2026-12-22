@@ -12,7 +12,7 @@ export const getTeamIconAction = createAction({
   description: 'Downloads a team\'s icon image.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads the team\'s icon and returns it as a file. Fails if the team has no custom icon; set one with Set Team Icon.',
     idempotent: true,

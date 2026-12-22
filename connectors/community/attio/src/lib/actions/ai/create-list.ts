@@ -13,7 +13,7 @@ export const attioCreateListAction = createAction({
 	description: 'Creates a new list for an object.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new list whose entries are records of the parent object. Lists cannot be deleted through the API. Workspace access other than Full access may need a paid plan; Full access works on every plan. Not idempotent.',
 		idempotent: false,
 	},

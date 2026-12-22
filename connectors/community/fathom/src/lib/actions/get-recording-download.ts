@@ -11,7 +11,7 @@ export const getRecordingDownload = createAction({
   displayName: 'Get Recording Download',
   description: "Get a requested file's status, and its link once it is ready.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the status of a Fathom recording download (processing, completed, failed, expired) and, once completed, the signed file URL, content type, size and expiry. Only works for downloads created by this same connection. Read-only and idempotent.',
     idempotent: true,

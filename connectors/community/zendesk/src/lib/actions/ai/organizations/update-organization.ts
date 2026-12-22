@@ -14,7 +14,7 @@ export const zendeskUpdateOrganization = createAction({
   description: 'Change fields on an existing organization.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one organization by ID; omitted fields keep their values. Tags and Domain Names replace the whole list, so prefer Add Organization Tags or Remove Organization Tags for tags. Requires an admin or an agent allowed to manage organizations.',
     idempotent: true,

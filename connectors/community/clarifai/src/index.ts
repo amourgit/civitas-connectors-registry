@@ -3,8 +3,8 @@ import {
   createCustomApiCallAction,
   httpClient,
 } from '@civitas/connector-common';
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { clarifaiAskLLM } from './lib/actions/ask-llm';
 import { audioToTextModelPredictAction } from './lib/actions/call-audio-model';
 import {
@@ -25,12 +25,11 @@ Follow these instructions to get your Clarifai (Personal Access Token) PAT Key:
 1. Go to the [security tab](https://clarifai.com/settings/security) in your Clarifai account and generate a new PAT token.
 2. Copy the PAT token and paste it in the PAT Key field.
 `;
-export const clarifai = createPiece({
+export const clarifai = createConnector({
   displayName: 'Clarifai',
   description: 'AI-powered visual recognition',
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/clarifai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["akatechis","zeiler","Salem-Alaa","kishanprmr","MoShizzle","abuaboud"],
   auth: clarifaiAuth,
   actions: [

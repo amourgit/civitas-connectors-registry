@@ -30,7 +30,7 @@ export function validateItemCount({ value, fieldName }: { value: unknown; fieldN
 }
 
 export async function readQueue({ store, key, queueName }: { store: Store; key: string; queueName: string }): Promise<unknown[]> {
-  const value = await store.get<unknown>(key, StoreScope.PROJECT);
+  const value = await store.get<unknown>(key, StoreScope.SHARED);
   if (value === null || value === undefined) {
     return [];
   }
@@ -42,7 +42,7 @@ export async function readQueue({ store, key, queueName }: { store: Store; key: 
 
 export async function writeQueue({ store, key, queueName, items }: { store: Store; key: string; queueName: string; items: unknown[] }): Promise<unknown[]> {
   try {
-    return await store.put(key, items, StoreScope.PROJECT);
+    return await store.put(key, items, StoreScope.SHARED);
   } catch (e: unknown) {
     if (typeof e === 'object' && e !== null && 'name' in e && e.name === 'StorageLimitError') {
       throw formatStorageError({ error: e, queueName });

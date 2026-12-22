@@ -13,7 +13,7 @@ export const createPurchaseAiAction = createAction({
 	description: 'Records an expense, check or credit card charge.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Records money already spent (a cash expense, a check or a credit card charge) from a bank or credit card account; for an amount owed to pay later use Create Bill. Account ids come from List Accounts, payee ids from List Vendors, List Customers or List Employees. Not idempotent: each call records a new purchase.',
 		idempotent: false,

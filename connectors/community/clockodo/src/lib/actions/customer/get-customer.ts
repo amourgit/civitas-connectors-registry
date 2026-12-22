@@ -12,7 +12,7 @@ export default createAction({
   description: 'Retrieves a single customer from Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.customer,
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one Clockodo customer by its numeric customer_id and returns that customer record. Use to confirm a customer exists or read its current details before creating an entry or updating it; requires a known customer_id. Read-only and idempotent.',
     idempotent: true,

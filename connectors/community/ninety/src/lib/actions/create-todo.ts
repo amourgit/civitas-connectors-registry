@@ -15,7 +15,7 @@ export const createTodo = createAction({
   displayName: 'Create To-Do',
   description: 'Add a to-do to a Ninety team or to your personal list',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Ninety to-do. Leaving the team empty makes it a personal to-do rather than a team one. Use Update To-Do to complete or edit an existing to-do. Each call creates a new to-do, so retries duplicate.',
     idempotent: false,

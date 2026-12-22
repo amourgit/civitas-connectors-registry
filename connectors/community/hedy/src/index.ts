@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { hedyAuth } from './lib/auth';
 import {
   getSession,
@@ -30,13 +30,12 @@ import {
   todoExported,
 } from './lib/triggers';
 
-export const hedy = createPiece({
+export const hedy = createConnector({
   displayName: 'Hedy',
   description: 'AI-powered meeting intelligence – be the brightest person in the room.',
   auth: hedyAuth,
-  minimumSupportedRelease: '0.69.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/hedy.png',
-  categories: [PieceCategory.PRODUCTIVITY, PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['HedyAI'],
   actions: [
     getSession,

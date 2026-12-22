@@ -12,7 +12,7 @@ export const addUpdateSubscriberAction = createAction({
   displayName: 'Add / Update Subscriber',
   description: 'Adds a subscriber, or updates them if the email already exists',
   audience: 'human',
-  aiMetadata: { description: 'Upserts a subscriber in a Sender account by email: creates the contact if the email is new, otherwise updates its name, phone, group membership, and custom fields. Use to ensure a contact exists with given details before campaigns or grouping. Keyed on email, so repeating the same call is idempotent (no duplicate contact); note the optional flag that triggers automation workflows on the subscriber.', idempotent: true },
+  usageHints: { description: 'Upserts a subscriber in a Sender account by email: creates the contact if the email is new, otherwise updates its name, phone, group membership, and custom fields. Use to ensure a contact exists with given details before campaigns or grouping. Keyed on email, so repeating the same call is idempotent (no duplicate contact); note the optional flag that triggers automation workflows on the subscriber.', idempotent: true },
   props: {
     info: Property.MarkDown({
       value: 'If the email already belongs to a subscriber, that subscriber is updated.',

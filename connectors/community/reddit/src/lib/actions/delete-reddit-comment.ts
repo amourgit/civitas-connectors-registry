@@ -12,7 +12,7 @@ export const deleteRedditComment = createAction({
   displayName: 'Delete Comment',
   description: 'Permanently delete one of your comments.',
   audience: 'human',
-  aiMetadata: { description: 'Deletes a comment owned by the authenticated account, identified by comment ID. Use it to permanently remove a comment you previously posted. Requires the comment ID (with or without the t1_ prefix). Idempotent — once deleted, repeating the call leaves the same end state.', idempotent: true },
+  usageHints: { description: 'Deletes a comment owned by the authenticated account, identified by comment ID. Use it to permanently remove a comment you previously posted. Requires the comment ID (with or without the t1_ prefix). Idempotent — once deleted, repeating the call leaves the same end state.', idempotent: true },
   props: {
     ownership_note: Property.MarkDown({
       value: "Only your own comments can be deleted. Anyone else's comment is left as it is.",

@@ -10,7 +10,7 @@ export const binanceGetPrice = createAction({
   displayName: 'Get Price',
   description: 'Get the latest trade price of one Binance spot trading pair.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the latest Binance spot trade price for one trading pair symbol such as BTCUSDT (base asset followed by quote asset). Use for a single live price; use Get Multiple Prices for up to 100 pairs in one call, or Get 24h Ticker Stats when you also need change and volume. The pair must be listed and currently trading on Binance (find symbols with List Trading Pairs); the price is an exact decimal string. Read-only and idempotent.',
     idempotent: true,

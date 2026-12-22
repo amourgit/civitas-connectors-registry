@@ -8,7 +8,7 @@ export const newMeeting = createTrigger({
   classification: 'READ',
   displayName: 'New meeting',
   description: 'Triggers when a new meeting is created. ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new Webex meeting is created, delivering the meeting creation event via webhook.',
   },

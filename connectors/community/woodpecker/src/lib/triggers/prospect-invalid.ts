@@ -7,7 +7,7 @@ export const prospectInvalid = createTrigger({
   name: 'prospect_invalid',
   displayName: 'Prospect Invalid',
   description: 'Triggers when a prospect email is marked as invalid',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a prospect email address is marked INVALID (failed verification or rejected as undeliverable). Represents a bad-address event for a single prospect.',
   },
   props: {},

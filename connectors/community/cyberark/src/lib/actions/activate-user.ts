@@ -11,7 +11,7 @@ export const activateUser = createAction({
   displayName: 'Activate User',
   description: 'Activates an existing user who was suspended after entering incorrect credentials multiple times',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Reactivates a Vault user identified by user ID who was suspended after too many failed login attempts. Use to lift an automatic lockout. Idempotent: activating an already-active user leaves it active.',
     idempotent: true,
   },

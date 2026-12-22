@@ -20,7 +20,7 @@ export const shopifyAiListDraftOrders = createAction({
   displayName: 'List Draft Orders',
   description: 'Search draft orders, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches draft orders with Shopify search syntax (for example "status:open" or "customer_id:207119551") and returns one page of draft summaries without line items; use get_draft_order for the full draft. Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 import { loopsAuth, LOOPS_BASE_URL } from './lib/auth';
@@ -16,14 +16,13 @@ import { createContactProperty } from './lib/actions/create-contact-property';
 import { listTransactionalEmails } from './lib/actions/list-transactional-emails';
 import { checkContactSuppression } from './lib/actions/check-contact-suppression';
 
-export const loops = createPiece({
+export const loops = createConnector({
   displayName: 'Loops',
   description:
     'Loops is an email platform for sending beautiful transactional and marketing emails. Manage contacts, trigger automations with events, and send transactional emails from your workflows.',
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/loops.png',
   authors: ['Harmatta', 'OdaiAhmed99'],
-  categories: [PieceCategory.COMMUNICATION, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   auth: loopsAuth,
   actions: [
     createContact,

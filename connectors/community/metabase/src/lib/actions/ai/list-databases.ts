@@ -11,7 +11,7 @@ export const listDatabasesAction = createAction({
   description: 'List the connected databases.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the data warehouses connected to Metabase with their ids and engines; optionally include each one's tables. Database ids feed Run Query, Create Card and the table actions.",
     idempotent: true,

@@ -10,7 +10,7 @@ export const shopifyAiAttachVariantMedia = createAction({
   displayName: 'Attach Media to Variants',
   description: 'Show existing product media on specific variants (for example the red photo on the red variant).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches media that already belongs to the product to one or more of its variants, so the storefront shows it when that variant is chosen. The media must first be added to the product (add_product_media) and be READY. Media ids come from list_product_media, variant ids from list_product_variants. Attaching the same media again leaves it attached.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getIssueTypeCreateFieldsAiAction = createAction({
 	displayName: 'Get Issue Type Create Fields',
 	description: 'Lists the fields available when creating an issue of a given type in a project.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the fields that can be set when creating an issue of one issue type in one project, with whether each is required, its schema and its allowed values. Call it before Create Issue with Fields to learn which custom fields are mandatory and what IDs they accept. Issue type IDs come from Get Issue Types. Read-only.',
 		idempotent: true,

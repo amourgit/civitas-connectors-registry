@@ -9,7 +9,7 @@ export const newDocumentTrigger = createTrigger({
   name: 'new_document',
   displayName: 'New Document',
   description: 'Triggers when a document has been uploaded to SignNow.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new document is created/uploaded in the connected SignNow account, signaling that a fresh document is now available to act on (e.g. send for signing).',
   },

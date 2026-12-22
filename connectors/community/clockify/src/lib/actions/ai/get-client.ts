@@ -13,7 +13,7 @@ export const getClientAction = createAction({
 	description: 'Gets a client by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Clockify client by ID: name, email, address, note, currency and archived state.',
 		idempotent: true,

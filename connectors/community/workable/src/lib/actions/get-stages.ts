@@ -14,7 +14,7 @@ export const getStages = createAction({
   displayName: 'Get Stages',
   description: 'Lists the pipeline stages of a job, or of the account when no job is given.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Workable recruitment pipeline stages with slug, name and kind. Give a job shortcode for that job\'s pipeline, or leave it empty for the account-wide stages. Use to find valid stage slugs before moving or creating a candidate. Read-only.',
     idempotent: true,

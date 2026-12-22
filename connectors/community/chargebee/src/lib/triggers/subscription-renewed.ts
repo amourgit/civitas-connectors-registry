@@ -11,7 +11,7 @@ export const subscriptionRenewed = createTrigger({
   displayName: 'Subscription Renewed',
   description:
     'Triggers when a subscription is successfully renewed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Chargebee records a subscription_renewed event — a subscription has advanced into a new billing term. The payload carries the renewed subscription with its customer and invoice. Only deliveries carrying the per-trigger basic-auth credentials created on enable are accepted; Chargebee allows at most 5 webhook endpoints per site, and each enabled trigger uses one.',
   },

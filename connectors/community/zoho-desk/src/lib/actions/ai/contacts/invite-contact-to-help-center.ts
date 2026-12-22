@@ -14,7 +14,7 @@ export const zohoDeskInviteContactToHelpCenterAction = createAction({
 	description: 'Invites one contact to a help center.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Emails a help-center invitation to one contact. Not idempotent: each call sends the invitation again.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const listInsights = createAction({
   displayName: 'List Insights',
   description: 'List saved insights (charts).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists saved insights (charts, funnels, trends) in the PostHog project, newest edits first, optionally filtered by name with search. Returns id, shortId, name, description, favorited, lastModifiedAt and a link, plus hasMore/nextOffset (limit 1-100). To compute numbers, use Run HogQL Query. Read-only.',
     idempotent: true,
   },

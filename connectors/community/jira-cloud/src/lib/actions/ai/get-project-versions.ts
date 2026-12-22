@@ -13,7 +13,7 @@ export const getProjectVersionsAiAction = createAction({
 	displayName: 'Get Project Versions',
 	description: 'Lists the versions (releases) of a project.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the versions (releases) of one project, optionally filtered by name and by released, unreleased or archived status, with their IDs and release dates. Use it to find the version IDs that the fixVersions field of Create Issue with Fields or Edit Issue expects. Read-only.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const mauticListContactFieldsAction = createAction({
 	description: 'Lists the contact fields available in Mautic.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every contact field, including custom ones, with its alias. Use the aliases as keys in Additional Fields of Create Contact and Update Contact, and as columns in List Contacts filters.',
 		idempotent: true,

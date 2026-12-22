@@ -10,7 +10,7 @@ export const clickupGetSpaces = createAction({
   classification: 'SEARCH',
   description: 'List all spaces in a ClickUp workspace',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: list all spaces in a ClickUp workspace (team), returning their IDs and names. Use to discover available spaces before drilling into a specific space, folder, or list. Safe to call repeatedly.',
     idempotent: true,

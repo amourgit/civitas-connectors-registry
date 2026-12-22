@@ -12,7 +12,7 @@ export const zohoDeskRemoveUserGroupsAction = createAction({
 	description: 'Removes a help-center user from groups.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Removes one help-center user from groups.', idempotent: true },
+	usageHints: { description: 'Removes one help-center user from groups.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

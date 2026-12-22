@@ -14,7 +14,7 @@ export const uploadAssetAction = createAction({
 	description: 'Uploads a file to the assets of a site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Uploads a file as a new site asset: creates the asset record, then uploads the file bytes to Webflow storage. If the upload fails the asset record still exists; the error gives its id so it can be removed with Delete Asset. Get the site id from List Sites and the folder id from List Asset Folders or Create Asset Folder.',
 		idempotent: false,

@@ -17,7 +17,7 @@ export const newSubmissionTrigger = createTrigger({
   auth: youformAuth,
   displayName: 'New Submission',
   description: 'Triggers when a form receives a new submission.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a respondent submits the selected Youform form. The event represents a single completed form submission and emits its full payload, including the submitted answers and submission metadata.',
   },

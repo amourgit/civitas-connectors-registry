@@ -12,7 +12,7 @@ export const getSingleResponse = createAction({
 	displayName: 'Get Single Response',
 	description: 'Gets one response to a form.',
 	audience: 'both',
-	aiMetadata: { description: 'Retrieves one specific submission from a Fillout form, keyed by form ID and submission ID. Use when you already know the submission ID and need its full details, rather than listing all responses. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Retrieves one specific submission from a Fillout form, keyed by form ID and submission ID. Use when you already know the submission ID and need its full details, rather than listing all responses. Read-only and idempotent.', idempotent: true },
 	outputSchema: getSingleResponseActionOutputSchema,
 	propertyGroups: [
 		{ key: 'response', display: 'section', label: 'Which response', icon: 'file', props: ['formId', 'submissionId'] },

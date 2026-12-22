@@ -128,7 +128,7 @@ export const mailChimpLinkClickedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Link Clicked',
   description: 'Fires when a subscriber clicks a link in a campaign email',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a recipient in the selected audience (list) clicks a link in a campaign email. The event carries the subscriber email, campaign id, clicked URL, and client/location metadata.',
   },
   type: TriggerStrategy.WEBHOOK,

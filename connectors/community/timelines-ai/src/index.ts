@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { closeChat } from './lib/actions/close-chat';
 import { findChat } from './lib/actions/find-chat';
 import { findMessage } from './lib/actions/find-message';
@@ -19,13 +19,12 @@ import { newSentMessage } from './lib/triggers/new-sent-message';
 import { newUploadedFile } from './lib/triggers/new-uploaded-file';
 import { newWhatsappAccount } from './lib/triggers/new-whatsapp-account';
 
-export const timelinesAi = createPiece({
+export const timelinesAi = createConnector({
   displayName: 'TimelinesAI',
   auth: timelinesAiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/timelines-ai.png',
   authors: ['LuizDMM', 'sanket-a11y'],
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   actions: [
     sendMessageToExistingChat,
     sendUploadedFileToExistingChat,

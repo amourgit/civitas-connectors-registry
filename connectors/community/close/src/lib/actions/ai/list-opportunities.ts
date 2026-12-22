@@ -18,7 +18,7 @@ const listOpportunities = createAction({
   displayName: 'List Opportunities',
   description: 'List opportunities with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Close opportunities one page at a time, newest first. Filter by lead (lead_...), owner (user_...), status (stat_...), status type (active, won or lost) and close date range (YYYY-MM-DD). Values are in cents. When hasMore is true, call again with skip set to nextSkip.',
     idempotent: true,
   },

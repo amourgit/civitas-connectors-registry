@@ -1,8 +1,8 @@
-import { PieceAuth, OAuth2AuthorizationMethod, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { ConnectorAuth, OAuth2AuthorizationMethod, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const signNowOAuth2Auth = PieceAuth.OAuth2({
+export const signNowOAuth2Auth = ConnectorAuth.OAuth2({
   displayName: 'Sign in with SignNow',
   description: 'Connect your SignNow account using OAuth2. You will be redirected to SignNow to authorize access.',
   authUrl: 'https://app.signnow.com/authorize',
@@ -16,7 +16,7 @@ export const signNowOAuth2Auth = PieceAuth.OAuth2({
   getConnectionIdentifier: async ({ auth }) => fetchSignNowUserLabel(auth.access_token),
 });
 
-export const signNowApiKeyAuth = PieceAuth.CustomAuth({
+export const signNowApiKeyAuth = ConnectorAuth.CustomAuth({
   displayName: 'API Key',
   description: `Authenticate using an API key from the SignNow dashboard.
 
@@ -25,7 +25,7 @@ export const signNowApiKeyAuth = PieceAuth.CustomAuth({
 3. On the **API Keys** tab, copy your API key.`,
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your SignNow API key.',
       required: true,
@@ -54,16 +54,16 @@ export const signNowApiKeyAuth = PieceAuth.CustomAuth({
 
 export const signNowAuth = [signNowOAuth2Auth, signNowApiKeyAuth];
 
-export type SignNowAuthValue = AppConnectionValueForAuthProperty<typeof signNowAuth>;
+export type SignNowAuthValue = CredentialValueForAuthProperty<typeof signNowAuth>;
 
 /**
  * Returns the bearer token for API requests regardless of which auth method was used.
  */
 export function getSignNowBearerToken(auth: SignNowAuthValue): string {
-  if (auth.type === AppConnectionType.OAUTH2) {
+  if (auth.type === CredentialType.OAUTH2) {
     return auth.access_token;
   }
-  return (auth as Extract<SignNowAuthValue, { type: AppConnectionType.CUSTOM_AUTH }>).props.apiKey.trim();
+  return (auth as Extract<SignNowAuthValue, { type: CredentialType.CUSTOM_AUTH }>).props.apiKey.trim();
 }
 
 async function fetchSignNowUserLabel(token: string): Promise<string | undefined> {

@@ -14,7 +14,7 @@ export const listTeamsAction = createAction({
   description: 'Lists teams on the server, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of teams. Regular users only see open teams; a system admin connection sees all of them. To find teams by name use Search Teams, for the teams a user belongs to use List User Teams.',
     idempotent: true,

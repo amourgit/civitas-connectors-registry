@@ -12,7 +12,7 @@ export const listGroupsAction = createAction({
   description: 'Lists the groups you are a member of, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists GitLab groups and subgroups the connected user is a member of, with optional search, owned-only, top-level-only and minimum access level filters. Search can miss a group created moments ago; use Get Group by path for that. Returns one page plus nextPage/hasMore.',
     idempotent: true,
   },

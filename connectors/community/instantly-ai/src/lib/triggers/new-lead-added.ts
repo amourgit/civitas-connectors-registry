@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -13,7 +13,7 @@ import {
 import { makeRequest } from '../common/client';
 import dayjs from 'dayjs';
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof instantlyAiAuth>,
+  CredentialValueForAuthProperty<typeof instantlyAiAuth>,
   Record<string, any>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -64,7 +64,7 @@ export const newLeadAddedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Lead Added',
   description: 'Triggers when a new lead is added to your workspace.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new lead appears in Instantly, polling the leads list and emitting each newly created lead by its creation timestamp. Represents a lead being added across the workspace.',
   },
   props: {},

@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const customAuthMarkdown = `
 **Organization**: The organization name can be found in the URL (e.g https://ORGANIZATION_NAME.zendesk.com).
@@ -10,7 +10,7 @@ const customAuthMarkdown = `
 Zendesk is retiring API tokens — see [Zendesk's migration timeline](https://developer.zendesk.com/documentation/authentication/oauth-migration/#migration-timeline). Consider using the OAuth2 connection type instead.
 `;
 
-export const zendeskCustomAuth = PieceAuth.CustomAuth({
+export const zendeskCustomAuth = ConnectorAuth.CustomAuth({
   displayName: 'API Token',
   description: customAuthMarkdown,
   props: {
@@ -42,7 +42,7 @@ To connect with OAuth2, create an OAuth client in your Zendesk account:
 4. Save, then copy the generated **Client ID** and **Secret** into the fields below.
 `;
 
-export const zendeskOAuth2Auth = PieceAuth.OAuth2({
+export const zendeskOAuth2Auth = ConnectorAuth.OAuth2({
   description: oauth2Markdown,
   props: {
     subdomain: Property.ShortText({

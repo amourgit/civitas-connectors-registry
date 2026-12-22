@@ -12,7 +12,7 @@ export const getDocumentAction = createAction({
   description: 'Get a document with its content.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one document with its rich-text content (ProseMirror JSON) and the cards it embeds.',
     idempotent: true,

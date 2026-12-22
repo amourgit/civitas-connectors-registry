@@ -14,7 +14,7 @@ export const updateTicketByIdAction = createAction({
 	displayName: 'Update Ticket (by ID)',
 	description: "Changes a ticket's state, assignee, snooze time or attributes.",
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a ticket's state, open flag, shared flag, assignee, snooze time or attributes by ticket ID (the API id, not the inbox number). Omitted fields stay as they are; an attribute set to null is cleared. Setting the same values again changes nothing, so it is safe to retry.",
 		idempotent: true,

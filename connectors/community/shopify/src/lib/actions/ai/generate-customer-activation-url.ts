@@ -10,7 +10,7 @@ export const shopifyAiGenerateCustomerActivationUrl = createAction({
   displayName: 'Generate Customer Activation URL',
   description: 'Create a one-time account activation link for a customer.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Generates a one-time URL the customer opens to activate a classic customer account and set a password; nothing is emailed (use send_customer_account_invite to email an invite instead). Each call invalidates any earlier activation URL for that customer, so do not repeat it after sharing a link. Only for customers whose account is not yet enabled.',
     idempotent: false,

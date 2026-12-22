@@ -18,7 +18,7 @@ export const airtableListRecordCommentsAction = createAction({
   description: "Read a record's comment thread.",
   audience: 'ai',
   outputSchema: listRecordCommentsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the comments on a record, each with its comment ID, author and text — use to read a record's discussion or to find a parent comment ID for a threaded reply. Requires a token with the data.recordComments:read scope. Read-only and idempotent.",
     idempotent: true,

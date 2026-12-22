@@ -14,7 +14,7 @@ export const updateNote = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: folkOutputSchemas.note,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Folk note by ID: new Markdown content (replaces the whole text) and/or visibility (public or private). Omitted fields stay as they are. Returns the updated note.',
     idempotent: false,

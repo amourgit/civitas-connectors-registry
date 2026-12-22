@@ -12,7 +12,7 @@ export const deletePost = createAction({
   displayName: 'Delete a Post',
   description: 'Delete a Buffer post for good.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Buffer post for good (Post ID from List Posts); it cannot be undone. Check first that the post\'s allowedActions includes deletePost. A second call for the same ID fails with Document not found.',
     idempotent: false,

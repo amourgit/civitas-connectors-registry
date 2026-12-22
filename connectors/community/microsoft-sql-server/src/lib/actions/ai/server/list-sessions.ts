@@ -11,7 +11,7 @@ export const listSessions = createAction({
   description: 'Lists the user sessions on the server and what each is running.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists user sessions, longest-running request first: session id, login, host, program, database, status, the running command, wait type, the session blocking it, elapsed and CPU milliseconds, and the statement text. Without VIEW SERVER STATE (VIEW DATABASE STATE on Azure SQL) only the connection\'s own session is listed. Use to find long-running or blocked queries. Read-only.',
     idempotent: true,
   },

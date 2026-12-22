@@ -13,7 +13,7 @@ export const zendeskMakeUserIdentityPrimary = createAction({
   description: 'Make an identity the primary one for its type.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes one identity the primary identity of its type, e.g. the email Zendesk sends notifications to. Returns the user identities after the change.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const asanaAddPortfolioItemAction = createAction({
   displayName: 'Add Portfolio Item',
   description: 'Add a project or portfolio to an Asana portfolio (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a project (or a nested portfolio) to a portfolio, optionally placed before or after an existing item. The project itself is not changed. Remove it again with Remove Portfolio Item. Portfolios need an Advanced or higher Asana plan. Adding an item that is already in the portfolio converges, so it is safe to retry.',
     idempotent: true,

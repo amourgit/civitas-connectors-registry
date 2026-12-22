@@ -13,7 +13,7 @@ export const listBucketsAction = createAction({
   description: 'Lists the buckets of a Planner plan.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the buckets (columns) of a Planner plan (Plan ID from List Plans), with each bucket’s ID and name. Use it to find the Bucket ID for creating or moving tasks.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const getANumberAction = createAction({
     displayName: 'Get a Number',
     description: 'Generate a random number between a minimum and a maximum.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Generate a random whole or decimal number between a minimum and a maximum, with a chosen number of decimal places for decimals. Each call returns a different value and has no side effects.',
         idempotent: true,

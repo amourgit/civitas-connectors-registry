@@ -1,7 +1,7 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type MailjetAuthValue = {
-	type: AppConnectionType.BASIC_AUTH;
+	type: CredentialType.BASIC_AUTH;
 	username: string;
 	password: string;
 };

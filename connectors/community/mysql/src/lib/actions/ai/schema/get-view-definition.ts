@@ -12,7 +12,7 @@ export const getViewDefinition = createAction({
   description: 'Returns the CREATE VIEW statement of a view.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the CREATE VIEW statement behind a view (SHOW CREATE VIEW), to see which tables and joins it reads. View names come from List Views. Read-only.',
     idempotent: true,
   },

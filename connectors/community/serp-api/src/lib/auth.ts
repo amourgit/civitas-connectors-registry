@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { SerpApiValidator } from './utils/validators';
 import { SerpApiClient } from './services/serp-api-client';
 
-export const serpApiAuth = PieceAuth.SecretText({
+export const serpApiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `You can obtain your API key from [Dashboard](https://serpapi.com/dashboard).`,
   required: true,

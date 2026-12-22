@@ -36,7 +36,7 @@ export const bulkCreateRecords = createAction({
 	displayName: 'Create Records (Bulk)',
 	description: `Creates up to ${MAX_BULK} records in one request.`,
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution and table pickers; agents should use Create Records (Bulk, by ID). Creates 1-25 records. SmartSuite applies the batch as one request, so it fails or succeeds as a whole. Returns the created records with their ids. Not idempotent: running it again creates duplicates.',
 		idempotent: false,
 	},
@@ -58,7 +58,7 @@ export const bulkCreateRecordsById = createAction({
 	displayName: 'Create Records (Bulk, by ID)',
 	description: `Creates up to ${MAX_BULK} records in one request, by table ID.`,
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates 1-25 SmartSuite records in one table (Table ID from List Tables (by ID)) with a single request. Records is a JSON array of objects keyed by field slug; call Get Table Schema (by ID) first for slugs and choice values. SmartSuite applies the batch as one request, so it fails or succeeds as a whole. Returns the created records with their ids. Not idempotent: running it again creates duplicates. Next: Update Records (Bulk, by ID) or Get Record (by ID) with the returned ids.',
 		idempotent: false,
 	},

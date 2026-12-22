@@ -14,7 +14,7 @@ export const zohoDeskGetTaskTimerAction = createAction({
 	description: "Gets the connected agent's timer on a task.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: "Gets the state and elapsed time of the connected agent's timer on one task.",
 		idempotent: true,
 	},

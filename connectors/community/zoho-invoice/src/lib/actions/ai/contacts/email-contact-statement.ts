@@ -14,7 +14,7 @@ export const emailContactStatementAction = createAction({
 	description: 'Emails a customer contact their account statement.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sends a real email with the contact's account statement PDF for a date range (default: the current month). Use List Contacts to find the contact ID, and Get Contact Statement Email Content for the default subject, body and recipients. Not idempotent: each call sends another email.",
 		idempotent: false,

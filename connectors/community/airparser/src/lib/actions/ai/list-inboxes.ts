@@ -10,7 +10,7 @@ export const listInboxesAiAction = createAction({
 	displayName: 'List Inboxes',
 	description: 'List all Airparser inboxes with their IDs.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns every Airparser inbox in the account as {id, name}. Use it first to find the Inbox ID that the other Airparser tools need. Read-only.',
 		idempotent: true,

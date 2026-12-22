@@ -13,7 +13,7 @@ export const aiGetTicket = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: freshserviceSchemas.ticketWithConversations,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Freshservice ticket by numeric ticket id, with its status, priority, requester, assignment and custom fields. Set include_conversations to "yes" to also return the first ten replies and notes, oldest first. Use Search Tickets to find a ticket id. Read-only and idempotent.',
     idempotent: true,

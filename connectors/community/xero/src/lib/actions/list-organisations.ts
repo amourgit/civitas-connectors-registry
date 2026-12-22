@@ -10,7 +10,7 @@ export const xeroListOrganisations = createAction({
   displayName: 'List Organisations',
   description: 'Lists the Xero organisations this connection can access.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Xero organisation (tenant) the connection was authorised for, with its tenant ID, name and type. Call this first when an action needs an Organisation ID and the connection may cover more than one organisation. Read-only and idempotent.',
     idempotent: true,

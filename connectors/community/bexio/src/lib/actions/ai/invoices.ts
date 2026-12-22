@@ -11,7 +11,7 @@ export const bexioListInvoices = createAction({
   displayName: 'List Invoices',
   description: 'List sales invoices in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists sales invoices in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists sales invoices in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.invoiceListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -28,7 +28,7 @@ export const bexioSearchInvoices = createAction({
   displayName: 'Search Invoices',
   description: 'Search sales invoices in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds sales invoices matching one or two field criteria (operators like, =, >, in, is_null, ...). kb_item_status_id: 7 draft, 8 pending, 9 paid, 16 partial, 19 cancelled. Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds sales invoices matching one or two field criteria (operators like, =, >, in, is_null, ...). kb_item_status_id: 7 draft, 8 pending, 9 paid, 16 partial, 19 cancelled. Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.invoiceListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'id, kb_item_status_id, document_nr, title, contact_id, contact_sub_id, user_id, currency_id, total_gross, total_net, total, is_valid_from, is_valid_to, updated_at' }),
@@ -46,7 +46,7 @@ export const bexioGetInvoice = createAction({
   displayName: 'Get Invoice',
   description: 'Get a single sales invoice by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one sales invoice by its numeric ID with all fields. Includes positions and totals. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one sales invoice by its numeric ID with all fields. Includes positions and totals. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.invoiceOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -63,7 +63,7 @@ export const bexioCreateInvoice = createAction({
   displayName: 'Create Invoice',
   description: 'Create a draft invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a draft sales invoice for a customer, with optional positions given as a JSON array. Issue it with bexio_issue_invoice, then email it with bexio_send_invoice. Each call creates a new invoice.', idempotent: false },
+  usageHints: { description: 'Creates a draft sales invoice for a customer, with optional positions given as a JSON array. Issue it with bexio_issue_invoice, then email it with bexio_send_invoice. Each call creates a new invoice.', idempotent: false },
   outputSchema: bexioOutputSchemas.invoiceOutputSchema,
   props: {
     document_nr: Property.ShortText({ displayName: 'Document Number', description: 'Can not be used if “automatic numbering” is activated in frontend-settings. Required if “automatic numbering” deactivated. https://help.bexio.com/s/article/000001784', required: false }),
@@ -104,7 +104,7 @@ export const bexioIssueInvoice = createAction({
   displayName: 'Issue Invoice',
   description: 'Issue a draft invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Issues a draft invoice so it becomes pending and can be sent or paid. bexio_revert_invoice_to_draft undoes it. Fails if the invoice is not a draft.', idempotent: false },
+  usageHints: { description: 'Issues a draft invoice so it becomes pending and can be sent or paid. bexio_revert_invoice_to_draft undoes it. Fails if the invoice is not a draft.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -121,7 +121,7 @@ export const bexioRevertInvoiceToDraft = createAction({
   displayName: 'Revert Invoice to Draft',
   description: 'Revert an issued invoice to draft.',
   audience: 'ai',
-  aiMetadata: { description: 'Reverts an issued invoice without payments back to draft so it can be edited.', idempotent: false },
+  usageHints: { description: 'Reverts an issued invoice without payments back to draft so it can be edited.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -138,7 +138,7 @@ export const bexioMarkInvoiceSent = createAction({
   displayName: 'Mark Invoice as Sent',
   description: 'Mark an invoice as sent.',
   audience: 'ai',
-  aiMetadata: { description: 'Marks an issued invoice as sent without emailing it, e.g. after it was delivered by post.', idempotent: false },
+  usageHints: { description: 'Marks an issued invoice as sent without emailing it, e.g. after it was delivered by post.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -155,7 +155,7 @@ export const bexioSendInvoice = createAction({
   displayName: 'Send Invoice',
   description: 'Email the invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Emails the invoice to a recipient through Bexio. The message must contain the placeholder [Network Link]. Each call sends another email, so do not retry blindly.', idempotent: false },
+  usageHints: { description: 'Emails the invoice to a recipient through Bexio. The message must contain the placeholder [Network Link]. Each call sends another email, so do not retry blindly.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -178,7 +178,7 @@ export const bexioCancelInvoice = createAction({
   displayName: 'Cancel Invoice',
   description: 'Cancel an invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Cancels an issued invoice. The invoice stays on record as cancelled and cannot be reopened.', idempotent: false },
+  usageHints: { description: 'Cancels an issued invoice. The invoice stays on record as cancelled and cannot be reopened.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -195,7 +195,7 @@ export const bexioDeleteInvoice = createAction({
   displayName: 'Delete Invoice',
   description: 'Delete an invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes an invoice (normally only drafts). A second call fails.', idempotent: false },
+  usageHints: { description: 'Permanently deletes an invoice (normally only drafts). A second call fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -212,7 +212,7 @@ export const bexioCopyInvoice = createAction({
   displayName: 'Copy Invoice',
   description: 'Copy an invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new draft invoice copied from an existing one, for the given customer. Each call creates another copy.', idempotent: false },
+  usageHints: { description: 'Creates a new draft invoice copied from an existing one, for the given customer. Each call creates another copy.', idempotent: false },
   outputSchema: bexioOutputSchemas.invoiceOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -233,7 +233,7 @@ export const bexioGetInvoicePdf = createAction({
   displayName: 'Get Invoice PDF',
   description: 'Download an invoice as a PDF file.',
   audience: 'ai',
-  aiMetadata: { description: 'Renders the invoice as a PDF and returns it as a file. Use bexio_send_invoice instead to email it. Read-only.', idempotent: true },
+  usageHints: { description: 'Renders the invoice as a PDF and returns it as a file. Use bexio_send_invoice instead to email it. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.pdfOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -251,7 +251,7 @@ export const bexioListInvoicePayments = createAction({
   displayName: 'List Invoice Payments',
   description: 'List payments recorded on an invoice in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists payments recorded on an invoice in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists payments recorded on an invoice in Bexio. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.paymentListOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -269,7 +269,7 @@ export const bexioCreateInvoicePayment = createAction({
   displayName: 'Record Invoice Payment',
   description: 'Record a payment received for an invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Records a received payment against an issued invoice. This books the payment in Bexio; it does not move money. Each call records another payment, so check bexio_list_invoice_payments before retrying.', idempotent: false },
+  usageHints: { description: 'Records a received payment against an issued invoice. This books the payment in Bexio; it does not move money. Each call records another payment, so check bexio_list_invoice_payments before retrying.', idempotent: false },
   outputSchema: bexioOutputSchemas.paymentOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -289,7 +289,7 @@ export const bexioDeleteInvoicePayment = createAction({
   displayName: 'Delete Invoice Payment',
   description: 'Delete a payment from an invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Deletes a payment recorded on an invoice, reopening the amount. A second call fails.', idempotent: false },
+  usageHints: { description: 'Deletes a payment recorded on an invoice, reopening the amount. A second call fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -307,7 +307,7 @@ export const bexioListInvoiceReminders = createAction({
   displayName: 'List Invoice Reminders',
   description: 'List payment reminders of an invoice in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists all payment reminders of an invoice in one call (no paging). Read-only.', idempotent: true },
+  usageHints: { description: 'Lists all payment reminders of an invoice in one call (no paging). Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.reminderAllOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -326,7 +326,7 @@ export const bexioCreateInvoiceReminder = createAction({
   displayName: 'Create Invoice Reminder',
   description: 'Create a payment reminder for an invoice.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates the next payment reminder level for an overdue invoice. Each call creates another reminder. Send it with bexio_send_invoice_reminder.', idempotent: false },
+  usageHints: { description: 'Creates the next payment reminder level for an overdue invoice. Each call creates another reminder. Send it with bexio_send_invoice_reminder.', idempotent: false },
   outputSchema: bexioOutputSchemas.reminderOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),
@@ -343,7 +343,7 @@ export const bexioSendInvoiceReminder = createAction({
   displayName: 'Send Invoice Reminder',
   description: 'Email the payment reminder.',
   audience: 'ai',
-  aiMetadata: { description: 'Emails the payment reminder to a recipient through Bexio. The message must contain the placeholder [Network Link]. Each call sends another email, so do not retry blindly.', idempotent: false },
+  usageHints: { description: 'Emails the payment reminder to a recipient through Bexio. The message must contain the placeholder [Network Link]. Each call sends another email, so do not retry blindly.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     invoice_id: bexioAi.idProp({ displayName: 'Invoice ID', description: 'Numeric invoice ID. Find it with bexio_search_invoices or bexio_list_invoices.', required: true }),

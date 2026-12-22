@@ -8,7 +8,7 @@ export const registrationFolderTobill = createTrigger({
   classification: 'READ',
   displayName: 'Dossier de formation à facturer',
   description: 'Se déclenche quand un dossier de formation est prêt à être facturé.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a Wedof training registration folder (dossier de formation) becomes ready to bill, i.e. its service-done declaration has been validated. Emits the full folder record so an invoice can be raised.",
   },
@@ -201,16 +201,7 @@ export const registrationFolderTobill = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['registrationFolderBilling.toBill'],

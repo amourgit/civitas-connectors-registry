@@ -13,7 +13,7 @@ export const pineconeCancelImportAction = createAction({
 	description: 'Cancels a running bulk import.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Cancels a bulk import that has not finished. Records already imported stay in the index.',
 		idempotent: true,

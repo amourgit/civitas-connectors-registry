@@ -11,7 +11,7 @@ export const createSubscriptionAiAction = createAction({
 	displayName: 'Create Subscription (AI)',
 	description: 'Adds a subscriber to a publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a subscriber to a beehiiv publication by email, with optional tier, UTM attribution, custom fields, newsletter lists and automations. If the email already exists beehiiv returns that same subscription (no duplicate record) and applies the given custom fields. Custom field names must already exist ("List Custom Fields"); unknown names come back in warnings and are not saved. Repeating with Automation IDs can enroll the subscriber again, and with Send Welcome Email = yes can resend the welcome email.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const githubUpdatePullRequestAction = createAction({
   displayName: 'Update Pull Request (Agent)',
   description: 'Edits a pull request, including closing or reopening it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a pull request (PATCH /repos/{owner}/{repo}/pulls/{pull_number}), setting only the fields you provide — title, body, state (open/closed), or base branch. Use to modify, close, or reopen a PR (no separate close action). Idempotent: applying the same values again leaves the PR in the same state.',
     idempotent: true,

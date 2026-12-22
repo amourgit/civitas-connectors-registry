@@ -11,7 +11,7 @@ export const systemeListCommunities = createAction({
   displayName: 'List Communities',
   description: 'List communities, optionally filtered by name',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Systeme.io communities (id, name, path, domain). Use to find the community_id needed by add_contact_to_community and remove_contact_from_community. Read-only and idempotent.',
     idempotent: true,

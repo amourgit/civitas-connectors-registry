@@ -15,7 +15,7 @@ export const updateRecordAction = createAction({
 	displayName: 'Update Record',
 	description: 'Updates an existing record in a datasheet.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the field values of an existing record in an AITable datasheet, identified by its record ID. Use when an agent needs to modify a row it can already locate. Idempotent: re-applying the same field values to the same record ID yields the same result with no extra side effect.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const attioDeleteListEntryAction = createAction({
 	description: 'Removes an entry from a list.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Removes an entry from a list. The parent record itself is not deleted. Cannot be undone.',
 		idempotent: false,
 	},

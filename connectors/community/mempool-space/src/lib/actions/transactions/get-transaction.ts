@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getTransaction = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
   name: 'get_transaction',
   displayName: 'Get Transaction',
   description: 'Retrieve transaction details by transaction ID',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve full parsed details of a Bitcoin transaction by its transaction ID: inputs, outputs, fee, size, and confirmation status. Pick this as the general-purpose transaction lookup; use narrower actions (status, times, hex, outspends) when you only need one facet. Read-only.', idempotent: true },
+  usageHints: { description: 'Retrieve full parsed details of a Bitcoin transaction by its transaction ID: inputs, outputs, fee, size, and confirmation status. Pick this as the general-purpose transaction lookup; use narrower actions (status, times, hex, outspends) when you only need one facet. Read-only.', idempotent: true },
   // category: 'Transactions',
   props: {
     txid: Property.ShortText({

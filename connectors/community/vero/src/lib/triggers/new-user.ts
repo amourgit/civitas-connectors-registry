@@ -9,7 +9,7 @@ export const newUser = createTrigger({
   name: 'newUser',
   displayName: 'New User',
   description: 'Triggered when a new user is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new user profile is created in Vero, representing a newly added contact along with their initial properties.',
   },

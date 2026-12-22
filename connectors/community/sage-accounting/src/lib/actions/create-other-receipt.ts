@@ -12,7 +12,7 @@ export const createOtherReceiptAction = createAction({
   displayName: 'Create Other Receipt (Money In)',
   description: 'Records money received by the business in Sage Accounting that is not tied to an invoice.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Record money received into the business in Sage Accounting that has no related invoice (e.g. a refund, or interest earned). Each call creates a new receipt, so retries duplicate.',
     idempotent: false,

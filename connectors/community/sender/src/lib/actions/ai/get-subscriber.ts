@@ -13,7 +13,7 @@ export const senderGetSubscriberAction = createAction({
 	description: 'Gets a subscriber by email, phone or ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets one subscriber's profile (name, phone, statuses, groups and custom field values) by email address, phone number or subscriber ID. Fails with a not-found error when no such subscriber exists.",
 		idempotent: true,

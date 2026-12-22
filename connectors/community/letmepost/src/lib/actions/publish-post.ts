@@ -11,7 +11,7 @@ export const publishPost = createAction({
   displayName: 'Publish a Post',
   description: 'Publish or schedule a post to one or more connected accounts',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends one body of text and optional media to one or more connected accounts in a single call, either immediately (Publish now on) or at the Schedule at time (Publish now off); setting both is an error. Fails when every target fails; on a partial failure it returns per-target results, and results[].postId (or postIds) identifies each per-account post. Not idempotent unless an Idempotency Key is supplied, in which case replays within 24 hours return the original result.',
     idempotent: false,

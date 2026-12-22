@@ -12,7 +12,7 @@ export const updateSalesQuoteAction = createAction({
   displayName: 'Update Sales Quote',
   description: 'Updates an existing sales quote in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Sage Accounting sales quote, identified by its ID. Only the fields you provide are changed. Providing line items replaces the entire line list. Safe to retry with the same values.',
     idempotent: true,

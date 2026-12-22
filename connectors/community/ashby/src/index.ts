@@ -1,20 +1,19 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const ashbyAuth = PieceAuth.CustomAuth({
+export const ashbyAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API key',
       required: true,
     }),
   },
 });
 
-export const ashby = createPiece({
+export const ashby = createConnector({
   displayName: 'Ashby',
   auth: ashbyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/ashby.png',
   authors: ['AdamSelene'],
   actions: [

@@ -211,23 +211,10 @@ async function getTemporaryCredentials({ auth, server }: { auth: OidcAuthProps; 
     throw new LambdaApiError(undefined, 'MissingRoleArn', 'Role ARN is required for IAM role authentication.');
   }
   const duration = DEFAULT_STS_DURATION_SECONDS;
-  const cacheKey = `${server.token}:${roleArn}:${auth.region}:${duration}`;
-  const cached = takeFreshCredentials({ cacheKey });
-  if (cached) return cached;
-
-  const tokenUrl = `${server.apiUrl.endsWith('/') ? server.apiUrl : `${server.apiUrl}/`}v1/worker/oidc-token`;
-  const response = await fetch(tokenUrl, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${server.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ audience: AWS_STS_AUDIENCE }),
-  });
-  if (!response.ok) {
-    throw new LambdaApiError(response.status, 'OidcTokenError', `Failed to get an OIDC token: ${response.statusText}`);
+  if (!server.mintOidcToken) {
+    throw new LambdaApiError(undefined, 'OidcUnavailable', "L'authentification OIDC est indisponible : l'hôte ne fournit pas de jeton d'identité (capacité identity:oidc).");
   }
-  const token = readOidcToken(await response.json());
+  const token = await server.mintOidcToken({ audience: AWS_STS_AUDIENCE });
 
   const sts = new STSClient({
     region: auth.region,
@@ -237,7 +224,7 @@ async function getTemporaryCredentials({ auth, server }: { auth: OidcAuthProps; 
   try {
     const assumed = await sts.send(new AssumeRoleWithWebIdentityCommand({
       RoleArn: roleArn,
-      RoleSessionName: 'activepieces-execution',
+      RoleSessionName: 'connector-execution',
       WebIdentityToken: token,
       DurationSeconds: duration,
     }));
@@ -250,10 +237,6 @@ async function getTemporaryCredentials({ auth, server }: { auth: OidcAuthProps; 
       secretAccessKey: issued.SecretAccessKey,
       sessionToken: issued.SessionToken,
     };
-    const expiresAtMS = issued.Expiration?.getTime() ?? Date.now() + duration * 1000;
-    if (expiresAtMS - Date.now() > CREDENTIALS_EXPIRY_MARGIN_MS) {
-      credentialsCache.set(cacheKey, { credentials, expiresAtMS });
-    }
     return credentials;
   } catch (error) {
     throw LambdaApiError.from(error);

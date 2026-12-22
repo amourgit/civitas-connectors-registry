@@ -65,7 +65,7 @@ describe('New Case Attachment behaviour', () => {
         addFile({ id: '06A000000000000001', caseId: CASE })
         expect(await poll({ store })).toEqual(['00P000000000000001', '06A000000000000001'])
         expect(await poll({ store })).toEqual([])
-        await trigger.onEnable(hookContext<Props>({ store, propsValue: {}, isRepublish: true }))
+        await trigger.onEnable(hookContext<Props>({ store, propsValue: {}, isResubscribe: true }))
         expect(await store.get<string[]>('seenFileLinkIds')).toEqual(['06A000000000000001'])
         expect(await poll({ store })).toEqual([])
         addAttachment({ id: '00P000000000000002' })

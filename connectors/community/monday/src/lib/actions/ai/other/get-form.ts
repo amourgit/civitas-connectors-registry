@@ -10,7 +10,7 @@ export const getFormAction = createAction({
   displayName: 'Get Form',
   description: 'Gets a monday.com WorkForm and its questions by form token.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch a monday.com WorkForm\'s metadata and questions (ID, title, type, required, visible) by its form token, the string after /forms/ in the form URL. Use to learn what a form asks before interpreting its board items. Requires access to the form\'s board. Read-only and safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deleteContactAiAction = createAction({
   displayName: 'Delete Contact',
   description: 'Deletes one contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Constant Contact contact by contact_id or email; it stops receiving email and leaves all lists. To only stop email, use Unsubscribe Contact. A repeat by email fails because deleted contacts are not matched.',
     idempotent: false,

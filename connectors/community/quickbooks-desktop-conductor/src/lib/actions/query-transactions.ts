@@ -48,7 +48,7 @@ export const queryTransactionsAction = createAction({
   displayName: 'Query Transactions',
   description: 'Searches across all transaction types in QuickBooks Desktop (invoices, bills, payments, and more) with date and type filters.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search QuickBooks Desktop transactions across all types (invoice, bill, receive_payment, bill_payment_check, bill_payment_credit_card, and more) with date-range and payment-status filters. Only common fields are returned (id, type, date, amount, entity, account) — use the type-specific action or Custom API Call for full line-item detail. Read-only and safe to retry.',
     idempotent: true,

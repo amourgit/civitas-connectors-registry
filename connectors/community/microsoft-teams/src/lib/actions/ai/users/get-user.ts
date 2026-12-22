@@ -13,7 +13,7 @@ export const getUser = createAction({
   description: 'Gets a user by ID or user principal name.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets one user's basic profile (user ID, display name, mail, user principal name, job title) by user ID or user principal name. Use it to turn an email-style principal name into the user ID that chat and presence actions take.",
     idempotent: true,

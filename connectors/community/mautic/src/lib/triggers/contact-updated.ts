@@ -18,7 +18,7 @@ export const contactUpdatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Contact Updated',
 	description: 'Triggers when a contact is updated.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fires when an existing contact (lead) in Mautic is saved after being modified, representing a change to that contact's field values. Use to react to edits on already-existing contacts; for newly created contacts use the New Contact trigger.",
 	},

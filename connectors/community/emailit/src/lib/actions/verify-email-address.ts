@@ -12,7 +12,7 @@ export const verifyEmailAddressAction = createAction({
   description: 'Check whether an address is valid and safe to send to. Costs 5 credits per check.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks one email address with Emailit and returns result (safe, invalid, disposable, disabled, inbox_full, role, unknown), risk, a 0-100 score, individual checks and a did_you_mean typo suggestion. Fast mode checks syntax, domain and MX; full mode also asks the mailbox server. Each call is charged 5 credits, even for invalid input. Needs a Full Access key.',
     idempotent: false,

@@ -1,17 +1,16 @@
 
-    import { createPiece, PieceAuth } from "@civitas/connector-sdk";
+    import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
     import { sendCards } from './lib/actions/send-cards';
 
-    export const thanksterAuth = PieceAuth.SecretText({
+    export const thanksterAuth = ConnectorAuth.SecretText({
       displayName: 'API Key',
       required: true,
       description: 'Go My Profile page to find your API Key at the bottom.',
     });
 
-    export const thankster = createPiece({
+    export const thankster = createConnector({
       displayName: "Thankster",
       auth: thanksterAuth,
-      minimumSupportedRelease: '0.36.1',
       logoUrl: "https://cdn.activepieces.com/pieces/thankster.png",
       authors: [],
       actions: [sendCards],

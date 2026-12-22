@@ -25,7 +25,7 @@ export const shopifyAiListRequestedOrderEdits = createAction({
   displayName: 'List Requested Order Edits',
   description: 'List the edits a buyer requested on an order, such as removing unfulfilled items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the buyer-requested order edits of one order, each with its id, status (REQUESTED = waiting for the merchant, RESOLVED, DECLINED), request, decline and resolve dates, and the line items the buyer asked to remove with quantities (up to 50 per edit, the most an edit can hold; removals_truncated tells when there are more). Also returns the order-level order_requested_edit_status (NONE, REQUESTED, RESOLVED, DECLINED). Use it to find the requested_order_edit_id for decline_requested_order_edit or resolve_requested_order_edit, and to check whether create_requested_order_edit already took effect before retrying it. Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_orders access scope. Without the read_all_orders scope only orders from the last 60 days are visible. No customer contact fields are read, so protected customer data access is not needed. Read-only. Returns at most 10 edits per call, even when first is larger; pass end_cursor back as after while has_next_page is true.',
     idempotent: true,

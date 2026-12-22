@@ -12,7 +12,7 @@ export const runQuery = createAction({
   displayName: 'Run Query',
   description: 'Execute a query synchronously and return results',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Executes an arbitrary SQL query against the Roe AI database synchronously and returns the results, optionally scoped to a worksheet ID or run with admin privileges. Use to read or manipulate data directly via SQL. Because the query can mutate data and each run executes independently, treat this as not idempotent.',
     idempotent: false,

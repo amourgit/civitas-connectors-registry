@@ -15,7 +15,7 @@ export const shopifyAiGetBlog = createAction({
   displayName: 'Get Blog',
   description: 'Get one blog with its article count and recent article tags.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one blog: title, handle, comment policy, template suffix, feed, articles_count and recent_article_tags (the tags used by the blog\'s 200 most recent articles). Use list_articles with this blog id to read its articles. Needs the read_content access scope. Read-only.',
     idempotent: true,

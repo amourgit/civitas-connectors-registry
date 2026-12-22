@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   extractWebpageContentAction,
   webSearchSummarizationAction,
@@ -18,13 +18,12 @@ import { jinaAiAuth } from './lib/auth';
 import { JinaAICommon } from './lib/common';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const jinaAi = createPiece({
+export const jinaAi = createConnector({
   displayName: 'Jina AI',
   description: 'AI-powered web content extraction, search, and classification',
   auth: jinaAiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/jinaai.jpeg',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['denieler'],
   actions: [
     extractWebpageContentAction,

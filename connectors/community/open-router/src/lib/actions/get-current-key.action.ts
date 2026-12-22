@@ -23,7 +23,7 @@ export const getCurrentKeyAction = createAction({
   auth: openRouterAuth,
   displayName: 'Get API Key Usage',
   description: 'Gets usage, spend limit, and rate-limit info for your connected API key.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns metadata for the connected OpenRouter API key: its label, usage so far, spend limit if one is set, whether it is free-tier, and its rate limit. Use it to check remaining headroom before a batch of generations. Safe to retry: read-only.",
     idempotent: true,

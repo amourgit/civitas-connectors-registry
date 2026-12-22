@@ -1,6 +1,6 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { addOrUpdateContactExtended } from './lib/actions/add-or-update-contact-extended';
@@ -12,7 +12,7 @@ import { getContactDetails } from './lib/actions/get-contact-details';
 import { newLead } from './lib/triggers/new-lead';
 import { newPayment } from './lib/triggers/new-payment';
 import { newSubscription } from './lib/triggers/new-subscription';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { linkaAuth } from './lib/auth';
 
 const markdownDescription = `
@@ -22,15 +22,14 @@ const markdownDescription = `
   2. Once on the website, locate and click on the admin to obtain your Linka API Key.
 `;
 
-export const linka = createPiece({
+export const linka = createConnector({
   displayName: 'Linka',
   description:
     'Linka white-label B2B marketplace platform powers communities and digital storefronts',
   auth: linkaAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/linka.png',
   authors: ['Trayshmhirk', 'OmarSayed'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addOrUpdateContact,
     addOrUpdateContactExtended,

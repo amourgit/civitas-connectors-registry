@@ -11,7 +11,7 @@ export const inpaint = createAction({
   displayName: 'Inpaint',
   description: 'Fill or replace the masked area of an image with new content from a prompt (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Redraws the masked part of an image to match an English prompt and keeps the rest; costs 5 credits. Needs a mask image, or an image whose transparent pixels mark the area. When the object can be named instead of masked use Search and Replace; to only remove something use Erase Object. Each call is charged.',
     idempotent: false,

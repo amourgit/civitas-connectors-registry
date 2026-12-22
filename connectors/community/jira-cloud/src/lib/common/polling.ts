@@ -210,8 +210,8 @@ export function createJiraPolling<Props extends JiraPollingProps = JiraPollingPr
 
 	return {
 		async onEnable({ context }: { context: JiraPollingContext<Props> }): Promise<void> {
-			const { store, isRepublish } = context;
-			if (isRepublish && !isNil(await store.get<PollingState>(STATE_STORE_KEY))) {
+			const { store, isResubscribe } = context;
+			if (isResubscribe && !isNil(await store.get<PollingState>(STATE_STORE_KEY))) {
 				return;
 			}
 			await store.put(STATE_STORE_KEY, initialState(Date.now()));
@@ -315,7 +315,7 @@ type JiraPollingContext<Props extends JiraPollingProps> = {
 	auth: JiraAuth;
 	propsValue: Props;
 	store: Store;
-	isRepublish?: boolean;
+	isResubscribe?: boolean;
 };
 
 type LedgeredItem = JiraPollingItem & { key: string };

@@ -1,17 +1,16 @@
 
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { serpstatAuth } from "./lib/common/auth";
 import { getKeywords } from "./lib/actions/keyword-analysis/get-keywords";
 import { getSuggestions } from "./lib/actions/keyword-analysis/get-suggestions";
 import { BASE_URL } from "./lib/common/client";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const serpstat = createPiece({
+export const serpstat = createConnector({
   displayName: "Serpstat",
   auth: serpstatAuth,
-  categories:[PieceCategory.PRODUCTIVITY],
-  minimumSupportedRelease: '0.36.1',
+  categories:[ConnectorCategory.PRODUCTIVITY],
   logoUrl: "https://cdn.activepieces.com/pieces/serpstat.png",
   authors: ['geekyme'],
   actions: [

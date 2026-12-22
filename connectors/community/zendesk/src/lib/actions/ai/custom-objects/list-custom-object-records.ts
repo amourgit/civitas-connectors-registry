@@ -13,7 +13,7 @@ export const zendeskListCustomObjectRecords = createAction({
   description: 'List the records of a custom object.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the records of one custom object, optionally only the given external IDs. Use Search Custom Object Records to match on text or field values.',
     idempotent: true,

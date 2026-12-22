@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, createTrigger } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, createTrigger } from '@civitas/connector-sdk';
 import { TriggerStrategy } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { getCloudProp, getGraphBaseUrl } from '../common/microsoft-cloud';
@@ -16,7 +16,7 @@ export const newFile = createTrigger({
 	displayName: 'New File',
 	outputSchema: newFileTriggerOutputSchema,
 	description: 'Triggers when a new file is added to a folder.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new file appears in the watched Microsoft OneDrive folder, polling by file creation time. Scope it to a specific folder via the parent folder ID, or leave it empty to watch the drive root; subfolders are not included and folders themselves do not trigger it.',
 	},
 	props: {
@@ -84,7 +84,7 @@ export const newFile = createTrigger({
 	},
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof oneDriveAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof oneDriveAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue }) => {
 		const cloud = getCloudProp(auth);

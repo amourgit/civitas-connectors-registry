@@ -1,7 +1,7 @@
-import { createPiece, PieceAuth, Property } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth, Property } from "@civitas/connector-sdk";
 import { httpOauth2RequestAction } from "./lib/actions/send-oauth2-http-request";
 
-export const httpOauth2Auth = PieceAuth.OAuth2({
+export const httpOauth2Auth = ConnectorAuth.OAuth2({
   description: "Copy the authorize URL, token URL and scopes from the provider's API docs. When you sign in through the provider, add the Redirect URL to its app settings.",
   authUrl: '{authUrl}',
   tokenUrl: '{tokenUrl}',
@@ -27,10 +27,9 @@ export const httpOauth2Auth = PieceAuth.OAuth2({
   },
 });
 
-export const httpOauth2ClientCredentials = createPiece({
+export const httpOauth2ClientCredentials = createConnector({
   displayName: "HTTP (OAuth2)",
   auth: httpOauth2Auth,
-  minimumSupportedRelease: '0.94.0',
   logoUrl: "https://cdn.activepieces.com/pieces/new-core/http.svg",
   authors: [
     'mhshiba'

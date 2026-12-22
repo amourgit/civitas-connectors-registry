@@ -11,7 +11,7 @@ export const createVendorAction = createAction({
   description: 'Create a vendor in Sage Intacct.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a vendor record in Sage Intacct. name is required. vendor_id is the vendor ID; leave it empty only when the company auto-numbers vendors. status is "active" or "inactive". The optional contact fields fill the vendor default contact (print_as defaults to name). Returns the saved vendor with its key (record number) and id. Not idempotent: a repeat call with the same vendor_id fails as a duplicate, and without an ID it creates another vendor.',
     idempotent: false,

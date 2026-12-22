@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './common/client';
 
@@ -10,7 +10,7 @@ To use Campaign Monitor, you need to get an API key:
 4. Create a new API key or use an existing one.
 `;
 
-export const campaignMonitorAuth = PieceAuth.SecretText({
+export const campaignMonitorAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

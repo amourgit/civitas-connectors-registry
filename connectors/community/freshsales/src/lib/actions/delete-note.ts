@@ -11,7 +11,7 @@ export const deleteNote = createAction({
   description: 'Delete a note by its ID',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Freshsales note by numeric ID. A second call for the same ID fails with a not-found error.',
     idempotent: true,

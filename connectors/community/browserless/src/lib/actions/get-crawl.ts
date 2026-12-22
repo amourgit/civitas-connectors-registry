@@ -14,7 +14,7 @@ export const getCrawl = createAction({
     displayName: 'Get Crawl Results',
     description: 'Get a crawl\'s status and a batch of its scraped pages.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Returns the status and progress counters of a crawl started with Start Crawl, plus one batch of crawled pages (URL, title, HTTP status and a temporary link to the page content). Call again while status is in-progress; when has_more is true pass next_skip as Skip Pages to read the next batch. Read-only and safe to retry.',
         idempotent: true,

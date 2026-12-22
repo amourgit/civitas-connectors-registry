@@ -11,7 +11,7 @@ export const githubAddLabelsToIssueAiAction = createAction({
   displayName: 'Add Labels to Issue (Agent)',
   description: 'Adds labels to an issue without removing existing ones.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more labels to an existing issue (POST /repos/{owner}/{repo}/issues/{issue_number}/labels), leaving any labels already on the issue in place (ADDITIVE). To replace the whole set use Set Issue Labels; to remove one use Remove Label from Issue. Works on pull request numbers too. Resolve label names via List Repository Labels. Idempotent in effect: re-adding a label already present does not duplicate it.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const stripeGetEvent = createAction({
   displayName: 'Get Event (Agent)',
   description: 'Retrieve a single Stripe event by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe event by its ID (e.g., evt_...), including the object snapshot it carried. Use List Events or a webhook payload to obtain the ID. Read-only and idempotent.',
     idempotent: true,

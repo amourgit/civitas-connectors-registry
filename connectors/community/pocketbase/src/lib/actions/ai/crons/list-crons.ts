@@ -12,7 +12,7 @@ export const listCronsAction = createAction({
   description: 'Lists the registered cron jobs.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every registered cron job with its ID and schedule expression, including built-in ones like log cleanup. The ID is what Run Cron Job takes.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const deleteSubmission = createAction({
   displayName: 'Delete Submission',
   description: 'Delete a submission.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a submission. Pairs with Create Form Submission. Not idempotent — deleting an already-removed submission fails.',
     idempotent: false,

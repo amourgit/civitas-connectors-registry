@@ -13,7 +13,7 @@ export const listAutomationsAction = createAction({
   description: 'List the automations in your SendFox account',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of automations with their IDs, titles and active state. Use it to find an automation ID for Get Automation.',
     idempotent: true,

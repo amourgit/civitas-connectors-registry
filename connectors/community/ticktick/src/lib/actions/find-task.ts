@@ -13,7 +13,7 @@ export const findTaskAction = createAction({
 	displayName: 'Find Task',
 	description: 'Finds open tasks in a list by their title.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Searches the tasks in a TickTick list (project) for ones whose title matches a given string, with a match-type option for case-insensitive 'contains' (substring) or 'exact' matching. Use to resolve a task by name into its ID before getting, updating, completing, or deleting it. Requires the list ID and a title. Read-only and idempotent.",
 		idempotent: true,

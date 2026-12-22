@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -72,7 +72,7 @@ const triggerProps = {
 
 type CreditNoteProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, CreditNoteProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, CreditNoteProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const records = await xeroPolling.fetchUpdated({
@@ -90,7 +90,7 @@ export const xeroNewCreditNote = createTrigger({
   classification: 'READ',
   displayName: 'New Credit Note',
   description: 'Fires once for each credit note created or changed after turn-on.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per credit note (customer ACCRECCREDIT or supplier ACCPAYCREDIT) the first time it is seen after the trigger is enabled, optionally filtered by type, status, contact, reference or date range. Xero records have no creation time, so a credit note created before enabling but edited afterwards also fires once. Each item is one full credit note.',
   },
@@ -116,7 +116,7 @@ export const xeroNewCreditNote = createTrigger({
   outputSchema: xeroOutputSchemas.creditNote,
   sampleData: xeroSamples.creditNote,
   async onEnable(context) {
-    await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {

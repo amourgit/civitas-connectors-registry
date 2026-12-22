@@ -12,7 +12,7 @@ export const createCountryTargetingRuleAction = createAction({
   displayName: 'Create Country Targeting Rule',
   description: 'Send visitors from one country to a different URL.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a country-targeting rule to an existing short link so visitors from a given country are redirected to a country-specific URL instead of the default destination. Requires the link, a 2-letter ISO country code and a valid redirect URL. Not idempotent: Short.io may reject a second rule for the same country.',
     idempotent: false,

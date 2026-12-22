@@ -11,7 +11,7 @@ export const addNoteToConversationAction = createAction({
 	displayName: 'Add Note to Conversation',
 	description: 'Adds an internal note to a conversation.',
 	audience: 'human',
-	aiMetadata: { description: 'Append an internal admin-only note to an existing conversation; the note is visible to admins but never sent to the contact. Each call adds a new note, so it is not idempotent. To send a customer-visible reply instead, use Reply to conversation.', idempotent: false },
+	usageHints: { description: 'Append an internal admin-only note to an existing conversation; the note is visible to admins but never sent to the contact. Each call adds a new note, so it is not idempotent. To send a customer-visible reply instead, use Reply to conversation.', idempotent: false },
 	propertyGroups: [
 		{ key: 'conversation', display: 'section', label: 'Conversation', icon: 'inbox', props: ['conversationId'] },
 		{ key: 'note', display: 'section', label: 'Note', icon: 'text', props: ['info', 'from', 'body'] },

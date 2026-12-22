@@ -1,5 +1,5 @@
 import { HttpError, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { engineContext, rowEvents } from './support/engine-context';
 
@@ -50,7 +50,7 @@ const store = new Map<string, unknown>();
 function actionContext({ propsValue }: { propsValue: Record<string, unknown> }): EngineContext {
 	return engineContext({
 		context: {
-			auth: { type: AppConnectionType.OAUTH2, access_token: 'tkn', data: {} },
+			auth: { type: CredentialType.OAUTH2, access_token: 'tkn', data: {} },
 			propsValue,
 			store: {
 				async get<T>(key: string): Promise<T | null> {

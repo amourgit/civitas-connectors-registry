@@ -12,7 +12,7 @@ export const getBalanceSheetReportAction = createAction({
 	description: 'Runs the Balance Sheet report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Balance Sheet report: assets, liabilities and equity as of the end of a date range or named period, optionally split into columns by month, quarter, customer and more. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

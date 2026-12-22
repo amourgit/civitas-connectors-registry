@@ -12,7 +12,7 @@ export const deleteRecordAction = createAction({
   displayName: 'Delete Record',
   description: 'Deletes a record (it moves to the Zoho CRM Recycle Bin).',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Zoho CRM record by module and id; it moves to the Recycle Bin and can be restored from the Zoho UI. Use only when the record must go; to change it use Update Record. Not idempotent: deleting the same id again returns an error.',
     idempotent: false,

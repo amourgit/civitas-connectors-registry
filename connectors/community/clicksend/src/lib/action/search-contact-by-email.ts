@@ -13,7 +13,7 @@ export const clicksendFindContactByEmailAction = createAction({
   classification: 'READ',
   description: 'Finds contact by email address.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches a specific ClickSend contact list for a contact whose email exactly matches the given address, paging through the whole list until a match is found. Choose this to look up or verify a contact by email before updating or messaging them. Requires a valid email and the target list id; read-only and idempotent.',
     idempotent: true,

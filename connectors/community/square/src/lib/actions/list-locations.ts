@@ -12,7 +12,7 @@ export const listLocationsAction = createAction({
   displayName: 'List Locations',
   description: 'Lists the business locations (stores) of the Square account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the seller locations with their IDs, currency, time zone and address. Location IDs are needed by orders, payment links and inventory; "main" is also accepted wherever a location ID is optional. Read-only and safe to retry.',
     idempotent: true,

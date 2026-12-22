@@ -13,7 +13,7 @@ export const mauticRemoveContactFromCompanyAction = createAction({
 	description: 'Removes a contact from a Mautic company.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Unlinks a contact from a company. Repeating it leaves the contact unlinked.',
 		idempotent: true,
 	},

@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { describe, expect, it, vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 import { appendRowAction } from '../src/lib/actions/append-row';
@@ -85,7 +85,7 @@ const WORKBOOK = {
 const WORKSHEET = '/me/drive/items/workbook-1/workbook/worksheets/Sheet1';
 
 const AUTH = {
-  type: AppConnectionType.OAUTH2 as const,
+  type: CredentialType.OAUTH2 as const,
   access_token: 'token',
   client_id: 'client',
   client_secret: 'secret',

@@ -11,7 +11,7 @@ export const lookupAccount = createAction({
   displayName: 'Lookup Account',
   description: 'Find an account by its handle to get its Account ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Resolves a handle such as Gargron or Gargron@mastodon.social to the account profile and local ID, without a fuzzy search. Only finds accounts already known to this server; for a remote user@domain that 404s, use Search with resolve=true (type accounts). Read-only and safe to retry.',
     idempotent: true,

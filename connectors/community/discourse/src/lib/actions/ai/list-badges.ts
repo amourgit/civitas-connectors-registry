@@ -12,7 +12,7 @@ export const listBadgesAction = createAction({
   displayName: 'List Badges',
   description: 'Lists the badges available on a Discourse forum.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'List all enabled Discourse badges with numeric IDs, descriptions and grant counts. Use it to find the Badge ID for Grant Badge. Read-only.',
     idempotent: true,
   },

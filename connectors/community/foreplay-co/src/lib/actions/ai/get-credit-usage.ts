@@ -11,7 +11,7 @@ const getCreditUsage = createAction({
   displayName: 'Get Credit Usage',
   description: 'Show total and remaining Foreplay API credits for this billing period.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the Foreplay API credits for the current billing period: total, remaining, used, and the period start and end. Free (costs no credits); call it before large ad pulls, which cost 1 credit per ad.',
     idempotent: true,
   },

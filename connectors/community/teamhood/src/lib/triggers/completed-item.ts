@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import {
@@ -26,7 +26,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof teamhoodAuth>,
+  CredentialValueForAuthProperty<typeof teamhoodAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -62,7 +62,7 @@ export const completedItemTrigger = createTrigger({
   name: 'completed_item',
   displayName: 'Item Completed',
   description: 'Fires when a Teamhood item is marked as completed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a Teamhood item is marked as completed, optionally scoped to a specific workspace and board. Each event represents one item that transitioned to completed since the last poll.',
   },

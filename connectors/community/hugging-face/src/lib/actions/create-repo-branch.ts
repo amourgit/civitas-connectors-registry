@@ -12,7 +12,7 @@ export const createRepoBranch = createAction({
   displayName: 'Create Branch',
   description: 'Create a new branch in a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Creates a new branch in a model, dataset or Space repository, starting from a given branch, tag or commit (the default branch when empty), or as an empty branch. Never overwrites: if the branch already exists the call fails with BRANCH_EXISTS, so a retry after success fails too. Check existing branches with List Branches & Tags; commit to the new branch with Commit Files. Requires a write-role token.",
     idempotent: false,

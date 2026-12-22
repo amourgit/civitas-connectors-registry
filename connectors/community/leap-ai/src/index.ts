@@ -1,15 +1,14 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { leapAiAuth } from './lib/common/auth';
 import { getAWorkflowRun } from './lib/actions/get-a-workflow-run';
 import { runAWorkflow } from './lib/actions/run-a-workflow';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const leapAi = createPiece({
+export const leapAi = createConnector({
   displayName: 'Leap AI',
   auth: leapAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/leap-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     'Automate any workflow with AI. Build custom AI automations to scale your marketing, sales, and operations.',
   authors: ['sanket-a11y'],

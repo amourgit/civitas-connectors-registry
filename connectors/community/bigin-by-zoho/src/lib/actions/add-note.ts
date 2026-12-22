@@ -13,7 +13,7 @@ export const addNote = createAction({
   description: 'Add a note to a Bigin record.',
   audience: 'both',
   outputSchema: biginOutputSchemas.addNoteResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a note to an existing Bigin record (contact, company, deal, product, task, event or call) by module and record id. Not idempotent: each call adds another note. Returns the new note id.',
     idempotent: false,

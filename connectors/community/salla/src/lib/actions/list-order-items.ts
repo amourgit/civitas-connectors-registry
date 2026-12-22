@@ -11,7 +11,7 @@ export const listOrderItemsAction = createAction({
   displayName: 'List Order Items',
   description: 'Lists the products in an order, with quantities, options and amounts.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the line items of one Salla order (name, SKU, quantity, options, amounts) by its internal order ID (2116149737). Use it when you need only the items; use Get Order for the order header and items together. Read-only, safe to retry, returns up to 500 items.',
     idempotent: true,

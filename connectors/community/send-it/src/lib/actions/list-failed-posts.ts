@@ -11,7 +11,7 @@ export const listFailedPosts = createAction({
   displayName: 'List Failed Posts',
   description: 'List posts that exhausted their retries (dead letter queue)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists posts SendIt gave up on after retries (the dead letter queue), each with the error and retry count. Use it to find why scheduled posts did not go out. count is the number returned in this response. Read-only and idempotent.',
     idempotent: true,

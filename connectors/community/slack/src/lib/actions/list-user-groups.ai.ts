@@ -11,7 +11,7 @@ export const slackListUserGroups = createAction({
   displayName: 'List User Groups',
   description: 'List all Slack user groups (subteams) in the workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all user groups (subteams) in the workspace, with optional toggles to include disabled groups and each group\'s member user IDs. Use this to enumerate groups or to discover a group ID; use Find User Group by Handle when you already know the handle of a single group. Read-only and idempotent.',
     idempotent: true,

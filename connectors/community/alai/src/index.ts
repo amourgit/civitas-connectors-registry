@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { addSlide } from './lib/actions/add-slide';
 import { addSlideAi, exportPresentationAi, generatePresentationAi, generateSpeakerNotesAi } from './lib/actions/ai-actions';
 import { alaiCustomApiCall } from './lib/actions/custom-api-call';
@@ -12,14 +12,13 @@ import { listPresentations, listThemes, listVibes } from './lib/actions/list-res
 import { uploadImages } from './lib/actions/upload-images';
 import { alaiAuth } from './lib/common/auth';
 
-export const alai = createPiece({
+export const alai = createConnector({
   displayName: 'Alai',
   auth: alaiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/alai.png',
   authors: ['getalai', 'sanket-a11y', 'OdaiAhmed99'],
   description: 'AI-powered presentation generation API. Create, export, and manage professional presentations from text.',
-  categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     generatePresentation,
     generatePresentationAi,

@@ -12,7 +12,7 @@ export const addChargeToSubscription = createAction({
   displayName: 'Create One-Time Charge',
   description: 'Invoice a one-time charge against a Chargebee subscription.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a Chargebee invoice for a one-time charge on a subscription (amount in minor currency units, e.g. cents, in the subscription currency). If auto collection is on, Chargebee charges the customer payment method immediately. Moves money: confirm the amount first. Not idempotent: every call creates a new invoice and charge.',
     idempotent: false,

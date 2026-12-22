@@ -13,7 +13,7 @@ export const getUserNotificationSettingsAction = createAction({
   description: 'Gets which notification types are enabled for email or mobile.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads, for email or mobile, whether each notification type is enabled for the connected user, as one true/false value per type.',
     idempotent: true,

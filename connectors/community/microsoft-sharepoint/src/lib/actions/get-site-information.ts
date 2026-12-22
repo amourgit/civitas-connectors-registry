@@ -13,7 +13,7 @@ export const getSiteInformationAction = createAction({
   displayName: 'Get Site Information',
   description: "Gets a site's ID, title, web address and description.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches metadata for a single SharePoint site by its site ID (title, URL, description, and similar properties), with optional field selection. Use to inspect or confirm site details once you have its ID. Read-only and idempotent.',
     idempotent: true,
   },

@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 
-export const appfollowAuth = PieceAuth.SecretText({
+export const appfollowAuth = ConnectorAuth.SecretText({
   displayName: 'Appfollow API Key',
   description: `
 To get your API Key:

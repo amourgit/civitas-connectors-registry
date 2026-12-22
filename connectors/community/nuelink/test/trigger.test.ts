@@ -17,8 +17,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function hookContext({ store, propsValue = { brand: 42, status: 'PUBLISHED' }, isRepublish, auth = apiKeyAuth() }: { store: ReturnType<typeof memoryStore>['store']; propsValue?: Record<string, unknown>; isRepublish?: boolean; auth?: ReturnType<typeof apiKeyAuth> | ReturnType<typeof legacyAuth> }) {
-  return { auth, propsValue, store, isRepublish, setSchedule: () => undefined };
+function hookContext({ store, propsValue = { brand: 42, status: 'PUBLISHED' }, isResubscribe, auth = apiKeyAuth() }: { store: ReturnType<typeof memoryStore>['store']; propsValue?: Record<string, unknown>; isResubscribe?: boolean; auth?: ReturnType<typeof apiKeyAuth> | ReturnType<typeof legacyAuth> }) {
+  return { auth, propsValue, store, isResubscribe, setSchedule: () => undefined };
 }
 
 function call<K extends 'onEnable' | 'onDisable' | 'run' | 'test'>({ hook, context }: { hook: K; context: ReturnType<typeof hookContext> }): Promise<unknown> {
@@ -175,7 +175,7 @@ describe('New Published Post trigger', () => {
     const { store, data } = memoryStore();
     const state = { seen: ['1'], lastPoll: 123 };
     data.set(STORE_KEY, JSON.stringify(state));
-    await call({ hook: 'onEnable', context: hookContext({ store, isRepublish: true }) });
+    await call({ hook: 'onEnable', context: hookContext({ store, isResubscribe: true }) });
     expect(fetchMock).not.toHaveBeenCalled();
     expect(JSON.parse(data.get(STORE_KEY) ?? '{}')).toEqual(state);
   });

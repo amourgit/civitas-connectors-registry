@@ -13,7 +13,7 @@ export const aiGetTeam = createAction({
   description: 'Retrieves a single team from Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.team,
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Clockodo team by its numeric team id (find ids with Get Teams). Read-only and idempotent.',
     idempotent: true,
   },

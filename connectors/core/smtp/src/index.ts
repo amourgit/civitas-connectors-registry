@@ -1,15 +1,15 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   Property,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sendEmail } from './lib/actions/send-email';
 import { smtpCommon } from './lib/common';
 
 const SMTPPorts = [25, 465, 587, 2525];
 
-export const smtpAuth = PieceAuth.CustomAuth({
+export const smtpAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     host: Property.ShortText({
@@ -44,7 +44,7 @@ export const smtpAuth = PieceAuth.CustomAuth({
       placeholder: 'you@example.com',
       required: false,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Leave blank if your mail relay does not require authentication.',
       required: false,
@@ -87,12 +87,11 @@ export const smtpAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const smtp = createPiece({
+export const smtp = createConnector({
   displayName: 'SMTP',
   description: 'Send emails using Simple Mail Transfer Protocol',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/smtp.svg',
-  categories: [PieceCategory.CORE],
+  categories: [ConnectorCategory.CORE],
   authors: [
     'tahboubali',
     'abaza738',

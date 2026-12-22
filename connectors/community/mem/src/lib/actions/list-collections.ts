@@ -11,7 +11,7 @@ export const listCollectionsAction = createAction({
   displayName: 'List Collections',
   description: 'List collections in chronological order, with optional date filters.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Mem collections ordered by created_at or updated_at with cursor pagination and optional inclusive date filters. Returns results (id, title, description, note_count, timestamps), total and next_page; pass next_page back as Page Cursor for more. Use to find collection IDs for other actions. Read-only.',
     idempotent: true,
   },

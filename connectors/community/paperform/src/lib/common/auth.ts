@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { paperformCommon } from './client'
 
-export const paperformAuth = PieceAuth.SecretText({
+export const paperformAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your Paperform API key. You can find this in your Paperform dashboard under Settings > Developer.',
   required: true,

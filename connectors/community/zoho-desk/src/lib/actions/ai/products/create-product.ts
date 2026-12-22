@@ -14,7 +14,7 @@ export const zohoDeskCreateProductAction = createAction({
 	description: 'Creates a product.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a product available in the given departments. Not idempotent: each call creates a new product.',
 		idempotent: false,

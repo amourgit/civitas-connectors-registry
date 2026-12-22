@@ -12,7 +12,7 @@ export default createAction({
   description: 'Retrieves a single entry from Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Clockodo time-record entry by its numeric entry_id and returns that entry. Use to read the current details of a known entry before updating or deleting it; to find entries by date range or customer instead, use Get Entries. Read-only and idempotent.',
     idempotent: true,

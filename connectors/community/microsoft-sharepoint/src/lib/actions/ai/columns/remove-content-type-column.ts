@@ -14,7 +14,7 @@ export const removeContentTypeColumnAction = createAction({
   description: 'Removes a column from a site content type.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a column from a site content type; the column itself stays in the site. Repeating it fails because the column is no longer in the content type. List Content Type Columns returns the column IDs.',
     idempotent: false,

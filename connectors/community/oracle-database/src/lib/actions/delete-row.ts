@@ -10,7 +10,7 @@ export const deleteRowAction = createAction({
   displayName: 'Delete Row',
   description: 'Delete rows from an Oracle table',
   audience: 'both',
-  aiMetadata: { description: 'Deletes rows from an Oracle Database table that match the filter (WHERE) conditions. Use to remove specific records. The filter cannot be empty (use Run Custom SQL to delete all rows); not idempotent in effect — the first matching call removes rows, later calls find nothing to delete.', idempotent: false },
+  usageHints: { description: 'Deletes rows from an Oracle Database table that match the filter (WHERE) conditions. Use to remove specific records. The filter cannot be empty (use Run Custom SQL to delete all rows); not idempotent in effect — the first matching call removes rows, later calls find nothing to delete.', idempotent: false },
   props: {
     tableName: oracleDbProps.tableName(),
     filter: Property.Object({

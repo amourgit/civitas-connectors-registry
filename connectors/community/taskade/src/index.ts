@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { addAgentKnowledgeProjectAction } from './lib/actions/add-agent-knowledge-project';
 import { completeTaskByIdAction } from './lib/actions/ai/complete-task-by-id';
 import { deleteTaskByIdAction } from './lib/actions/ai/delete-task-by-id';
@@ -50,11 +50,10 @@ import { projectJoinedTrigger } from './lib/triggers/project-joined';
 import { taskAssignedTrigger } from './lib/triggers/task-assigned';
 import { taskDueTrigger } from './lib/triggers/task-due';
 
-export const taskade = createPiece({
+export const taskade = createConnector({
 	displayName: 'Taskade',
 	auth: taskadeAuth,
-	minimumSupportedRelease: '0.88.2',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	description: 'Collaboration platform for remote teams to organize projects, tasks and AI agents.',
 	logoUrl: 'https://cdn.activepieces.com/pieces/taskade.png',
 	authors: ['kishanprmr', 'Talaljaber'],

@@ -12,7 +12,7 @@ export const deleteRepoTag = createAction({
   displayName: 'Delete Tag',
   description: 'Delete a git tag from a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes a git tag from a model, dataset or Space repository; the tagged commits stay, but anything pinned to that tag loses it. Confirm the exact tag with List Branches & Tags and only delete tags the user asked to remove. A retry after success fails because the tag is gone. Requires a write-role token.",
     idempotent: false,

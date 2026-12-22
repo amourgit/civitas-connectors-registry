@@ -14,7 +14,7 @@ export const updateVerticalSectionAction = createAction({
   description: 'Updates the emphasis of the vertical section of a SharePoint site page.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the background emphasis of the vertical section (the side column) of a SharePoint site page. Use the vertical section web part actions to change its content; changes stay in draft until Publish Page.',
     idempotent: true,

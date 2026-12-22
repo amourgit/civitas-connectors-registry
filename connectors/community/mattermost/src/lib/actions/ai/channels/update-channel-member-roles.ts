@@ -13,7 +13,7 @@ export const updateChannelMemberRolesAction = createAction({
   description: 'Makes a channel member a channel admin or a regular member.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Promotes a channel member to channel admin or demotes them to a regular member. The user must already be in the channel (Add Channel Member). Needs the manage_channel_roles permission.',
     idempotent: true,

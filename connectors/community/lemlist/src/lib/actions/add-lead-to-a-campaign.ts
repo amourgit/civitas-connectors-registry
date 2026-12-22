@@ -12,7 +12,7 @@ export const addLeadToACampaign = createAction({
   description:
     'Adds a lead to a specific campaign with optional enrichment and lead details. Enrichment options use lemlist credits.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a lead (by email, with optional name, company, phone, LinkedIn and other details) to a Lemlist campaign, optionally running credit-spending enrichment. Not idempotent: each call creates a lead unless Deduplicate is on.',
     idempotent: false,

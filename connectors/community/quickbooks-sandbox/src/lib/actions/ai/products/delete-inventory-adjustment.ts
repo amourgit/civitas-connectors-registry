@@ -12,7 +12,7 @@ export const deleteInventoryAdjustmentAction = createAction({
 	description: 'Permanently deletes an inventory adjustment.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one inventory adjustment, reversing its quantity change; it cannot be restored. Reads the latest SyncToken first. Get the id from Create Inventory Adjustment or Run Query.',
 		idempotent: false,

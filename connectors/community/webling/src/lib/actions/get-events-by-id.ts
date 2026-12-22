@@ -1,5 +1,5 @@
 import { weblingAuth } from '../auth';
-import { createAction, PiecePropValueSchema, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorPropValueSchema, Property } from '@civitas/connector-sdk';
 import { getCalendars, getEventsById } from '../common/helpers';
 import * as z from 'zod/mini'
 import { propsValidation } from '@civitas/connector-common';
@@ -11,7 +11,7 @@ export const eventsById = createAction({
   description:
     'Gets event data by a list of event IDs and optional calendar ID to filter.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches Webling calendar events by their IDs, optionally narrowing the result to a single calendar. Use it when you already have event IDs and need their full details. Pass IDs as a comma-separated string (e.g. "536,525,506"); if any ID does not exist the entire request fails with a 404. Read-only and idempotent.',
     idempotent: true,

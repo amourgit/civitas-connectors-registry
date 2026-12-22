@@ -11,7 +11,7 @@ export const asanaRemoveProjectFollowersAction = createAction({
   displayName: 'Remove Project Followers',
   description: 'Unsubscribe users from "task added" notifications of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes users from the followers of a project so they stop getting "task added" notifications, and returns the updated project. Their membership is not affected (use Remove Project Members for that). Users not following are ignored, so repeating the call converges and is safe to retry.',
     idempotent: true,

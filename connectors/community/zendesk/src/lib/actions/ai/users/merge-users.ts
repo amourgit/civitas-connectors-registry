@@ -13,7 +13,7 @@ export const zendeskMergeUsers = createAction({
   description: 'Merge a duplicate end user into another user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Merges the source end user into the target user: the source tickets, identities and memberships move to the target and the source is deleted. Irreversible. Only end users can be merged as the source. Returns the target user.',
     idempotent: false,

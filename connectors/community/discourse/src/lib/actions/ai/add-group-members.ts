@@ -10,7 +10,7 @@ export const addGroupMembersAction = createAction({
   displayName: 'Add Group Members',
   description: 'Adds users to a Discourse group by group ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add users (by username) to a Discourse group by numeric group ID (from List Groups). Needs group owner or admin rights. Users who are already members or do not exist come back in skipped_usernames, so retries are safe.',
     idempotent: true,

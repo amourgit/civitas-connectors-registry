@@ -10,7 +10,7 @@ export const clickupUpdateList = createAction({
   classification: 'WRITE',
   description: 'Update an existing ClickUp list',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update properties of an existing ClickUp list (such as renaming it or changing its content) by list ID. Pick this to modify a list you already have the ID for; use Create List to make a new one. Only the fields you supply are changed, so repeating the same update yields the same end state.',
     idempotent: true,

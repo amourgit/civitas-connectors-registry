@@ -14,7 +14,7 @@ export const addBlocklist = createAction({
   displayName: 'Add to Blocklist',
   description: 'Blocks email addresses, domains or keywords from your outreach.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds email addresses, domains, and/or keywords to the ReachInbox blocklist so matching leads are excluded from outreach. Use to suppress contacts globally. At least one of emails, domains, or keywords must be provided; the call appends entries on each run.',
     idempotent: false,

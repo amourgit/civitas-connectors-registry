@@ -10,7 +10,7 @@ export const updateCampaign = createAction({
 	displayName: 'Update Campaign',
 	description: 'Update fields on an existing campaign.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing Salesforce Campaign by id, e.g. its status, dates (YYYY-MM-DD), active flag or budget; only the fields you supply change. Use Create Campaign for new campaigns. At least one field is required; custom fields go in Additional Fields (null clears a value). Safe to retry with the same values.',
 		idempotent: true,

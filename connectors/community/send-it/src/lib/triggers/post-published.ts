@@ -21,7 +21,7 @@ export const postPublished = createTrigger({
   displayName: 'Post Published',
   description: 'Triggers when a post is successfully published to a platform',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when SendIt successfully publishes a post to a connected social platform, representing a completed publication. Each event carries the platform, post ID, post URL, and content of the published post. Deliveries are verified with the X-SendIt-Signature header and deduplicated by delivery ID.',
   },

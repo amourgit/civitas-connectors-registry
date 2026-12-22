@@ -9,7 +9,7 @@ export const clickupDeleteSpace = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a ClickUp space by its ID',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a ClickUp space along with every folder, list, and task inside it, by space ID. This has a large blast radius and cannot be undone, so confirm the ID before calling. Deleting an already-deleted space fails rather than succeeding, so treat it as non-idempotent.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const startAutomationAction = createAction({
 	audience: 'ai',
 	outputSchema: startAutomationOutputSchema,
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Queues one contact into an EmailOctopus automation whose trigger is "started via API". The contact must already be in the automation\'s list. Fails with 409 if the contact already went through it, unless the automation allows repeats.',
 		idempotent: false,

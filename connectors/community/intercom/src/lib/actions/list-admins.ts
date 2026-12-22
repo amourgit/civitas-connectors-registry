@@ -12,7 +12,7 @@ export const listAdminsAction = createAction({
 	displayName: 'List Admins',
 	description: 'Lists the admins (teammates) in the workspace.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the admins (teammates) with ID, name, email, away status and team IDs, plus the ID of the admin who owns this connection. Use to find an admin ID for replies, notes or assignments. Read-only.',
 		idempotent: true,

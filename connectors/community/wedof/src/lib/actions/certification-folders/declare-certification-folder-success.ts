@@ -11,7 +11,7 @@ export const declareCertificationFolderSuccess = createAction({
   displayName: 'Passer à « Réussi » le dossier de certification',
   description: "Enregistre la réussite et la date d'obtention de la certification.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Transition a Wedof certification folder into the 'success' (passed) state, recording the required issue date plus optional detailed result, European language level, digital-proof link, and grade. Pick this when the candidate has obtained the certification; use the 'failed' or 'toRetake' actions for other outcomes. Follows the certification-folder state machine and is not idempotent. Requires the folder's externalId.",
     idempotent: false,

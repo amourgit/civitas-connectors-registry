@@ -13,7 +13,7 @@ export const getEstimateEmailContentAction = createAction({
 	description: 'Gets the default email subject, body and recipients for an estimate.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the subject, body, recipients and available email templates Zoho would use to email an estimate, without sending anything. Use it before Email Estimate to reuse or adjust the text. Use List Estimates to find the ID.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const listSprintsAiAction = createAction({
 	displayName: 'List Sprints',
 	description: 'Lists the sprints of a Scrum board.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the sprints of one Scrum board, optionally filtered by state (future, active, closed), with their numeric IDs, dates and goals. Use it to find the sprint ID for Move Issues to Sprint; Kanban boards have no sprints and return an error. Board IDs come from List Boards. Read-only.',
 		idempotent: true,

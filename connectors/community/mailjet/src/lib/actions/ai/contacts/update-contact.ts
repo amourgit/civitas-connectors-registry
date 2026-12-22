@@ -13,7 +13,7 @@ export const mailjetUpdateContactAction = createAction({
 	description: 'Updates the name or campaign exclusion of a Mailjet contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates a contact name and/or campaign exclusion. Only the fields you set change. Contact property values are changed with Update Contact Data instead.',
 		idempotent: true,

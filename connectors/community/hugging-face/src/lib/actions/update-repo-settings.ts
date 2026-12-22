@@ -25,7 +25,7 @@ export const updateRepoSettings = createAction({
   displayName: 'Update Repo Settings',
   description: 'Change the visibility, discussions or gated-access settings of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Changes only the settings you provide on a model, dataset or Space repository (visibility, discussions on/off, gated access mode, gated-request notifications); every setting left empty is kept as it is. Warning: switching Visibility to Public exposes the repository and its files to everyone, and setting Gated Access to 'Not gated' removes the access gate, so only do either when the user explicitly asks. Safe to retry. Requires a write-role token with admin rights on the repository.",
     idempotent: true,

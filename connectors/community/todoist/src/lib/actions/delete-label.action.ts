@@ -10,7 +10,7 @@ export const todoistDeleteLabelAction = createAction({
   displayName: 'Delete Label',
   description: 'Deletes a personal label in Todoist.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a personal Todoist label by label_id, removing it from every task it was applied to. Resolve label_id first via List Labels or Search Labels. This affects only personal labels; to drop a shared (workspace) label across all tasks use Remove Shared Label. Idempotent: deleting an already-gone label is treated as success, so retries are safe.',
     idempotent: true,

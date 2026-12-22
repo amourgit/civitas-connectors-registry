@@ -15,14 +15,14 @@ import { getDefaultPropertiesForObject, standardObjectPropertiesDropdown } from 
 import { OBJECT_TYPE } from '../common/constants';
 import { hubspotPolling, PollDeadline, TieCursor } from '../common/polling';
 import { newContactInListTriggerOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	listId: string;
 	additionalPropertiesToRetrieve?: string | string[];
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS, store }) {
 		const listId = propsValue.listId;
@@ -257,7 +257,7 @@ export const newContactInListTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact in List',
 	description: 'Triggers when a new contact is added to the specified list.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a contact is added to the selected HubSpot contact list. Each event represents one contact whose membership was added since the last poll, enriched with the contact record properties (name, email, etc.) plus the timestamp it joined the list. Tracked by list-membership date.',
 	},

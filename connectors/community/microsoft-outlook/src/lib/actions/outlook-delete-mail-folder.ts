@@ -11,7 +11,7 @@ export const outlookDeleteMailFolderAction = createAction({
 	displayName: 'Delete Mail Folder',
 	description: 'Deletes a mail folder and everything inside it.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a mail folder together with every message and sub-folder it contains. Move messages out with Batch Move Messages first if they must be kept. Not idempotent: repeating the call with the same ID fails once the folder is gone.',
 		idempotent: false,

@@ -15,7 +15,7 @@ export const loadDataFromStageAction = createAction({
   displayName: 'Load Data from Stage',
   description: 'Load files from a Snowflake stage into a table with COPY INTO.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'COPY INTO a table picked from dropdowns from a named stage path. Human-only; agents use Copy Stage Files into Table. Snowflake skips files it already loaded in the last 64 days, but new files in the path are loaded on a re-run.',
     idempotent: false,

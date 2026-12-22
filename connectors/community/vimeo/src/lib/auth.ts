@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const authGuide = `
 ### To obtain your Vimeo API access token, follow these steps:
@@ -12,7 +12,7 @@ const authGuide = `
 7. Save
 `;
 
-export const vimeoAuth = PieceAuth.OAuth2({
+export const vimeoAuth = ConnectorAuth.OAuth2({
   description: authGuide,
   authUrl: 'https://api.vimeo.com/oauth/authorize',
   tokenUrl: 'https://api.vimeo.com/oauth/access_token',

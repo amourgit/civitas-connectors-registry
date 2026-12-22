@@ -11,7 +11,7 @@ export const deleteFormAction = createAction({
   description: 'Permanently deletes a web form.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Podio web form; items it already created stay in the app. To only stop the form from accepting entries, use Deactivate Form, which can be undone. The form id comes from List Forms or Create Form.',
     idempotent: false,

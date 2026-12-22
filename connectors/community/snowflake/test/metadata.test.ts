@@ -16,10 +16,10 @@ describe('piece metadata', () => {
     expect(triggers).toHaveLength(5);
   });
 
-  it.each(actions.map((a) => [a.name, a]))('%s declares classification, aiMetadata and outputSchema', (_name, action) => {
+  it.each(actions.map((a) => [a.name, a]))('%s declares classification, usageHints and outputSchema', (_name, action) => {
     expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-    expect(action.aiMetadata?.description?.length).toBeGreaterThan(40);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length).toBeGreaterThan(40);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema).toBeDefined();
   });
 
@@ -32,6 +32,6 @@ describe('piece metadata', () => {
   it.each(triggers.map((t) => [t.name, t]))('%s is READ with outputSchema', (_name, trigger) => {
     expect(trigger.classification).toBe('READ');
     expect(trigger.outputSchema).toBeDefined();
-    expect(trigger.aiMetadata?.description).toBeTruthy();
+    expect(trigger.usageHints?.description).toBeTruthy();
   });
 });

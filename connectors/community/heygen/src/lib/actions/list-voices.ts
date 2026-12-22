@@ -10,7 +10,7 @@ export const listVoicesAction = createAction({
   displayName: 'List Voices',
   description: 'Retrieve a list of all available voices.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves all voices available to the account. Use to discover voice IDs before composing or generating a video. Takes no input; read-only and idempotent.',
     idempotent: true,
   },

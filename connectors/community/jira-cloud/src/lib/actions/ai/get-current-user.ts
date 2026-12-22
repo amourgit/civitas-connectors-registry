@@ -12,7 +12,7 @@ export const getCurrentUserAiAction = createAction({
 	displayName: 'Get Current User',
 	description: 'Gets the user the connection is authenticated as.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Return the Jira user the connection is authenticated as, including account ID, display name, email (when visible), time zone and groups. Use it to get your own account ID for "assigned to me" requests or for Assign Issue to User. Read-only.',
 		idempotent: true,

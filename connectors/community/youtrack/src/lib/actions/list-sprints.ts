@@ -12,7 +12,7 @@ export const listSprintsAction = createAction({
   displayName: 'List Sprints',
   description: 'Lists the sprints of an agile board.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the sprints of one agile board (board ID from List Agile Boards) with ID, name, goal, start and finish (epoch ms), archived flag and unresolved issue count. Use the sprint ID for Add Issue to Sprint. Returns items plus hasMore. Read-only and idempotent.',
     idempotent: true,

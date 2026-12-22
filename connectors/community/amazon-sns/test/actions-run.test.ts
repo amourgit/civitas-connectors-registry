@@ -205,7 +205,7 @@ describe('subscribe run', () => {
   });
 
   it('mentions cross-account confirmation in its descriptions', () => {
-    expect(subscribeAction.aiMetadata?.description).toContain('different AWS account');
+    expect(subscribeAction.usageHints?.description).toContain('different AWS account');
     const field = (subscribeAction.outputSchema?.fields ?? []).find((f) => f.key === 'pending_confirmation');
     expect(field?.description).toContain('another AWS account');
   });
@@ -377,12 +377,12 @@ describe('set subscription attribute run', () => {
 
   it('documents {} or an empty value as the way to remove the filter policy', () => {
     const text = 'send {} or an empty value as FilterPolicy to remove the filter policy';
-    expect(setSubscriptionAttributeAction.aiMetadata?.description).toContain(text);
+    expect(setSubscriptionAttributeAction.usageHints?.description).toContain(text);
     expect(setSubscriptionAttributeAction.props.value.description).toContain(text);
   });
 
-  it('matches the empty-ARN error in its help and aiMetadata', () => {
-    const description = setSubscriptionAttributeAction.aiMetadata?.description ?? '';
+  it('matches the empty-ARN error in its help and usageHints', () => {
+    const description = setSubscriptionAttributeAction.usageHints?.description ?? '';
     const help = setSubscriptionAttributeAction.props.subscription_arn.description ?? '';
     for (const text of [description, help]) {
       expect(text).toContain('List Subscriptions returns null for pending or deleted');
@@ -427,8 +427,8 @@ describe('unsubscribe run', () => {
   });
 
   it('describes pending cleanup without a number of days', () => {
-    expect(unsubscribeAction.aiMetadata?.description).toContain('automatically after a while');
-    expect(unsubscribeAction.aiMetadata?.description).not.toMatch(/\d+ days/);
+    expect(unsubscribeAction.usageHints?.description).toContain('automatically after a while');
+    expect(unsubscribeAction.usageHints?.description).not.toMatch(/\d+ days/);
   });
 });
 

@@ -13,7 +13,7 @@ export const mauticGetRoleAction = createAction({
 	description: 'Gets one Mautic role by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a single role by its numeric id, with its permissions.',
 		idempotent: true,
 	},

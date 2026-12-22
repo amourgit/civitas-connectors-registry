@@ -12,7 +12,7 @@ export const deletePerson = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: folkOutputSchemas.deletedPerson,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Folk person by ID (per_...). Cannot be undone; confirm the ID with Get Person first. A second call for the same ID fails with not found.',
     idempotent: false,

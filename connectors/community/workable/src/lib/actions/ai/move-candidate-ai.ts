@@ -11,7 +11,7 @@ export const moveCandidateAi = createAction({
   displayName: 'Move Candidate (by IDs)',
   description: 'Moves a candidate to a pipeline stage given by its slug.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Move a Workable candidate to another stage of their job pipeline. Needs the candidate ID, the acting member ID (from Get Members) and the target stage slug (from Get Stages for the candidate's job, for example \"phone-screen\"). Running it again with the same stage leaves the candidate there.",
     idempotent: false,

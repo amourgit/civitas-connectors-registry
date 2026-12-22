@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { GITLAB_API_BASE } from './common/constants';
 
-export const gitlabAuth = PieceAuth.OAuth2({
+export const gitlabAuth = ConnectorAuth.OAuth2({
   required: true,
   authUrl: 'https://gitlab.com/oauth/authorize',
   tokenUrl: 'https://gitlab.com/oauth/token',

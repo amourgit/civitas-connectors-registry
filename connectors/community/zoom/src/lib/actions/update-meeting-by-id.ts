@@ -12,7 +12,7 @@ export const zoomUpdateMeetingById = createAction({
   description: 'Change a meeting by its meeting ID. Only the fields you fill in are changed.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: "Changes an existing meeting's topic, start time, duration, timezone, agenda, passcode or settings; omitted fields stay as they are and Clear Agenda blanks the agenda. Use to reschedule or reconfigure a meeting; target one occurrence of a recurring meeting with occurrence_id. Repeating the call with the same values gives the same meeting, so it is idempotent.",
     idempotent: true,
   },

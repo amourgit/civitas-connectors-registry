@@ -11,7 +11,7 @@ export const addAPermFileAction = createAction({
     displayName: 'Add a Perm File',
     description: 'Upload a file to 0CodeKit permanent storage and get a lasting download link.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Upload a file to permanent storage in the connected 0CodeKit account, either from a file or from a public URL, and return its file_id and a permanent download url. Provide exactly one of File or File URL. Each call stores a new copy and uses storage quota, so do not retry blindly.',
         idempotent: false,

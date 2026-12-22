@@ -14,7 +14,7 @@ export const searchSubscriberAction = createAction({
   displayName: 'Find Subscriber',
   description: 'Finds a subscriber by email in every list they belong to.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a single contact by email across the Acumbamail account and returns their detailed subscriber data for every list they belong to. Use to check whether an address is subscribed and retrieve its per-list membership details before adding, updating, or removing it. Requires the subscriber email. Idempotent: read-only lookup with no side effects.',
     idempotent: true,

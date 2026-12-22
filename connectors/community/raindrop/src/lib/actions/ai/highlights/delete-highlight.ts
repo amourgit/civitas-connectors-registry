@@ -14,7 +14,7 @@ export const raindropDeleteHighlightAction = createAction({
   description: 'Removes a highlight from a bookmark.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one highlight from a bookmark; the bookmark itself stays. Needs the bookmark ID and the highlight ID, both from List Highlights (raindropRef and _id). Repeating the call leaves the bookmark unchanged.',
     idempotent: true,

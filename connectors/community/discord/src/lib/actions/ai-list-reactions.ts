@@ -20,7 +20,7 @@ export const discordListReactions = createAction({
   displayName: 'List Reactions',
   description: 'List users who reacted to a message with an emoji.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the users who reacted to a message with a given emoji by channel ID, message ID, and emoji (GET /channels/{channel_id}/messages/{message_id}/reactions/{emoji}). Emoji format: unicode char for standard, name:id for custom (resolve via List Emojis). Paginated by after/limit. Read-only and idempotent.',
     idempotent: true,

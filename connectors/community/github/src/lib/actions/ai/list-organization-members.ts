@@ -12,7 +12,7 @@ export const githubListOrganizationMembersAction = createAction({
   displayName: 'List Organization Members (Agent)',
   description: 'Lists the members of an organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members of an organization (GET /orgs/{org}/members). Visibility is gated: private members appear only with org-read access (OAuth has it via admin:org); under GitHub App auth the bot lacks user-org context and may see a limited or empty list. Returns all pages. Read-only and idempotent.',
     idempotent: true,

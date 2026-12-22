@@ -12,7 +12,7 @@ export const setSubscriberCustomFieldsAiAction = createAction({
 	displayName: 'Set Subscriber Custom Fields',
 	description: 'Sets 1 to 20 custom field values on a subscriber in one call.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets 1 to 20 custom field values on one ManyChat subscriber by subscriber ID; each item names the field by ID or exact name (from "List Custom Fields") and gives the value. Values are checked against the field type: text, number, boolean (true/false), date (YYYY-MM-DD) or datetime (ISO 8601 with offset, for example 2026-11-11T14:30:00+02:00; no offset means UTC; ManyChat reads it back in the account timezone). Values must not be empty, because the API cannot clear a field. Returns the updated subscriber and what was sent. Setting the same values again leaves the same state.',
 		idempotent: true,

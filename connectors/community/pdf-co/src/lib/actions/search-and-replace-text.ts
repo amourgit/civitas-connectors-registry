@@ -12,7 +12,7 @@ export const searchAndReplaceText = createAction({
 	displayName: 'Search and Replace Text in PDF',
 	description: 'Find text in a PDF and replace it with new text.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds occurrences of given texts in a source PDF (referenced by URL) and replaces each with the replacement at the same position in the list, with optional case-sensitive matching or regular-expression patterns; both lists must have the same length and page indexes start at 0. Use when an agent needs to edit textual content in an existing document. Each call produces a new output PDF file and consumes credits, so it is not idempotent.',
 		idempotent: false,

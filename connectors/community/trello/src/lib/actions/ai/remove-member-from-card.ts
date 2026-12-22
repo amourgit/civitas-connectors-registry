@@ -17,7 +17,7 @@ export const removeMemberFromCard = createAction({
   description: 'Unassign a member from a Trello card.',
   audience: 'ai',
   outputSchema: removeMemberFromCardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Unassigns a member from a Trello card. Obtain card_id from Search Cards and member_id from List Card Members. Removing an already-absent member converges to the same state, so it is idempotent.',
     idempotent: true,

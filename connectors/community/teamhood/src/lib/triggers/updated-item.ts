@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
 import {
@@ -26,7 +26,7 @@ const props = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof teamhoodAuth>,
+  CredentialValueForAuthProperty<typeof teamhoodAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -58,7 +58,7 @@ export const updatedItemTrigger = createTrigger({
   name: 'updated_item',
   displayName: 'Updated Item',
   description: 'Fires when an existing Teamhood item is modified.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing Teamhood item is modified, optionally scoped to a specific workspace and board. Each event represents one item whose details changed since the last poll.',
   },

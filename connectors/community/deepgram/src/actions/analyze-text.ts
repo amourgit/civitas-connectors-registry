@@ -16,7 +16,7 @@ export const analyzeTextAction = createAction({
   description:
     'Summarizes English text and detects its topics, intents and sentiment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs Deepgram text intelligence on English text (or a public text URL) and returns a summary, topics, intents and/or sentiment; choose at least one. Use for text you already have; for audio use deepgram_transcribe_audio with the same options. Billed per token, so repeat calls are billed again.',
     idempotent: false,

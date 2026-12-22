@@ -8,7 +8,7 @@ export const newUnsubscriptionTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Unsubscription',
 	description: 'Triggers when a contact unsubscribes from your emails.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a contact unsubscribes from email in Intercom. Outputs the contact that unsubscribed.',
 	},

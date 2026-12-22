@@ -12,7 +12,7 @@ export const deleteTaskAction = createAction({
   description: 'Deletes a task.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Podio task. Use Complete Task instead when the work is done. The task id comes from List Tasks, List Object Tasks or Create Task.',
     idempotent: false,

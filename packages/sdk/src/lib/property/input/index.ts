@@ -23,7 +23,7 @@ import { LongTextProperty, ShortTextProperty } from './text-property';
 import { RichTextProperty } from './rich-text-property';
 import { CustomProperty, CustomPropertyCodeFunctionParams } from './custom-property';
 import { ColorProperty } from './color-property';
-import { PieceAuthProperty } from '../authentication';
+import { ConnectorAuthProperty } from '../authentication';
 
 export const InputProperty = z.union([
   ShortTextProperty,
@@ -53,15 +53,15 @@ export type InputProperty =
   | RichTextProperty<boolean>
   | MarkDownProperty
   | CheckboxProperty<boolean>
-  | DropdownProperty<any, boolean, PieceAuthProperty | undefined | PieceAuthProperty[]>
+  | DropdownProperty<any, boolean, ConnectorAuthProperty | undefined | ConnectorAuthProperty[]>
   | StaticDropdownProperty<any, boolean>
   | NumberProperty<boolean>
   | ArrayProperty<boolean>
   | ObjectProperty<boolean>
   | JsonProperty<boolean>
-  | MultiSelectDropdownProperty<any, boolean, PieceAuthProperty | undefined | PieceAuthProperty[]>
+  | MultiSelectDropdownProperty<any, boolean, ConnectorAuthProperty | undefined | ConnectorAuthProperty[]>
   | StaticMultiSelectDropdownProperty<any, boolean>
-  | DynamicProperties<boolean, PieceAuthProperty | PieceAuthProperty[] | undefined>
+  | DynamicProperties<boolean, ConnectorAuthProperty | ConnectorAuthProperty[] | undefined>
   | DateTimeProperty<boolean>
   | DateRangeProperty<boolean>
   | FileProperty<boolean, boolean>
@@ -175,16 +175,16 @@ export const Property = {
       ? ObjectProperty<true>
       : ObjectProperty<false>;
   },
-  Dropdown<T, R extends boolean = boolean, PieceAuth extends PieceAuthProperty | PieceAuthProperty[] |  undefined = undefined>(
-    request: Properties<DropdownProperty<T, R, PieceAuth>>
-  ): R extends true ? DropdownProperty<T, true, PieceAuth> : DropdownProperty<T, false, PieceAuth> {
+  Dropdown<T, R extends boolean = boolean, ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] |  undefined = undefined>(
+    request: Properties<DropdownProperty<T, R, ConnectorAuth>>
+  ): R extends true ? DropdownProperty<T, true, ConnectorAuth> : DropdownProperty<T, false, ConnectorAuth> {
     return {
       ...request,
       valueSchema: undefined,
       type: PropertyType.DROPDOWN,
     } as unknown as R extends true
-      ? DropdownProperty<T, true, PieceAuth>
-      : DropdownProperty<T, false, PieceAuth>;
+      ? DropdownProperty<T, true, ConnectorAuth>
+      : DropdownProperty<T, false, ConnectorAuth>;
   },
   StaticDropdown<T, R extends boolean = boolean>(
     request: Properties<StaticDropdownProperty<T, R>>
@@ -199,29 +199,29 @@ export const Property = {
       ? StaticDropdownProperty<T, true>
       : StaticDropdownProperty<T, false>;
   },
-  MultiSelectDropdown<T, R extends boolean = boolean, PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined>(
-    request: Properties<MultiSelectDropdownProperty<T, R, PieceAuth>>
+  MultiSelectDropdown<T, R extends boolean = boolean, ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = undefined>(
+    request: Properties<MultiSelectDropdownProperty<T, R, ConnectorAuth>>
   ): R extends true
-    ? MultiSelectDropdownProperty<T, true, PieceAuth>
-    : MultiSelectDropdownProperty<T, false, PieceAuth> {
+    ? MultiSelectDropdownProperty<T, true, ConnectorAuth>
+    : MultiSelectDropdownProperty<T, false, ConnectorAuth> {
     return {
       ...request,
       valueSchema: undefined,
       type: PropertyType.MULTI_SELECT_DROPDOWN,
     } as unknown as R extends true
-      ? MultiSelectDropdownProperty<T, true, PieceAuth>
-      : MultiSelectDropdownProperty<T, false, PieceAuth>;
+      ? MultiSelectDropdownProperty<T, true, ConnectorAuth>
+      : MultiSelectDropdownProperty<T, false, ConnectorAuth>;
   },
-  DynamicProperties<R extends boolean = boolean, PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined>(
-    request: Properties<DynamicProperties<R,PieceAuth>>
-  ): R extends true ? DynamicProperties<true, PieceAuth> : DynamicProperties<false, PieceAuth> {
+  DynamicProperties<R extends boolean = boolean, ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = undefined>(
+    request: Properties<DynamicProperties<R,ConnectorAuth>>
+  ): R extends true ? DynamicProperties<true, ConnectorAuth> : DynamicProperties<false, ConnectorAuth> {
     return {
       ...request,
       valueSchema: undefined,
       type: PropertyType.DYNAMIC,
     } as unknown as R extends true
-      ? DynamicProperties<true, PieceAuth>
-      : DynamicProperties<false, PieceAuth>;
+      ? DynamicProperties<true, ConnectorAuth>
+      : DynamicProperties<false, ConnectorAuth>;
   },
   StaticMultiSelectDropdown<T, R extends boolean = boolean>(
     request: Properties<StaticMultiSelectDropdownProperty<T, R>>

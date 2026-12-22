@@ -13,7 +13,7 @@ export const cloudinaryDeleteResourcesByTag = createAction({
   description: 'Permanently deletes all assets of one resource type that carry a tag.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes every asset of one resource type carrying the given tag, up to 1000 per call; partial=true in the result means more remain, so call again. Irreversible unless backups are enabled. Check what matches first with List Resources by Tag.',
     idempotent: false,

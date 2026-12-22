@@ -1,5 +1,5 @@
 import { HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, Store } from '@civitas/connector-sdk';
+import { CredentialType, Store } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { newEventMatchingSearch as trigger } from '../src/lib/triggers/new-event-matching-search';
 
@@ -93,7 +93,7 @@ function hookContext({ store }: { store: Store }): Parameters<typeof trigger.tes
 function fakeContext({ store }: { store: Store }) {
   return {
     store,
-    auth: { type: AppConnectionType.OAUTH2, access_token: 'token-123', data: {} },
+    auth: { type: CredentialType.OAUTH2, access_token: 'token-123', data: {} },
     propsValue: { calendar_id: 'primary', search_term: 'interview', event_types: undefined, search_fields: undefined },
     files: {},
   };

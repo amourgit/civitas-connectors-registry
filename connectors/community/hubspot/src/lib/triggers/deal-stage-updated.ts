@@ -22,7 +22,7 @@ import { MarkdownVariant } from '@civitas/connector-sdk';
 import { Client } from '@hubspot/api-client';
 import { FilterOperatorEnum } from '../common/types';
 import { crmObjectOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 type Props = {
 	additionalPropertiesToRetrieve?: string | string[];
@@ -75,7 +75,7 @@ const polling = {
 		await stageEntry.remember();
 		return items;
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 
 async function checkStageEntryProperty({
 	client,
@@ -122,7 +122,7 @@ export const dealStageUpdatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Deal Stage',
 	description: 'Triggers when a deal enters a specified stage.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a deal moves into the configured pipeline stage in HubSpot. Each event represents one deal that entered the selected stage since the last poll, returning the deal record with properties such as name, amount, close date, and stage entry date. Tracked by the date the deal entered the selected stage, so a deal that entered the stage and moved on before the next poll still fires (on custom pipelines without a per-stage date-entered property, only deals still in the stage are found).',
 	},

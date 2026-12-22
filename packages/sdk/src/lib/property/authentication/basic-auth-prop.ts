@@ -1,7 +1,7 @@
 import * as z from "zod/mini";
 import { TPropertyValue } from '../input/common';
 import { PropertyType } from '../input/property-type';
-import { BasePieceAuthSchema } from './common';
+import { BaseConnectorAuthSchema } from './common';
 
 export const BasicAuthPropertyValue = z.object({
   username: z.string(),
@@ -11,7 +11,7 @@ export const BasicAuthPropertyValue = z.object({
 export type BasicAuthPropertyValue = z.infer<typeof BasicAuthPropertyValue>
 
 export const BasicAuthProperty = z.object({
-  ...BasePieceAuthSchema.shape,
+  ...BaseConnectorAuthSchema.shape,
   username: z.object({
     displayName: z.string(),
     description: z.optional(z.string())
@@ -24,7 +24,7 @@ export const BasicAuthProperty = z.object({
 })
 
 export type BasicAuthProperty =
-  BasePieceAuthSchema<BasicAuthPropertyValue> & {
+  BaseConnectorAuthSchema<BasicAuthPropertyValue> & {
     username: {
       displayName: string;
       description?: string;

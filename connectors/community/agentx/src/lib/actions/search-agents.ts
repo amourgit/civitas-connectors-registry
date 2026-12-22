@@ -10,7 +10,7 @@ export const searchAgents = createAction({
   displayName: "Search Agents",
   description: "Find agents by name or ID.",
   audience: 'both',
-  aiMetadata: { description: 'Lists AgentX agents on the account, optionally narrowing the results by partial name match and/or exact agent ID; leave both filters blank to return all agents. Use this to discover available agents or resolve an agent ID before starting a conversation. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists AgentX agents on the account, optionally narrowing the results by partial name match and/or exact agent ID; leave both filters blank to return all agents. Use this to discover available agents or resolve an agent ID before starting a conversation. Read-only and idempotent.', idempotent: true },
   propertyGroups: [
     { key: 'agent', display: 'builder', label: 'Agent', icon: 'user', props: ['name', 'id'] },
   ],

@@ -10,7 +10,7 @@ export const asanaListTimePeriodsAction = createAction({
   displayName: 'List Time Periods',
   description: 'List the goal time periods (fiscal years, quarters) of an Asana workspace (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the time periods goals are set against (for example FY26 or Q3 FY26), with display name, period type, start and end dates and parent period. Use the gids to filter List Goals by time period. Start On and End On narrow the list by the dates of the periods. Goals need an Advanced or higher Asana plan. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

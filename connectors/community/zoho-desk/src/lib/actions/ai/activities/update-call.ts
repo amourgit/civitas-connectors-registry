@@ -14,7 +14,7 @@ export const zohoDeskUpdateCallAction = createAction({
 	description: 'Updates fields on a call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the fields you set on one call; the rest keep their current values. Needs the Desk.calls.ALL scope.',
 		idempotent: true,

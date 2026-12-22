@@ -10,7 +10,7 @@ export const getAccountAction = createAction({
   description: 'Fetches the organization, plan and credit usage of the API key.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the organization id, plan and credit usage (used and maximum) of the connected Supadata account. Use to check remaining credits before starting batch, crawl or extraction jobs. Read-only.',
     idempotent: true,
   },

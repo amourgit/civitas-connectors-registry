@@ -12,7 +12,7 @@ export const createDashboardSubscriptionAction = createAction({
   description: 'Email a dashboard on a schedule.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an email subscription that sends every card of a dashboard on a schedule to Metabase users and/or external addresses. Each call creates a new subscription.',
     idempotent: false,

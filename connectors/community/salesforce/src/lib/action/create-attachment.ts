@@ -11,7 +11,7 @@ export const createAttachment = createAction({
     displayName: 'Create Legacy Attachment',
     description: 'Creates a classic attachment. For new work, use Add File to Record.',
     audience: 'both',
-    aiMetadata: { description: 'Attach a file to a record using the legacy Attachment object (single parent, no sharing). Prefer modern Files/ContentDocument when available; this is for older orgs or when a classic Attachment is specifically required. Not idempotent — repeated calls create duplicate attachments.', idempotent: false },
+    usageHints: { description: 'Attach a file to a record using the legacy Attachment object (single parent, no sharing). Prefer modern Files/ContentDocument when available; this is for older orgs or when a classic Attachment is specifically required. Not idempotent — repeated calls create duplicate attachments.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     propertyGroups: [
         { key: 'record', display: 'section', label: 'Record', icon: 'file', props: ['object', 'parent_id'] },

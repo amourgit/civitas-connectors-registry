@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { braveWebSearchAction } from './lib/actions/web-search';
 import { aiSearchWebAction } from './lib/actions/ai-search-web';
@@ -9,11 +9,10 @@ import { getLlmContextAction } from './lib/actions/get-llm-context';
 import { braveSearchAuth } from './lib/auth';
 import { braveBaseUrl } from './lib/common/client';
 
-export const braveSearch = createPiece({
+export const braveSearch = createConnector({
   displayName: 'Brave Search',
   description: 'Privacy-preserving search engine',
   auth: braveSearchAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/brave-search.png',
   authors: ['ErisMorn', 'sanket-a11y', 'OdaiAhmed99'],
   actions: [

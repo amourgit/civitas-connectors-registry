@@ -17,7 +17,7 @@ export const shopifyAiUpdateExternalMarketingActivity = createAction({
   displayName: 'Update External Marketing Activity',
   description: 'Change some fields of an external marketing activity.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you send on one external marketing activity and returns it; fields you leave empty keep their value (unlike upsert_external_marketing_activity, which replaces the whole activity). Identify the activity by exactly one of: marketing_activity_id, remote_id, or the three UTM values it was created with. UTM values, the URL parameter, the channel handle, the parent and the hierarchy level cannot be changed here. Repeating the same update leaves the same state. Needs the write_marketing_events access scope.',
     idempotent: true,

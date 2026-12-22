@@ -13,7 +13,7 @@ export const createTemplateAction = createAction({
 	description: 'Creates a timesheet template.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a timesheet template: a named set of project rows that can be loaded into a weekly timesheet. Returns the new template with its ID. Not idempotent.',
 		idempotent: false,

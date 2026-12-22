@@ -16,7 +16,7 @@ export const listTopicsAction = createAction({
   displayName: 'List Topics',
   description: 'Lists all topics in the connected region. Fails when the region has more than 1000 topics.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every SNS topic in the connected account and region, returning each topic ARN, name and whether it is FIFO. Use it to find the topic ARN needed by Send Message, Get Topic, Subscribe or Delete Topic. Returns up to 1000 topics and fails rather than returning a partial list if there are more. Read-only.',
     idempotent: true,

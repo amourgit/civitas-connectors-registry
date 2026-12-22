@@ -12,7 +12,7 @@ export const listExtractorsAction = createAction({
 	description: 'Lists the extractors available in the account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the account\'s active extractors with their id, slug, name, cost and whether they can be edited or deleted. Returns one page and the total count; pass skip to read the next page. Run Extractor takes the slug; the other extractor actions take the id.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const deleteRecordAction = createAction({
 	description: 'Deletes one record of any object, softly by default.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one record by its UUID. By default it is a soft delete: the record moves to the trash and Restore Record brings it back. Turn on Permanent only when the user explicitly wants it gone for good; that cannot be undone and needs the destroy permission.',
 		idempotent: false,

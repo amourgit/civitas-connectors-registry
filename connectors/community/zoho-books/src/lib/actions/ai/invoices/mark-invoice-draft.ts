@@ -15,7 +15,7 @@ export const markInvoiceDraftAction = createAction({
   description: 'Marks a voided invoice as draft in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Turns a voided invoice back into a draft, reversing Void Invoice.',
     idempotent: true,
   },

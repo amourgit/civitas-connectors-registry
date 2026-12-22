@@ -10,7 +10,7 @@ export const findUserAction = createAction({
 	displayName: 'Find User',
 	description: 'Finds an existing user.',
 	audience: 'human',
-	aiMetadata: { description: 'Look up a single existing user (signed-up contact) by email, Intercom ID, or external user ID. Read-only and repeatable; returns the first match plus a found flag and only matches role=user. To find a prospect instead, use Find Lead.', idempotent: true },
+	usageHints: { description: 'Look up a single existing user (signed-up contact) by email, Intercom ID, or external user ID. Read-only and repeatable; returns the first match plus a found flag and only matches role=user. To find a prospect instead, use Find Lead.', idempotent: true },
 	props: {
 		info: Property.MarkDown({
 			value: 'Exact match. Returns one user.',

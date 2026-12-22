@@ -12,7 +12,7 @@ export const moxieListVendorsAction = createAction({
   displayName: 'List Vendors',
   description: 'List the vendor names of the workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the names of the vendors in the Moxie workspace. Use to pick a valid vendor name before creating an expense. Read-only and idempotent.',
     idempotent: true,

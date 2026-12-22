@@ -13,7 +13,7 @@ export const mailjetReplaceImageAction = createAction({
 	description: 'Replaces the file of a gallery image or uploads its thumbnail.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replaces the image file of an existing gallery image (Content) or uploads its thumbnail (Thumbnail). The image keeps its ID.',
 		idempotent: true,

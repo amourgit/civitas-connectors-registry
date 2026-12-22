@@ -12,7 +12,7 @@ export const increaseExpirationDaysAction = createAction({
     'Extend the expiration of a signature request by a number of days. Total cannot exceed 130 days from now.',
   audience: 'both',
   outputSchema: iloveSchemas.signatureAck,
-  aiMetadata: {
+  usageHints: {
     description:
       'Push back the expiration date of an existing signature request (by requester token) by a given number of days, where the added amount must be 1 to 130 and the resulting total cannot exceed 130 days from now. Not idempotent: each call adds days on top of the current expiration rather than setting it to an absolute date.',
     idempotent: false,

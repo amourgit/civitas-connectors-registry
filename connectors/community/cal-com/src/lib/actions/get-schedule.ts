@@ -12,7 +12,7 @@ export const calcomGetSchedule = createAction({
   description: 'Get the full details of one availability schedule by id.',
   audience: 'ai',
   outputSchema: scheduleActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves full details for one availability schedule by id, including its weekly availability blocks and date overrides. Get the id from List Schedules.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const listSectionWebPartsAction = createAction({
   description: 'Lists the web parts in a column of a horizontal section on a SharePoint site page.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the web parts in one column of a horizontal section on a SharePoint site page in order; a web part position in this list is its Web Part Index. List Section Columns returns the column IDs.',
     idempotent: true,

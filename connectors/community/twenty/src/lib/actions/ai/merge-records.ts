@@ -13,7 +13,7 @@ export const mergeRecordsAction = createAction({
 	description: 'Merges 2 to 9 duplicate records of one object into one.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Merges 2 to 9 records of the same object into one: where fields conflict, the record at Conflict Priority Index wins, and the other records are permanently deleted (Restore Record cannot bring them back). Run it with Dry Run on first to preview the merged record, then again with Dry Run off. Find candidates with Find Duplicate Records. Needs update and delete permission.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const addNoteToConversationByIdAction = createAction({
 	displayName: 'Add Note to Conversation (by ID)',
 	description: 'Adds an internal note, visible only to your team, to a conversation.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds an internal note to an existing conversation; only teammates see it, the customer never does. Use Reply to Conversation (by ID) to answer the customer. Each call adds another note, so retries duplicate.',
 		idempotent: false,

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newAttachment } from './lib/triggers/new-attachment';
 import { newPerson } from './lib/triggers/new-person';
 import { newSection } from './lib/triggers/new-section';
@@ -26,13 +26,12 @@ import { httpClient, HttpMethod, AuthenticationType, createCustomApiCallAction }
 import { MEISTERTASK_API_URL } from './lib/common/common';
 import { meistertaskAuth } from './lib/auth';
 
-export const meistertask = createPiece({
+export const meistertask = createConnector({
   displayName: 'MeisterTask',
   description: 'Intuitive online task manager for teams, personal productivity, and everything in between.',
   auth: meistertaskAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/meistertask.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ['Ani-4x', 'sanket-a11y'],
   actions: [
     createLabel,

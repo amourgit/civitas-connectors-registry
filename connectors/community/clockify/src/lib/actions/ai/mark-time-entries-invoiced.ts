@@ -13,7 +13,7 @@ export const markTimeEntriesInvoicedAction = createAction({
 	description: 'Marks time entries as invoiced or not invoiced.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks time entries as invoiced (or back to not invoiced when Invoiced is false), for example after billing them outside Clockify. Needs workspace admin and a Clockify plan with invoicing (Standard or higher).',
 		idempotent: true,

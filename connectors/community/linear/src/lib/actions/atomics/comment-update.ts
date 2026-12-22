@@ -12,7 +12,7 @@ export const linearCommentUpdateAtomic = createAction({
   displayName: 'Update Comment (AI)',
   description: 'Replace the text of a comment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the markdown body of an existing Linear comment; Linear normally only lets the author edit their own comment. Use to correct or extend a comment the flow posted earlier; use Create Comment to add a new one. Idempotent: setting the same body again leaves the comment unchanged.',
     idempotent: true,

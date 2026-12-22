@@ -13,7 +13,7 @@ export const newOrUpdatedTask = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Task',
   description: 'Triggers when a task in the selected project is created or updated.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires whenever a task in the selected NinjaPipe project is created or changed (for example its status moves to Done), found by polling by updated_at. The payload is the current task. One task can fire many times.',
   },

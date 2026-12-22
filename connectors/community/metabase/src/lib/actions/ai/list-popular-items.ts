@@ -11,7 +11,7 @@ export const listPopularItemsAction = createAction({
   description: 'List the most-viewed items.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the most popular questions, dashboards and collections in the instance by recent views.',
     idempotent: true,

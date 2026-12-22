@@ -13,7 +13,7 @@ export const mailjetManageListContactAction = createAction({
 	description: 'Adds, removes or unsubscribes one contact in a contact list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Applies one action to one email in a list: addforce (add and subscribe), addnoforce (add, keep unsubscribed state), remove or unsub. Creates the contact when it does not exist and can set its properties.',
 		idempotent: true,

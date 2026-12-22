@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { createAgent } from './lib/actions/create-agent';
 import { createConversation } from './lib/actions/create-conversation';
 import { updateSettings } from './lib/actions/update-settings';
@@ -9,15 +9,14 @@ import { updateAgent } from './lib/actions/update-agent';
 import { exportConversation } from './lib/actions/export-conversation';
 import { customgptAuth } from './lib/common/auth';
 import { newConversation } from './lib/triggers/new-conversation';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const customgpt = createPiece({
+export const customgpt = createConnector({
   displayName: 'CustomGPT',
   auth: customgptAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/customgpt.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     'CustomGPT allows you to create and deploy custom AI chatbots tailored to your specific needs.',
   actions: [

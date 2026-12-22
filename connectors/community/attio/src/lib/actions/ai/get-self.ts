@@ -12,7 +12,7 @@ export const attioGetSelfAction = createAction({
 	description: 'Identifies the access token, its workspace and scopes.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns whether the token is active, its workspace and granted scopes. Use it to check which actions the connection can run.',
 		idempotent: true,
 	},

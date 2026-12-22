@@ -11,7 +11,7 @@ export const newCustomerTrigger = createTrigger({
   displayName: 'New Customer',
   description: 'Triggers when a new customer is added to the Salla store.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new customer created in the connected Salla store (Salla event customer.created). One payload is the customer: ID, first and last name, mobile with country code, email, gender, birthday, city, country, customer groups and profile links.',
   },

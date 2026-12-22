@@ -14,7 +14,7 @@ export const createEstimateAction = createAction({
 	description: 'Creates a draft estimate (quote) for a customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a draft estimate for a customer; it is not emailed (use Email Estimate for that). Use List Contacts for the customer ID and List Items for item IDs. Not idempotent: each call creates another estimate.',
 		idempotent: false,

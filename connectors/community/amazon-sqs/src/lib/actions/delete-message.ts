@@ -11,7 +11,7 @@ export const deleteMessage = createAction({
   auth: amazonSqsAuth,
   description: 'Deletes a received message from a queue using its receipt handle.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one message from an Amazon SQS queue, identified by the receipt handle returned when the message was received (not the message ID). Use after a message has been processed. Repeating the delete with the same still-valid receipt handle succeeds without effect, but an expired or invalid receipt handle (for example after the visibility timeout ended and the message was received again) fails with ReceiptHandleIsInvalid.',
     idempotent: true,

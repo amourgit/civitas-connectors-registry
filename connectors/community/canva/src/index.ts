@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { canvaAuth, canvaCommon } from './lib/common';
 import { createDesign } from './lib/actions/create-design';
@@ -31,13 +31,12 @@ import { canvaGetDesignPagesAi } from './lib/actions/ai/get-design-pages';
 import { canvaGetExportFormatsAi } from './lib/actions/ai/get-export-formats';
 import { canvaDeleteAssetAi } from './lib/actions/ai/delete-asset';
 
-export const canva = createPiece({
+export const canva = createConnector({
   displayName: 'Canva',
   description: "Create, export and organize Canva designs and assets",
   auth: canvaAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/canva.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   authors: ['onyedikachi-david', 'OdaiAhmed99'],
   actions: [
     createDesign,

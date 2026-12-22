@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const orimonAuth = PieceAuth.SecretText({
+export const orimonAuth = ConnectorAuth.SecretText({
   displayName: 'Orimon API Key',
   description: `
 To get your Orimon API Key:

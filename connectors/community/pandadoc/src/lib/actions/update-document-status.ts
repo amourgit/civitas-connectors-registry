@@ -12,7 +12,7 @@ export const updateDocumentStatus = createAction({
   displayName: 'Update Document Status',
   description: 'Manually marks a document as completed, paid, voided or declined.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Manually change a PandaDoc document status to completed, paid, voided or declined (for example void a sent contract), with an optional private note and optional email to recipients. Only these four targets are allowed by PandaDoc. Idempotent for the same target status.',
     idempotent: true,

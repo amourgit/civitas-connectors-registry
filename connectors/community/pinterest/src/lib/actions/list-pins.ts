@@ -12,7 +12,7 @@ export const listPins = createAction({
   displayName: 'List Pins',
   description: 'List the Pins owned by the connected Pinterest account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Pins the connected account owns across every board, newest first, returning each pin id with its title, link, board and media. Use it to survey recent content or find a pin id; use List Pins on Board when the board is already known, and Search Pins to match on text. Pages through an opaque bookmark cursor; read-only and idempotent.',
     idempotent: true,

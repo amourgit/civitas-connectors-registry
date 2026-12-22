@@ -13,7 +13,7 @@ export const queryDocumentStoreAction = createAction({
 	description: 'Runs a retrieval query against a document store.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs a semantic retrieval query against the vector store of a document store and returns the matching chunks. The store must have been upserted first.',
 		idempotent: true,

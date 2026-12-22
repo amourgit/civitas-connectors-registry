@@ -13,7 +13,7 @@ export const findListItemAction = createAction({
   displayName: 'Find List Item',
   description: 'Finds items in a list by their exact title.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up items in a SharePoint list by exact Title match on a given site, returning the matching items with their fields. Use to resolve a list item ID (or confirm existence) before updating or deleting it. Read-only and idempotent; matches only the Title column, not arbitrary fields.',
     idempotent: true,
   },

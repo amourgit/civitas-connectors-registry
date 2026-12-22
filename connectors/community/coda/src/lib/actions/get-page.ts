@@ -12,7 +12,7 @@ export const getPageAction = createAction({
 	displayName: 'Get Page',
 	description: 'Gets a page\'s details: name, subtitle, parent, subpages, visibility and links.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one Coda page\'s metadata (name, subtitle, parent, subpages, hidden state, authors, link) by page ID or name. It does not return the page text; use Get Page Content for that. Read-only and idempotent.',
 		idempotent: true,
 	},

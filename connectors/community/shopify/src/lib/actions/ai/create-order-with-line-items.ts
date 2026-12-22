@@ -16,7 +16,7 @@ export const shopifyAiCreateOrderWithLineItems = createAction({
   displayName: 'Create Order',
   description: 'Create a real order with one or more line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a committed order (not a draft) with one or more product-variant or custom line items, an optional customer, shipping address, shipping line and at most one discount code. Use create_draft_order_with_line_items instead when the customer should review or pay through an invoice. Each call creates a new order, so retries duplicate; development stores allow 5 orders per minute. No receipt is emailed unless send_receipt is on. For a paid or authorized order give payment_amount, which records an offline (manual gateway) payment: no card is charged. A manual PAID payment can later be refunded; a manual AUTHORIZED one can be marked captured (capture_order_payment) or voided, which only updates the order records. To import an order that already shipped, set fulfillment_location_id (and tracking_numbers, one per package): the order is created fulfilled for all line items.',
     idempotent: false,

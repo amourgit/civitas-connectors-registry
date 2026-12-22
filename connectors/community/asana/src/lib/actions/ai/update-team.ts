@@ -11,7 +11,7 @@ export const asanaUpdateTeamAction = createAction({
   displayName: 'Update Team',
   description: 'Change the name, description, visibility or endorsement of an Asana team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the team fields you set (name, description, visibility, endorsed); everything else is left unchanged. Team settings may be limited to team admins. Members are changed with Add User to Team and Remove User from Team. Setting the same values again converges, so it is safe to retry. Visibility "secret" may need a paid plan; on a free plan Asana answers with HTTP 500 instead of a plan error.',
     idempotent: true,

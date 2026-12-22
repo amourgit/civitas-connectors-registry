@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { microsoftTeamsClient } from './common/client';
 
 const cloudProperty = Property.StaticDropdown({
@@ -32,7 +32,7 @@ If you'd like to use your own custom Azure app instead of the default app, follo
 
 Leave **Tenant ID** as \`common\` for the default multi-tenant flow, or set it to your Directory (tenant) ID (a GUID) / \`<name>.onmicrosoft.com\` domain if your app registration is single-tenant.`;
 
-export const microsoftTeamsAuth = PieceAuth.OAuth2({
+export const microsoftTeamsAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: cloudProperty,

@@ -14,7 +14,7 @@ export const getSpaceContactsAction = createAction({
   description: 'Lists or searches the contacts on one workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists or searches the Podio contacts on one workspace: its members (type "user") and its space contacts (type "space"), filtered by field values or type. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

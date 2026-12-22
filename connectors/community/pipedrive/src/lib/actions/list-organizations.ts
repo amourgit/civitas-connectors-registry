@@ -12,7 +12,7 @@ export const listOrganizationsAction = createAction({
 	displayName: 'List Organizations',
 	description: 'Lists one page of organizations, optionally filtered.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one bounded page of organizations filtered by owner or update time; pass next_cursor back as Cursor for the next page. Use Search Organizations to find one by name or address. Custom fields are keyed by field hash here; use Get Organization for named custom fields. Read-only and safe to retry.',
 		idempotent: true,

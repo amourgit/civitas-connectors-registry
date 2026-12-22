@@ -13,7 +13,7 @@ export const createEventAction = createAction({
   displayName: 'Create Event',
   description: 'Creates a community event and invites members, groups or outside guests.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a community event with a start time, duration in minutes and location (a new Heartbeat voice channel, Zoom if the community has the Zoom integration, or custom text), inviting members or guests by email and groups by ID. Emails that are not members get an external invite. Always pass invitees: with none, Heartbeat limited the event to the Administrator group in testing (the API docs say it is open to everyone). Invitees are notified. Not idempotent: each call creates another event.',
     idempotent: false,
   },

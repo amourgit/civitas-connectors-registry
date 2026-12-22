@@ -15,7 +15,7 @@ export const createTeamChannel = createAction({
   description: 'Creates a standard or private channel in a team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a standard or private channel in one team; shared channels are not supported. Team IDs come from List Joined Teams. Not idempotent: each call adds another channel, so check List Channels first for the name.',
     idempotent: false,

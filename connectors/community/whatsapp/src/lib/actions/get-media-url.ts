@@ -13,7 +13,7 @@ export const getMediaUrl = createAction({
 	displayName: 'Get Media URL',
 	description: 'Looks up a media ID and returns its download URL and metadata.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Resolves a WhatsApp media ID to its temporary download URL, MIME type, size and SHA-256 hash. The URL expires after five minutes and needs the access token to fetch, so prefer Download Media when you want the file itself. Idempotent — a pure read.',
 		idempotent: true,

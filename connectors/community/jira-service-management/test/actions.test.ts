@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { HttpMethod, HttpRequest, httpClient } from '@civitas/connector-common';
-import { AppConnectionType, InputPropertyMap, StaticPropsValue, createMockActionContext } from '@civitas/connector-sdk';
+import { CredentialType, InputPropertyMap, StaticPropsValue, createMockActionContext } from '@civitas/connector-sdk';
 import { answerApprovalAction } from '../src/lib/actions/answer-approval';
 import { createCustomerAction } from '../src/lib/actions/create-customer';
 import { createOrganizationAction } from '../src/lib/actions/create-organization';
@@ -9,10 +9,10 @@ import { transitionRequestAction } from '../src/lib/actions/transition-request';
 import { JsmAuthValue } from '../src/lib/auth';
 
 const cloudAuth: JsmAuthValue = {
-	type: AppConnectionType.CUSTOM_AUTH,
+	type: CredentialType.CUSTOM_AUTH,
 	props: { instanceUrl: 'https://acme.atlassian.net', email: 'agent@acme.test', apiToken: 'tok' },
 };
-const dataCenterAuth: JsmAuthValue = { type: AppConnectionType.BASIC_AUTH, username: 'https://jira.acme.test', password: 'pat' };
+const dataCenterAuth: JsmAuthValue = { type: CredentialType.BASIC_AUTH, username: 'https://jira.acme.test', password: 'pat' };
 const CLOUD = 'https://acme.atlassian.net';
 
 function makeContext<Props extends InputPropertyMap>({ propsValue, auth }: { propsValue: StaticPropsValue<Props>; auth: JsmAuthValue }) {

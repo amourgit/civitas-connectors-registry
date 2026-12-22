@@ -13,7 +13,7 @@ export const getIssueEditMetadataAiAction = createAction({
 	displayName: 'Get Issue Edit Metadata',
 	description: 'Lists the fields that can be edited on an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the fields that can be edited on one existing issue, keyed by field ID, with each field schema, allowed operations and allowed values. Call it before Edit Issue to learn which fields and option IDs the issue accepts. Read-only.',
 		idempotent: true,

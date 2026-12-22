@@ -13,7 +13,7 @@ export const updateContact = createAction({
   displayName: 'Update Contact',
   description: 'Updates a contact. Fields left blank keep their value; use Clear Fields to empty them.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Update a NinjaPipe contact by ID. Only filled fields change; Clear Fields empties fields; custom fields are merged with the existing ones. Re-running with the same input gives the same result.',
     idempotent: true,
   },

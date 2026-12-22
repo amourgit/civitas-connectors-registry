@@ -13,7 +13,7 @@ export const deleteSharedReportAction = createAction({
 	description: 'Deletes a shared report.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a shared report; its link stops working. The time data it showed is untouched.',
 		idempotent: false,

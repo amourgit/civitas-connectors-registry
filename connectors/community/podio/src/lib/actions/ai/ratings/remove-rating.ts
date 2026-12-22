@@ -11,7 +11,7 @@ export const removeRatingAction = createAction({
   description: 'Removes the connected user\'s rating of one type from an object.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected user\'s own rating of one type from a Podio object, such as un-liking an item; Add Rating sets it again. Podio marks this endpoint deprecated.',
     idempotent: false,

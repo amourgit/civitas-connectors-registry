@@ -17,7 +17,7 @@ export const copyStageIntoTableAction = createAction({
   displayName: 'Copy Stage Files into Table',
   description: 'Load files from a named stage into a table (COPY INTO).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Loads files from a named stage path into an existing table with COPY INTO and returns per-file status and rows loaded. Snowflake skips files it already loaded into this table in the last 64 days, but new files in the path are loaded on a retry. Use List Stage Files first.',
     idempotent: false,

@@ -15,7 +15,7 @@ export const updateDocumentsAiAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: updateDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Applies update operators such as $set or $inc to every document matching a filter and returns the matched and modified counts; with upsert it inserts a document when nothing matches. Use Find and Update Documents to also get the updated documents back. Not idempotent: $inc and upsert change state on each call.',
     idempotent: false,
   },

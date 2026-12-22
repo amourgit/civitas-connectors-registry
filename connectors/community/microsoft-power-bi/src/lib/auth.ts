@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { microsoftCloudProperty } from './common/microsoft-cloud';
 
 const authDesc = `If you'd like to use your own custom Azure app instead of the default app, follow the [Azure app creation guide](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app#register-an-application),
@@ -9,7 +9,7 @@ const authDesc = `If you'd like to use your own custom Azure app instead of the 
  - Workspace.Read.All
  - offline_access`;
 
-export const microsoftPowerBiAuth = PieceAuth.OAuth2({
+export const microsoftPowerBiAuth = ConnectorAuth.OAuth2({
   description: authDesc,
   props: {
     cloud: microsoftCloudProperty,

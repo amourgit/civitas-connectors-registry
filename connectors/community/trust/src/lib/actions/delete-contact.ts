@@ -9,7 +9,7 @@ export const deleteContactAction = createAction({
   displayName: 'Delete Contact',
   description: 'Deletes a contact by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a Trust contact identified by its contact ID. Pick this only when the contact record should be removed entirely; this is destructive and cannot be undone via the API. Deleting by a fixed ID is idempotent in effect — repeating the call leaves the same end state, though a second attempt may return an error since the contact no longer exists.',
     idempotent: true,

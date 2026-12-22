@@ -12,7 +12,7 @@ export const createOrUpdateSubscriber = createAction({
 	displayName: 'Add or Update Subscriber',
 	description: 'Add a subscriber, or update the one with this email.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Upsert a MailerLite subscriber by email: creates the contact if the email is new, otherwise updates the existing record (status, custom fields, group membership, opt-in metadata). Use this to add or sync a contact when you only have their email. Idempotent — keyed on email, so repeating with the same input converges on the same subscriber state.',
 		idempotent: true,

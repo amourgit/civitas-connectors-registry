@@ -15,7 +15,7 @@ export const getCredit = createAction({
   displayName: 'Get Credit',
   description: 'Get one credit by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja credit note by ID with amount, remaining balance and line items. Read-only.',
     idempotent: true,
   },
@@ -33,7 +33,7 @@ export const listCredits = createAction({
   displayName: 'List Credits',
   description: 'List credit notes, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja credit notes, optionally for one client and by free-text search. Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -66,7 +66,7 @@ export const createCredit = createAction({
   displayName: 'Create Credit',
   description: 'Create a draft credit note for a client from line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a draft Invoice Ninja credit note for client_id from line_items (product_key and/or notes, cost, quantity). It can later be applied to invoices in Invoice Ninja. Not idempotent: each call creates a new credit.',
     idempotent: false,
   },
@@ -95,7 +95,7 @@ export const getProduct = createAction({
   displayName: 'Get Product',
   description: 'Get one product by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja product by ID: product key, description, price, cost and tax. Read-only.',
     idempotent: true,
   },
@@ -113,7 +113,7 @@ export const listProducts = createAction({
   displayName: 'List Products',
   description: 'List or search products, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja products; search matches product key and description. Returns {items, page, perPage, total, hasMore}. Use the returned price/notes to build invoice line items. Read-only.',
     idempotent: true,
   },
@@ -141,7 +141,7 @@ export const createProduct = createAction({
   displayName: 'Create Product',
   description: 'Create a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates an Invoice Ninja product with a product_key (its name/SKU), description, price and optional cost and tax. Product keys are not forced unique, so check List Products first. Not idempotent.',
     idempotent: false,
   },
@@ -163,7 +163,7 @@ export const updateProduct = createAction({
   displayName: 'Update Product',
   description: 'Change fields of a product. Empty fields are left unchanged.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an Invoice Ninja product by ID. Only fields you pass change; clear_fields blanks the listed ones. Existing invoices are not changed. Idempotent.',
     idempotent: true,
   },

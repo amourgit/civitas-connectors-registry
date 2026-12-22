@@ -4,8 +4,8 @@ import {
   HttpMethod,
   AuthenticationType,
 } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { listTestimonialsAction } from './lib/actions/list-testimonials';
 import { getTestimonialAction } from './lib/actions/get-testimonial';
@@ -20,7 +20,7 @@ import { removeTestimonialAction } from './lib/actions/remove-testimonial';
 import { testimonialEventTrigger } from './lib/triggers/testimonial-event';
 import { SENJA_BASE_URL } from './lib/common';
 
-export const senjaAuth = PieceAuth.SecretText({
+export const senjaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your Senja API key:
 1. Log in to your Senja account.
@@ -45,12 +45,11 @@ export const senjaAuth = PieceAuth.SecretText({
   },
 });
 
-export const senja = createPiece({
+export const senja = createConnector({
   displayName: 'Senja',
   description: 'Collect, manage, and share testimonials with Senja.',
-  minimumSupportedRelease: '0.87.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/senja.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   auth: senjaAuth,
   authors: ['bst1n', 'onyedikachi-david'],
   actions: [

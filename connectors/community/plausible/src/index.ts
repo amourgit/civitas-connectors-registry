@@ -1,11 +1,11 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   createCustomApiCallAction,
   AuthenticationType,
   HttpMethod,
   httpClient,
 } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getRealtimeVisitors } from './lib/actions/get-realtime-visitors.action';
 import { getAggregateStats } from './lib/actions/get-aggregate-stats.action';
 import { getBreakdown } from './lib/actions/get-breakdown.action';
@@ -29,7 +29,7 @@ import { trafficSpike } from './lib/triggers/traffic-spike.trigger';
 
 const BASE_URL = 'https://plausible.io/api/v1';
 
-export const plausibleAuth = PieceAuth.SecretText({
+export const plausibleAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Log in to your Plausible Analytics account
@@ -54,13 +54,12 @@ export const plausibleAuth = PieceAuth.SecretText({
   },
 });
 
-export const plausible = createPiece({
+export const plausible = createConnector({
   displayName: 'Plausible Analytics',
   description: 'Privacy-friendly website analytics',
   auth: plausibleAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/plausible.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['Tosh94'],
   actions: [
     getRealtimeVisitors,

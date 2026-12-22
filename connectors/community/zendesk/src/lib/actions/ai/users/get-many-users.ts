@@ -12,7 +12,7 @@ export const zendeskGetManyUsers = createAction({
   description: 'Get up to 100 users by their IDs or external IDs.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches up to 100 users in one request, by numeric User IDs or by External IDs (pass one of the two). Prefer it over repeated Get User calls. Unknown IDs are left out, so compare count with the number requested.',
     idempotent: true,

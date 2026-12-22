@@ -12,7 +12,7 @@ export const notionListUsers = createAction({
   description:
     "Lists the people and bots in the workspace, returning each user's id, name, and type.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the people and bots in the workspace, returning each user\'s id, name, and type. Use to resolve a person\'s name into a user id before assigning them to a People property. Requires the "Read user information" capability. Read-only.',
     idempotent: true,

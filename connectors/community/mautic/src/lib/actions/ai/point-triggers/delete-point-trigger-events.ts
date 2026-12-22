@@ -14,7 +14,7 @@ export const mauticDeletePointTriggerEventsAction = createAction({
 	description: 'Removes events from a Mautic point trigger.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes events from a point trigger by id. Repeating it with the same ids changes nothing. Returns the trigger.',
 		idempotent: true,

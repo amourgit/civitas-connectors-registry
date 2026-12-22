@@ -21,7 +21,7 @@ export const newCampaignCreation = createTrigger({
     classification: 'READ',
     displayName: 'New Campaign Creation Result',
     description: "Triggers when the campaign is created.",
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when Respaid finishes processing a campaign import, reporting the outcome: which imported invoice records were accepted (valid) versus rejected (invalid, e.g. bad email), and a link to the processing report. Use to react to the result of creating a collection campaign.',
     },
     auth: respaidAuth,

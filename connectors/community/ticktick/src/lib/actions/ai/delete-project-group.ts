@@ -12,7 +12,7 @@ export const deleteProjectGroupAction = createAction({
 	description: 'Deletes a project group.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a project group by projectGroupId from ticktick_list_project_groups. Confirm the target before calling.',
 		idempotent: true,

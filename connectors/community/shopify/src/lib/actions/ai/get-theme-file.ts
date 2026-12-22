@@ -16,7 +16,7 @@ export const shopifyAiGetThemeFile = createAction({
   displayName: 'Get Theme File',
   description: 'Read one file (template, section, snippet, asset) of a theme.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one file of a theme by its path, for example "templates/index.json", "sections/header.liquid", "snippets/price.liquid", "config/settings_data.json" or "assets/base.css"; use list_theme_files to find the exact paths. Text files return content; binary files return content_base64 or a url (body_type says which). Returns size, checksum_md5 and dates too. Fails when the file does not exist. Needs the read_themes access scope. Read-only.',
     idempotent: true,

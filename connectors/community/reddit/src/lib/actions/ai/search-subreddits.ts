@@ -13,7 +13,7 @@ export const redditSearchSubreddits = createAction({
   description: 'Searches subreddits by name, title and description.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds subreddits matching a topic or keyword in their name, title or description. Returns each subreddit\'s `display_name` (the value other actions take as Subreddit) and subscriber count. Pages with the returned `after` cursor.',
     idempotent: true,

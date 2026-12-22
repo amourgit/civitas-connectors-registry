@@ -12,7 +12,7 @@ export const opnformGetCurrentUserAction = createAction({
 	description: 'Gets the OpnForm user that owns the connected API key.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the OpnForm user that owns the connected API key, to check which account the connection acts as.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getChannelMemberCountsAction = createAction({
   description: 'Gets the member count of several channels.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the member count of each given channel, keyed by channel ID. For one channel\'s pinned post and file counts too use Get Channel Stats.',
     idempotent: true,

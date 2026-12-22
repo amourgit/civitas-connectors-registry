@@ -10,7 +10,7 @@ export const getPageInfoAiAction = createAction({
 	displayName: 'Get Account Info',
 	description: 'Gets the connected ManyChat account (page) details.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the connected ManyChat account: name, whether it is on Pro, its timezone, and the Facebook page ID, username and details (empty when the account has no Facebook page, for example Telegram-only). Use the timezone to choose the UTC offset for datetime values in "Set Subscriber Custom Fields". Read-only.',
 		idempotent: true,

@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Property, createTrigger } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property, createTrigger } from '@civitas/connector-sdk';
 import { TriggerStrategy } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -8,7 +8,7 @@ import {
 import { leadConnectorAuth } from '../..';
 import { getFormSubmissions, getForms } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof leadConnectorAuth>, { form: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof leadConnectorAuth>, { form: string }> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth, propsValue }) => {
     const currentValues =
@@ -29,7 +29,7 @@ export const newFormSubmission = createTrigger({
   classification: 'READ',
   displayName: 'New Form Submission',
   description: 'Trigger when a form is submitted.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new submission is received for a specific GoHighLevel/LeadConnector form (selected by form ID). Represents the submitted form entry with its field values.',
   },
   props: {

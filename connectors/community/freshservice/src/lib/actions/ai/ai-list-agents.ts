@@ -12,7 +12,7 @@ export const aiListAgents = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: freshserviceSchemas.agentList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Freshservice agents one page at a time. Use it to discover agent ids for assignment (responder_id, agent_id) and approvals. Continue with page while has_more is true. Read-only and idempotent.',
     idempotent: true,

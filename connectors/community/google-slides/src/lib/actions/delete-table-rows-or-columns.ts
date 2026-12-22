@@ -14,7 +14,7 @@ export const deleteTableRowsOrColumns = createAction({
   displayName: 'Delete Table Rows or Columns',
   description: 'Delete one or more neighbouring rows or columns from a table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete Count neighbouring rows (Dimension ROW) or columns (COLUMN) of a table starting at Position (1-based), with their content. It refuses to delete every row or column; use Delete Elements to remove the whole table. Check the row/column numbers with List Slide Elements (tableCells) first. Not idempotent: a repeat deletes the next rows or columns.',
     idempotent: false,

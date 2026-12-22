@@ -11,7 +11,7 @@ export const newTaskTrigger = createTrigger({
   displayName: 'New Task',
   description: 'Triggers when a new task is created.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new Flowlu task created after the trigger was turned on, optionally only tasks that are assigned to one user or in one project when Flowlu is next polled. Tasks that existed before the trigger was turned on never fire, even if they are reassigned later. Each run carries one task record.',
   },

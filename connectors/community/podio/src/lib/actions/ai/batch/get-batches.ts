@@ -12,7 +12,7 @@ export const getBatchesAction = createAction({
   description: 'Lists the import and export batches of the current user, newest first.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio batches (background import and export jobs) the connected user created, newest first, with status and progress. Use Get Running Batches for the jobs still running on one app or workspace.',
     idempotent: true,

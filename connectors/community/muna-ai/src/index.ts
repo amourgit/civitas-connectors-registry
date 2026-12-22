@@ -1,16 +1,15 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { munaAiAuth } from './lib/auth';
 import { createPrediction } from './lib/actions/create-prediction';
 
-export const munaAi = createPiece({
+export const munaAi = createConnector({
   displayName: 'Muna',
   description: 'Run on-device AI predictions using Muna predictors.',
   auth: munaAiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/muna-ai.png',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [
     createPrediction,

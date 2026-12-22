@@ -12,7 +12,7 @@ export const sendPrivateReply = createAction({
   displayName: 'Send Private Reply',
   description: 'Reply privately by direct message to someone who commented.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a direct message to the author of a comment, given the comment id rather than a user id, which is how Instagram supports the comment-to-DM pattern. Allowed once per comment and only within 7 days of it, and unlike Send Message it does not need an existing conversation. Not idempotent, and a second private reply to the same comment is rejected.',
     idempotent: false,

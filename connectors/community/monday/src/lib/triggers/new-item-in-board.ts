@@ -17,7 +17,7 @@ export const newItemInBoardTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Item in Board',
   description: 'Fires when an item is created on a board.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new item (row) is created on the selected monday.com board, enriching the payload with the new item\'s column values. Represents an item-creation event scoped to one board.',
   },
   outputSchema: newItemInBoardTriggerOutputSchema,

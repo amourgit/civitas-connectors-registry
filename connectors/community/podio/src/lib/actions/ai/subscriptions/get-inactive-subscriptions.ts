@@ -12,7 +12,7 @@ export const getInactiveSubscriptionsAction = createAction({
   description: 'Lists the workspaces and apps you follow but have not been active in recently.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the connected user\'s Podio subscriptions to workspaces and apps where the user has not been active recently, as candidates to stop with Unsubscribe By Reference.',
     idempotent: true,

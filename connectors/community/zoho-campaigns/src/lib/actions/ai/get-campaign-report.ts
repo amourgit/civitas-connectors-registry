@@ -13,7 +13,7 @@ export const getCampaignReportAction = createAction({
 	description: 'Gets the delivery, open, click and bounce figures of a sent campaign.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the report of a sent campaign (key from List Sent Campaigns or List Campaigns): sent, delivered, opens, clicks, bounces, unsubscribes and spam complaints with percentages, plus opens by location. Only sent campaigns have a report.',
 		idempotent: true,

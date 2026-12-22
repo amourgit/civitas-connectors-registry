@@ -11,7 +11,7 @@ export const asknewsChatCompletion = createAction({
   description:
     'Get an AI answer grounded in the latest news.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a user message (with an optional system prompt) to AskNews’ chat-completion endpoint, returning an LLM answer grounded in real-time news with optional inline citations and references. Choose this for natural-language Q&A about current events rather than retrieving raw articles. Generative and non-deterministic, so repeated calls may return different text.',
     idempotent: false,

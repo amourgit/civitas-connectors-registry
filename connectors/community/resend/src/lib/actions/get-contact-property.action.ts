@@ -13,7 +13,7 @@ export const getContactProperty = createAction({
   outputSchema: getContactPropertyOutputSchema,
   description: 'Retrieve a single custom contact field by ID',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves the definition (key, type, fallback value) of a single custom contact property by its ID. Use List Contact Properties to find the ID. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves the definition (key, type, fallback value) of a single custom contact property by its ID. Use List Contact Properties to find the ID. Read-only and idempotent.', idempotent: true },
   props: {
     contact_property_id: resendProps.contactPropertyId,
   },

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   createCustomApiCallAction,
   httpClient,
@@ -17,7 +17,7 @@ import { newProject } from './lib/triggers/new-project';
 import { newUser } from './lib/triggers/new-user';
 import { newRegistration } from './lib/triggers/new-registration';
 
-export const timeOpsAuth = PieceAuth.SecretText({
+export const timeOpsAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Enter your TimeOps API key. You can find it in your TimeOps account settings.',
   required: true,
@@ -43,14 +43,13 @@ export const timeOpsAuth = PieceAuth.SecretText({
   },
 });
 
-export const timeOps = createPiece({
+export const timeOps = createConnector({
   displayName: 'TimeOps',
   description: 'Time tracking and project management for teams and freelancers.',
   auth: timeOpsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/time-ops.png',
   authors: ['onyedikachi-david'],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createCustomer,
     createProject,

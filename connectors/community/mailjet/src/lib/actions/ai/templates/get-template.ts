@@ -13,7 +13,7 @@ export const mailjetGetTemplateAction = createAction({
 	description: 'Gets one email template.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a template by its numeric ID, including its ExternalID and publish state.',
 		idempotent: true,
 	},

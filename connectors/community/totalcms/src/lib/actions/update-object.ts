@@ -11,7 +11,7 @@ export const updateObjectAction = createAction({
   displayName: 'Update Object',
   description: 'Changes some fields of an object and keeps the others.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the given fields of an existing Total CMS object and keeps all other fields as stored. Use Create Object for new objects and Duplicate Object to copy one under a new ID. Sending the same values again changes nothing, so it is safe to retry.',
     idempotent: true,

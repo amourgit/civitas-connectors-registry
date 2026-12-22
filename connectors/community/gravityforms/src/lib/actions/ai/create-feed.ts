@@ -14,7 +14,7 @@ export const createFeedAction = createAction({
   description: 'Creates an add-on feed on a form.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates an add-on feed that runs on a form\'s submissions. Meta holds the add-on\'s own settings and differs per add-on; copy its shape from Get Feed on an existing feed of the same add-on. The add-on must be installed. Form ids come from List Forms.',
     idempotent: false,

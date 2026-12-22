@@ -11,7 +11,7 @@ export const apifyListDatasets = createAction({
   description: 'Lists the datasets in the authenticated account.',
   audience: 'ai',
   outputSchema: listDatasetsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'List the account\'s datasets (id, name, itemCount), newest first, so you can resolve a dataset ID without a dropdown. Use this to find the dataset to read with Get Dataset Items. Read-only and idempotent.',
     idempotent: true,

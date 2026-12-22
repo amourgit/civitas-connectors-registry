@@ -15,7 +15,7 @@ export const createObjectAction = createAction({
     displayName: 'Create Object',
     description: 'Create a user, group or application. Devices join JumpCloud by installing the agent, so they cannot be created here.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Creates a JumpCloud user, user group, device group or SSO/bookmark application and returns it with its new ID. Users need a unique username and email; groups a unique name; applications a display label and URL. Systems (devices) cannot be created through the API. Each call creates a new object, so retries fail on the duplicate name or create duplicates.',
         idempotent: false,

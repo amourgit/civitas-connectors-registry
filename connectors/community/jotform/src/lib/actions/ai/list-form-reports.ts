@@ -12,7 +12,7 @@ export const listFormReports = createAction({
   displayName: 'List Form Reports',
   description: 'List reports (grid/export views) for a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the reports (analytics/exports) created for a single form, each with its report ID, title and type. Idempotent — a repeated call returns the same list.',
     idempotent: true,

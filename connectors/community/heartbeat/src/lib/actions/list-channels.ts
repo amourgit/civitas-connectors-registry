@@ -11,7 +11,7 @@ export const listChannelsAction = createAction({
   displayName: 'List Channels',
   description: 'Lists the channels in the community, optionally only one type.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every channel (ID, name, emoji and type: POSTS for threads, CHAT for chat, VOICE for voice), optionally only one type. Use to get a channel ID for Create Thread, Send Channel Chat Message or List Threads. Read-only and idempotent.',
     idempotent: true,
   },

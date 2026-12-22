@@ -15,7 +15,7 @@ export const findIssues = createAction({
   displayName: 'Find Issues',
   description: 'Search Ninety issues by team, term or text',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Ninety issues and returns the matching page, newest first by default. Filter by team and by term to separate the weekly list from the parking lot. Read-only and safe to retry.',
     idempotent: true,

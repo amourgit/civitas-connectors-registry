@@ -1,10 +1,10 @@
 import {
-  createPiece,
-  PieceAuth,
-  PiecePropValueSchema,
+  createConnector,
+  ConnectorAuth,
+  ConnectorPropValueSchema,
   Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   httpClient,
@@ -15,12 +15,11 @@ import { createOrUpdateSubscriberAction } from './lib/actions/create-or-update-s
 import { getSubscriberAction } from './lib/actions/get-subscriber.action';
 import { smailyAuth } from './lib/auth';
 
-export const smaily = createPiece({
+export const smaily = createConnector({
   displayName: 'Smaily',
   auth: smailyAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/smaily.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ['kishanprmr'],
   actions: [createOrUpdateSubscriberAction, getSubscriberAction,
     createCustomApiCallAction({

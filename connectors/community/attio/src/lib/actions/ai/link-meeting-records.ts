@@ -13,7 +13,7 @@ export const attioLinkMeetingRecordsAction = createAction({
 	description: 'Links records to a meeting, keeping existing links.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds records to the meeting linked records; already-linked records are ignored and existing links are kept. Use Replace Meeting Records to unlink.',
 		idempotent: true,
 	},

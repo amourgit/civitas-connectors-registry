@@ -13,7 +13,7 @@ export const cloudinaryUpdateResource = createAction({
   description: 'Updates an asset\'s display name, folder, tags, context, structured metadata or moderation status by public ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates attributes of one asset identified by resource type, delivery type and public ID; omitted fields stay unchanged. Tags and Context replace the existing values, so use Update Resource Tags / Update Resource Context to add or remove single entries. To change the public ID itself use Rename Resource; with only an asset_id use Update Resource by Asset ID.',
     idempotent: true,

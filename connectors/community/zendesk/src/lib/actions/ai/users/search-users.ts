@@ -13,7 +13,7 @@ export const zendeskSearchUsers = createAction({
   description: 'Find users by email, name, phone or other attributes.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches users with Zendesk search syntax: a plain email or name, or terms like email:jane@acme.com, role:agent, organization:acme or tags:vip. Use External ID for an exact external ID match. Returns user IDs for Create Ticket, Update Ticket and the user actions.',
     idempotent: true,

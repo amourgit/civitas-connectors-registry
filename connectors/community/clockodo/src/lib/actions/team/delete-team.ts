@@ -12,7 +12,7 @@ export default createAction({
   description: 'Deletes a team in Clockodo',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.deleted,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Clockodo team by its numeric team id (find it with Get Teams). Members stay as users without a team. Not idempotent: a second call for the same id fails because the team is gone.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const uploadFileAction = createAction({
 	displayName: 'Upload File',
 	description: 'Uploads a file to HubSpot File Manager.',
 	audience: 'both',
-	aiMetadata: { description: 'Upload a file to the HubSpot File Manager with a given name and access level, into the chosen folder or, when Folder is left empty, to the top level. Each call uploads a new file rather than replacing an existing one, so it is not idempotent.', idempotent: false },
+	usageHints: { description: 'Upload a file to the HubSpot File Manager with a given name and access level, into the chosen folder or, when Folder is left empty, to the top level. Each call uploads a new file rather than replacing an existing one, so it is not idempotent.', idempotent: false },
 	outputSchema: uploadFileOutputSchema,
 	propertyGroups: [
 		{

@@ -1,8 +1,8 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createManualEntryAction } from './lib/actions/create-manual-entry';
 import { createCompanyAction } from './lib/actions/create-company';
 import { createPersonAction } from './lib/actions/create-person';
@@ -36,14 +36,13 @@ import { newQuoteTrigger } from './lib/triggers/new-quote';
 import { bexioAuth } from './lib/auth';
 import { bexioAiActions } from './lib/actions/ai';
 
-export const bexio = createPiece({
+export const bexio = createConnector({
   displayName: 'Bexio',
   description: 'Swiss business software for accounting, invoicing, and project management',
   auth: bexioAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/bexio.png',
   authors: ["onyedikachi-david", "OdaiAhmed99"],
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   actions: [
     createManualEntryAction,
     createCompanyAction,

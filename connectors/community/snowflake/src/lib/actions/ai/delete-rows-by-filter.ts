@@ -17,7 +17,7 @@ export const deleteRowsByFilterAction = createAction({
   description:
     'Delete every row that matches the filters, up to a safety limit.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes all rows matching every filter (at least one filter required). Runs in a transaction and rolls back with an error if more than Max Rows would be deleted; check with Count Rows first. A retry deletes nothing more.',
     idempotent: true,

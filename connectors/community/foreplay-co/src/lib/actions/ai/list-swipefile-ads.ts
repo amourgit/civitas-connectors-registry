@@ -12,7 +12,7 @@ const listSwipefileAds = createAction({
   displayName: 'List Swipe File Ads',
   description: 'List the ads saved in your swipe file.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists ads the user saved to their Foreplay swipe file, newest saved first by default, with optional filters. Costs 1 credit per ad returned (default limit 10, max 250). When hasMore is true call again with offset set to nextOffset.',
     idempotent: true,
   },

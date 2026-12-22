@@ -13,7 +13,7 @@ export const mailerooRenderEmailLog = createAction({
   description: 'Gets a viewable URL for a stored email.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns a URL that shows the rendered stored email in a browser. Get the message ID from maileroo_search_email_logs. Requires an Account Key connection.',
     idempotent: true,
   },

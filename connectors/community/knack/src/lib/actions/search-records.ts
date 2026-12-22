@@ -13,7 +13,7 @@ export const searchRecordsAction = createAction({
   description: 'Searches records in a Knack object with filter rules.',
   audience: 'ai',
   outputSchema: searchRecordsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Searches a Knack object with filter rules and returns one page of records (ID plus field values keyed by "field_N" and "field_N_raw") with total counts. Each rule is {"field":"field_N","operator":"is","value":"..."}; operators include "is", "is not", "contains", "does not contain", "starts with", "ends with", "is blank", "is not blank", "higher than", "lower than", "is before", "is after". Get field keys from Get Object Fields (Agent). Leave rules empty to list records. Read-only and idempotent.',
     idempotent: true,
   },

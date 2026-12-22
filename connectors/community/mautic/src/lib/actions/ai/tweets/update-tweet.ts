@@ -13,7 +13,7 @@ export const mauticUpdateTweetAction = createAction({
 	description: 'Updates fields of a Mautic tweet.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing tweet template. Needs the Social plugin. Only the fields given are changed.',
 		idempotent: true,

@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   isNil,
   OutputSchema,
@@ -49,7 +49,7 @@ export function createNinetyPollingTrigger<
   }) => Promise<R[]>;
 }) {
   const polling: Polling<
-    AppConnectionValueForAuthProperty<typeof ninetyAuth>,
+    CredentialValueForAuthProperty<typeof ninetyAuth>,
     StaticPropsValue<P>
   > = {
     strategy: DedupeStrategy.TIMEBASED,
@@ -74,7 +74,7 @@ export function createNinetyPollingTrigger<
     classification: 'READ',
     displayName,
     description,
-    aiMetadata: { description: aiDescription },
+    usageHints: { description: aiDescription },
     props,
     sampleData,
     outputSchema,

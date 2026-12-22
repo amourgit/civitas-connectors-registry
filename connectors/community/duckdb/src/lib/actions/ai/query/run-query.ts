@@ -11,7 +11,7 @@ export const duckdbRunQuery = createAction({
     'Load JSON rows as tables in a temporary in-memory DuckDB and run one SQL query over them.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs one SQL statement (DuckDB dialect) over JSON data you already have, loaded as named tables in a throwaway in-memory database with no file or network access. Use for joins, filters, aggregations, window functions and reshaping across one or more datasets; use duckdb_compare_datasets or duckdb_deduplicate_rows instead when you only need a diff or de-duplication. Pass user-supplied values as $1, $2, … in params rather than inside the SQL.',
     idempotent: true,

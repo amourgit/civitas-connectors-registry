@@ -11,7 +11,7 @@ export const todoistSearchSectionsAction = createAction({
   displayName: 'Search Sections',
   description: 'Search Todoist sections by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds Todoist sections whose name contains the given query (case-insensitive substring match), optionally scoped to one project via project_id. Use to resolve a section by a partial or remembered name to its ID; to list every section use List Sections, to fetch one known ID use Get Section. Read-only and idempotent; matches client-side, so a blank query returns all sections in scope.',
     idempotent: true,

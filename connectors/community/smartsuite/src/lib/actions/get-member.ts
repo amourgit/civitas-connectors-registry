@@ -20,7 +20,7 @@ export const getMember = createAction({
 	displayName: 'Get Member',
 	description: 'Gets one workspace member.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with a member picker; agents should use Get Member (by ID). Returns full name, emails, role, job title and time zone. Read-only and idempotent.',
 		idempotent: true,
 	},
@@ -40,7 +40,7 @@ export const getMemberById = createAction({
 	displayName: 'Get Member (by ID)',
 	description: 'Gets one workspace member by member ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one SmartSuite workspace member by member ID (the IDs found in user fields, "by" values, comment authors and List Members): full name, emails, role, job title, time zone. Read-only and idempotent.',
 		idempotent: true,
 	},

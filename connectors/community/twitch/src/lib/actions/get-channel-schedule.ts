@@ -10,7 +10,7 @@ export const getChannelSchedule = createAction({
   description: 'Get the upcoming broadcast schedule of a channel.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the streaming schedule of a Twitch channel (default: the connected account). Optionally start from start_time (ISO 8601). Returns broadcaster_id, broadcaster_login, broadcaster_name, vacation ({start_time,end_time} or null), segments[] (id, start_time, end_time, title, canceled_until, category {id,name}, is_recurring), count and next_cursor. A channel without a schedule returns an empty segments list instead of an error.',
     idempotent: true,

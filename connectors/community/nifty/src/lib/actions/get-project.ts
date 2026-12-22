@@ -10,7 +10,7 @@ export const getProject = createAction({
   description: 'Get a project by its ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Nifty project by ID with its portfolio, access level, default view, archive state, owner and progress. Use to check a project before creating tasks or milestones in it. Read-only and idempotent.',
     idempotent: true,

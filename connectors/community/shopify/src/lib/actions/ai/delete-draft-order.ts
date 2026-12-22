@@ -10,7 +10,7 @@ export const shopifyAiDeleteDraftOrder = createAction({
   displayName: 'Delete Draft Order',
   description: 'Permanently delete a draft order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one draft order. An invoice URL already sent to the customer stops working. Orders created from a completed draft are not affected. Cannot be undone; a repeat call fails because the draft is gone.',
     idempotent: false,

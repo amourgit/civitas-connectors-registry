@@ -12,7 +12,7 @@ export const getPurchaseOrderAction = createAction({
 	description: 'Gets one purchase order by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one purchase order with its lines, status (POStatus), totals and SyncToken. Get the id from List Purchase Orders or Create Purchase Order.',
 		idempotent: true,

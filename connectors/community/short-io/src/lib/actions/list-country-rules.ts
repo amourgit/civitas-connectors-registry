@@ -13,7 +13,7 @@ export const listCountryRulesAction = createAction({
   description: 'List the country redirect rules of a short link.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the country-targeting rules of a short link (by link ID): which countries get redirected to which URL. Read-only.',
     idempotent: true,
   },

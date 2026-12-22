@@ -11,7 +11,7 @@ export const asanaGetWorkspaceAction = createAction({
   displayName: 'Get Workspace',
   description: 'Get an Asana workspace or organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one workspace: name, is_organization and its email domains. Check is_organization before using team actions, because teams exist only in organizations. Use List Workspaces to find workspace gids. Read-only and safe to retry.',
     idempotent: true,

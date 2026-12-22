@@ -11,7 +11,7 @@ export const slackListUserReactions = createAction({
   displayName: 'List User Reactions',
   description: 'List the items a user has reacted to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all items (messages and files) a user has reacted to, paging through every result; defaults to the authenticated user when no user is given. Use this to enumerate everything a user reacted to; use Get Reactions to inspect the reactions on one specific message or file. Read-only and idempotent.',
     idempotent: true,

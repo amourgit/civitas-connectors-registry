@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
 	displayName: 'Get Current User',
 	description: 'Gets the Coda account and workspace behind the connection.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the name, login email and workspace of the Coda account behind this connection, and whether the token is limited to some docs. Use to confirm which account you are acting as. Read-only and idempotent.',
 		idempotent: true,
 	},

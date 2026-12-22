@@ -17,7 +17,7 @@ export const shopifyAiUpdateDraftOrder = createAction({
   displayName: 'Update Draft Order',
   description: 'Change the line items, customer, contact, tags or payment terms of a draft order.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an open draft order; fields left empty are not sent and keep their values. Sending line items replaces all existing line items, and sending tags replaces all tags (use add_tags / remove_tags for single tags). Set payment terms here before complete_draft_order to leave the resulting order payment-pending. Re-running with the same values is safe. To blank the note or remove every tag, set clear_note or clear_tags instead of sending an empty value.',
     idempotent: true,

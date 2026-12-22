@@ -9,7 +9,7 @@ export const twilioGetMessage = createAction({
   classification: 'READ',
   description: 'Get the status and details of a sent or received message.',
   audience: 'both',
-  aiMetadata: { description: 'Fetches the full details and status of a single Twilio message by its SID. Use to check delivery status or inspect a known message; requires the message SID (starting with "SM" or "MM"). Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Fetches the full details and status of a single Twilio message by its SID. Use to check delivery status or inspect a known message; requires the message SID (starting with "SM" or "MM"). Read-only and idempotent.', idempotent: true },
   displayName: 'Get Message',
   props: {
     message_sid: Property.ShortText({

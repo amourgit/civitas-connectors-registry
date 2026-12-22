@@ -11,7 +11,7 @@ export const asanaMoveTaskToSectionAction = createAction({
   displayName: 'Move Task to Section',
   description: 'Move a task into a section of an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Puts a task into a section (list heading or board column), removing it from its other sections in that project; it goes to the top unless you place it before or after another task. Use Add Task to Project to put a task into another project. Repeating the same move converges, so it is safe to retry.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const updateContactAction = createAction({
   displayName: 'Update Contact',
   description: 'Changes fields of an existing contact.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes name, do-not-call flag, memory notes or custom fields of one Retell contact; only fields you set are sent and Contact Memory replaces the old notes. Safe to retry with the same values.',
     idempotent: true,

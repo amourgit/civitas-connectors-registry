@@ -9,7 +9,7 @@ export const renameFolderAction = createAction({
     displayName: 'Rename Folder',
     description: 'Rename a Cody knowledge-base folder.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             'Renames a Cody knowledge-base folder, identified by its ID. Resolve the folder ID via List Folders. Note Cody has no folder-delete endpoint, so folders can be created and renamed but not removed via the API. Convergent set-by-key (re-sending the same name yields the same state), so it is idempotent.',
         idempotent: true,

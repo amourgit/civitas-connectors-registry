@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 const markdownDescription = `
@@ -9,7 +9,7 @@ To get your API key:
 This piece uses Gemini's beta API, which Google may change at any time.
 `;
 
-export const googleGeminiAuth = PieceAuth.SecretText({
+export const googleGeminiAuth = ConnectorAuth.SecretText({
   description: markdownDescription,
   displayName: 'API Key',
   required: true,

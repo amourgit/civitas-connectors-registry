@@ -11,7 +11,7 @@ export const findAbandonedCartsAction = createAction({
   description:
     'Lists carts that customers left without checking out, with the customer, total and checkout link. The Salla app needs the Abandoned Carts scope.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Salla abandoned carts, optionally only one customer (by customer ID or mobile) or by Salla\'s offset filter in minutes ("carts created within or before an offset time"; the exact direction is unconfirmed), with the customer, items, total and checkout link. Use Get Abandoned Cart for one cart you already have the ID of. Read-only and safe to retry; Max Results caps the list (1 to 1000) and it needs the Abandoned Carts scope.',
     idempotent: true,

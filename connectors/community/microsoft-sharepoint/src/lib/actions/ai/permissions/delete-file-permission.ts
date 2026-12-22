@@ -13,7 +13,7 @@ export const deleteFilePermissionAction = createAction({
   description: 'Removes a sharing permission from a file or folder.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently removes one direct sharing permission or sharing link from a file or folder; inherited permissions cannot be removed here. List File Permissions returns the permission IDs; use Revoke File Permission Grants to remove only some people from a sharing link.',
     idempotent: false,

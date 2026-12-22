@@ -13,7 +13,7 @@ export const createProductAction = createAction({
   description:
     'Creates a product in the store. Salla keeps a new product hidden until it has an image, and shows it as out of stock until it has a quantity.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one new Salla product with its type, price, stock, categories, brand and image URLs. Use Update Product to change a product that already exists. Each call creates a separate product, so do not retry blindly.',
     idempotent: false,

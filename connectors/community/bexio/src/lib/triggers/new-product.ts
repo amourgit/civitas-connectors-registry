@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { bexioAuth } from '../auth';
 import { BexioClient } from '../common/client';
@@ -7,7 +7,7 @@ import { bexioOutputSchemas } from '../common/output-schemas';
 const NEWEST_FIRST_MARKER = 'order_v2';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bexioAuth>,
+  CredentialValueForAuthProperty<typeof bexioAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.LAST_ITEM,
@@ -76,7 +76,7 @@ export const newProductTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Product',
   description: 'Triggers when a new product is created',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new product (article) is created in Bexio. Polls the article list and emits each newly added product, including its codes, names, pricing, stock levels, and accounting references. Use to react to additions to the product catalog.',
   },
   outputSchema: bexioOutputSchemas.itemOutputSchema,
@@ -125,7 +125,7 @@ export const newProductTrigger = createTrigger({
   },
   onEnable: async (context) => {
     const hasNewestFirstBaseline = (await context.store.get<boolean>(NEWEST_FIRST_MARKER)) === true;
-    const enableContext = hasNewestFirstBaseline ? context : { ...context, isRepublish: false };
+    const enableContext = hasNewestFirstBaseline ? context : { ...context, isResubscribe: false };
     await pollingHelper.onEnable(polling, enableContext);
     await context.store.put(NEWEST_FIRST_MARKER, true);
   },

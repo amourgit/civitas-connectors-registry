@@ -13,7 +13,7 @@ export const mailerooUpdateInboundRoute = createAction({
   description: 'Updates an inbound route.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes an existing inbound route; only supplied fields change, the rest are read from the current route and re-sent because the vendor replaces the whole route. Get the route ID from maileroo_list_inbound_routes. Requires an Account Key connection.',
     idempotent: true,
   },

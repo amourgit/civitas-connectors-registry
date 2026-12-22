@@ -12,7 +12,7 @@ export const getSnippetAction = createAction({
   description: 'Get a SQL snippet by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one SQL snippet with its name, content and collection.',
     idempotent: true,

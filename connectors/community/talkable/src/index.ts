@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import {
   anonymizePerson,
   createEvent,
@@ -31,7 +31,7 @@ Follow these steps:
 
 `;
 
-export const talkableAuth = PieceAuth.CustomAuth({
+export const talkableAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   props: {
     site: Property.ShortText({
@@ -46,16 +46,15 @@ export const talkableAuth = PieceAuth.CustomAuth({
   required: true,
 });
 
-export const talkable = createPiece({
+export const talkable = createConnector({
   displayName: 'Talkable',
   description: 'Referral marketing programs that drive revenue',
 
   auth: talkableAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl:
     'https://www.talkable.com/wp-content/uploads/2021/12/talkable-favicon.svg',
   authors: ["Vitalini","kishanprmr","MoShizzle","abuaboud"],
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   actions: [
     findPerson,
     findCoupon,

@@ -2,8 +2,8 @@ import {
 	createTrigger,
 	TriggerStrategy,
 	Property,
-	PiecePropValueSchema,
-	AppConnectionValueForAuthProperty,
+	ConnectorPropValueSchema,
+	CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { crispAuth } from '../common/auth';
 import { websiteIdProp } from '../common/props';
@@ -17,7 +17,7 @@ import {
 import dayjs from 'dayjs';
 import { crispApiCall } from '../common/client';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof crispAuth>, { websiteId: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof crispAuth>, { websiteId: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS, propsValue }) {
 		const websiteId = propsValue.websiteId;
@@ -62,7 +62,7 @@ export const newContactTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Contact Created',
 	description: 'Triggers when a new contact is added.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new person profile is created in the selected Crisp website. Polls the people-profiles list on a schedule and emits each newly added contact.',
 	},
 	props: {

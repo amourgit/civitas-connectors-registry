@@ -14,7 +14,7 @@ export const listApplicableContentTypesAction = createAction({
   description: 'Lists the site content types that can be added to a SharePoint list.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the site content types that can be added to one list, one page at a time. Pass a returned ID to Add Content Type to List; List Lists returns the list IDs.',
     idempotent: true,

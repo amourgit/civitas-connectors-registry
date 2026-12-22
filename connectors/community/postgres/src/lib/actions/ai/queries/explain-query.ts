@@ -11,7 +11,7 @@ export const explainQuery = createAction({
   description: 'Shows the plan Postgres would use for a query, without running it.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the planner\'s estimated execution plan for one statement as JSON (EXPLAIN, never ANALYZE), so the statement itself is not run, even an INSERT, UPDATE or DELETE. Use to check whether a query uses an index or scans a whole table before running it with Run Select Query or Run Query. Read-only.',
     idempotent: true,
   },

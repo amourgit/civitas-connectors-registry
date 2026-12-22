@@ -12,7 +12,7 @@ export const rescanFieldValuesAction = createAction({
   description: 'Rescan the distinct values of one field.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Rescans the distinct values Metabase caches for one field's filter dropdown. Needs an admin key.",
     idempotent: true,

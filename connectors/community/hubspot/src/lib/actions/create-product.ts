@@ -18,7 +18,7 @@ export const createProductAction = createAction({
     displayName: 'Create Product',
     description: 'Creates a product in HubSpot.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Create a new product record in the HubSpot product library from the supplied properties (such as name, price, and description). Use when adding a catalog item; each call always creates a separate product, so repeated calls produce duplicates rather than updating an existing one.',
         idempotent: false,

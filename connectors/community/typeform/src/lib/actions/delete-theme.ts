@@ -11,7 +11,7 @@ export const deleteThemeAction = createAction({
   displayName: 'Delete Theme',
   description: 'Deletes a custom theme.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Delete a private Typeform theme. Typeform's public preset themes cannot be deleted. Cannot be undone; confirm with the user first.",
     idempotent: false,

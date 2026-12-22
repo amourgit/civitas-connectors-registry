@@ -13,7 +13,7 @@ export const getSpaceMembershipAction = createAction({
   description: 'Gets one user\'s membership of a space with its role and dates.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one user\'s membership of a space: role, and when they were invited, started and (if ended) left. For the employee flag and grant count use Get Space Member. User ids come from List Space Members.',
     idempotent: true,

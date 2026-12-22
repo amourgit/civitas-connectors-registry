@@ -12,7 +12,7 @@ export const mailjetGetLinkClickStatisticsAction = createAction({
 	description: 'Gets click counts per link in a campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets, for every link in a campaign, its URL, position and unique and total clicks.',
 		idempotent: true,

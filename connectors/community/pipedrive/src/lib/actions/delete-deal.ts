@@ -12,7 +12,7 @@ export const deleteDealAction = createAction({
 	displayName: 'Delete Deal',
 	description: 'Deletes a deal.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes one deal by its numeric ID. The deal is soft-deleted; Pipedrive purges it after 30 days and it cannot be restored via this piece. To close a deal as won or lost instead, use Update Deal. Not safe to retry blindly.',
 		idempotent: false,

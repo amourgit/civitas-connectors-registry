@@ -17,7 +17,7 @@ export const pineconeConfigureIndexAction = createAction({
 		'Changes deletion protection, tags, read capacity or embedding parameters of an index.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates only the settings you set on an existing index: deletion protection, tags (a tag set to "" is removed), read capacity (on-demand or dedicated read nodes), pod replicas and pod type (existing pod-based indexes only), and the read/write parameters of a legacy integrated index\'s embedded field. Settings left empty stay as they are.',
 		idempotent: true,

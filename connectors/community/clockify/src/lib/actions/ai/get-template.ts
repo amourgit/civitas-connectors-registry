@@ -14,7 +14,7 @@ export const getTemplateAction = createAction({
 	description: 'Gets a timesheet template by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one timesheet template by ID, with its project and task rows when Include Details is set.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const findCollectionItemAction = createAction({
 	description: 'Finds collection items whose field matches a value exactly.',
 	displayName: 'Find Collection Item by Field',
 	audience: 'human',
-	aiMetadata: { description: 'Searches a Webflow CMS collection for items whose given field name exactly matches the supplied value, optionally capped by a max-results limit. Use to look up an item by a known field value (e.g. slug or name) before reading or updating it. Read-only and idempotent. Note: matching is an exact equality filter applied client-side over the fetched items, not a fuzzy or paginated server search.', idempotent: true },
+	usageHints: { description: 'Searches a Webflow CMS collection for items whose given field name exactly matches the supplied value, optionally capped by a max-results limit. Use to look up an item by a known field value (e.g. slug or name) before reading or updating it. Read-only and idempotent. Note: matching is an exact equality filter applied client-side over the fetched items, not a fuzzy or paginated server search.', idempotent: true },
 	propertyGroups: [
 		{ key: 'source', display: 'section', label: 'Search In', icon: 'inbox', props: ['site_id', 'collection_id'] },
 		{ key: 'match', display: 'section', label: 'Match', icon: 'filter', props: ['field_name', 'field_value'] },

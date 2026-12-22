@@ -13,7 +13,7 @@ export const removeContactFromSegment = createAction({
   outputSchema: removeContactFromSegmentOutputSchema,
   description: 'Remove a contact from a segment',
   audience: 'ai',
-  aiMetadata: { description: 'Removes a contact (identified by ID or email) from a segment (identified by segment ID). Use List Contact Segments to confirm current membership first. Effectively idempotent — once removed, repeating the call has no further effect.', idempotent: true },
+  usageHints: { description: 'Removes a contact (identified by ID or email) from a segment (identified by segment ID). Use List Contact Segments to confirm current membership first. Effectively idempotent — once removed, repeating the call has no further effect.', idempotent: true },
   props: {
     contact_identifier: resendProps.contactIdentifier,
     segment_id: resendProps.segmentId,

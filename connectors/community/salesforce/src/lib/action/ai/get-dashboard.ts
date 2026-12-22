@@ -12,7 +12,7 @@ export const getDashboard = createAction({
 	displayName: 'Get Dashboard',
 	description: 'Get a dashboard with its components and filters.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Describes a Salesforce dashboard by id: name, folder, filters and each component with its header, title, type and source report id. Use the report ids with Run Report Sync to get the underlying data; use List Dashboards to find the id. Read-only; safe to retry.',
 		idempotent: true,

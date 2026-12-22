@@ -10,7 +10,7 @@ export const getAccountAction = createAction({
   displayName: 'Get Account',
   description: 'Gets details of the connected monday.com account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return the connected monday.com account: ID, name, slug, tier, plan, trial state, active member count, first day of week and active products. Use to check plan limits or account settings before relying on a plan-gated feature. Read-only and safe to retry.',
     idempotent: true,

@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const peekshotAuth = PieceAuth.SecretText({
+export const peekshotAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description: `You can obtain your API key by navigating to [API Keys](https://dashboard.peekshot.com/dashboard/api-keys) menu.`,

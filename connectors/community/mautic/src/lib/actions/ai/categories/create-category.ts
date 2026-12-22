@@ -13,7 +13,7 @@ export const mauticCreateCategoryAction = createAction({
 	description: 'Creates a Mautic category.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a category. Title and Bundle are required.',
 		idempotent: false,
 	},

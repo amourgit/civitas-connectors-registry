@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -34,7 +34,7 @@ type CampaignListResponse = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof useinboxAuth>,
+  CredentialValueForAuthProperty<typeof useinboxAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -75,7 +75,7 @@ export const newCampaignTrigger = createTrigger({
   displayName: 'New Campaign',
   description:
     'Triggers when a new campaign is created in your INBOX account.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new campaign is created in the INBOX account. Represents a newly created campaign record and emits its details.',
   },

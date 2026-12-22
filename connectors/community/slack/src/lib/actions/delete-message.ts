@@ -11,7 +11,7 @@ export const deleteMessageAction = createAction({
   displayName: 'Delete Message',
   description: 'Deletes a message. Needs a user token.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete one Slack message from a channel, identified by its timestamp (ts) and channel. Pick this to remove a previously posted message; to instead edit its content use Update Message. Not idempotent in effect though re-deleting an already-gone message errors, and deletion requires a user token with rights to remove that message.',
     idempotent: false,

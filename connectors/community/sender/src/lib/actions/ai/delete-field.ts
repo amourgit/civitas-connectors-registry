@@ -13,7 +13,7 @@ export const senderDeleteFieldAction = createAction({
 	description: 'Deletes a custom field.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Deletes a custom subscriber field and the values stored in it. Cannot be undone.',
 		idempotent: false,
 	},

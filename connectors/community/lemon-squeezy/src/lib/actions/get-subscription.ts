@@ -10,7 +10,7 @@ export const getSubscription = createAction({
   description: 'Retrieve a subscription by ID.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Lemon Squeezy subscription by numeric subscription ID: status, plan (product/variant), renewal and end dates, pause state, card and customer portal URLs. Read-only and idempotent.',
     idempotent: true,

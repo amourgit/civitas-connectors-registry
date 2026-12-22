@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 const markdown = `Customer.io uses two kinds of keys:
 
@@ -8,7 +8,7 @@ const markdown = `Customer.io uses two kinds of keys:
 [Learn more about Customer.io credentials](https://customer.io/docs/accounts-and-workspaces/managing-credentials/).
 `;
 
-export const customerIOAuth = PieceAuth.CustomAuth({
+export const customerIOAuth = ConnectorAuth.CustomAuth({
   props: {
     region: Property.StaticDropdown<'us' | 'eu'>({
       displayName: 'Region',

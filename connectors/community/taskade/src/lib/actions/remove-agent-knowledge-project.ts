@@ -12,7 +12,7 @@ export const removeAgentKnowledgeProjectAction = createAction({
 	description: 'Stops an AI agent from using a project as knowledge.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes a Taskade project from an AI agent\'s knowledge; the project itself is not changed. Removing a project that is not linked also succeeds, so it is idempotent.',
 		idempotent: true,

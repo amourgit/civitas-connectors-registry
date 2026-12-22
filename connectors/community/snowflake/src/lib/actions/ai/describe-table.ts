@@ -11,7 +11,7 @@ export const describeTableAction = createAction({
   displayName: 'Describe Table',
   description: 'Get the columns of a table by name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the columns of a table or view (DESCRIBE TABLE) with name, data type, nullability, default, key flags and comment. Use before inserting, filtering or updating so column names and types are right. Safe to retry.',
     idempotent: true,

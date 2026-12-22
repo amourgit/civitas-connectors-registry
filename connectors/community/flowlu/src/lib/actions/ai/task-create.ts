@@ -12,7 +12,7 @@ export const flowluTaskCreate = createAction({
   displayName: 'Create Task',
   description: 'Creates a task in Flowlu.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one Flowlu task with a name and optional description, priority, dates, assignee, owner, workflow status, and links to a project (project_id), CRM account or parent task. Use to add a to-do; link it to a project by passing project_id from flowlu_find_projects. Not idempotent: each call creates a new task, so check flowlu_find_tasks first to avoid duplicates.',
     idempotent: false,

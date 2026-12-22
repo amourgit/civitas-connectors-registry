@@ -15,7 +15,7 @@ export const createCustomerPaymentRefundAction = createAction({
   description: 'Refunds the excess amount of a customer payment in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Refunds part or all of the unapplied (excess) amount of a customer payment and returns the refund with its payment_refund_id. Each call records a new refund; use List Customer Payment Refunds first to avoid duplicates.',
     idempotent: false,

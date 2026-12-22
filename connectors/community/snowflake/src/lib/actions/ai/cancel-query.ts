@@ -10,7 +10,7 @@ export const cancelQueryAction = createAction({
   displayName: 'Cancel Query',
   description: 'Cancel a running query by its query ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Cancels a running or queued query by query ID (SYSTEM$CANCEL_QUERY) and returns Snowflake's message. Work done by the cancelled statement is rolled back. Cancelling a query that already finished only returns a message, so a retry is harmless.",
     idempotent: true,

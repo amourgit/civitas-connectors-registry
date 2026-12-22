@@ -10,7 +10,7 @@ export const getTableSchema = createAction({
     displayName: 'Get Table Schema',
     description: 'Returns the column definitions for a specific table',
     audience: 'both',
-    aiMetadata: { description: 'Returns the column definitions (name, data type, format, description) for a named Supabase table. Use to learn a table\'s structure before constructing inserts, updates, or filters. Read-only and idempotent.', idempotent: true },
+    usageHints: { description: 'Returns the column definitions (name, data type, format, description) for a named Supabase table. Use to learn a table\'s structure before constructing inserts, updates, or filters. Read-only and idempotent.', idempotent: true },
     auth: supabaseAuth,
     props: {
         table_name: supabaseCommon.table_name,

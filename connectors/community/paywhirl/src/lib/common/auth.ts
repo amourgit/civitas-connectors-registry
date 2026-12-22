@@ -1,9 +1,9 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { tr } from 'zod/v4/locales';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const paywhirlAuth = PieceAuth.CustomAuth({
+export const paywhirlAuth = ConnectorAuth.CustomAuth({
   displayName: 'API Key',
   description: 'Authenticate with your Paywhirl API Key',
   required: true,

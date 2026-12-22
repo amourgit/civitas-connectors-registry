@@ -13,7 +13,7 @@ export const pineconeFetchVectorsByMetadataAction = createAction({
 	description: 'Gets vector records whose metadata matches a filter.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets vector records whose metadata matches a filter, one page at a time, without a query vector. Pass the returned pagination token with the same filter for the next page.',
 		idempotent: true,

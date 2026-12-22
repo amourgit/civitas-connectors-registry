@@ -13,7 +13,7 @@ export const recordCartAction = createAction({
   description: 'Sends a cart created or updated event to Drip Shopper Activity, e.g. for abandoned-cart workflows.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sends a shopping cart created or updated event for a customer to Drip Shopper Activity, with the cart link and line items, which powers abandoned-cart workflows; Drip creates the person if needed (subscribed unless New Person Status says otherwise) and workflows listening for cart events may send emails. Drip queues it and returns a request ID. Not idempotent: each call adds a cart event to the person's timeline.",
     idempotent: false,

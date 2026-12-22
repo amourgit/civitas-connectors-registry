@@ -12,7 +12,7 @@ export const createOrganizationAction = createAction({
   displayName: 'Create CRM Organization',
   description: 'Creates a new organization in CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new company-type CRM account (an organization) in Flowlu, requiring an organization name. Use to add a business to the CRM; for individual people use Create CRM Account (Contact) instead. Not idempotent — each call creates a new organization record. For agents use flowlu_account_create.',
     idempotent: false,

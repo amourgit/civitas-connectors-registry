@@ -14,7 +14,7 @@ export const createEntryAction = createAction({
   description: 'Saves an entry directly, without validation, feeds or notifications.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves an entry on a form exactly as given: no validation, add-on feeds, notification emails or confirmations run. Use Submit Form to go through the normal submission process instead. Form ids come from List Forms, field ids from Get Form.',
     idempotent: false,

@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { abandonedCart } from './lib/triggers/abandoned-cart';
 import { cartCreated } from './lib/triggers/cart-created';
 import { customerAddressCreated } from './lib/triggers/customer-address-created';
@@ -29,12 +29,11 @@ import { findOrCreateCustomer } from './lib/actions/find-or-create-customer';
 import { findOrCreateProduct } from './lib/actions/find-or-create-product';
 import { findOrCreateCustomersAddress } from './lib/actions/find-or-create-customers-address';
 
-export const bigcommerce = createPiece({
+export const bigcommerce = createConnector({
   displayName: 'BigCommerce',
   description:
     'BigCommerce is a leading e-commerce platform that enables businesses to create and manage online stores.',
   auth: bigcommerceAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/bigcommerce.png',
   authors: ['gs03-dev', 'sanket-a11y', 'Angelebeats'],
   actions: [

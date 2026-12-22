@@ -11,7 +11,7 @@ export const findProfileByEmailPhone = createAction({
   displayName: 'Find Profile by Email/Phone',
   description: 'Find a profile using email or phone number.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up a Klaviyo profile by exact email address or phone number and returns matching profiles with their IDs. The search value is auto-detected as an email (contains "@") or a phone number; phone numbers must be E.164 (spaces, dashes, dots and brackets are removed, and a missing leading + is added). Use to resolve a contact into a profile ID before update/subscribe/list actions; to browse profiles use List Profiles. Read-only and idempotent.',
     idempotent: true,
   },

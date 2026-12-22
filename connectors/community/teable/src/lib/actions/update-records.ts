@@ -47,7 +47,7 @@ export const updateRecordsAction = createAction({
   displayName: 'Update Records',
   description: 'Updates multiple records in a Teable table in one call.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes up to 1000 existing rows in one call. Records is a JSON array of {"id", "fields"} objects; a field value of null clears that field. Safe to retry with the same values.',
     idempotent: true,

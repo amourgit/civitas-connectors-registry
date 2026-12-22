@@ -13,7 +13,7 @@ export const getChatAction = createAction({
   displayName: 'Get Chat',
   description: 'Returns one chat with transcript and analysis.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Retell chat (web or SMS) with status, transcript, post-chat analysis and cost. Analysis appears after the chat ends. Read-only.',
     idempotent: true,

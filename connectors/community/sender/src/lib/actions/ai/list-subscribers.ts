@@ -13,7 +13,7 @@ export const senderListSubscribersAction = createAction({
 	description: 'Lists one page of subscribers in your Sender account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of subscribers in the Sender account with their ID, email, name, phone, status per channel and groups. Use it to find a subscriber ID; to look up one known email use Get Subscriber. Returns 10 subscribers per page; page through with Page using the returned meta.last_page.',
 		idempotent: true,

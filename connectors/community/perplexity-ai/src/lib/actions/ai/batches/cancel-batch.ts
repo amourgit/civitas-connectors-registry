@@ -12,7 +12,7 @@ export const cancelBatchAction = createAction({
   description: 'Cancel a running batch.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a batch to "cancelling"; it becomes "cancelled" once running lines stop. Lines already completed stay in the output file and are billed. Cancelling an already cancelled batch returns it unchanged.',
     idempotent: true,

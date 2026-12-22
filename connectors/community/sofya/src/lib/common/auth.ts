@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './client';
 
@@ -10,7 +10,7 @@ Follow these steps to obtain your Sofya API Key:
 3. Copy your API key (it starts with \`ay_live_\`).
 `;
 
-export const sofyaAuth = PieceAuth.SecretText({
+export const sofyaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

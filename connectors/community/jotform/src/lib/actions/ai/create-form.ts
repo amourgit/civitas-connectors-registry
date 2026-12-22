@@ -12,7 +12,7 @@ export const createForm = createAction({
   displayName: 'Create Form',
   description: 'Create a new form with a title and a set of questions.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new form with the given title and question list (each question is a Jotform question object, e.g. {"type":"control_textbox","text":"Name"}). Returns the new form ID. Not idempotent — each call creates a new form.',
     idempotent: false,

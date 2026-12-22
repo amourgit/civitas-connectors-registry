@@ -14,7 +14,7 @@ export const zohoDeskGetTicketMetricsAction = createAction({
 	description: 'Gets response and resolution metrics for a ticket.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets one ticket's metrics: first response time, total response time, resolution time, response and reassign counts, reopen count and agents who handled it.",
 		idempotent: true,

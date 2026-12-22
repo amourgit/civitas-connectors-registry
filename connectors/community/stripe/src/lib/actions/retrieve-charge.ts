@@ -15,7 +15,7 @@ export const stripeRetrieveCharge = createAction({
   displayName: 'Retrieve Charge (Agent)',
   description: 'Retrieve a Stripe charge by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe charge by its charge ID (e.g., ch_...). Charges are the legacy, read-mostly view of a payment; for the modern object use Get Payment Intent. Use List/Search Charges to discover IDs. Read-only and idempotent.',
     idempotent: true,

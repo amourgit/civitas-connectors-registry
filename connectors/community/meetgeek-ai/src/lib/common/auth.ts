@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const meetgeekaiAuth = PieceAuth.SecretText({
+export const meetgeekaiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `Enter your MeetGeek API key to authenticate.
 

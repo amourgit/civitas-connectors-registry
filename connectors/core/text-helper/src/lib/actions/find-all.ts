@@ -3,7 +3,7 @@ import { Property, createAction } from '@civitas/connector-sdk';
 export const findAll = createAction({
   audience: 'both',
   description: 'Find every match of a word or pattern in a text.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns every substring of a text that matches a regex or plain-text pattern, with an optional case-insensitive mode. Use it when you need all occurrences; prefer Find when one match is enough or when you need capture groups, since this action returns only the whole-match text. The pattern is compiled as a regular expression and an invalid one throws; deterministic and idempotent.',
     idempotent: true,

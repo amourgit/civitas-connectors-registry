@@ -14,9 +14,9 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
 });
 
 vi.mock('../src/index', async () => {
-  const { PieceAuth } = await import('@civitas/connector-sdk');
+  const { ConnectorAuth } = await import('@civitas/connector-sdk');
   return {
-    trelloAuth: PieceAuth.BasicAuth({
+    trelloAuth: ConnectorAuth.BasicAuth({
       displayName: 'Trello',
       required: true,
       username: { displayName: 'Key' },

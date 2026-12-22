@@ -12,7 +12,7 @@ export const convertImageAction = createAction({
   description: 'Convert an image to JPG, PNG, GIF, animated GIF or HEIC.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Convert an image to another format with iLoveIMG: jpg, png, gif, gif_animation or heic. Each run creates a new file and spends credits.',
     idempotent: false,

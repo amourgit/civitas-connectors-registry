@@ -13,7 +13,7 @@ export const getSelectedHtmlAction = createAction({
 	description: 'Returns the HTML of the first element matching a CSS selector on a web page.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a web page and returns, in result, the HTML of the element matching one CSS selector. Use it to grab one part of a page (a price, a table, an article body) without the full HTML; use Get Multiple Selected HTML for several selectors in one call. Read-only on the target site.',
 		idempotent: true,

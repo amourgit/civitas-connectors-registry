@@ -16,7 +16,7 @@ export const copyWorksheetAction = createAction({
   description:
     'Duplicate a worksheet into a new worksheet, in the same workbook or a different one. Copies values, formulas, and number formats.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Duplicates an Excel worksheet (tab) into the same or a different workbook by copying its used range — cell values or formulas plus number formats; cell styles, charts, and tables are not carried over. Use to clone a template tab or copy sheet data across workbooks. Not idempotent: each run creates another worksheet, and re-running with the same explicit name fails on the name collision.',
     idempotent: false,

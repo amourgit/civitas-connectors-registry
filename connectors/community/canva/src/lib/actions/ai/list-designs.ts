@@ -11,7 +11,7 @@ export const canvaListDesignsAi = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: canvaOutputSchemas.aiListDesigns,
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the user's Canva designs by keyword (title or content), or lists all designs when query is empty. Returns up to limit designs (1-100) with IDs, titles, edit/view links and page counts, plus a continuation token when more exist. Use this to find a design ID before canva_get_design, canva_export_design or canva_move_folder_item.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const getUser = createAction({
   description: 'Get the current account user',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the user behind the API key: user id, name, API key preview and subscription summary. Use to check which account a connection belongs to.',
     idempotent: true,
   },

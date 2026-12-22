@@ -7,7 +7,7 @@ export const mergeJson = createAction({
   displayName: 'Merge JSON Objects',
   description:
     'Combine an array of JSON objects into a single object using a per-field merge strategy.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reduce an array of JSON objects into one object. For each field choose how conflicting values are resolved — first found, last found, most frequent, minimum, maximum, or concatenate into an array — with a default strategy for any field not listed. Use when stitching together objects extracted from document chunks or paginated results. Pure transform; safe to retry.',
     idempotent: true,

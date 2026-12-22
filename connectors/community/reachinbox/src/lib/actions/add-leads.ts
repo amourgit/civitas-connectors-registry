@@ -21,7 +21,7 @@ export const addLeads = createAction({
   displayName: 'Add Lead to Campaign',
   description: 'Adds a lead to a campaign, with optional custom variables.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a single lead (email plus name and optional custom variables) to a specific ReachInbox campaign. Use to enroll a new contact into an outreach sequence. Requires a campaign id; not idempotent since repeated calls append the lead again.',
     idempotent: false,

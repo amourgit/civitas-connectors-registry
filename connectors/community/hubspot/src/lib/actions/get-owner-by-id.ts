@@ -10,7 +10,7 @@ export const getOwnerByIdAction = createAction({
 	displayName: 'Get Owner by ID',
 	description: 'Gets an existing owner by ID.',
 	audience: 'both',
-	aiMetadata: { description: 'Fetches a single HubSpot owner (user) by their numeric owner ID, returning their identity details such as name and email. Use to resolve an owner ID into a person before assigning records or displaying who owns a deal, contact, or ticket. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Fetches a single HubSpot owner (user) by their numeric owner ID, returning their identity details such as name and email. Use to resolve an owner ID into a person before assigning records or displaying who owns a deal, contact, or ticket. Read-only and idempotent.', idempotent: true },
 	outputSchema: getOwnerByIdOutputSchema,
 	props: {
 		ownerId: Property.ShortText({

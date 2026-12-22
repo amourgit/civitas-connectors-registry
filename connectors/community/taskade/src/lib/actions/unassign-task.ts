@@ -14,7 +14,7 @@ export const unassignTaskAction = createAction({
 	description: 'Removes one member from a task\'s assignees.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one member (by handle) from the assignees of a Taskade task. If that person was not assigned, nothing changes and wasAssigned is false, so it is idempotent.',
 		idempotent: true,

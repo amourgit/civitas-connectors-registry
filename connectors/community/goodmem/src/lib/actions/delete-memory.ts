@@ -11,7 +11,7 @@ export const deleteMemory = createAction({
   displayName: 'Delete Memory',
   description: 'Permanently delete a memory and its associated chunks and vector embeddings.',
   audience: 'both',
-  aiMetadata: { description: 'Permanently deletes a GoodMem memory and its associated chunks and vector embeddings, identified by memory ID. Use it to remove stored content from a space. Not idempotent: deleting a memory that no longer exists fails with a not-found error.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a GoodMem memory and its associated chunks and vector embeddings, identified by memory ID. Use it to remove stored content from a space. Not idempotent: deleting a memory that no longer exists fails with a not-found error.', idempotent: false },
   outputSchema: goodmemOutputSchemas.deleteMemory,
   props: {
     memoryId: Property.ShortText({

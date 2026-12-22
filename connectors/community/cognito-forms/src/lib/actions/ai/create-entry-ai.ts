@@ -13,7 +13,7 @@ export const createEntryAiAction = createAction({
   displayName: 'Create Entry (by Form ID)',
   description: 'Creates a new entry from a form ID and a JSON object of field values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new entry (submission) in a Cognito Forms form. Call "Get Form Schema" first to learn the field names and types, then pass the values as a JSON object keyed by field name; complex fields (Name, Address, choice lists, tables) take nested objects or arrays. Not idempotent: every call creates another entry.',
     idempotent: false,
   },

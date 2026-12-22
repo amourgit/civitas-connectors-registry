@@ -11,7 +11,7 @@ export const unstarConversationAction = createAction({
   description: 'Removes the star from a conversation.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the star from a Podio conversation for the connected user. Starred conversations are listed by Get Flagged Conversations with the flag "starred".',
     idempotent: true,

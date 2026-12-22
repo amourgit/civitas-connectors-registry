@@ -10,7 +10,7 @@ type TriggerParams = {
   name: string;
   displayName: string;
   description: string;
-  aiMetadata: { description: string };
+  usageHints: { description: string };
   event: string;
   sampleData: unknown;
   outputSchema: OutputSchema;
@@ -20,7 +20,7 @@ export const capsuleCrmCreateTrigger = ({
   name,
   displayName,
   description,
-  aiMetadata,
+  usageHints,
   event,
   sampleData,
   outputSchema,
@@ -31,7 +31,7 @@ export const capsuleCrmCreateTrigger = ({
     classification: 'READ',
     displayName: displayName,
     description: `${description} Capsule allows at most 20 webhooks per account.`,
-    aiMetadata: aiMetadata,
+    usageHints: usageHints,
     props: {},
     type: TriggerStrategy.WEBHOOK,
     sampleData: sampleData,

@@ -11,7 +11,7 @@ export const advancedSwitchWithUrlAction = createAction({
     displayName: 'Advanced Switch with URL',
     description: 'Look up values by key in a JSON file hosted at a URL.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Load a JSON object of key-value pairs from a public URL and return the values stored under the given keys, like a lookup table or switch statement. Values are returned in the same order as the keys. Does not change anything; safe to retry, though results change if the hosted file changes.',
         idempotent: true,

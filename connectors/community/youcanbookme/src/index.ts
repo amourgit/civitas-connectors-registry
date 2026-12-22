@@ -1,17 +1,16 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { newBooking } from './lib/triggers/new-booking';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createprofile } from './lib/actions/create-profile';
 import { retrieveBookingById } from './lib/actions/retrieve-booking-by-id';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { youcanbookmeAuth } from './lib/common/auth';
 
-export const youcanbookme = createPiece({
+export const youcanbookme = createConnector({
   displayName: 'YouCanBookMe',
   auth: youcanbookmeAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/youcanbookme.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'YouCanBookMe is an online scheduling tool that helps you manage appointments and bookings efficiently.',
   authors: ['sanket-a11y'],

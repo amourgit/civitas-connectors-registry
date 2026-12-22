@@ -5,7 +5,7 @@ export const invoicePaid = createQawafelEventTrigger({
   displayName: 'Invoice Paid',
   description:
     'Fires when an invoice is marked as paid in Qawafel. Useful for posting payment receipts to Slack, releasing fulfilment, or syncing revenue to your books.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an invoice is marked as paid in Qawafel (the invoice.paid event). Each event represents one invoice whose payment has been received, useful for triggering revenue sync, receipts, or releasing fulfilment.',
   },

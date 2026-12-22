@@ -18,7 +18,7 @@ export const sendWhatsappAction = createAction({
   description: 'Send a WhatsApp text, media file, location, buttons, menu or contact card.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Send a free-form WhatsApp message: text, image, video, audio, document, sticker, location, reply buttons, link button, list menu, media cards, a location or contact-info request, or a contact card. WhatsApp only delivers free-form messages within 24 hours of the contact's last message, and only from a number you connected to Bird; outside that window use Send WhatsApp Template Message. The response confirms acceptance, not delivery; use Get WhatsApp Message with the returned ID. This sends a message and may incur charges. A stable Idempotency key is needed for deliberate retries; do not assume repeated calls are idempotent.",
     idempotent: false,

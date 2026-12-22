@@ -13,7 +13,7 @@ export const getUserGroupsAiAction = createAction({
 	displayName: 'Get User Groups',
 	description: 'Lists the groups a user belongs to.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the groups one user belongs to, with each group name and group ID. Use it to check group membership or to get group IDs for Send Issue Notification. Needs the Browse users and groups permission. Read-only.',
 		idempotent: true,

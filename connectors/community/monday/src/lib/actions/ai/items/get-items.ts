@@ -11,7 +11,7 @@ export const getItemsAction = createAction({
   displayName: 'Get Items',
   description: 'Gets one or more items (or subitems) by ID with their column values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch up to 100 monday.com items or subitems by ID, including every column value as text plus raw JSON. Use when you already hold item IDs; to enumerate a board use List Board Items, to find items by a column value use Search Items by Column Values. Read-only and safe to retry.',
     idempotent: true,

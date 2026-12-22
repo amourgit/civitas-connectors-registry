@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   MarkdownVariant,
   Property,
   StaticPropsValue,
@@ -63,7 +63,7 @@ const triggerProps = {
 
 type BillProps = StaticPropsValue<typeof triggerProps>;
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof xeroAuth>, BillProps> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof xeroAuth>, BillProps> = {
   strategy: DedupeStrategy.TIMEBASED,
   async items({ auth, propsValue, lastFetchEpochMS }) {
     const records = await xeroPolling.fetchUpdated({
@@ -81,7 +81,7 @@ export const xeroNewBill = createTrigger({
   classification: 'READ',
   displayName: 'New Bill',
   description: 'Fires once for each bill created or changed after turn-on.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per supplier bill (Accounts Payable, Type ACCPAY) the first time it is seen after the trigger is enabled, optionally filtered by status, contact or date range; sales invoices are excluded. Xero records have no creation time, so a bill created before enabling but edited afterwards also fires once. Each item is one bill, without line items when Summary Only is on.',
   },
@@ -106,7 +106,7 @@ export const xeroNewBill = createTrigger({
   outputSchema: xeroOutputSchemas.invoice,
   sampleData: xeroSamples.bill,
   async onEnable(context) {
-    await xeroPolling.keepStateOnRepublish({ store: context.store, isRepublish: context.isRepublish, propsValue: context.propsValue });
+    await xeroPolling.keepStateOnRepublish({ store: context.store, isResubscribe: context.isResubscribe, propsValue: context.propsValue });
     await pollingHelper.onEnable(polling, context);
   },
   async onDisable(context) {

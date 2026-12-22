@@ -12,7 +12,7 @@ export const addBoardColumnAction = createAction({
   displayName: 'Add Board Column',
   description: 'Adds a new column of a given type to a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add a new column to a monday.com board by type (e.g. text, status, date, numbers, people, dropdown, long_text, email, link). Optionally set a description, position it after another column, and pass type defaults such as status labels (shape from Get Column Type Schema). Check List Columns first to avoid duplicates; each call creates a new column.',
     idempotent: false,

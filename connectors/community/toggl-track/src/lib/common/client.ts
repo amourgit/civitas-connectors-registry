@@ -1,4 +1,4 @@
-import { AppConnectionType, isNil } from '@civitas/connector-sdk';
+import { CredentialType, isNil } from '@civitas/connector-sdk';
 import {
   HttpMethod,
   QueryParams,
@@ -175,11 +175,11 @@ async function collectTwoPages<T>({
 }
 
 function isTwo(auth: TogglAuthValue): auth is TogglTwoAuthValue {
-  return auth.type === AppConnectionType.CUSTOM_AUTH;
+  return auth.type === CredentialType.CUSTOM_AUTH;
 }
 
 function twoConnection({ props }: { props: TogglTwoProps }): TogglAuthValue {
-  return { type: AppConnectionType.CUSTOM_AUTH, props };
+  return { type: CredentialType.CUSTOM_AUTH, props };
 }
 
 function twoOrganizationId(auth: TogglTwoAuthValue): number {
@@ -479,7 +479,7 @@ type TogglTwoProps = {
 };
 
 type TogglClassicAuthValue = {
-  type: AppConnectionType.SECRET_TEXT;
+  type: CredentialType.SECRET_TEXT;
   secret_text: string;
 };
 
@@ -499,7 +499,7 @@ type TwoTag = {
 };
 
 export type TogglTwoAuthValue = {
-  type: AppConnectionType.CUSTOM_AUTH;
+  type: CredentialType.CUSTOM_AUTH;
   props: TogglTwoProps;
 };
 

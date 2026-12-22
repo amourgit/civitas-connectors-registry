@@ -14,7 +14,7 @@ export const mailjetListTopLinksAction = createAction({
 	description: 'Lists the most clicked links.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the most clicked links with click counts, for the account or one campaign or list. Page with Limit and Offset.',
 		idempotent: true,

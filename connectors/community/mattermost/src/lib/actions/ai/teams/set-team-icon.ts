@@ -13,7 +13,7 @@ export const setTeamIconAction = createAction({
   description: 'Uploads an image as a team\'s icon.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the team\'s icon with the uploaded image. Needs the manage_team permission. Remove Team Icon restores the default.',
     idempotent: true,

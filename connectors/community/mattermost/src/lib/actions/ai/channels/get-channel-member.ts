@@ -13,7 +13,7 @@ export const getChannelMemberAction = createAction({
   description: 'Gets one user\'s membership in a channel.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a user\'s membership in a channel: channel roles, notification settings, and message counts; pass "me" for the connected account. Fails if the user is not a member.',
     idempotent: true,

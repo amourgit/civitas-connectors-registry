@@ -11,7 +11,7 @@ export const starNotificationAction = createAction({
   description: 'Stars a notification.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stars one Podio notification so it shows in the starred list (Get Notifications with Starred set to "true"); Unstar Notification reverses it. The notification id comes from Get Notifications.',
     idempotent: true,

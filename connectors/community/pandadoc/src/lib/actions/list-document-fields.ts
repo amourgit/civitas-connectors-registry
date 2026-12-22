@@ -12,7 +12,7 @@ export const listDocumentFields = createAction({
   displayName: 'List Document Fields',
   description: 'Lists the fields of a document with their current values.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'List every field on a PandaDoc document (text, date, checkbox, signature...) with its merge field name, value, whether it is filled, and which recipient it is assigned to. Read-only.',
     idempotent: true,
   },

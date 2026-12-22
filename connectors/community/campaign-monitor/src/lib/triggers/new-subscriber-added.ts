@@ -16,7 +16,7 @@ export const newSubscriberAddedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Subscriber Added',
   description: 'Triggered when a new subscriber is added to a list.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a contact subscribes to the specified Campaign Monitor list under a client, via a Subscribe webhook event, and reports the new subscriber together with their details and custom fields.',
   },

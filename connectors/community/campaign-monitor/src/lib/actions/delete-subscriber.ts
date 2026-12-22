@@ -12,7 +12,7 @@ export const deleteSubscriberAction = createAction({
   displayName: 'Delete Subscriber',
   description: 'Moves a subscriber to the Deleted state of a list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a subscriber, identified by email, from a Campaign Monitor list: they move to the Deleted state and will not receive any further sends to that list, but can be added again later. Choose Unsubscribe Subscriber instead to record an opt-out. Idempotent: deleting an email that was already deleted succeeds again with no change.',
     idempotent: true,

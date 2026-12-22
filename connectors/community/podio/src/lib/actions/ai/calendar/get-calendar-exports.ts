@@ -12,7 +12,7 @@ export const getCalendarExportsAction = createAction({
   description: 'Lists the external calendar exports configured for the global calendar.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every export of the global Podio calendar of the connected user to linked external calendar accounts, with the target calendar, minimum priority and whether tasks are exported. Use Get Calendar Exports by Reference for the exports of one app or workspace.',
     idempotent: true,

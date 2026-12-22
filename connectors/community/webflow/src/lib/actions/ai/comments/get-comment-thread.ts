@@ -13,7 +13,7 @@ export const getCommentThreadAction = createAction({
 	description: 'Gets one comment thread on a site.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Designer comment thread by id, with its page, content, author and resolved state. Use List Comment Replies for the replies. Get the site id from List Sites and the thread id from List Comment Threads.',
 		idempotent: true,

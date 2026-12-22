@@ -13,7 +13,7 @@ export const zendeskCreateOrUpdateUser = createAction({
   description: 'Update the user with this email or external ID, or create one.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upserts one user: Zendesk matches an existing user by Email or External ID (pass at least one) and updates the given fields, otherwise creates the user. created is true when a new user was made. Safe to retry. Use Update User when you already hold the user ID.',
     idempotent: true,

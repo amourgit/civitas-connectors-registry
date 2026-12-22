@@ -14,7 +14,7 @@ export const stopFileAction = createAction({
   description: 'Cancels a bulk verification file that is still in progress.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Cancels a bulk verification file that is still in progress; it cannot be resumed. Results for emails already verified can be fetched with Download Bulk Report a few seconds later.',
     idempotent: false,
   },

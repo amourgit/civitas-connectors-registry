@@ -10,7 +10,7 @@ export const listYoutubePlaylistVideosAction = createAction({
   description: 'Lists video ids of a YouTube playlist.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the ids of the videos in a YouTube playlist. Returns ids only; pass them to supadata_get_youtube_video for details. Read-only.',
     idempotent: true,
   },

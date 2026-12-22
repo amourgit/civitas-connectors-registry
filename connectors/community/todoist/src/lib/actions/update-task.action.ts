@@ -15,7 +15,7 @@ export const todoistUpdateTaskAction = createAction({
   displayName: 'Update Task',
   description: 'Change the title, details, labels, priority or due date of a task.',
   audience: 'human',
-  aiMetadata: { description: 'Updates fields (content, description, labels, priority, due date) on an existing Todoist task identified by task_id. Use to edit a task you already know the ID of; only the fields you pass are changed; an empty labels list keeps the current labels, set clear_labels to true to remove them all. Idempotent: re-sending the same values overwrites to the same end state with no extra effect.', idempotent: true },
+  usageHints: { description: 'Updates fields (content, description, labels, priority, due date) on an existing Todoist task identified by task_id. Use to edit a task you already know the ID of; only the fields you pass are changed; an empty labels list keeps the current labels, set clear_labels to true to remove them all. Idempotent: re-sending the same values overwrites to the same end state with no extra effect.', idempotent: true },
   outputSchema: updateTaskActionOutputSchema,
   propertyGroups: [
     {

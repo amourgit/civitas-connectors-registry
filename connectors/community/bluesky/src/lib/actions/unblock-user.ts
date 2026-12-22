@@ -13,7 +13,7 @@ export const unblockUser = createAction({
   description: 'Unblock a Bluesky account',
   audience: 'both',
   outputSchema: unblockOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the connected account\'s block on a Bluesky account given its handle, DID or profile link. Use to undo Block User. Idempotent: when the account is not blocked it changes nothing and returns removed=false.',
     idempotent: true,

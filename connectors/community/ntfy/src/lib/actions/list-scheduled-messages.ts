@@ -11,7 +11,7 @@ export const listScheduledMessages = createAction({
   displayName: 'List Scheduled Messages',
   description: 'List messages scheduled for later that are not delivered yet.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the messages on one or more ntfy topics that were published with a delay and are still waiting to be delivered, soonest first. Use before cancelling one with Delete Notification or replacing it with Update Notification; use Fetch Messages for delivered ones. ntfy.sh writes its cache in batches, so a message scheduled 1-3 seconds earlier may not be listed yet. Read-only and idempotent.',
     idempotent: true,

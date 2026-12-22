@@ -15,7 +15,7 @@ export const applyPricebookToInvoiceAction = createAction({
   description: 'Applies a price book to a Zoho Books invoice.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies a price book (price list) to an invoice so its line items use the price book rates. Needs price lists enabled in Zoho Books.',
     idempotent: true,

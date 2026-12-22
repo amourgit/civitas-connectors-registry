@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { getRecordingSummary } from './lib/actions/get-recording-summary';
 import { getRecordingTranscript } from './lib/actions/get-recording-transcript';
 import { listMeetings } from './lib/actions/list-meetings';
@@ -19,13 +19,12 @@ import { fathomClient } from './lib/common/client';
 
 export { fathomAuth };
 
-export const fathom = createPiece({
+export const fathom = createConnector({
   displayName: 'Fathom',
   auth: fathomAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/fathom.png',
   authors: ['fortunamide', 'onyedikachi-david'],
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   description:
     'Fathom is an AI meeting assistant that automatically records, transcribes, highlights, and generates AI summaries and action items from your meetings. Integrate with workflows to react to meeting events and retrieve meeting data.',
   actions: [

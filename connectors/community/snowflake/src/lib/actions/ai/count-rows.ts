@@ -11,7 +11,7 @@ export const countRowsAction = createAction({
   displayName: 'Count Rows',
   description: 'Count the rows of a table that match optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the number of rows in a table that match all given filters (or all rows when no filter is given). Use before Update/Delete Rows by Filter to check how many rows a filter hits. Safe to retry.',
     idempotent: true,

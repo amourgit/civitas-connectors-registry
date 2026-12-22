@@ -16,7 +16,7 @@ export const deleteInvoicesAction = createAction({
   description: 'Deletes several invoices in Zoho Books.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes several invoices in one call; it cannot be undone. Use Delete Invoice for one invoice, or Void Invoice to keep the record.',
     idempotent: false,

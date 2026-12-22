@@ -12,7 +12,7 @@ export const getMediaInsights = createAction({
   displayName: 'Get Media Insights',
   description: 'Read reach, likes and comments metrics for one post.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads per-post Instagram metrics such as reach, likes, comments, saves and shares for one media id. Available metrics differ by media type, since reels and stories expose different ones from feed images, and an unsupported metric returns an error naming it. Read-only and idempotent.',
     idempotent: true,

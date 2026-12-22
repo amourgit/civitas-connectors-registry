@@ -12,7 +12,7 @@ export const getCollectionAction = createAction({
 	description: 'Gets a CMS collection with its fields.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns one CMS collection's name, slug, field groups and every field with its id, slug, type, required flag and validations (Option choices, Reference target). Read it before writing items to learn the field slugs. Get the collection id from List Collections.",
 		idempotent: true,

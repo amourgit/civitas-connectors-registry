@@ -16,7 +16,7 @@ export const createList = createAction({
   description: 'Create a user list or moderation list',
   audience: 'both',
   outputSchema: createListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new list owned by the connected Bluesky account: a user (curation) list for feeds and grouping, or a moderation list for bulk mute/block. Use Add User to List afterwards to fill it. Not idempotent: each call creates another list, even with the same name.',
     idempotent: false,

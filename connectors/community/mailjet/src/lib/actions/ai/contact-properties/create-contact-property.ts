@@ -12,7 +12,7 @@ export const mailjetCreateContactPropertyAction = createAction({
 	description: 'Creates a contact property definition.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a contact property that contacts can then hold values for (via Update Contact Data). The name must be unique within its namespace.',
 		idempotent: false,

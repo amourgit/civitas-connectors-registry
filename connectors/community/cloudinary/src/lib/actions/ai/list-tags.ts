@@ -13,7 +13,7 @@ export const cloudinaryListTags = createAction({
   description: 'Lists the tags used on assets of one resource type.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tag names in use on assets of one resource type, optionally only those starting with a prefix. Use to discover tags before List Resources by Tag or Delete Resources by Tag. Pages with next_cursor (max 500).',
     idempotent: true,

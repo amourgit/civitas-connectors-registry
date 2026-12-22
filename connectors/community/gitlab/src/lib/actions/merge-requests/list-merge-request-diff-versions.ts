@@ -15,7 +15,7 @@ export const listMergeRequestDiffVersionsAction = createAction({
   description: 'Lists the diff versions (pushes) of a merge request.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the diff versions of a GitLab merge request (one per push), with head, base and start SHAs. Returns one page plus nextPage/hasMore. Use List Merge Request Diffs for the file changes themselves.',
     idempotent: true,

@@ -1,11 +1,11 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { assertPublicInstanceUrl, VtigerApiError } from './rest-client';
 import { vtwsLogin } from './vtws';
 
 const markdownProperty =
   'To find your Access Key:\n\n1. Sign in to Vtiger CRM.\n2. Click your profile picture (top right) and open **My Preferences**.\n3. Under **User Advanced Options**, copy the **Access Key**.\n\nTreat the key like a password.';
 
-export const vtigerAuth = PieceAuth.CustomAuth({
+export const vtigerAuth = ConnectorAuth.CustomAuth({
   description: markdownProperty,
   props: {
     instance_url: Property.ShortText({
@@ -19,7 +19,7 @@ export const vtigerAuth = PieceAuth.CustomAuth({
       description: 'The username or email you sign in to Vtiger with.',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Access Key',
       description: 'In Vtiger under My Preferences, User Advanced Options.',
       required: true,

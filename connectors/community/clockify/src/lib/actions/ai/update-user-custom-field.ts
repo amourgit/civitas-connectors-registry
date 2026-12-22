@@ -13,7 +13,7 @@ export const updateUserCustomFieldAction = createAction({
 	description: "Sets the value of a user's custom field.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the value of a user-level custom field for one workspace member. Needs workspace admin and a Clockify plan with custom fields (Pro or higher). Get the field ID from List Custom Fields.',
 		idempotent: true,

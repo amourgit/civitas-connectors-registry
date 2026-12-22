@@ -12,7 +12,7 @@ export const zendeskSearchOrganizations = createAction({
   description: 'Find organizations by exact name or external ID.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds organizations by exact name or exact external ID; pass one of the two. Use Search with type:organization for partial or attribute matches.',
     idempotent: true,

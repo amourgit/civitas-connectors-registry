@@ -1,7 +1,7 @@
-import { AppConnectionType, PieceAuth, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
 import { filetopdfApi } from './common/api';
 
-export const filetopdfAuth = PieceAuth.SecretText({
+export const filetopdfAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your FileToPDF API key (format `sk_live_...`).\n\nGet one in seconds: open [filetopdf.dev](https://filetopdf.dev) and click **Get a free API key** on the home page for an instant trial key (no account, 10 free conversions), or create one in the [dashboard](https://filetopdf.dev).',
@@ -9,7 +9,7 @@ export const filetopdfAuth = PieceAuth.SecretText({
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() =>
       filetopdfApi.getAccount({
-        auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+        auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
       })
     );
     if (error) {

@@ -14,7 +14,7 @@ export const findAccountAction = createAction({
   displayName: 'Find Customer Account',
   description: 'Retrieves account based on name.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Zuora customer accounts whose name exactly matches the given value, via an object query. Use to resolve an account before billing or further account operations; matching is an exact equality on the account name, not a partial or fuzzy search. Read-only and idempotent.',
     idempotent: true,

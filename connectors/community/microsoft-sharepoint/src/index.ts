@@ -1,10 +1,10 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getGraphBaseUrl } from './lib/common/microsoft-cloud';
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { createFolderAction } from './lib/actions/create-folder';
 import { createListAction } from './lib/actions/create-list';
@@ -34,12 +34,11 @@ import { newOrUpdatedFolderTrigger } from './lib/triggers/new-or-updated-folder'
 import { newOrUpdatedListTrigger } from './lib/triggers/new-or-updated-list';
 import { updatedListItemTrigger } from './lib/triggers/updated-list-item';
 
-export const microsoftSharePoint = createPiece({
+export const microsoftSharePoint = createConnector({
   displayName: 'Microsoft SharePoint',
   auth: microsoftSharePointAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-sharepoint.png',
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   authors: ['kishanprmr', 'pranith124', 'onyedikachi-david', 'Talaljaber'],
   actions: [
     createFolderAction,

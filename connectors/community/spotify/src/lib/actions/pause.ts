@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Pause',
   description: 'Pauses the playback',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Pauses playback on the active (or a specified) Spotify device. Use it to stop the currently playing track; needs Spotify Premium and an active device. Not idempotent: pausing a player that is already paused fails with a 403 "Restriction violated" error, so check Get Playback State before retrying.',
     idempotent: false,
   },

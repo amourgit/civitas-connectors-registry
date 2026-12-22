@@ -16,7 +16,7 @@ export const shopifyAiCreateFulfillmentTrackingEvent = createAction({
   displayName: 'Create Fulfillment Tracking Event',
   description: 'Add a shipment status event (in transit, out for delivery, delivered, …) to a fulfillment.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one tracking event to a fulfillment, such as IN_TRANSIT, OUT_FOR_DELIVERY, DELIVERED or FAILURE, with an optional message, time, estimated delivery and place. The event updates the shipment status the customer sees. Each call adds another event, so do not repeat it after a success; list_fulfillment_events shows what is already recorded. Needs the write_fulfillments access scope.',
     idempotent: false,

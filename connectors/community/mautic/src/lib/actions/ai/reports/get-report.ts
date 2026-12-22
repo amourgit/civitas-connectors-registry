@@ -13,7 +13,7 @@ export const mauticGetReportAction = createAction({
 	description: 'Runs a saved Mautic report and returns its rows.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Runs a saved report and returns its rows for a date range, with the total count. Page with Page and Limit. Defaults to the report's own date range.",
 		idempotent: true,

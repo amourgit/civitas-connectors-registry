@@ -12,7 +12,7 @@ export const handleGatedAccessRequest = createAction({
   displayName: 'Accept or Reject Access Request',
   description: "Accept, reject, reset or re-queue a user's access request to a gated model or dataset.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Sets the status of one user's access request to a gated model or dataset: accepted (grants that person access to the gated files), rejected, pending, or reset. Only accept when the user explicitly approves that requester. Find requesters with List Gated Access Requests. Setting the same status again converges, so it is safe to retry. Requires a write-role token with owner or admin rights on the repository.",
     idempotent: true,

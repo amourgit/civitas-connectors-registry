@@ -1,7 +1,7 @@
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceAuth, createPiece, Property } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector, Property } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient, AuthenticationType } from '@civitas/connector-common';
 import { converseWithDocumentAction } from './lib/actions/converse-with-document';
 import { createConversationAction } from './lib/actions/create-conversation';
@@ -29,13 +29,12 @@ const markdown = `
 - For organization accounts: \`https://your-organization.instabase.com/api\` (replace with your custom domain)
 `;
 
-export const instabase = createPiece({
+export const instabase = createConnector({
   displayName: "Instabase",
   description: "Integrate with Instabase AI Hub to automate document processing and AI workflows",
   auth: instabaseAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/instabase.png",
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [
     createConversationAction,

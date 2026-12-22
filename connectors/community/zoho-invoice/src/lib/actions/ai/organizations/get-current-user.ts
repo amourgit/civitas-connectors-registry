@@ -13,7 +13,7 @@ export const getCurrentUserAction = createAction({
 	description: 'Gets the user the connection is signed in as.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the connected user in the given organization: user_id, name, email, role and status. Use it to find your own user ID for time entries and project assignments.',
 		idempotent: true,

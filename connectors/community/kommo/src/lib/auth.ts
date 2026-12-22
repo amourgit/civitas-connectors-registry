@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 To connect Kommo:
@@ -9,16 +9,16 @@ To connect Kommo:
 [Kommo guide to long-lived tokens](https://developers.kommo.com/docs/long-lived-token)
 `;
 
-export const kommoAuth = PieceAuth.CustomAuth({
+export const kommoAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
-    subdomain: PieceAuth.SecretText({
+    subdomain: ConnectorAuth.SecretText({
       displayName: 'Subdomain',
       description: "The part before .kommo.com in your account's address.",
       required: true,
     }),
-    apiToken: PieceAuth.SecretText({
+    apiToken: ConnectorAuth.SecretText({
       displayName: 'Long-Lived Token',
       description: "Generated in your private integration's Keys and scopes tab.",
       required: true,

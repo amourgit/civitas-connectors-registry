@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { pdfmonkeyClient, PdfmonkeyApiError } from './client';
 
-export const pdfmonkeyAuth = PieceAuth.SecretText({
+export const pdfmonkeyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Your PDFMonkey secret API key. In PDFMonkey, open [My Account](https://dashboard.pdfmonkey.io/account) and copy the API Secret Key.',
   required: true,

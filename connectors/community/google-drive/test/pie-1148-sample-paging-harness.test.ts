@@ -53,8 +53,8 @@ async function fakeFilesList(...args: unknown[]) {
   return { status: 200, data: { incompleteSearch: false, files: visible.map((item) => ({ kind: 'drive#file', mimeType: 'application/pdf', ...item })) } };
 }
 
-function hookContext({ store, isRepublish }: { store: TriggerStore; isRepublish?: boolean }) {
-  return driveTestContext.triggerContext({ trigger, propsValue: baseProps, store, isRepublish });
+function hookContext({ store, isResubscribe }: { store: TriggerStore; isResubscribe?: boolean }) {
+  return driveTestContext.triggerContext({ trigger, propsValue: baseProps, store, isResubscribe });
 }
 
 const ids = (events: unknown[]) => driveTestContext.driveEvents(events).map((event) => event.id);
@@ -119,8 +119,8 @@ describe('PIE-1148 New or Updated File test() sample paging', () => {
     expect(ids(await trigger.run(hookContext({ store })))).toEqual(['new']);
     tick(1);
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
-    await trigger.onDisable(hookContext({ store, isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, isResubscribe: true }));
     tick(1);
     expect(await trigger.run(hookContext({ store }))).toEqual([]);
   });

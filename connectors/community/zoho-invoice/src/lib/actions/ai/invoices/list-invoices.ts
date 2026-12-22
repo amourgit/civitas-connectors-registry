@@ -13,7 +13,7 @@ export const listInvoicesAction = createAction({
 	description: 'Lists and searches the invoices of an organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists invoices with invoice_id, number, customer, status, dates, total and balance, one page at a time. Filter by status, customer, invoice number, date range or free text. Use List Contacts to find the customer ID.',
 		idempotent: true,

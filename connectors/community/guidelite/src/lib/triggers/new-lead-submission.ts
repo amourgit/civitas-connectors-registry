@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   StaticPropsValue,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -19,7 +19,7 @@ const props = {
   assistantId: assistantIdDropdown,
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof guideliteAuth>, StaticPropsValue<typeof props>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof guideliteAuth>, StaticPropsValue<typeof props>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ propsValue, auth, lastFetchEpochMS }) => {
     const { assistantId } = propsValue;
@@ -52,7 +52,7 @@ export const newLeadSubmission = createTrigger({
   displayName: 'new lead submission',
   description:
     'Trigger when a new lead is captured through the assistant conversation',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a GuideLite assistant captures a new lead (contact details such as email, phone, or location) during a conversation, scoped to the selected assistant.',
   },
   props,

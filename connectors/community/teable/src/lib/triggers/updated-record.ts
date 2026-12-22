@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   MarkdownVariant,
   Property,
@@ -160,7 +160,7 @@ export const updatedRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Record',
   description: 'Triggers when a record is created or changed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a record in the selected Teable table is created or modified. The table must contain a field of type "Last modified time" whose time format is 24 hour or 12 hour (with no time shown, which is the Teable default, it sorts by date only); enabling the trigger, or a later poll, fails with instructions when no such field exists. A record modified again later fires again. Large backlogs are delivered across successive polls without loss; only in the extreme case of more than 25,000 records sharing one identical "Last modified time" value can records beyond that bound be skipped. Delivery is at-least-once: after a platform error during a poll, the next poll may deliver some records again rather than lose them.',
   },
@@ -214,7 +214,7 @@ export const updatedRecordTrigger = createTrigger({
   },
 });
 
-type TeableTriggerAuth = AppConnectionValueForAuthProperty<(typeof TeableAuth)[number]>;
+type TeableTriggerAuth = CredentialValueForAuthProperty<(typeof TeableAuth)[number]>;
 
 type Props = {
   base_id: string;

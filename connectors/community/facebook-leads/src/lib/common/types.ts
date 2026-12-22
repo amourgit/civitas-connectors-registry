@@ -1,8 +1,8 @@
-import type { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import type { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 import type { facebookLeadsAuth } from '../auth';
 
-export type FacebookLeadsAuthValue = AppConnectionValueForAuthProperty<typeof facebookLeadsAuth>;
+export type FacebookLeadsAuthValue = CredentialValueForAuthProperty<typeof facebookLeadsAuth>;
 
 export type FacebookLeadsPaginatedResponse<T> = {
 	data: T[];

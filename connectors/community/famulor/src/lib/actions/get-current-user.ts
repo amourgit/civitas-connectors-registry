@@ -10,7 +10,7 @@ export const getCurrentUser = createAction({
   displayName: 'Get User Information',
   description: 'Retrieve the authenticated user\'s profile and account balance.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the authenticated user\'s profile and current account balance for the supplied API credentials. Use to verify the connection or check available balance before placing calls or sending messages. Read-only and idempotent.',
     idempotent: true,

@@ -1,15 +1,14 @@
 
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { generateAnswerAction } from "./lib/actions/generate-answer";
 import { createCustomApiCallAction } from "@civitas/connector-common";
 import { dashworksAuth } from "./lib/common/auth";
 
-export const dashworks = createPiece({
+export const dashworks = createConnector({
   displayName: "Dashworks",
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: dashworksAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/dashworks.png",
   authors: ["kishanprmr"],
   actions: [generateAnswerAction,

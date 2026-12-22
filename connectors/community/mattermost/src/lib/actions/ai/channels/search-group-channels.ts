@@ -12,7 +12,7 @@ export const searchGroupChannelsAction = createAction({
   description: 'Searches the connected user\'s group messages by member username.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the connected user\'s group message channels (type "G", 3 to 8 people) whose members\' usernames match the term. For channels by name use Search Channels.',
     idempotent: true,

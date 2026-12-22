@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addChargeToSubscription } from './lib/actions/add-charge-to-subscription';
 import { cancelSubscription } from './lib/actions/cancel-subscription';
@@ -34,14 +34,13 @@ import { subscriptionChanged } from './lib/triggers/subscription-changed';
 import { subscriptionCreated } from './lib/triggers/subscription-created';
 import { subscriptionRenewed } from './lib/triggers/subscription-renewed';
 
-export const chargebee = createPiece({
+export const chargebee = createConnector({
   displayName: 'Chargebee',
   description:
     'Subscription billing and revenue operations platform for managing customers and subscriptions.',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/chargebee.png',
   authors: ['Harmatta', 'sanket-a11y', 'OdaiAhmed99'],
-  categories: [PieceCategory.ACCOUNTING, PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.ACCOUNTING, ConnectorCategory.PAYMENT_PROCESSING],
   auth: chargebeeAuth,
   actions: [
     createSubscription,

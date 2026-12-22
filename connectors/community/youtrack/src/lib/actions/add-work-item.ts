@@ -18,7 +18,7 @@ export const addWorkItemAction = createAction({
   displayName: 'Log Work on Issue',
   description: 'Logs spent time (a work item) on an issue. Time tracking must be enabled in the project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Log spent time on an issue: a duration ("1h 30m", "2d" or a number of minutes), an optional date (YYYY-MM-DD, default today in UTC), an optional note, work type ID (from Get Project) and author login (from Find Users; default the token user). Time tracking must be enabled in the project. Not idempotent: each call logs another work item, so check Find Work Items first.',
     idempotent: false,

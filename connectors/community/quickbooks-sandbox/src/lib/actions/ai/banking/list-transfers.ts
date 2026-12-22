@@ -12,7 +12,7 @@ export const listTransfersAction = createAction({
 	description: 'Lists transfers, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists transfers one page at a time, with an optional QuickBooks query filter (e.g. "TxnDate >= \'2025-01-01\'" or "Amount > \'100\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

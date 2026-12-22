@@ -12,7 +12,7 @@ export const listSecrets = createAction({
   description: 'List workspace secrets',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists workspace secrets with their ids and names. Values are never returned.',
     idempotent: true,
   },

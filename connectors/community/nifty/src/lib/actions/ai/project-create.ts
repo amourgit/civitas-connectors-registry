@@ -10,7 +10,7 @@ export const niftyProjectCreate = createAction({
   description: 'Creates a project. Built for AI agents.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Nifty project, optionally in a given portfolio (otherwise the workspace default), with a description, access level (public, workspace or limited) and default task view (table, kanban, swimlane or timeline). Use when an agent must start a new project; requires name. Not idempotent: each call creates another project.',
     idempotent: false,

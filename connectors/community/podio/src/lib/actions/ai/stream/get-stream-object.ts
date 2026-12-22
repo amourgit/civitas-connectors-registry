@@ -14,7 +14,7 @@ export const getStreamObjectAction = createAction({
   description: 'Gets the stream view of one object with its latest activity.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio object, such as an item or status, as it appears in the stream, with its latest activity grouped. Use Get Object Event Groups for its full activity history. The type and id come from a stream entry or, for items, from Filter Items.',
     idempotent: true,

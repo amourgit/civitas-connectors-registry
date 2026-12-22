@@ -12,7 +12,7 @@ export const listCollectionTimelinesAction = createAction({
   description: 'List the timelines of one collection.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the timelines in one collection (empty Collection ID = the root collection), optionally with their events.',
     idempotent: true,

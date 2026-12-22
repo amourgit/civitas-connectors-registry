@@ -12,7 +12,7 @@ export const lettaListModels = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.modelList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the models the Letta server can use. Each item has a handle to pass as Model (or Embedding Model) to Create Agent / Update Agent. Set Embedding Models to yes to list embedding models instead of LLMs. Read-only.',
     idempotent: true,

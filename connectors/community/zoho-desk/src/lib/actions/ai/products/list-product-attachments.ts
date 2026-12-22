@@ -14,7 +14,7 @@ export const zohoDeskListProductAttachmentsAction = createAction({
 	description: 'Lists the files attached to a product.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the files attached to one product, with name, size and download link (`href`).',
 		idempotent: true,

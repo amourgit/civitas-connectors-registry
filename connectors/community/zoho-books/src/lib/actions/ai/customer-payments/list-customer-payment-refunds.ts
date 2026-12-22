@@ -16,7 +16,7 @@ export const listCustomerPaymentRefundsAction = createAction({
   description: 'Lists the refunds of a customer payment in Zoho Books.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the refunds made from one customer payment with their payment_refund_id. Returns one page; page_context.has_more_page tells whether to fetch the next page.',
     idempotent: true,

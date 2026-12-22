@@ -12,7 +12,7 @@ export const listCategoriesAction = createAction({
   displayName: 'List Categories',
   description: 'Lists post categories, optionally filtered by name, parent or post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists WordPress post categories with their IDs, names, slugs, parents and post counts. Use it to turn a category name into the ID that create_blog_post, update_blog_post and list_posts need; use create_category to add a missing one. Read-only and safe to retry.',
     idempotent: true,

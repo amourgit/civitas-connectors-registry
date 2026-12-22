@@ -1,6 +1,6 @@
 
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { googleCloudStorageAuth } from "./lib/common/auth";
 import { createBucket } from "./lib/actions/create-bucket";
 import { deleteEmptyBucket } from "./lib/actions/delete-empty-bucket";
@@ -17,14 +17,13 @@ import { deleteBucketDefaultObjectAcl } from "./lib/actions/delete-bucket-defaul
 import { newObjectCreated } from "./lib/triggers/new-object-created";
 import { objectUpdated } from "./lib/triggers/object-updated";
 
-export const googleCloudStorage = createPiece({
+export const googleCloudStorage = createConnector({
   displayName: "Google Cloud Storage",
   description: "Automate file storage operations with Google Cloud Storage. Upload, download, manage buckets, set permissions, and monitor changes with real-time triggers.",
   auth: googleCloudStorageAuth,
-  minimumSupportedRelease: '0.90.1',
   logoUrl: "https://cdn.activepieces.com/pieces/google-cloud-storage.png",
   authors: ["sparkybug"],
-  categories: [PieceCategory.CONTENT_AND_FILES],
+  categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     createBucket,
     deleteEmptyBucket,

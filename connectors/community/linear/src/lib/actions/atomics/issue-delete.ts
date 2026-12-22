@@ -12,7 +12,7 @@ export const linearIssueDeleteAtomic = createAction({
   displayName: 'Delete Issue (AI)',
   description: 'Move an issue to the trash (restorable for 30 days).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a Linear issue to the trash; Linear deletes it for good after 30 days, and Unarchive Issue restores it before then. This never deletes permanently. Prefer Archive Issue when the work is only finished. Not idempotent: a second call on a trashed issue may fail.',
     idempotent: false,

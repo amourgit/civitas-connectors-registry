@@ -15,7 +15,7 @@ export const stripeGetPrice = createAction({
   displayName: 'Get Price (Agent)',
   description: 'Retrieve a Stripe price by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe price by its price ID (e.g., price_...). Use List/Search Prices to discover IDs. Read-only and idempotent.',
     idempotent: true,

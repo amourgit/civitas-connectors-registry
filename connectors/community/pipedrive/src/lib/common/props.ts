@@ -4,7 +4,7 @@ import { pipedriveAuth } from '../auth';
 import {
 	DropdownOption,
 	DynamicPropsValue,
-	PiecePropValueSchema,
+	ConnectorPropValueSchema,
 	Property,
 } from '@civitas/connector-sdk';
 import { GetField, StageWithPipelineInfo } from './types';
@@ -18,7 +18,7 @@ import { context } from '@opentelemetry/api';
  * @returns Dropdown options for filters.
  */
 export async function fetchFiltersOptions(
-	auth: PiecePropValueSchema<typeof pipedriveAuth>,
+	auth: ConnectorPropValueSchema<typeof pipedriveAuth>,
 	type: string,
 ): Promise<DropdownOption<number>[]> {
 	const filters = await pipedriveApiCall<{ data: Array<{ id: number; name: string }> }>({
@@ -48,7 +48,7 @@ export async function fetchFiltersOptions(
  * @returns Dropdown options for activity types.
  */
 export async function fetchActivityTypesOptions(
-	auth: PiecePropValueSchema<typeof pipedriveAuth>,
+	auth: ConnectorPropValueSchema<typeof pipedriveAuth>,
 ): Promise<DropdownOption<string>[]> {
 	const activityTypes = await pipedriveApiCall<{
 		data: Array<{ key_string: string; name: string }>;
@@ -76,7 +76,7 @@ export async function fetchActivityTypesOptions(
  * @returns Dropdown options for pipelines.
  */
 export async function fetchPipelinesOptions(
-	auth: PiecePropValueSchema<typeof pipedriveAuth>,
+	auth: ConnectorPropValueSchema<typeof pipedriveAuth>,
 ): Promise<DropdownOption<number>[]> {
 	const pipelines = await pipedrivePaginatedV2ApiCall<{ id: number; name: string }>({
 		accessToken: auth.access_token,
@@ -101,7 +101,7 @@ export async function fetchPipelinesOptions(
  * @returns Dropdown options for persons.
  */
 export async function fetchPersonsOptions(
-	auth: PiecePropValueSchema<typeof pipedriveAuth>,
+	auth: ConnectorPropValueSchema<typeof pipedriveAuth>,
 ): Promise<DropdownOption<number>[]> {
 	const persons = await pipedriveApiCall<{ data: Array<{ id: number; name: string }> }>({
 		accessToken: auth.access_token,
@@ -131,7 +131,7 @@ export async function fetchPersonsOptions(
  * @returns Dropdown options for owners.
  */
 export async function fetchOwnersOptions(
-	auth: PiecePropValueSchema<typeof pipedriveAuth>,
+	auth: ConnectorPropValueSchema<typeof pipedriveAuth>,
 ): Promise<DropdownOption<number>[]> {
 	const users = await pipedriveApiCall<{ data: Array<{ id: number; email: string }> }>({
 		accessToken: auth.access_token,
@@ -241,7 +241,7 @@ export function createPropertyDefinition(property: GetField) {
  * @returns Dynamic properties for custom fields.
  */
 export async function retrieveObjectCustomProperties(
-	auth: PiecePropValueSchema<typeof pipedriveAuth>,
+	auth: ConnectorPropValueSchema<typeof pipedriveAuth>,
 	objectType: string,
 ) {
 	let endpoint = '';
@@ -301,7 +301,7 @@ export const searchFieldProp = (objectType: string) =>
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 
 			let endpoint = '';
 
@@ -360,7 +360,7 @@ export const searchFieldValueProp = (objectType: string) =>
 		props: async ({ auth, searchField }) => {
 			if (!auth || !searchField) return {};
 
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 			const props: DynamicPropsValue = {};
 
 			let endpoint = '';
@@ -433,7 +433,7 @@ export const ownerIdProp = (displayName: string, required = false) =>
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 			const options = await fetchOwnersOptions(authValue);
 
 			return {
@@ -457,7 +457,7 @@ export const filterIdProp = (type: string, required = false) =>
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 			const options = await fetchFiltersOptions(authValue, type);
 
 			return {
@@ -488,7 +488,7 @@ export const dealPipelineIdProp = (required = false) =>
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 			const options = await fetchPipelinesOptions(authValue);
 
 			return {
@@ -514,7 +514,7 @@ export const dealStageIdProp = (required = false) =>
 				};
 			}
 
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 
 			const response = await pipedrivePaginatedV2ApiCall<StageWithPipelineInfo>({
 				accessToken: authValue.access_token,
@@ -559,7 +559,7 @@ export const labelIdsProp = (objectType: string, labelFieldName: string, require
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 
 			let endpoint = '';
 
@@ -616,7 +616,7 @@ export const leadLabelIdsProp = (required = false) =>
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 
 			const leadLabelsResponse = await pipedriveApiCall<{
 				data: Array<{ id: string; name: string; color: string }>;
@@ -690,7 +690,7 @@ export const activityTypeIdProp = (required = false) =>
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 			const options = await fetchActivityTypesOptions(authValue);
 
 			return {
@@ -792,7 +792,7 @@ export const leadCommonProps = {
 					placeholder: 'Please connect your account.',
 				};
 			}
-			const authValue = auth as PiecePropValueSchema<typeof pipedriveAuth>;
+			const authValue = auth as ConnectorPropValueSchema<typeof pipedriveAuth>;
 			const customFieldsResponse = await pipedrivePaginatedV1ApiCall<GetField>({
 				accessToken: authValue.access_token,
 				apiDomain: authValue.data['api_domain'],

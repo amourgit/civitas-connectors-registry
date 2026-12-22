@@ -12,7 +12,7 @@ export const outlookMoveMessageAction = createAction({
 	displayName: 'Move Message',
 	description: 'Moves a message to another mail folder.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves one message into another mail folder and returns the moved copy. The move mints a NEW message ID: the original ID stops resolving, so use the returned newMessageId for any follow-up step. Use Copy Message to leave the original in place, or Batch Move Messages for many messages. Not idempotent: a retry with the old ID fails.',
 		idempotent: false,

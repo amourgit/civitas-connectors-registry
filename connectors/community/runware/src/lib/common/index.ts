@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { Runware } from '@runware/sdk-js';
 import * as properties from './properties';
 import * as schemas from './schemas';
@@ -8,7 +8,7 @@ import {
     ImageBackgroundRemovalParams,
 } from './types';
 
-export const runwareAuth = PieceAuth.SecretText({
+export const runwareAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `1. Sign in at [my.runware.ai](https://my.runware.ai).
 2. Open **API Keys**.

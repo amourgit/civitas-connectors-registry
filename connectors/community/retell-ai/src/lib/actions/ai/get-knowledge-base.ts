@@ -13,7 +13,7 @@ export const getKnowledgeBaseAction = createAction({
   displayName: 'Get Knowledge Base',
   description: 'Returns one knowledge base with its sources.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Retell knowledge base with indexing status and its sources (source_id, type, title, URL). Use it to check that indexing is complete or to find a source_id to delete. Read-only.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const systemeListTags = createAction({
   displayName: 'List Tags',
   description: 'List tags, optionally filtered by a search text',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Systeme.io tags (id, name, created date), newest first, optionally filtered by a search text. Use to resolve a tag name to the tag_id that the tagging, contact-search and delete actions need; use create_tag to get-or-create a tag by exact name. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const listObjectPropertiesAction = createAction({
 	description: 'Lists the properties defined on a CRM object type.',
 	audience: 'ai',
 	outputSchema: listObjectPropertiesOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the properties defined on a CRM object type, returning each internal name with its label, type and, for enumerations, its allowed options. Use it to discover custom property names before writing them, since a write needs the internal name rather than the label shown in the UI. Standard names such as email or firstname are already well known, so this matters most for custom fields; the contact object alone has hundreds of properties, so use Custom Only to cut the noise. Read-only and idempotent.',
 		idempotent: true,

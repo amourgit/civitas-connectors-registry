@@ -10,7 +10,7 @@ export const newOpportunityTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Opportunity',
   description: 'Triggers when a new opportunity is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per new Dynamics 365 opportunity, with its main fields.',
   },
   props: {},
@@ -32,7 +32,7 @@ export const newOpportunityTrigger = createTrigger({
       client: makeClient(context.auth),
       store: context.store,
       config: CONFIG,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {

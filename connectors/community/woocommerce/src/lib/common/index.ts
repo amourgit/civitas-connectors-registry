@@ -3,7 +3,7 @@ import {
   HttpMethod,
   httpClient,
 } from '@civitas/connector-common';
-import { PiecePropValueSchema } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { wooAuth } from '../auth';
 
 export const wooCommon = {
@@ -11,7 +11,7 @@ export const wooCommon = {
     name: string,
     webhookUrl: string,
     topic: string,
-    auth: PiecePropValueSchema<typeof wooAuth>
+    auth: ConnectorPropValueSchema<typeof wooAuth>
   ) {
     const trimmedBaseUrl = auth.baseUrl.replace(/\/$/, '');
     return await httpClient.sendRequest<WebhookInformation>({
@@ -31,7 +31,7 @@ export const wooCommon = {
   },
   async deleteWebhook(
     webhookId: number,
-    auth: PiecePropValueSchema<typeof wooAuth>
+    auth: ConnectorPropValueSchema<typeof wooAuth>
   ) {
     const trimmedBaseUrl = auth.baseUrl.replace(/\/$/, '');
     return await httpClient.sendRequest({

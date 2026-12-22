@@ -13,7 +13,7 @@ export const aiCreateEntry = createAction({
   description: 'Creates an entry in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a finished time entry in Clockodo for a customer id and service id between two ISO-8601 date-times with timezone (end after start), optionally with project id, user id (defaults to the connection user), description and hourly rate. Returns the entry with its id. Not idempotent: each call adds another entry.',
     idempotent: false,
@@ -52,7 +52,7 @@ export const aiUpdateEntry = createAction({
   description: 'Updates an entry in Clockodo',
   audience: 'ai',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you give on a Clockodo time entry identified by numeric entry id (from Get Entries): customer, project, service or user id, ISO-8601 start/end date-time with timezone, or description. At least one field is required. Idempotent.',
     idempotent: true,

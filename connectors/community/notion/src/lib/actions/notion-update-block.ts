@@ -60,7 +60,7 @@ export const notionUpdateBlock = createAction({
   displayName: 'Update Block Text',
   description: 'Replaces the text content of a single existing block by id.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replaces the text content of a single existing block by id (resolve via notion_get_block_children). Use to edit one block's text in place; to add new blocks use notion_append_to_page. Safe to retry — re-applying the same content converges. The block_type must match the actual block's type; text is split at Notion's 2000-char-per-object cap. For to_do blocks set checked to yes/no only to change the state; omit it (or 'unchanged') to keep the current state. For code blocks set language only to change it; omit it to keep the current language.",
     idempotent: true,

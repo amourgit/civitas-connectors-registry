@@ -12,7 +12,7 @@ export const githubListIssueLabelsAction = createAction({
   displayName: 'List Issue Labels (Agent)',
   description: 'Lists the labels currently on an issue or pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the labels currently attached to an issue (GET /repos/{owner}/{repo}/issues/{issue_number}/labels). Use this to resolve which label names to pass to Remove Label from Issue. Works on pull request numbers too. Read-only and idempotent.',
     idempotent: true,

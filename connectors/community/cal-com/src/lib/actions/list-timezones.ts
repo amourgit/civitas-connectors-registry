@@ -12,7 +12,7 @@ export const calcomListTimezones = createAction({
   description: 'List valid IANA timezone strings Cal.com accepts.',
   audience: 'ai',
   outputSchema: listTimezonesActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists valid IANA timezone identifiers (e.g. Europe/Berlin), optionally filtered by a search term. Use to find a valid value for actions that take a timezone, such as Create Booking or Create Schedule.',
     idempotent: true,

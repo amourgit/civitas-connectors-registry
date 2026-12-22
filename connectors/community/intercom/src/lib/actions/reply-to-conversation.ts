@@ -11,7 +11,7 @@ export const replyToConversation = createAction({
 	displayName: 'Reply to Conversation',
 	description: 'Replies to a conversation as an admin.',
 	audience: 'human',
-	aiMetadata: { description: 'Post an admin reply (a customer-visible comment) to an existing conversation. Each call adds a new reply, so it is not idempotent. Use to respond within an ongoing conversation; for an admin-only internal note use Add note to conversation, and to start a brand-new message use Send Message.', idempotent: false },
+	usageHints: { description: 'Post an admin reply (a customer-visible comment) to an existing conversation. Each call adds a new reply, so it is not idempotent. Use to respond within an ongoing conversation; for an admin-only internal note use Add note to conversation, and to start a brand-new message use Send Message.', idempotent: false },
 	propertyGroups: [
 		{ key: 'conversation', display: 'section', label: 'Conversation', icon: 'inbox', props: ['conversationId'] },
 		{ key: 'reply', display: 'section', label: 'Reply', icon: 'reply', props: ['info', 'from', 'body'] },

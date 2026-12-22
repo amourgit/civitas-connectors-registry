@@ -13,7 +13,7 @@ export const moveCommandAction = createAction({
   description: 'Moves a custom slash command to another team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a custom slash command to another team. Takes the ID from List Slash Commands or Create Slash Command. Needs the manage_slash_commands permission in both teams; fails if the trigger word is already used in the destination team.',
     idempotent: true,

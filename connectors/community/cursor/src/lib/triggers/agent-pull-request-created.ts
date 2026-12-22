@@ -1,4 +1,4 @@
-import { createTrigger, isNil, TriggerStrategy, PiecePropValueSchema, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, isNil, TriggerStrategy, ConnectorPropValueSchema, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { cursorAuth } from '../common/auth';
 import { makeCursorRequest } from '../common/client';
@@ -28,7 +28,7 @@ interface ListAgentsResponse {
   nextCursor?: string;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof cursorAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof cursorAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS, store }) => {
     const isTest = lastFetchEpochMS === 0;
@@ -88,7 +88,7 @@ export const agentPullRequestCreatedTrigger = createTrigger({
   name: 'agent_pull_request_created',
   displayName: 'Agent Pull Request Created',
   description: 'Triggers when a background agent creates a pull request',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a Cursor cloud agent first produces a pull request for its work, detected by polling agents for a newly populated PR URL.',
   },
   type: TriggerStrategy.POLLING,
@@ -115,13 +115,13 @@ export const agentPullRequestCreatedTrigger = createTrigger({
   async onEnable(context) {
     const { store } = context;
     await pollingHelper.onEnable(polling, context);
-    if (context.isRepublish && !isNil(await store.get('agents_with_prs'))) {
+    if (context.isResubscribe && !isNil(await store.get('agents_with_prs'))) {
       return;
     }
     await store.put('agents_with_prs', JSON.stringify([]));
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     const { store } = context;

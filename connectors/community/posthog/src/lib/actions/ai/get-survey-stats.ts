@@ -46,7 +46,7 @@ export const getSurveyStats = createAction({
   displayName: 'Get Survey Stats',
   description: 'Get shown, response and dismissal counts and rates for one survey.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns response statistics for one PostHog survey (UUID from List Surveys): counts and unique persons for survey shown, sent (responses) and dismissed events, first/last seen, and response/dismissal rates in percent. Optional dateFrom/dateTo (ISO 8601) narrow the window; default is the whole survey lifetime. Does not return individual answers; use Run HogQL Query on "survey sent" events for those. Read-only.',
     idempotent: true,
   },

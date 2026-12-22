@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -15,7 +15,7 @@ import { featheryAuth } from '../common/auth';
 import { featheryCommon } from '../common/client';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof featheryAuth>,
+  CredentialValueForAuthProperty<typeof featheryAuth>,
   { lookup_type: string; document_id?: string; user_id?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -79,7 +79,7 @@ export const fileSubmittedTrigger = createTrigger({
   name: 'file_submitted',
   displayName: 'File Submitted',
   description: 'Triggers when a file is submitted in your form, or when a document is signed/generated.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a document envelope is created — i.e. a file is submitted, signed, or generated in Feathery. Monitors either by a document template ID or by a user (selected via the lookup-by mode), and each event represents one envelope including its file URL, signer/sender, and signed/viewed status.',
   },
   props: {

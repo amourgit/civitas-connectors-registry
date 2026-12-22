@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { AppConnectionType, AppConnectionValueForAuthProperty, Store, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, Store, TriggerStrategy } from '@civitas/connector-sdk'
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk'
 
 type Page = { files: Record<string, unknown>[], nextPageToken?: string }
@@ -73,8 +73,8 @@ function memoryStore() {
     return { store, read }
 }
 
-const auth: AppConnectionValueForAuthProperty<typeof googleDocsAuth> = {
-    type: AppConnectionType.OAUTH2,
+const auth: CredentialValueForAuthProperty<typeof googleDocsAuth> = {
+    type: CredentialType.OAUTH2,
     access_token: 'ya29.test',
     refresh_token: 'refresh-test',
     client_id: 'client-test',
@@ -87,12 +87,12 @@ const auth: AppConnectionValueForAuthProperty<typeof googleDocsAuth> = {
     data: {},
 }
 
-const hookContext = ({ store, isRepublish }: { store: Store, isRepublish?: boolean }): TriggerContext => ({
+const hookContext = ({ store, isResubscribe }: { store: Store, isResubscribe?: boolean }): TriggerContext => ({
     ...createMockPollingTriggerContext({ propsValue: { folderId: undefined } }),
     auth,
     propsValue: { folderId: undefined },
     store,
-    isRepublish,
+    isResubscribe,
     files: {
         write: async () => 'file-url',
         upload: async () => ({ id: 'file-id', url: 'file-url' }),

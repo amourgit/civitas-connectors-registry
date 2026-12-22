@@ -13,7 +13,7 @@ export const pineconeListVectorIdsAction = createAction({
 	description: 'Lists the record IDs in a namespace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists record IDs in a namespace of a serverless vectors index, optionally only IDs starting with a prefix, one page at a time. Pass the returned pagination token with the same prefix for the next page.',
 		idempotent: true,

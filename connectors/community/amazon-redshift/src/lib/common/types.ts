@@ -1,4 +1,4 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
 export type RedshiftPasswordProps = {
   host: string;
@@ -20,8 +20,8 @@ export type RedshiftIamProps = {
 };
 
 export type RedshiftAuthValue =
-  | { type: AppConnectionType.CUSTOM_AUTH; props: RedshiftPasswordProps }
-  | { type: AppConnectionType.OIDC; props: RedshiftIamProps };
+  | { type: CredentialType.CUSTOM_AUTH; props: RedshiftPasswordProps }
+  | { type: CredentialType.OIDC; props: RedshiftIamProps };
 
 export type RedshiftTable = {
   table_schema: string;

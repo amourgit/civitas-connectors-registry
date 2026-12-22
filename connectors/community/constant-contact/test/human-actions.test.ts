@@ -23,14 +23,13 @@ afterEach(() => {
 describe('piece wiring', () => {
   test('requests refresh tokens and the new scopes; minimum release allows ai atomics', () => {
     expect(constantContactAuth.scope).toEqual(['contact_data', 'campaign_data', 'account_read', 'offline_access']);
-    expect(constantContact.minimumSupportedRelease).toBe('0.88.2');
   });
 
   test('human actions carry metadata and no ai twin is audience both', () => {
     const actions = Object.values(constantContact.actions());
     const human = [createOrUpdateContact, findContact, updateContact, addContactToList, removeContactFromList, addTagToContact, deleteContact];
     for (const action of human) {
-      expect(action.aiMetadata?.description).toBeTruthy();
+      expect(action.usageHints?.description).toBeTruthy();
       expect(action.classification).toBeTruthy();
       expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
     }
@@ -48,7 +47,7 @@ describe('create_or_update_contact', () => {
 
   test('warns about consent in both descriptions', () => {
     expect(createOrUpdateContact.description).toContain('including one who had unsubscribed, is set to explicit');
-    expect(createOrUpdateContact.aiMetadata?.description).toContain('RE-SUBSCRIBES');
+    expect(createOrUpdateContact.usageHints?.description).toContain('RE-SUBSCRIBES');
   });
 
   test('sends the phone as phone_number and returns contact_id and action', async () => {

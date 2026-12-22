@@ -1,15 +1,14 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { callTool } from './lib/actions/call-tool';
 import { mcpAuth } from './lib/auth';
 
-export const mcpClient = createPiece({
+export const mcpClient = createConnector({
   displayName: 'MCP Client',
   description: 'Call tools on an external MCP server deterministically, without an LLM.',
   auth: mcpAuth,
-  minimumSupportedRelease: '0.92.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/mcp.svg',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.UNIVERSAL_AI],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [callTool],
   triggers: [],
 });

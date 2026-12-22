@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 import { createApiClient } from './lib/common';
@@ -30,10 +30,9 @@ export type DocusignAuthType = {
   scopes: string;
 };
 
-export const docusign = createPiece({
+export const docusign = createConnector({
   displayName: 'Docusign',
   auth: docusignAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/docusign.png',
   authors: ['AdamSelene', 'sanket-a11y'],
   actions: [

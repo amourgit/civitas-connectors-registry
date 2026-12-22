@@ -14,7 +14,7 @@ export const zohoDeskCloseTicketsAction = createAction({
 	description: 'Closes one or more tickets.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the status of one or more tickets to Closed in one call. Use Update Ticket for any other status.',
 		idempotent: true,

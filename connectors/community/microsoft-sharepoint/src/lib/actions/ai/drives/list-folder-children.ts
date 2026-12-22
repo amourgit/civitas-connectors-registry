@@ -14,7 +14,7 @@ export const listFolderChildrenAction = createAction({
   description: 'Lists the files and folders inside a folder of a document library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files and folders directly inside one folder of a document library, or its root folder when Folder ID is empty, one page at a time. Use Find File or Search to look across folders; List Site Drives returns drive IDs.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getBoardMuteSettingsAction = createAction({
   displayName: 'Get Board Mute Settings',
   description: 'Gets the notification mute state of one or more boards.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Return the notification mute state of one or more monday.com boards for the connected user (e.g. CURRENT_USER_MUTE_ALL, MENTIONS_AND_ASSIGNS_ONLY, or an owner-level MUTE_ALL / NOT_MUTED). Use before changing it with Update Board Mute Settings. Read-only and safe to retry.',
     idempotent: true,

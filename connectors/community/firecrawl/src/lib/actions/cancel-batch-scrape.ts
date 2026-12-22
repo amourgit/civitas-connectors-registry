@@ -12,7 +12,7 @@ export const cancelBatchScrape = createAction({
   description: 'Cancel an in-flight batch scrape job by its ID.',
   audience: 'ai',
   outputSchema: cancelBatchScrapeActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels an in-flight batch scrape job by its ID, stopping further URL fetches. Pick this to abort a running Batch Scrape; use Get Batch Scrape Results to inspect what completed before cancelling. Cancelling an already-finished or unknown job errors, so this is not safe to repeat.',
     idempotent: false,

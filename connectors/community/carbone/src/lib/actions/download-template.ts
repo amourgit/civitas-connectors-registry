@@ -11,7 +11,7 @@ export const downloadTemplateAction = createAction({
   displayName: 'Download Template',
   description: 'Download the original file of a stored Carbone template.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Downloads the original template file stored in Carbone for a template ID or version ID and returns it as a file. Use to back up or inspect a template. Read-only on Carbone; each call stores a new copy of the file in the flow run.',
     idempotent: true,
   },

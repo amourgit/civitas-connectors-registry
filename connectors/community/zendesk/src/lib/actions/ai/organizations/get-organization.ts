@@ -13,7 +13,7 @@ export const zendeskGetOrganization = createAction({
   description: 'Get an organization by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one organization by numeric ID, with domain names, group, notes, tags and organization fields. Use Search Organizations to find one by name or external ID.',
     idempotent: true,

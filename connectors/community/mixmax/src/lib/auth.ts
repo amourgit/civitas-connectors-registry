@@ -1,8 +1,8 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { ConnectorAuth, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { tryCatch } from '@civitas/connector-sdk';
 
-export const mixmaxAuth = PieceAuth.SecretText({
+export const mixmaxAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: 'Your Mixmax API token (X-API-Token). Find it at Settings > API in Mixmax.',
   required: true,
@@ -23,4 +23,4 @@ export const mixmaxAuth = PieceAuth.SecretText({
   },
 });
 
-export type MixmaxAuth = AppConnectionValueForAuthProperty<typeof mixmaxAuth>;
+export type MixmaxAuth = CredentialValueForAuthProperty<typeof mixmaxAuth>;

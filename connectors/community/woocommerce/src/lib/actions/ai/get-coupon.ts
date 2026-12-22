@@ -9,7 +9,7 @@ export const wooAiGetCoupon = createAction({
   displayName: 'Get Coupon',
   description: 'Get a coupon by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one coupon by its numeric id with its code, discount, limits, restrictions and usage count. To find a coupon by its code use list_coupons. Read-only and safe to retry.',
     idempotent: true,

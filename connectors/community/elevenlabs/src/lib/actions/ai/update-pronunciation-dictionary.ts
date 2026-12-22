@@ -12,7 +12,7 @@ export const updatePronunciationDictionary = createAction({
   description: 'Rename or archive a pronunciation dictionary',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Renames a pronunciation dictionary or archives it. Only the supplied fields change.',
     idempotent: true,
   },

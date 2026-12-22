@@ -11,7 +11,7 @@ export const userAddedToGroupTrigger = createTrigger({
   classification: 'READ',
   displayName: 'User Added to Group',
   description: 'Triggers when a user joins or is added to a group.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once each time a user is added to a Discourse group, optionally only for one group ID, with the group and user IDs. Needs a global admin API key.',
   },

@@ -16,7 +16,7 @@ export const googleTasksGetTaskAction = createAction({
   displayName: 'Get Task',
   description: 'Fetch a single task by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch a single task\'s full details (title, notes, due, status, parent, position, links) by its id. Use when you already have a specific task id and want its current state; to find tasks by criteria use Find Tasks instead. Read-only.',
     idempotent: true,

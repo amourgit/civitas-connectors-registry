@@ -1,10 +1,10 @@
 
 import {
-    createPiece,
-    PieceAuth,
+    createConnector,
+    ConnectorAuth,
     Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 const authDesc = `
@@ -50,13 +50,12 @@ import {
 } from './lib/actions/journal-batches';
 import { oracleFusionCloudErpAuth } from './lib/auth';
 
-export const oracleFusionCloudErp = createPiece({
+export const oracleFusionCloudErp = createConnector({
     displayName: 'Oracle Fusion Cloud ERP',
     description: 'Enterprise resource planning suite covering financials, procurement, project accounting, supply chain, and more.',
-    minimumSupportedRelease: '0.36.1',
     logoUrl: 'https://cdn.activepieces.com/pieces/oracle-fusion-cloud-erp.png',
     authors: ['owuzo', 'onyedikachi-david'],
-    categories: [PieceCategory.ACCOUNTING],
+    categories: [ConnectorCategory.ACCOUNTING],
     auth: oracleFusionCloudErpAuth,
     actions: [
         createInvoice,

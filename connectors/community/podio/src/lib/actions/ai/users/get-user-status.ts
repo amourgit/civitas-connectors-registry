@@ -11,7 +11,7 @@ export const getUserStatusAction = createAction({
   description: 'Gets the connected user with their profile, properties and unread counts.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads who the connected user is in one call: account (user id, email), contact profile (profile id), stored properties, flags and the number of unread notifications and messages. Use it to find the connected user\'s own user and profile ids.',
     idempotent: true,

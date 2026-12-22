@@ -13,7 +13,7 @@ export const deleteTaskAction = createAction({
 	displayName: 'Delete Task',
 	description: 'Permanently deletes a task.',
 	audience: 'human',
-	aiMetadata: { description: 'Permanently deletes a task identified by its ID. Use this to remove a task you no longer need; the deletion cannot be undone. Effectively idempotent on end-state — once the task is gone, repeating the call has no further effect (though the second call may error on the missing task).', idempotent: true },
+	usageHints: { description: 'Permanently deletes a task identified by its ID. Use this to remove a task you no longer need; the deletion cannot be undone. Effectively idempotent on end-state — once the task is gone, repeating the call has no further effect (though the second call may error on the missing task).', idempotent: true },
 	props: {
 		task_id: taskIdDropdown({
 			displayName: 'Task',

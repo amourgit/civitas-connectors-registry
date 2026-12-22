@@ -11,7 +11,7 @@ export const aiAddNote = createAction({
   displayName: 'Add Note',
   description: 'Adds a note to a contact, opportunity or project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a note to the history of exactly one Capsule CRM record: give one of Party ID, Opportunity ID or Project ID. Returns the created entry with its id. Not idempotent: each call adds another note.',
     idempotent: false,
   },

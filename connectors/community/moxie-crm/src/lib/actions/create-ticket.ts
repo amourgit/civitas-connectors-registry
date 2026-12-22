@@ -13,7 +13,7 @@ export const moxieCreateTicketAction = createAction({
   displayName: 'Create Ticket',
   description: 'Open a support ticket.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a Moxie support ticket with a subject, first comment, ticket type label and due date, on behalf of the workspace user or client contact with the given email. Use to log a client request that arrived outside the client portal. Not idempotent: each call opens another ticket.',
     idempotent: false,

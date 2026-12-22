@@ -13,7 +13,7 @@ export const listListsAction = createAction({
   description: 'List the contact lists in your SendFox account',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of contact lists with their IDs, names and subscriber counts. Use it to find a list ID for Get List or Add Contact to List. Optionally filters by a search term.',
     idempotent: true,

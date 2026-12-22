@@ -12,7 +12,6 @@ const mergePdfProps = () => ({
       options: [
         { label: 'File Upload', value: 'upload' },
         { label: 'File URL', value: 'url' },
-        { label: 'Stored File ID', value: 'stored_file' },
       ]
     },
     defaultValue: 'upload'
@@ -30,11 +29,6 @@ const mergePdfProps = () => ({
       file: Property.File({
         displayName: 'File',
         description: 'File to upload and merge',
-        required: false,
-      }),
-      stored_file_id: Property.ShortText({
-        displayName: 'Stored File ID',
-        description: 'ID of a previously stored file in Activepieces to merge',
         required: false,
       }),
       filename: Property.ShortText({
@@ -93,7 +87,7 @@ export const mergePdf = createAction({
   displayName: 'Merge Files to PDF',
   description: 'Combine multiple documents/images into a single PDF',
   audience: 'both',
-  aiMetadata: { description: 'Merges two or more files into a single PDF via CloudConvert. Choose this to combine separate documents or images into one PDF. Requires at least two input files supplied via the selected import method (file URL or previously stored Activepieces file ID; multi-file uploads are not supported). Each call creates a new merge job, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Merges two or more files into a single PDF via CloudConvert. Choose this to combine separate documents or images into one PDF. Requires at least two input files supplied via the selected import method (file URL or previously stored Activepieces file ID; multi-file uploads are not supported). Each call creates a new merge job, so it is not idempotent.', idempotent: false },
   auth: cloudconvertAuth,
   requireAuth: true,
   props: mergePdfProps(),
@@ -120,26 +114,6 @@ export const mergePdf = createAction({
                     jobTasks[taskName] = {
                         operation: 'import/url',
                         url: file.url,
-                        ...(file.filename && { filename: file.filename })
-                    };
-                } else if (import_method === 'stored_file') {
-                    if (!file.stored_file_id) {
-                        throw new Error(`Stored File ID is required for file ${index + 1} when using stored file import method`);
-                    }
-                    if (!context.server?.apiUrl) {
-                        throw new Error('Server API URL is not available. Please check your Activepieces server configuration.');
-                    }
-                    const baseUrl = context.server.apiUrl.replace(/\/$/, '');
-                    const fileUrl = `${baseUrl}/v1/step-files/${file.stored_file_id}`;
-
-                    try {
-                        new URL(fileUrl);
-                    } catch (urlError) {
-                        throw new Error(`Invalid file URL constructed: ${fileUrl}. URL Error: ${urlError instanceof Error ? urlError.message : String(urlError)}`);
-                    }
-                    jobTasks[taskName] = {
-                        operation: 'import/url',
-                        url: fileUrl,
                         ...(file.filename && { filename: file.filename })
                     };
                 } else if (import_method === 'upload') {

@@ -7,7 +7,7 @@ export const convertXmlToJson = createAction({
   classification: 'READ',
   displayName: 'Convert XML to JSON',
   description: 'Turn XML text into JSON that later steps can read.',
-  aiMetadata: {
+  usageHints: {
     description: 'Parses an XML string into a JSON structure, in either of two modes: keep tag attributes (surfaced as "@_"-prefixed keys) or ignore attributes and keep element text only. Numeric-looking text is converted to numbers unless Keep Leading Zeros is on, in which case zero-prefixed values such as ZIP codes and IDs stay strings. Use it to make an XML payload from an HTTP response, webhook body, or RSS/SOAP feed addressable by later steps; for the opposite direction use Create XML, which accepts this output as-is. Requires a well-formed XML string passed as text, and the XML declaration is always dropped; read-only and idempotent.',
     idempotent: true,
   },

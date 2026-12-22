@@ -1,16 +1,16 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import {
   createCustomApiCallAction,
   HttpMethod,
 } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { listNotesAction } from './lib/actions/list-notes';
 import { getNoteAction } from './lib/actions/get-note';
 import { newNoteTrigger } from './lib/triggers/new-note';
 import { updatedNoteTrigger } from './lib/triggers/updated-note';
 import { BASE_URL, granolaApiCall } from './lib/common';
 
-export const granolaAuth = PieceAuth.SecretText({
+export const granolaAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Open the **Granola desktop app**.
@@ -34,13 +34,12 @@ export const granolaAuth = PieceAuth.SecretText({
   },
 });
 
-export const granola = createPiece({
+export const granola = createConnector({
   displayName: 'Granola',
   description:
     'AI-powered meeting notes — automatically captures and summarizes your meetings.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/granola.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   auth: granolaAuth,
   authors: ['bst1n'],
   actions: [

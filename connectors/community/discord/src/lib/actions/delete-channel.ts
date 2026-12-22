@@ -14,7 +14,7 @@ export const discordDeleteChannel = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Permanently delete a channel and all of its messages.',
   audience: 'human',
-  aiMetadata: { description: 'Permanently deletes a channel, identified by channel ID. Use to remove a channel and its messages; this is destructive and cannot be undone. Requires the bot to have Manage Channels permission; idempotent in end state, since deleting an already-removed channel leaves it gone.', idempotent: true },
+  usageHints: { description: 'Permanently deletes a channel, identified by channel ID. Use to remove a channel and its messages; this is destructive and cannot be undone. Requires the bot to have Manage Channels permission; idempotent in end state, since deleting an already-removed channel leaves it gone.', idempotent: true },
   outputSchema: discordGetChannelActionOutputSchema,
   displayName: 'Delete Channel',
   props: {

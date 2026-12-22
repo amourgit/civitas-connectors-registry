@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdownDescription = `
 To obtain your API key, follow these steps:
@@ -9,7 +9,7 @@ To obtain your API key, follow these steps:
 4. Copy the generated API key.
 `;
 
-export const mailerLiteAuth = PieceAuth.SecretText({
+export const mailerLiteAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: markdownDescription,
   required: true,

@@ -11,7 +11,7 @@ export const apifyGetDatasetItems = createAction({
   description: 'Retrieves stored result items from an Apify dataset by dataset ID.',
   audience: 'ai',
   outputSchema: getDatasetItemsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the stored result rows of an Apify dataset by its dataset ID, with optional offset/limit paging. Obtain the dataset ID from a run\'s output (defaultDatasetId, via Get Actor Run) or from List Datasets. Use Get Run Dataset Items if you have a runId instead of a datasetId. Read-only and idempotent.',
     idempotent: true,

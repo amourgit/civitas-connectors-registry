@@ -11,7 +11,7 @@ export const getMinimalSessionDates = createAction({
   description:
     'Récupère les dates minimales de début de session de formation.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the earliest allowed training-session start dates for registration folders. Read-only, takes no input, and safe to call repeatedly. Use to determine the minimum valid start date before creating or scheduling a session.',
     idempotent: true,

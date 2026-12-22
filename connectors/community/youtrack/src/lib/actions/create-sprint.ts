@@ -13,7 +13,7 @@ export const createSprintAction = createAction({
   displayName: 'Create Sprint',
   description: 'Creates a sprint on an agile board.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a sprint on an agile board (board ID from List Agile Boards) with a name and optional goal, start and finish dates (YYYY-MM-DD or ISO-8601 with a time zone). Sprint names must be unique on a board: a repeat with the same name fails (HTTP 400 "Sprint is not unique"), so check List Sprints first. Not idempotent.',
     idempotent: false,

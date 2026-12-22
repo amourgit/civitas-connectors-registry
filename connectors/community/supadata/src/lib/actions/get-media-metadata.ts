@@ -10,7 +10,7 @@ export const getMediaMetadataAction = createAction({
   description: 'Fetches metadata of a post or video on YouTube, TikTok, Instagram, X or Facebook.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns unified metadata (title, author, stats, media, tags) for a social media post or video from YouTube, TikTok, Instagram, X (Twitter) or Facebook given its URL. Read-only.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const listUsersAction = createAction({
 	displayName: 'List Users',
 	description: 'Lists the users of the company.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every user in the Pipedrive company with ID, name, email and active state. Use it to turn a teammate\'s name into the Owner ID or User ID other actions expect; Find User instead looks up one user by name or email, and Get Current User returns the connected user. Read-only and safe to retry.',
 		idempotent: true,

@@ -5,7 +5,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   TriggerStrategy,
   createTrigger,
 } from '@civitas/connector-sdk';
@@ -21,7 +21,7 @@ interface Cube {
   CreateDate: string;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof seekTableAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof seekTableAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth }) => {
     const response = await seekTableApiCall({
@@ -45,7 +45,7 @@ export const newCsvCubeTrigger = createTrigger({
   name: 'new_csv_cube',
   displayName: 'New CSV Cube',
   description: 'Triggers when a new CSV cube is added to your SeekTable account.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new CSV-sourced cube appears in the connected SeekTable account. Polls the cube list and emits one event per newly created CSV cube (cubes from other source types are ignored), representing a fresh dataset available for reporting.',
   },
   type: TriggerStrategy.POLLING,

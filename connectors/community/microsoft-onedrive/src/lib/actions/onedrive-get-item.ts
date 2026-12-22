@@ -12,7 +12,7 @@ export const onedriveGetItem = createAction({
   audience: 'ai',
   outputSchema: onedriveItemOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the metadata of one file or folder (name, size, type, parent, dates, web link) without downloading its content. Provide either the item ID (from Search Files and Folders or List Folder Contents; "root" is the drive root) or a path relative to the drive root; use Download File when you need the bytes. Read-only and safe to retry.',
     idempotent: true,

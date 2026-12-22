@@ -12,7 +12,7 @@ export const onedriveCheckoutItem = createAction({
   audience: 'ai',
   outputSchema: onedriveItemActionOutputSchema,
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks out a file, locking it for exclusive editing until Check In File or Discard Check-Out is called. Works on personal OneDrive and on OneDrive for Business or SharePoint libraries; checking out a file that is already checked out fails.',
     idempotent: false,

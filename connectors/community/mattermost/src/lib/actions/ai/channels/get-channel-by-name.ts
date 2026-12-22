@@ -14,7 +14,7 @@ export const getChannelByNameAction = createAction({
   description: 'Gets a channel by its handle within a team.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one channel by its unique handle (the name in its URL, e.g. "town-square") within a team; the usual way to turn a channel name into its ID. For a partial match use Search Channels.',
     idempotent: true,

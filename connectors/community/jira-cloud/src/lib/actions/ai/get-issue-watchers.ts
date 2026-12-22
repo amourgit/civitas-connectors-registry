@@ -13,7 +13,7 @@ export const getIssueWatchersAiAction = createAction({
 	displayName: 'Get Issue Watchers',
 	description: 'Lists the users watching an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the users watching an issue, with their account IDs and whether the connected user is one of them. Use it before Add Watcher or Remove Watcher to check the current list. Watcher details may be hidden by site privacy settings. Read-only.',
 		idempotent: true,

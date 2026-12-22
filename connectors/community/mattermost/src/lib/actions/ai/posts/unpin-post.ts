@@ -13,7 +13,7 @@ export const unpinPostAction = createAction({
   description: 'Unpins a post from its channel.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a post from its channel's pinned list; the post itself stays. Unpinning a post that is not pinned changes nothing. Undo with Pin Post.",
     idempotent: true,

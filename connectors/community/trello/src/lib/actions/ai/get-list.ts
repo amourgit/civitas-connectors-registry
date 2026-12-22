@@ -17,7 +17,7 @@ export const getList = createAction({
   description: 'Get the details of a Trello list by ID.',
   audience: 'ai',
   outputSchema: getListActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the details of a single Trello list by its list_id (name, board, open/closed state). Obtain list_id from List Lists. Read-only and idempotent.',
     idempotent: true,

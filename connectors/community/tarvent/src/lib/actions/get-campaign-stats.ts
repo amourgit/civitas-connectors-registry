@@ -12,7 +12,7 @@ export const getCampaignStats = createAction({
   displayName: 'Get Campaign Stats',
   description: 'Gets delivery and engagement stats for a campaign.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the totals for one Tarvent campaign by campaign ID: sent, delivered, opens, clicks, replies, bounces, opt-outs and spam complaints, with unique counts and percentages. Use Find Campaign to get the ID. Fails if the campaign does not exist. Read-only.',
     idempotent: true,

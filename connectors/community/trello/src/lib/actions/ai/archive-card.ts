@@ -17,7 +17,7 @@ export const archiveCard = createAction({
   description: 'Archive or unarchive a Trello card.',
   audience: 'ai',
   outputSchema: archiveCardActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives (closed=true) or unarchives (closed=false) a Trello card. Archiving is recoverable, so prefer this over Delete Card. Obtain card_id from Search Cards. Setting the same closed state again converges, so it is idempotent.',
     idempotent: true,

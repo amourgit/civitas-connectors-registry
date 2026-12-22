@@ -10,7 +10,7 @@ import { createHubspotClient } from '../common/client';
 import { hubspotPolling } from '../common/polling';
 
 import { crmObjectOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 
 
 type Props = {
@@ -34,14 +34,14 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Props>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Props>;
 export const newCompanyTrigger = createTrigger({
 	auth: hubspotAuth,
 	name: 'new-company',
 	classification: 'READ',
 	displayName: 'New Company',
 	description: 'Triggers when a new company is created.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new company is created in HubSpot. Each event represents one company record with properties such as name, domain, industry, address, employee count, revenue, and lifecycle stage. Polls for companies by creation date; does not fire on updates to existing companies.',
 	},

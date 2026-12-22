@@ -3,7 +3,7 @@ import { Property, createAction } from '@civitas/connector-sdk';
 export const jsonToAsciiTable = createAction({
   audience: 'both',
   description: 'Turn a list of items into a plain-text table.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders an array of objects as a fixed-width ASCII table, using the union of all object keys as columns and sizing each column to its widest value. Use it when a list must be shown as human-readable plain text in a chat message, email, or log rather than as JSON. The input must be a JSON array or the action throws, and an empty array returns an empty string; deterministic and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const findPin = createAction({
   displayName: 'Find Pin by Keyword',
   description: 'Search for Pins using title, description, or keywords.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches the authenticated account's Pins by keywords matched against title, description, or tags (comma-separated pin IDs also work). Use to locate existing Pins or resolve a pin_id before deleting or referencing one. Read-only and idempotent; it returns at most max_results Pins, and the next batch is fetched by passing the returned bookmark back as bookmark.",
     idempotent: true,

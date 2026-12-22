@@ -12,7 +12,7 @@ export const stripeNewSubscription = createTrigger({
   classification: 'READ',
   displayName: 'New Subscription',
   description: 'Fires when a subscription is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new subscription is created in Stripe (the customer.subscription.created event), emitting the new subscription. Use to react to a customer starting recurring billing, such as provisioning access or sending an onboarding flow.',
   },

@@ -14,7 +14,7 @@ export const moveTaskAction = createAction({
 	description: 'Moves a task before or after another task, or inside it as a subtask.',
 	classification: 'WRITE',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves one Taskade task (with its subtasks) within the same project: before or after a target task, or inside it as its first or last subtask. Moving it to where it already is changes nothing, so it is idempotent.',
 		idempotent: true,

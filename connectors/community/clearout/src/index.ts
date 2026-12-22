@@ -1,16 +1,15 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { instantVerifyAction } from './lib/actions/instant-verify';
 import { clearoutAuth } from './lib/auth';
 
-export const clearout = createPiece({
+export const clearout = createConnector({
   displayName: 'Clearout',
   description: 'Bulk email validation and verification',
   auth: clearoutAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/clearout.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ["joeworkman","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     instantVerifyAction,

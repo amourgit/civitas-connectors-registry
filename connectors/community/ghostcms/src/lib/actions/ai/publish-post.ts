@@ -13,7 +13,7 @@ export const ghostPublishPost = createAction({
   displayName: 'Publish Post',
   description: 'Publish a draft post now, optionally emailing it to a newsletter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a post immediately. With Newsletter Slug it also emails the post to that newsletter (all members, or Email Segment), and Email Only sends the email without putting it on the site. An email can only be sent once, so do not retry after success.',
     idempotent: false,

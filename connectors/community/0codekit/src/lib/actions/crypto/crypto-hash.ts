@@ -11,7 +11,7 @@ export const cryptoHashAction = createAction({
     displayName: 'Crypto Hash',
     description: 'Create a hash (MD5, SHA, RIPEMD) or an HMAC signature of a text.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Compute a one-way hash (MD5, SHA-1/2/3, RIPEMD-160) of a text, or an HMAC signature when an HMAC algorithm and secret key are given, for example to verify webhook signatures. Use Crypto Encrypt instead when the text must be recoverable. Pure transform, safe to retry.',
         idempotent: true,

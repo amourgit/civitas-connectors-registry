@@ -13,7 +13,7 @@ export const createWatch = createAction({
   displayName: 'Create Watch',
   description: 'Start monitoring a web page for visual or text changes on a schedule.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Rendex watch that checks a public page on a schedule and records a run whenever it changes visually or in text; returns the watch with its Watch ID. Use Test Watch Settings first to check the page can be captured, and the Watch Detected a Change trigger or List Watch Runs to read results. Plans cap the number of watches (Free: 1, daily checks, email alerts only). Costs one credit for the baseline capture (none when created paused); each call creates another watch.',
     idempotent: false,

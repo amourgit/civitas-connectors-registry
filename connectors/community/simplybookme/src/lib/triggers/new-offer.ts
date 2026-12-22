@@ -1,6 +1,6 @@
 import {
   createTrigger,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   TriggerStrategy
 } from '@civitas/connector-sdk';
 import {
@@ -10,7 +10,7 @@ import {
 } from '@civitas/connector-common';
 import { simplybookAuth, makeJsonRpcCall } from '../common';
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof simplybookAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof simplybookAuth>, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
   items: async ({ auth, lastFetchEpochMS }) => {
     const authData = auth;
@@ -72,7 +72,7 @@ export const newOffer = createTrigger({
   classification: 'READ',
   displayName: 'New Offer',
   description: 'Triggers when a new offer (proposal or quote) is created (bookings with promo: false)',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new offer (proposal or quote) is created in SimplyBook.me, identified as a recently created booking with promo set to false. Polls bookings by creation date and emits each newly seen offer.',
   },
   type: TriggerStrategy.POLLING,

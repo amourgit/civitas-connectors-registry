@@ -13,7 +13,7 @@ export const createEmojiAction = createAction({
   description: 'Uploads an image as a custom emoji.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads an image (GIF, PNG or JPEG, up to 512 KB) as a custom emoji with the given name. Needs custom emoji enabled on the server. Not idempotent: a taken name fails.',
     idempotent: false,

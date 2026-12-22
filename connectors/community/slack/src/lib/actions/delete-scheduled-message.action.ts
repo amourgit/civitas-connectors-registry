@@ -10,7 +10,7 @@ export const slackDeleteScheduledMessageAction = createAction({
   displayName: 'Delete Scheduled Message',
   description: 'Cancel a pending scheduled message before it is sent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancel a queued (not-yet-sent) scheduled message by its channel ID and scheduled_message_id. Obtain the scheduled_message_id from Schedule Message or List Scheduled Messages. Not idempotent: re-deleting an already-cancelled or already-sent message errors.',
     idempotent: false,

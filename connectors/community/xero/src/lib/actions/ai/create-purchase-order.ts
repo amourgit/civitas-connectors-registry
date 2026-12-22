@@ -12,7 +12,7 @@ export const xeroCreatePurchaseOrderAi = createAction({
   displayName: 'Create Purchase Order',
   description: 'Creates a purchase order to a supplier contact ID with line items.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a purchase order to an existing supplier ContactID with JSON line items and optional delivery details; saved as DRAFT unless Status is SUBMITTED or AUTHORISED. Use Update Purchase Order to change it later. Not idempotent: each call creates another purchase order.',
     idempotent: false,

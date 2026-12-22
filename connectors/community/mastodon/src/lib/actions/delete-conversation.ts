@@ -11,7 +11,7 @@ export const deleteConversation = createAction({
   displayName: 'Remove Conversation',
   description: 'Remove a direct-message conversation from your list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a direct-message conversation from the connected account\'s conversation list only; the statuses themselves are not deleted and other participants keep it. Repeating the call fails with not found.',
     idempotent: false,

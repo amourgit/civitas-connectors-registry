@@ -13,7 +13,7 @@ export const completeTaskAction = createAction({
   description: 'Marks a Planner task as completed.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a Planner task completed (sets percent complete to 100) and returns the updated task. To reopen a task, use Update Task with a lower percent complete.',
     idempotent: true,

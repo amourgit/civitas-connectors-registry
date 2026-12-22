@@ -19,7 +19,7 @@ export const opnformListSubmissionsAction = createAction({
 	description: 'Lists one page of submissions for a form.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of submissions for a form, each with its id and answers keyed by field id. Optionally filter by a search term or by status. Page through with Page and Per Page using the returned meta.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const getProjectAction = createAction({
 	description: 'Gets a project by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Clockify project by ID: name, client, color, billable and archived state, rates, estimates and memberships.',
 		idempotent: true,

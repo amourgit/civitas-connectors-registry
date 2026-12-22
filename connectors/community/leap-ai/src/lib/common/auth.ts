@@ -1,6 +1,6 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 
-export const leapAiAuth = PieceAuth.SecretText({
+export const leapAiAuth = ConnectorAuth.SecretText({
   displayName: "Leap AI API Key",
   description: `Provide your Leap AI API key. 
 

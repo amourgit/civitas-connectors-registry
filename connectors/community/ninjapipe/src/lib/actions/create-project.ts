@@ -13,7 +13,7 @@ export const createProject = createAction({
   displayName: 'Create Project',
   description: 'Creates a project.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe project. Required: name. Not idempotent: each call creates another project.',
     idempotent: false,
   },

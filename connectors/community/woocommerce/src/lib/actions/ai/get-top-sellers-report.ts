@@ -11,7 +11,7 @@ export const wooAiGetTopSellersReport = createAction({
   displayName: 'Get Top Sellers Report',
   description: 'Get the best-selling products for a period or date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the best-selling products with the quantity sold for a preset period or a custom date range, highest first. Give either a period or both dates, not both; with neither, the current week is used. For money totals use get_sales_report.',
     idempotent: true,

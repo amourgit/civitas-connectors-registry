@@ -13,7 +13,7 @@ export const deleteRecordAction = createAction({
   description: 'Deletes an existing record from a table.',
   audience: 'both',
   outputSchema: deleteRecordOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a single record from a Knack object (table), identified by its record ID. Use when removing a known row. A record ID that does not exist returns a not-found error with the Knack message. Returns delete and deleted (both true) and the record ID. Not idempotent: the record is removed on the first successful call and repeating it fails.',
     idempotent: false,
   },

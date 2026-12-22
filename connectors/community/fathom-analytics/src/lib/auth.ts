@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { fathomClient, FathomApiError } from './common/client';
 
-export const fathomAuth = PieceAuth.SecretText({
+export const fathomAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description: `
 To create an API token:

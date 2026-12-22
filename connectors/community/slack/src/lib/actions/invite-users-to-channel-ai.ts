@@ -11,7 +11,7 @@ export const inviteUsersToChannelAiAction = createAction({
   displayName: 'Invite Users to Channel',
   description: 'Invites one or more existing users to a channel.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add one or more existing workspace users to an existing channel as members. Not idempotent: Slack returns an error if a user is already in the channel (the end state is the same, but a retry is not silent). Use Remove User from Channel to reverse. The bot must be a member of the channel.',
     idempotent: false,

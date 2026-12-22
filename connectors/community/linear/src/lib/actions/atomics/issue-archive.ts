@@ -12,7 +12,7 @@ export const linearIssueArchiveAtomic = createAction({
   displayName: 'Archive Issue (AI)',
   description: 'Archive an issue so it leaves active views. It can be restored.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives a Linear issue so it disappears from active views and boards while staying searchable; restore it with Unarchive Issue. Use to tidy finished or obsolete work without deleting it; use Delete Issue to move it to the trash. Idempotent: archiving an already archived issue leaves it archived.',
     idempotent: true,

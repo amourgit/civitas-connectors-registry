@@ -1,17 +1,16 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { makeRequest } from './lib/common';
 import { newAlertTrigger } from './lib/triggers';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { lucidyaAuth } from './lib/auth';
 
-export const lucidya = createPiece({
+export const lucidya = createConnector({
   displayName: 'Lucidya',
   description: 'AI-powered social media analytics and customer experience management',
   auth: lucidyaAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/lucidya.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["onyedikachi-david"],
   actions: [],
   triggers: [newAlertTrigger],

@@ -12,7 +12,7 @@ export default createAction({
   description: 'Updates a service in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.service,
-  aiMetadata: { description: 'Update an existing Clockodo service identified by its numeric service ID, changing only the fields you supply (name, number, active flag, note). Idempotent: re-sending the same values leaves the service unchanged. Requires a service ID; use Create Service to add a new one.', idempotent: true },
+  usageHints: { description: 'Update an existing Clockodo service identified by its numeric service ID, changing only the fields you supply (name, number, active flag, note). Idempotent: re-sending the same values leaves the service unchanged. Requires a service ID; use Create Service to add a new one.', idempotent: true },
   props: {
     service_id: clockodoCommon.service_id(true, null),
     name: Property.ShortText({

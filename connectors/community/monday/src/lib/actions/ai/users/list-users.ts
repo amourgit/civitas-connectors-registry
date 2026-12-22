@@ -11,7 +11,7 @@ export const listUsersAction = createAction({
   displayName: 'List Users',
   description: 'Lists users in the monday.com account, with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List monday.com account users with ID, name, email, role kind and status; filter by exact emails (the way to resolve a user ID from an email), fuzzy name, user IDs, kind or status. Use to find the user IDs needed for people columns, board/workspace access and notifications. Returns up to 200 per page by default (max 1000). Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const createFeatureFlag = createAction({
   displayName: 'Create Feature Flag',
   description: 'Create a boolean feature flag with a rollout percentage.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a boolean PostHog feature flag with one release condition that rolls out to rolloutPercentage (0-100, default 0) of all users. key must be unique in the project (letters, digits, - and _); a duplicate key fails with a validation error, so a retry after success does not create a second flag. active defaults to true. Returns the new flag id.',
     idempotent: false,
   },

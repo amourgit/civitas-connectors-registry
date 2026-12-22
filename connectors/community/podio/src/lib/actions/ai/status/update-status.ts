@@ -13,7 +13,7 @@ export const updateStatusAction = createAction({
   description: 'Edits the text, files or link of a status message.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits one Podio status message, meant for correcting its text; fields left unset keep their current value, including the attached files and link. Set at least one field. The status id comes from Create Status or a stream action such as Get Space Stream.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const getFlowEffectAttributesAction = createAction({
   description: 'Lists the attributes an effect of a given type takes in a flow on an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the attributes (id, type, label) that an effect type takes in a flow on an app, so Create Flow and Update Flow can fill them. Use Get Flow Attributes for the variables an attribute can use. The app id comes from List Apps or Get App.',
     idempotent: true,

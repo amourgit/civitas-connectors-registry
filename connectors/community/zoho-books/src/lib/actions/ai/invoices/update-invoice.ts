@@ -16,7 +16,7 @@ export const updateInvoiceAction = createAction({
   description: 'Updates an invoice in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an invoice; only the fields given are sent. Line Items, when given, replaces every line: include the line_item_id from Get Invoice for each line to keep, and leave out the lines to remove.',
     idempotent: true,

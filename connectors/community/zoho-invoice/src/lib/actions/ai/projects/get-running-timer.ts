@@ -13,7 +13,7 @@ export const getRunningTimerAction = createAction({
 	description: "Gets the current user's running timer.",
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the time entry whose timer is running for the connected user, with its project, task and elapsed time. Use it before Stop Timer or Start Timer to check what is running.',
 		idempotent: true,

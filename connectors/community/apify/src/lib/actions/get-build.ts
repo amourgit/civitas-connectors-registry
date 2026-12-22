@@ -11,7 +11,7 @@ export const apifyGetBuild = createAction({
   description: 'Retrieves the status and metadata of an Actor build by build ID.',
   audience: 'ai',
   outputSchema: getBuildActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the status and metadata of one Actor build by its build ID. Use this to poll a build (e.g. one triggered elsewhere) until it reaches a terminal state. Optionally set waitForFinish (seconds, max 60) to block server-side. Read the build\'s log with Get Run Log. Read-only and idempotent; this performs a single status read, not an unbounded wait.',
     idempotent: true,

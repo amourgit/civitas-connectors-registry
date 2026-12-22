@@ -15,7 +15,7 @@ export const updateTicketAction = createAction({
     displayName: 'Update Ticket',
     description: 'Updates a ticket in HubSpot.',
     audience: 'both',
-    aiMetadata: { description: 'Updates properties on an existing support ticket identified by its ticket ID, such as subject, pipeline, stage, or custom fields, then returns the refreshed ticket. Use to modify a known ticket. Idempotent: applying the same property values converges to the same ticket state.', idempotent: true },
+    usageHints: { description: 'Updates properties on an existing support ticket identified by its ticket ID, such as subject, pipeline, stage, or custom fields, then returns the refreshed ticket. Use to modify a known ticket. Idempotent: applying the same property values converges to the same ticket state.', idempotent: true },
     outputSchema: crmObjectOutputSchema,
     propertyGroups: [
         {

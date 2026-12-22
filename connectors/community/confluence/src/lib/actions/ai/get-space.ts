@@ -13,7 +13,7 @@ export const getSpaceAction = createAction({
 	description: 'Gets a space by its numeric ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence space by its numeric ID, with its key, name, type, status, homepage ID and plain-text description. Use List Spaces with Space Keys to find a space by key.',
 		idempotent: true,

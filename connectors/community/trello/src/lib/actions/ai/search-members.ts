@@ -18,7 +18,7 @@ export const searchMembers = createAction({
   description: 'Find Trello members by name or username.',
   audience: 'ai',
   outputSchema: searchMembersActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Trello members by name or username and returns matches with their member ids. Use it to resolve a person to a member_id before assigning them with Add Member To Card. Optionally restrict to a board or to organization members. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const listNotificationsAction = createAction({
   displayName: 'List My Notifications',
   description: 'Lists the connected user\'s monday.com notifications.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the bell notifications of the monday.com user who owns the API token, newest first, with the linked board, item and update IDs; optionally only unread ones or since a date. Use to see what needs the user\'s attention. Page with the last notification ID as the cursor. Read-only and safe to retry.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getTrendingStatuses = createAction({
   displayName: 'Get Trending Statuses',
   description: 'Get statuses that are trending on the server.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns statuses currently trending on the connected server (most interacted-with). Servers can disable trends, in which case the list is empty. Use offset to page. Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const searchObjectsAction = createAction({
     displayName: 'Search Objects (Batch)',
     description: 'Find users, devices, groups or applications by text or by a field value.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Searches JumpCloud objects of one type either by free text (names, usernames, emails, hostnames) or by one field condition such as department equals Finance, with paging. Returns items plus total_count and next_skip. Use Search User by Employee ID for that exact lookup. Safe to retry.',
         idempotent: true,

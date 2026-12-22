@@ -14,7 +14,7 @@ export const zohoDeskDeleteEventsAction = createAction({
 	description: 'Moves events to the recycle bin.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: { description: 'Moves one or more events to the recycle bin.', idempotent: true },
+	usageHints: { description: 'Moves one or more events to the recycle bin.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

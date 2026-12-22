@@ -12,7 +12,7 @@ export const moveResizeElement = createAction({
   displayName: 'Move or Resize Element',
   description: 'Set the position and/or size of an element on a slide, in points.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Move and/or resize one element (shape, text box, image, table, video, line or group) by setting X, Y, Width and/or Height in points; unset values stay as they are, and if only one of Width/Height is set the aspect ratio is kept. Get current positions and the slide size from List Slide Elements. Groups (x/y = the box around their elements), tables and rotated elements can only be moved, not resized; an element inside a group is moved through its group. Idempotent: the same values give the same result.',
     idempotent: true,

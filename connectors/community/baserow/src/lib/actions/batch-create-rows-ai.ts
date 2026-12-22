@@ -12,7 +12,7 @@ export const batchCreateRowsAiAction = createAction({
   displayName: 'Batch Create Rows',
   description: 'Creates up to 200 rows in one request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates up to 200 new rows in a Baserow table in a single request from a JSON array of field-name-to-value objects. Use for bulk inserts instead of repeated Create Row calls; split larger sets into chunks of 200. Not idempotent — re-running appends the rows again.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const listIdeaGroups = createAction({
   displayName: 'List Idea Groups',
   description: 'List the columns of the Ideas board in a Buffer organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the columns (groups) of an organization\'s Ideas board, such as To Do, In Progress and Done, with their Group IDs. Use a Group ID to filter List Ideas or to place a new idea with Create Idea. Returns all groups in one call. Read-only.',
     idempotent: true,

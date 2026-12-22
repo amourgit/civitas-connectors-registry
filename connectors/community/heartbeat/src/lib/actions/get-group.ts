@@ -12,7 +12,7 @@ export const getGroupAction = createAction({
   displayName: 'Get Group',
   description: 'Gets one group with its members.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one group by ID with name, description, color, parent group, archived flag and its members (ID, name, email). Use to check who is in a group. Read-only and idempotent.',
     idempotent: true,
   },

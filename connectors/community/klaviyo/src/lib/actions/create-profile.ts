@@ -12,7 +12,7 @@ export const createProfile = createAction({
   displayName: 'Create Profile',
   description: 'Add a new profile. Fails if a profile with the same email, phone number or external ID already exists; use Create or Update Profile to upsert.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new profile (contact) in Klaviyo with identity, location, and custom-property attributes. Fails with HTTP 409 and the existing profile ID when the email, phone number or external ID is already in use. Does not change marketing consent. Not idempotent.',
     idempotent: false,
   },

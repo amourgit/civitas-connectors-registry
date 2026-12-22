@@ -9,7 +9,7 @@ export const scheduleUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Schedule Updated',
   description: 'Triggers when user schedule is modified.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a user\'s schedule changes in Assembled (for example a shift added or modified), polling for schedule-update events since the last check. Use to react to scheduling changes such as added or edited shifts.',
   },
   type: TriggerStrategy.POLLING,
@@ -21,7 +21,7 @@ export const scheduleUpdated = createTrigger({
     updated_at: '2025-01-15T10:00:00Z',
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('lastScheduleCheck'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('lastScheduleCheck'))) {
       return;
     }
     await context.store.put('lastScheduleCheck', new Date().toISOString());

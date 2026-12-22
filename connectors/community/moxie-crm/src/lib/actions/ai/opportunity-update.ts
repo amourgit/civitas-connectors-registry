@@ -13,7 +13,7 @@ export const moxieOpportunityUpdateAction = createAction({
   displayName: 'Update Opportunity',
   description: 'Updates an existing Moxie opportunity, including its pipeline stage.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Moxie opportunity by id; set Stage ID to move the deal through the pipeline, or change value, dates, sentiment, client or archive state. Only the fields you pass change. The opportunity id comes from Create Opportunity or an opportunity trigger (there is no search). Idempotent: repeating the same update leaves the deal unchanged.',
     idempotent: true,

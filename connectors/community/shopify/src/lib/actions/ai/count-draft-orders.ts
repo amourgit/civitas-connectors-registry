@@ -15,7 +15,7 @@ export const shopifyAiCountDraftOrders = createAction({
   displayName: 'Count Draft Orders',
   description: 'Count draft orders, optionally filtered.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts draft orders, optionally filtered with search syntax such as "status:open". precision is AT_LEAST when Shopify stopped counting at its limit. Use list_draft_orders to see them. Read-only.',
     idempotent: true,

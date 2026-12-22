@@ -12,7 +12,7 @@ export const unsubscribeEmail = createAction({
   displayName: 'Unsubscribe Email',
   description: 'Unsubscribe an email address from an audience',
   audience: 'human',
-  aiMetadata: { description: 'Sets an email address to unsubscribed in one audience (list) through a batch upsert. An existing member is updated to unsubscribed (unless Update Existing is off, then it is left unchanged); an address not yet in the audience is added as unsubscribed. Fails if Mailchimp rejects the address. Use to opt a contact out of a specific audience. Idempotent: repeating converges to the same unsubscribed state.', idempotent: true },
+  usageHints: { description: 'Sets an email address to unsubscribed in one audience (list) through a batch upsert. An existing member is updated to unsubscribed (unless Update Existing is off, then it is left unchanged); an address not yet in the audience is added as unsubscribed. Fails if Mailchimp rejects the address. Use to opt a contact out of a specific audience. Idempotent: repeating converges to the same unsubscribed state.', idempotent: true },
   outputSchema: mailchimpOutputSchemas['unsubscribeEmail'],
   propertyGroups: [
     {

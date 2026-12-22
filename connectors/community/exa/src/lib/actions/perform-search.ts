@@ -11,7 +11,7 @@ export const performSearchAction = createAction({
   displayName: 'Perform Search',
   description: "Search the web using semantic or keyword-based search.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a web search through Exa and returns matching results with page text. Use when an agent needs to discover relevant URLs/content for a query; the search type ranges from instant and fast to auto and the deep research modes, and results can be narrowed by category, domain include/exclude lists, publish date range, and country, optionally adding highlights. Requires a query string. Read-only and idempotent.',
     idempotent: true,
   },

@@ -15,7 +15,7 @@ export const voteOnCard = createAction({
   displayName: 'Vote On Card (Agent)',
   description: 'Add a member vote to a card.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a vote on a card on behalf of a board member, whose id comes from Get My Member for the connected user or Search Members for someone else. Voting requires the Voting Power-Up to be enabled on the board, and the member must belong to the board. Voting again as the same member fails rather than doubling the vote, so treat it as not idempotent and use List Card Votes to check first.',
     idempotent: false,

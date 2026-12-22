@@ -14,7 +14,7 @@ export const kitListFormSubscriptions = createAction({
   displayName: 'List Form Subscriptions',
   description: 'List the subscribers who signed up through a form, 50 per page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists subscriptions to one form, each with the subscriber record, 50 per page, with total counts for paging. Filter by active or cancelled state. Get the form ID from List Forms.',
     idempotent: true,

@@ -5,14 +5,14 @@ import {
 } from '@civitas/connector-common';
 import {
     createTrigger,
-    AppConnectionValueForAuthProperty,
+    CredentialValueForAuthProperty,
     TriggerStrategy,
 } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import { timelinesAiAuth, timelinesAiCommon } from '../common';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof timelinesAiAuth>,
+  CredentialValueForAuthProperty<typeof timelinesAiAuth>,
   Record<string, never>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -35,7 +35,7 @@ export const chatClosed = createTrigger({
   classification: 'READ',
   displayName: 'Chat Closed',
   description: 'Fires when a chat is closed.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a TimelinesAI WhatsApp chat is marked closed (resolved/archived). Polls for chats in the closed state and emits each newly closed conversation.',
   },
   props: {},

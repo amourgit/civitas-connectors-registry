@@ -15,7 +15,7 @@ export const searchAnalyticsBySiteUrl = createAction({
   displayName: 'Search Analytics (by Site URL)',
   description: 'Queries search traffic (clicks, impressions, CTR, position) for a property.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns Google Search clicks, impressions, CTR (0-1) and average position for a property, grouped by up to seven dimensions (date, hour, query, page, country, device, searchAppearance). Dates are Pacific Time, data lags 2-3 days and is kept about 16 months; rows without impressions are usually left out (position is null when a row has no impressions). Prefer last_n_days for "last week/month"; page with next_start_row while has_more is true. Read-only and safe to retry.',
     idempotent: true,

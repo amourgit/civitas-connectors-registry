@@ -13,7 +13,7 @@ export const cloudinaryListSubfolders = createAction({
   description: 'Lists the direct subfolders of a folder.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the direct subfolders of a folder path (name, path, external_id). Root folders come from List Root Folders. Fails with Not found if the folder does not exist. Pages with next_cursor.',
     idempotent: true,

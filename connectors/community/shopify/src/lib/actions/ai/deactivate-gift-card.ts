@@ -15,7 +15,7 @@ export const shopifyAiDeactivateGiftCard = createAction({
   displayName: 'Deactivate Gift Card',
   description: 'Permanently disable a gift card so it can no longer be used.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deactivates one gift card and returns it with enabled=false and deactivated_at set. IRREVERSIBLE: a deactivated gift card can never be re-enabled and its remaining balance can no longer be spent. Confirm the card (get_gift_card) before calling. A repeat call does not restore anything. Needs the write_gift_cards access scope.',
     idempotent: false,

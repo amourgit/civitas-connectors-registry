@@ -17,7 +17,7 @@ export const getPageOrBlockChildren = createAction({
   displayName: 'Get Block Content',
   description: "Read a page's content as blocks or as Markdown.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the body content of a Notion page or block by recursively listing its child blocks, optionally rendered as markdown. Use when an agent needs to read what is actually written inside a page (text, nested blocks) rather than its metadata; requires the page or parent block id. Idempotent read-only fetch.',
     idempotent: true,

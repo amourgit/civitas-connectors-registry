@@ -16,7 +16,7 @@ export const updateContactPersonAction = createAction({
   description: 'Updates a contact person of a Zoho Books customer or vendor.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a contact person; only the fields given are sent besides the contact ID. Use Get Contact Person to read the current values.',
     idempotent: true,

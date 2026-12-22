@@ -14,7 +14,7 @@ export const zohoDeskDeleteSpamContactsAction = createAction({
 	description: 'Permanently deletes contacts that are marked as spam.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes contacts that are already marked as spam (see Mark Contacts Spam). This cannot be undone.',
 		idempotent: false,

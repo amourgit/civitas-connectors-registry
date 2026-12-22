@@ -5,7 +5,7 @@ export const newMeetingScheduled = createTrigger({
   classification: 'READ',
   displayName: 'New Meeting Scheduled',
   description: 'Triggers when a meeting is booked via one of your Avoma scheduling pages',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an invitee books a new meeting through one of your Avoma scheduling pages (the MEETING_BOOKED_VIA_SCHEDULER event), providing the booker, attendees, start/end times, and scheduling intake responses. Requires configuring the corresponding webhook in Avoma settings.',
   },
   type: TriggerStrategy.WEBHOOK,

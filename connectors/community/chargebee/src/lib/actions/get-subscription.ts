@@ -12,7 +12,7 @@ export const getSubscription = createAction({
   displayName: 'Get Subscription',
   description: 'Retrieve a Chargebee subscription by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetch one Chargebee subscription by its exact subscription ID, together with its customer. Use to check status, current term, next billing date or subscribed item prices. Use List Subscriptions to find an ID from a customer ID. Read-only and idempotent.',
     idempotent: true,

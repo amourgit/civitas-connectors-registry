@@ -10,7 +10,7 @@ export const getWhatsAppSenders = createAction({
   displayName: 'Get WhatsApp Senders',
   description: 'List WhatsApp Business senders linked to your account.',
   audience: 'both',
-  aiMetadata: { description: 'List the WhatsApp Business senders connected to the account, optionally filtered to only online senders versus all. Read-only and idempotent. Pick this to discover a valid sender_id before sending a WhatsApp template message.', idempotent: true },
+  usageHints: { description: 'List the WhatsApp Business senders connected to the account, optionally filtered to only online senders versus all. Read-only and idempotent. Pick this to discover a valid sender_id before sending a WhatsApp template message.', idempotent: true },
   props: famulorCommon.getWhatsAppSendersProperties(),
   async run({ auth, propsValue }) {
     await propsValidation.validateZod(propsValue, famulorCommon.getWhatsAppSendersSchema);

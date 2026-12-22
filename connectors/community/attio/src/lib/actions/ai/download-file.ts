@@ -12,7 +12,7 @@ export const attioDownloadFileAction = createAction({
 	description: 'Downloads a file stored in Attio.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Downloads a native Attio file and returns it as a file reference with its name and type. Folders and connected files cannot be downloaded.',
 		idempotent: true,
 	},

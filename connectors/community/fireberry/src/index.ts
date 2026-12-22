@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createRecordAction } from './lib/actions/create-record.action';
 import { updateRecordAction } from './lib/actions/update-record.action';
 import { deleteRecordAction } from './lib/actions/delete-record.action';
@@ -14,13 +14,12 @@ import { aiDeleteRecordAction } from './lib/actions/ai/delete-record.action';
 import { recordCreatedOrUpdatedTrigger } from './lib/triggers/record-created-updated.trigger';
 import { fireberryAuth } from './lib/auth';
 
-export const fireberry = createPiece({
+export const fireberry = createConnector({
   displayName: 'Fireberry',
   auth: fireberryAuth,
-  minimumSupportedRelease: '0.86.4',
   logoUrl: 'https://cdn.activepieces.com/pieces/fireberry.png',
   authors: ['sparkybug', 'onyedikachi-david', 'OdaiAhmed99'],
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     createRecordAction,
     updateRecordAction,

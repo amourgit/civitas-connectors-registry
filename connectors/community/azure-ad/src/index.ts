@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, OAuth2PropertyValue } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, OAuth2PropertyValue } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { azureAdAuth } from './lib/auth';
 import { addMemberToGroupAction } from './lib/actions/add-member-to-group';
 import { addOrRemoveUserLicenseAction } from './lib/actions/add-or-remove-user-license';
@@ -22,12 +22,11 @@ import { newDeletedUserTrigger } from './lib/triggers/new-deleted-user';
 import { newGroupTrigger } from './lib/triggers/new-group';
 import { newUserTrigger } from './lib/triggers/new-user';
 
-export const azureAd = createPiece({
+export const azureAd = createConnector({
     displayName: 'Azure Active Directory',
     description: 'Manage users, groups, and licenses in Microsoft Entra ID (Azure AD) via Microsoft Graph.',
-    minimumSupportedRelease: '0.36.1',
     logoUrl: 'https://cdn.activepieces.com/pieces/azure-ad.png',
-    categories: [PieceCategory.SALES_AND_CRM],
+    categories: [ConnectorCategory.SALES_AND_CRM],
     authors: ['maurivan', 'sanket-a11y'],
     auth: azureAdAuth,
     actions: [

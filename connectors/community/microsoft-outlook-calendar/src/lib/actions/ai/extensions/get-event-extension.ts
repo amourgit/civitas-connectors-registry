@@ -15,7 +15,7 @@ export const outlookCalendarGetEventExtensionAction = createAction({
   description: 'Gets one open extension (custom data) on an event.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one open extension on an event with its custom data. The extension is identified by its extensionName (e.g. "Com.Contoso.Referral") or its ID, from Create Event Extension.',
     idempotent: true,

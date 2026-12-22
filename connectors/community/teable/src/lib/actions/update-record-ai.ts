@@ -12,7 +12,7 @@ export const updateRecordAi = createAction({
   displayName: 'Update Record (Agent)',
   description: 'Changes some fields of a Teable record using field names.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the given fields of one existing Teable record; other fields stay as they are, and a value of null clears a field. Agents: use this instead of Update Record. Needs the base ID, the table name or ID, the record ID, and a JSON object of new values keyed by field name (case-insensitive) or field ID. Returns the updated record with values keyed by field name. Safe to retry.',
     idempotent: true,

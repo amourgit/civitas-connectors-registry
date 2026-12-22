@@ -14,7 +14,7 @@ export const kitUpdateCustomField = createAction({
   displayName: 'Update Custom Field',
   description: 'Rename a custom subscriber field.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a custom field by ID and returns the updated field. Only the label changes: the field key used in subscriber fields and liquid tags stays the same, and stored subscriber values are kept. If reading the field back fails after the rename, it still succeeds and returns refreshed: false with the reason.',
     idempotent: true,

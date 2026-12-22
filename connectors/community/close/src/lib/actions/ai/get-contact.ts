@@ -12,7 +12,7 @@ const getContact = createAction({
   displayName: 'Get Contact',
   description: 'Get one contact by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Close contact by contact id (cont_...): name, title, lead id, all emails, phones and URLs, primary email and phone, and custom fields. Read-only.',
     idempotent: true,
   },

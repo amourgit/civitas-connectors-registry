@@ -12,7 +12,7 @@ export const updateFieldValuesAction = createAction({
   description: "Set custom display names for a field's values.",
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the custom display mapping of a field\'s values, e.g. 1 → "Active". Needs an admin key and the field\'s display set to custom mapping.',
     idempotent: true,

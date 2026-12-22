@@ -11,7 +11,7 @@ export const outlookGetMailFolderAction = createAction({
 	displayName: 'Get Mail Folder',
 	description: 'Reads one mail folder by ID or well-known name.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads a single mail folder and returns its display name, parent, child count and unread and total item counts. Accepts either an opaque folder ID or a well-known name such as inbox or drafts, which makes it the cheapest way to resolve a standard folder ID. Read-only and safe to retry.',
 		idempotent: true,

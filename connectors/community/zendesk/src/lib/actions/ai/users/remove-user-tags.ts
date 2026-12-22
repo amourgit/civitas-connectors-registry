@@ -13,7 +13,7 @@ export const zendeskRemoveUserTags = createAction({
   description: 'Remove tags from a user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the given tags from one user and keeps the rest; tags not on the user are ignored. Returns the remaining tag list.',
     idempotent: true,

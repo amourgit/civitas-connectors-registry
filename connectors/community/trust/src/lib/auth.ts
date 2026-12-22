@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
 
-export const trustAuth = PieceAuth.CustomAuth({
+export const trustAuth = ConnectorAuth.CustomAuth({
   displayName: 'Connection',
   description: 'Connect your Trust account using your Workspace ID and API key.',
   required: true,
@@ -12,7 +12,7 @@ export const trustAuth = PieceAuth.CustomAuth({
         'Your Trust workspace ID. Find it in your Trust dashboard URL: https://app.usetrust.io/workspace/{workspaceId}/...',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description:
         'Go to your Trust dashboard > Settings > API to generate an API key.',

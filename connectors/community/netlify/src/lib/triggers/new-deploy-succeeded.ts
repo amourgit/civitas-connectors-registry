@@ -10,7 +10,7 @@ export const newDeploySucceeded = createTrigger({
   classification: 'READ',
   displayName: 'New Deploy Succeeded',
   description: 'Fires when a deploy finishes successfully on your Netlify site.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a deploy on the selected Netlify site finishes successfully (the Deploy succeeded notification, event deploy_created). Use it to run follow-up steps after a site is published, e.g. cache purges, notifications or downstream syncs.',
   },
   props: {

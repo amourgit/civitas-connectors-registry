@@ -13,7 +13,7 @@ export const listWidgetsAction = createAction({
   description: 'Lists the widgets on an organization, space, app or user, with their current data.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Podio widget on an organization, space, app or user in display order, with its current data and the widget ids the other widget actions take.',
     idempotent: true,

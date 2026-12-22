@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { LetmepostApiError, letmepostClient } from './client';
 
@@ -35,7 +35,7 @@ async function validateConnection({ baseUrlInput, apiKeyInput }: { baseUrlInput:
   }
 }
 
-export const letmepostAuth = PieceAuth.CustomAuth({
+export const letmepostAuth = ConnectorAuth.CustomAuth({
   displayName: 'letmepost Connection',
   required: true,
   props: {
@@ -46,7 +46,7 @@ export const letmepostAuth = PieceAuth.CustomAuth({
       required: true,
       defaultValue: 'https://api.letmepost.dev',
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: `Your letmepost API key (\`lmp_live_…\` or \`lmp_test_…\`). Create one in the dashboard under API keys.`,
       required: true,

@@ -31,7 +31,7 @@ export const createCustomFieldAction = createAction({
 	description: 'Creates a custom contact field.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a custom contact field of the given type, so contacts can store a new attribute through Subscribe Contact. Check List Contact Fields first: a duplicate name fails. Not idempotent, and fields cannot be deleted through the API.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const createAppointment = createAction({
   description: 'Schedule an appointment, optionally linked to a record',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Freshsales appointment with a start and end time, optionally linked to a contact, account or deal. Returns the appointment with its ID. Not idempotent: each call creates a new appointment.',
     idempotent: false,

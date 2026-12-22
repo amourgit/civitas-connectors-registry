@@ -10,7 +10,7 @@ export const listUsers = createAction({
   displayName: 'List Users and Permissions',
   description: 'List the users of your Fathom account with their status and permissions. Needs an account admin connection.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists users of the Fathom account with status and their settings and view permissions, one page per call with a cursor, optionally filtered by team, status or admin level. Requires the connected user to be an account admin (403 otherwise); the invited status cannot be combined with an admin level filter. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const removeModerator = createAction({
   description: 'Remove a user\'s moderator status in your channel.',
   classification: 'DESTRUCTIVE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove moderator status from a user in the connected account\'s own Twitch channel. Requires channel:manage:moderators. Twitch answers 400 if the user is not a moderator, so a repeat call fails. Returns success, broadcaster_id and user_id. This takes away the user\'s access or role; confirm with the user before calling it.',
     idempotent: false,

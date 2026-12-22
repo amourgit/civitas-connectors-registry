@@ -10,7 +10,7 @@ export const createSfNote = createAction({
 	displayName: 'Create Note',
 	description: 'Attach a note to a record.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Attaches a classic Salesforce Note (title and plain-text body, up to 32 KB) to any record such as an Account, Contact, Lead, Opportunity or Case, optionally private to the owner. Use Create Task or Log Call for activities instead of free-text notes. Not idempotent: each call adds another note.',
 		idempotent: false,

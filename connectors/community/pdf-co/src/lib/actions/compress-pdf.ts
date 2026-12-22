@@ -13,7 +13,7 @@ export const compressPdf = createAction({
 	description: 'Reduce the file size of a PDF.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reduces the file size of a PDF (public URL or file) using a compression preset (low, medium, high or aggressive) and an optional image quality, returning the smaller copy. Use before emailing or archiving large PDFs. Costs 35 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

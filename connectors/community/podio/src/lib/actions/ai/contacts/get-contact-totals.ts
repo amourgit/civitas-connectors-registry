@@ -14,7 +14,7 @@ export const getContactTotalsAction = createAction({
   description: 'Counts the contacts of the current user, per organization and workspace.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Counts the Podio contacts of the connected user: the total of user contacts and the count per organization and per workspace.',
     idempotent: true,

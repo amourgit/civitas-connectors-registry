@@ -11,7 +11,7 @@ export const newIncomingMessage = createTrigger({
 	classification: 'READ',
 	displayName: 'New Incoming Message',
 	description: 'Fires when a customer sends your business number a message.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires once per message a WhatsApp user sends to the business number: text, media, location, contacts, interactive button or list replies. Reactions are excluded and have their own trigger. The payload is flattened with the sender, message id, type-specific fields and a media id you can pass to Download Media; receiving a message opens the 24-hour window for free-form replies.',
 	},

@@ -11,7 +11,7 @@ export const unbookmarkStatus = createAction({
   displayName: 'Remove Bookmark',
   description: 'Remove a status from your bookmarks.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a status from the connected account\'s bookmarks. Safe to retry. Returns the updated status.',
     idempotent: true,

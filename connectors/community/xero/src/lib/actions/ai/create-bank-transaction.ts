@@ -12,7 +12,7 @@ export const xeroCreateBankTransactionAi = createAction({
   displayName: 'Create Bank Transaction',
   description: 'Records a spend money or receive money transaction on a bank account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a spend money (SPEND) or receive money (RECEIVE) transaction for a ContactID on a bank account given by AccountID or account code, with JSON line items; use it for money that is not paying an invoice (use Record Payment for invoices). Not idempotent: each call records another transaction.',
     idempotent: false,

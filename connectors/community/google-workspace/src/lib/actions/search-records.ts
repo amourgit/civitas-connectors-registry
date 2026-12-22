@@ -24,7 +24,7 @@ export const searchRecords = createAction({
   displayName: 'Search Records',
   description: 'List records of one type with the Directory search syntax and pagination',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Google Workspace directory records of one type (users, groups, group members, organizational units, mobile or Chrome OS devices, role assignments), optionally filtered with the Directory search syntax (users, groups and devices only) or a domain (users and groups only). Returns one page with a next page token, or every page up to Max Rows. Read-only and safe to retry; use Get Record when the identifier is known.',
     idempotent: true,

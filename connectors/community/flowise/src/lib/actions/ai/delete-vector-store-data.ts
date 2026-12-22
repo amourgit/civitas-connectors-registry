@@ -11,7 +11,7 @@ export const deleteVectorStoreDataAction = createAction({
 	description: 'Deletes the data a document store upserted into its vector store.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes the vectors a document store upserted. Only data upserted with a record manager configured is removed; other data stays. The store and its chunks are kept.',
 		idempotent: false,

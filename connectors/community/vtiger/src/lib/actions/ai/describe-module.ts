@@ -52,7 +52,7 @@ export const describeModuleAction = createAction({
   description: 'Lists the fields of a Vtiger module with their types and allowed values.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the fields of one Vtiger module: API name, label, type, whether it is mandatory, picklist values and the modules a reference field points to. Call it before creating, updating or filtering records so you use real field names (e.g. lastname, cf_853) and valid picklist values.',
     idempotent: true,

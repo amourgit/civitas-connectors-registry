@@ -8,7 +8,7 @@ export const createPracticeArea = createAction({
   displayName: 'Create Practice Area',
   description: 'Creates a new practice area in MyCase',
   audience: 'both',
-  aiMetadata: { description: 'Create a new practice area in MyCase by name. Use to add a new area of legal practice; not idempotent and performs no duplicate check, so repeated calls may create multiple practice areas with the same name. To look up existing practice areas first, use Find Practice Area.', idempotent: false },
+  usageHints: { description: 'Create a new practice area in MyCase by name. Use to add a new area of legal practice; not idempotent and performs no duplicate check, so repeated calls may create multiple practice areas with the same name. To look up existing practice areas first, use Find Practice Area.', idempotent: false },
   props: {
     name: Property.ShortText({
       displayName: 'Practice Area Name',

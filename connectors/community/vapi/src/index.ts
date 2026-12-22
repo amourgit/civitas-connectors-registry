@@ -1,19 +1,18 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { vapiAuth, VAPI_BASE_URL } from './lib/auth';
 import { createCall } from './lib/actions/create-call';
 import { getCall } from './lib/actions/get-call';
 import { updateAssistant } from './lib/actions/update-assistant';
 
-export const vapi = createPiece({
+export const vapi = createConnector({
   displayName: 'Vapi',
   description:
     'AI voice agent platform. Create outbound calls, manage assistants, and retrieve call details.',
   auth: vapiAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/vapi.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['Harmatta'],
   actions: [
     createCall,

@@ -11,7 +11,7 @@ export const listActionClassesAction = createAction({
   displayName: 'List Actions',
   description: 'Lists the user actions (action classes) that can trigger in-app surveys.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List Formbricks action classes, the tracked user actions (code, noCode, automatic) that can trigger app surveys, with name, key and workspaceId. Optional workspaceId filter. Read-only, safe to retry.',
     idempotent: true,

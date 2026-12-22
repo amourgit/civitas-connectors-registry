@@ -14,7 +14,7 @@ export const getFlowAttributesAction = createAction({
   description: 'Lists the attributes that can be used as variables in one effect attribute of a flow.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the attributes (id, type, label, required, nullable) a flow on an app can use as variables for one effect attribute, given the cause and the effect, before Create Flow or Update Flow. Effect attribute ids come from Get Flow Effect Attributes; the app id from List Apps or Get App.',
     idempotent: true,

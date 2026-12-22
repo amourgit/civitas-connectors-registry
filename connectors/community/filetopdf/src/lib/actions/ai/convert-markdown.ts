@@ -13,7 +13,7 @@ export const aiConvertMarkdownAction = createAction({
   description: 'Render a Markdown string to a styled PDF file.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renders a GitHub Flavored Markdown string to a styled PDF file and returns the file. A clean default stylesheet applies unless you pass CSS, which replaces it. Pick it when you hold Markdown text; use Convert HTML to PDF for HTML and Convert File to PDF for an existing file or URL. Every call spends one conversion credit (Get Account Status shows what is left), and any option needs the Pro or Scale plan or the free trial.',
     idempotent: false,

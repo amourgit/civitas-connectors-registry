@@ -12,7 +12,7 @@ export const getFormPropertyByKey = createAction({
   displayName: 'Get Form Property by Key',
   description: "Get a single form property's value by its key.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the value of a single form property by its key, e.g. "title". Resolve the available keys with Get Form Properties.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const remixExtractorAction = createAction({
 	description: 'Creates an editable copy of an extractor.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Creates a new, editable copy of an extractor in the account and returns it. Fails when the extractor\'s edit policy is NO_EDIT. Get the id from List Extractors; each call creates another copy.',
 		idempotent: false,
 	},

@@ -1,5 +1,5 @@
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	MarkdownVariant,
 	Property,
 	TriggerStrategy,
@@ -20,7 +20,7 @@ type Props = {
 	docId: string;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof codaAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof codaAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	items: async ({ auth, propsValue, lastFetchEpochMS }) => {
 		const { tableId, docId } = propsValue;
@@ -68,7 +68,7 @@ export const newRowCreatedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Row Created',
 	description: 'Triggers when a new row is added to the selected table.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new row is created in the selected Coda table, emitting that row. Polls and dedupes by row creation time, so it captures rows added since the last check.',
 	},
 	props: {

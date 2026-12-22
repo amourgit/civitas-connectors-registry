@@ -1,4 +1,4 @@
-import { AppConnectionType, PieceAuth, Property, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, Property, tryCatch } from '@civitas/connector-sdk';
 import { gravityFormsApi } from './common/api';
 
 const authGuide = `
@@ -8,7 +8,7 @@ const authGuide = `
 4. **Site URL** is your WordPress home address. It must start with https.
 `;
 
-export const gravityFormsAuth = PieceAuth.CustomAuth({
+export const gravityFormsAuth = ConnectorAuth.CustomAuth({
   description: authGuide,
   required: true,
   props: {
@@ -21,14 +21,14 @@ export const gravityFormsAuth = PieceAuth.CustomAuth({
       displayName: 'Consumer Key',
       required: true,
     }),
-    consumerSecret: PieceAuth.SecretText({
+    consumerSecret: ConnectorAuth.SecretText({
       displayName: 'Consumer Secret',
       required: true,
     }),
   },
   validate: async ({ auth }) => {
     const { error } = await tryCatch(() =>
-      gravityFormsApi.listForms({ auth: { type: AppConnectionType.CUSTOM_AUTH, props: auth } }),
+      gravityFormsApi.listForms({ auth: { type: CredentialType.CUSTOM_AUTH, props: auth } }),
     );
     if (error) {
       return {

@@ -10,7 +10,7 @@ export const gmailGetDraftAction = createAction({
   displayName: 'Get Draft',
   description: 'Get a single draft email by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single draft email by its draft ID, returning the draft and its underlying message. Use this to inspect a draft before sending or updating it; obtain the draft ID from List Drafts. Idempotent: a read-only lookup that does not modify the mailbox.',
     idempotent: true,

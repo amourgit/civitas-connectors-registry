@@ -14,7 +14,7 @@ export const zohoDeskGetAgentAction = createAction({
 	description: 'Gets an agent by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one agent by ID with name, email, role, profile and departments.',
 		idempotent: true,
 	},

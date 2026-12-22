@@ -11,7 +11,7 @@ export const lockHostAction = createAction({
   displayName: 'Lock Host',
   description: 'Locks a host (Fleet Premium) the next time it is online.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lock one Fleet host so the end user cannot use it until it is unlocked (Fleet Premium; macOS/iOS need MDM, Windows/Linux need scripts enabled). On Android the lock resets the device PIN to a random 6-digit PIN. Optionally returns the unlock PIN (macOS and Android). Pass the host as a serial number, UUID or hostname, or as id:<n> with the numeric id from List or Search Hosts or List Hosts by Policy Result (for example id:42). Only use when explicitly asked to lock a device; Fleet rejects a second lock while one is pending.',
     idempotent: false,

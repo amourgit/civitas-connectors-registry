@@ -12,7 +12,7 @@ export const aiGetSchedule = createAction({
   displayName: 'Get Weekly Queue Schedule',
   description: 'Returns every weekly queue time slot of a brand, grouped by weekday, in the brand timezone.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the brand\'s whole weekly queue (MON..SUN, each slot with time, queueId, collectionId, collectionTitle, collectionStatus) in the brand timezone. Use it to answer when queued posts will go out, or to find a queueId for nuelink_delete_collection_queue_slot. When queueStatus is PAUSED nothing publishes from the queues. Slots of paused collections are not listed, and timezone may be an offset like +03:00. Read-only.',
     idempotent: true,

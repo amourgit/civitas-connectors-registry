@@ -11,7 +11,7 @@ export const wooAiListProducts = createAction({
   displayName: 'List Products',
   description: 'List products, filtered by text, SKU, status, category, tag, stock or price.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the store catalog and returns matching products, including their ids, prices and stock. Use it to find a product id by name or SKU before get_product, update_product or create_order; variations of a variable product are listed with list_product_variations. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

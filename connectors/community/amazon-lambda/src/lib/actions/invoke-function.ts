@@ -13,7 +13,7 @@ export const invokeFunction = createAction({
   audience: 'both',
   classification: 'WRITE',
   outputSchema: invokeFunctionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Run an AWS Lambda function with an optional JSON payload. Synchronous calls wait and return the function\'s response; asynchronous calls only queue the event. Each call runs the function again, so retries repeat its side effects.',
     idempotent: false,

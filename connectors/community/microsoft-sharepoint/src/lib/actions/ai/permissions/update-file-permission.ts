@@ -20,7 +20,7 @@ export const updateFilePermissionAction = createAction({
   description: 'Changes the role of a sharing permission on a file or folder.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the role (read, write or owner) of one direct sharing permission on a file or folder. List File Permissions returns the permission IDs; organization and people sharing links cannot be changed this way.',
     idempotent: true,

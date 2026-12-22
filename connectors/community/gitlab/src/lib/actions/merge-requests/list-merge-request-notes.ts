@@ -15,7 +15,7 @@ export const listMergeRequestNotesAction = createAction({
   description: 'Lists the comments (notes) of a merge request.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists comments on a GitLab merge request, including system notes. Returns one page plus nextPage/hasMore. Use List Merge Request Discussions to see comments grouped into threads.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const updatedRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Record',
   description: 'Triggers when a record is modified in any module.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per record modified in the chosen Zoho CRM module since the last poll, emitting the record at its latest state (up to 50 fields, custom fields included). Polls by Modified_Time; by default records that were only created (never edited) are skipped, and several edits between two polls produce one event.',
   },
@@ -41,7 +41,7 @@ export const updatedRecordTrigger = createTrigger({
   outputSchema: recordOutputSchema,
   async onEnable(context) {
     const module = requireApiName({ value: context.propsValue.module, name: 'Module' });
-    await startTrigger({ auth: context.auth, module, store: context.store, isRepublish: context.isRepublish, chosen: context.propsValue.fields });
+    await startTrigger({ auth: context.auth, module, store: context.store, isResubscribe: context.isResubscribe, chosen: context.propsValue.fields });
   },
   async onDisable() {
   },

@@ -16,7 +16,7 @@ export const driveUploadFromUrl = createAction({
   displayName: 'Upload File from URL',
   description: 'Fetch a file from a public URL and upload it into Google Drive.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a file from a public URL and uploads it into Drive in one step (server-side fetch, no base64 round-trip). Use when the agent has a downloadable link rather than file bytes; for bytes already in hand use `drive_upload_file`, and for plain generated text use `drive_create_file_from_text`. Each call creates a new file.',
     idempotent: false,

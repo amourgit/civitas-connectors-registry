@@ -11,7 +11,7 @@ export const listStores = createAction({
   description: 'List the stores your API key can access.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Lemon Squeezy stores the connected API key can access, with page-based pagination. Use to find a store ID for other actions (create customer, create discount, create checkout). Read-only and idempotent.',
     idempotent: true,

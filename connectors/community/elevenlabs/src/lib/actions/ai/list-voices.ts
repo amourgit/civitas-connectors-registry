@@ -12,7 +12,7 @@ export const listVoices = createAction({
   description: 'Search the voices available in your ElevenLabs account',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists or searches the voices in the account (premade, cloned, generated and library voices), returning ids, names, categories and labels. Use to find the voice_id needed by text-to-speech, edit, or delete actions. Supports paging through next_page_token.',
     idempotent: true,
   },

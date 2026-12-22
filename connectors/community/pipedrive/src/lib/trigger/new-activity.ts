@@ -71,7 +71,7 @@ export const newActivity = createTrigger({
 	classification: 'READ',
 	displayName: 'New Activity',
 	description: 'Triggers when a new activity is added',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new activity is added in Pipedrive. An activity is a scheduled task or event (call, meeting, deadline, email, etc.) with a subject, type, due date/time, and optional links to a deal, person, organization, or lead. Use to react when work or appointments are scheduled in the CRM.',
 	},

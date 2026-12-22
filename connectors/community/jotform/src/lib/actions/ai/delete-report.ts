@@ -12,7 +12,7 @@ export const deleteReport = createAction({
   displayName: 'Delete Report',
   description: 'Delete a report.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a report. Pairs with Create Form Report. Not idempotent — deleting an already-removed report fails.',
     idempotent: false,

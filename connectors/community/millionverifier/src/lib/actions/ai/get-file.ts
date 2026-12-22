@@ -14,7 +14,7 @@ export const getFileAction = createAction({
   description: 'Returns the status, progress and result counts of a bulk verification file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one bulk verification file: its status, percent done and counts per result. Call it to poll an upload until status is "finished", then use Download Bulk Report. Reads the status once; it does not wait. Deleted files are still returned here; List Bulk Files leaves them out.',
     idempotent: true,
   },

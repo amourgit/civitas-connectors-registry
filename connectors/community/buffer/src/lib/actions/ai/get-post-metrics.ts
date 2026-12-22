@@ -12,7 +12,7 @@ export const getPostMetrics = createAction({
   displayName: 'Get Post Metrics',
   description: 'Get totals and averages of post analytics over a date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds up analytics across the posts of one Buffer organization published in a date range (at most 365 days; on the Free plan the start must be within the last 31 days), optionally limited to channels or tags. Always returns postCount, reactions and comments; reach, impressions, engagement rate and others appear only when every included channel supports them. Metrics refresh about once a day; metricsUpdatedAt is empty when no post matched. For one post\'s numbers use Get a Post with Include Metrics. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const createFolderAction = createAction({
 	description: 'Creates a folder in a space.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Confluence folder in a space, optionally under a parent page or folder, to group pages. Not idempotent: each call creates another folder.',
 		idempotent: false,

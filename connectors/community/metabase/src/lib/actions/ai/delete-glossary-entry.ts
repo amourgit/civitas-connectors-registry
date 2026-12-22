@@ -12,7 +12,7 @@ export const deleteGlossaryEntryAction = createAction({
   description: 'Delete a glossary term.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a glossary entry.',
     idempotent: false,
   },

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import {
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   InputPropertyMap,
   PropertyType,
@@ -17,7 +17,7 @@ vi.mock('../src/lib/common', async (importOriginal) => {
 const apiCall = vi.mocked(githubApiCall);
 
 const auth: GithubAuthValue = {
-  type: AppConnectionType.SECRET_TEXT,
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'ghp_test',
 };
 

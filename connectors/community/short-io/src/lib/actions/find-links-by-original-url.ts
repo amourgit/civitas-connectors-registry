@@ -13,7 +13,7 @@ export const findLinksByOriginalUrlAction = createAction({
   description: 'Find every short link on a domain that points to a given long URL.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds all short links on a domain whose destination (original URL) exactly equals the given URL. Use to check whether a URL was already shortened before creating a new link. Returns an empty list when none match. Read-only.',
     idempotent: true,

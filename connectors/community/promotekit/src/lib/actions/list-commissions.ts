@@ -9,7 +9,7 @@ export const listCommissions = createAction({
   displayName: 'List Commissions',
   description: 'List all commissions in your PromoteKit account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieve a paginated list of commissions earned in the PromoteKit account. Use to enumerate or browse commissions rather than look one up by a known ID. Supports page and per-page limit (max 100); read-only and safe to repeat.',
     idempotent: true,
   },

@@ -1,5 +1,5 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { lettaAuth } from "./lib/common/auth";
 import { createAgentFromTemplate } from "./lib/actions/create-agent-from-template";
 import { createIdentity } from "./lib/actions/create-identity";
@@ -36,13 +36,12 @@ import { lettaListTags } from './lib/actions/ai/list-tags';
 import { newAgent } from "./lib/triggers/new-agent";
 import { newMessage } from "./lib/triggers/new-message";
 
-export const letta = createPiece({
+export const letta = createConnector({
   displayName: "Letta",
   description: "Letta is the platform for building stateful agents: open AI with advanced memory that can learn and self-improve over time.",
   auth: lettaAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: "https://cdn.activepieces.com/pieces/letta.png",
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david", "OdaiAhmed99"],
   actions: [
     createAgentFromTemplate,

@@ -1,9 +1,9 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { encodeVideoAction } from './lib/actions/encode-video';
 
-export const slashedAuth = PieceAuth.SecretText({
+export const slashedAuth = ConnectorAuth.SecretText({
   displayName: 'API Token',
   description:
     'Your Bearer Token from the slashed.cloud dashboard. Go to your service settings to find or generate it.',
@@ -16,13 +16,12 @@ export const slashedAuth = PieceAuth.SecretText({
   },
 });
 
-export const slashed = createPiece({
+export const slashed = createConnector({
   displayName: 'SlashedCloud',
   description: 'AV1 video encoding and transcoding via slashed.cloud.',
   auth: slashedAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/slashed.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['sanket-a11y'],
   actions: [
     encodeVideoAction,

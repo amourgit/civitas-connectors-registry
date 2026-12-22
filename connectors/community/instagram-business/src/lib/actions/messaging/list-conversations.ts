@@ -12,7 +12,7 @@ export const listConversations = createAction({
   displayName: 'List Conversations',
   description: 'List Instagram direct message threads for the account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Instagram direct message threads belonging to the connected professional account, newest activity first, with the participants and the time of the last message. Use it to find a conversation id before reading or replying to a thread. Read-only and idempotent.',
     idempotent: true,

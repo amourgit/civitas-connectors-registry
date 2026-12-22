@@ -15,7 +15,7 @@ export const updateMailboxAction = createAction({
   description: 'Changes a mailbox\'s name, AI settings or fields.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the settings you set on a Parseur mailbox and leaves the rest as they are. Fields replaces the whole field list, so read the current list with Get Mailbox first and include every field to keep. Returns the updated mailbox.',
     idempotent: true,

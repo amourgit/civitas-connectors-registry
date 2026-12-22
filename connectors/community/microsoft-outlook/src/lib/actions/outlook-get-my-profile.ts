@@ -11,7 +11,7 @@ export const outlookGetMyProfileAction = createAction({
 	displayName: 'Get My Profile',
 	description: 'Reads the identity of the connected account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the identity behind the connection: display name, primary email address and user principal name. Use this to learn your own address before composing mail, filtering a thread or deciding whether a sender is you. On app-only connections it reports the configured mailbox without calling Microsoft Graph, because reading another user profile would need a directory permission this piece does not request. Read-only and safe to retry.',
 		idempotent: true,

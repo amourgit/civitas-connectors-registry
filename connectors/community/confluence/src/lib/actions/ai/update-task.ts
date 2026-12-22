@@ -12,7 +12,7 @@ export const updateTaskAction = createAction({
 	description: 'Marks an inline task complete or incomplete.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Marks a Confluence inline task complete or incomplete, keeping its other fields. Get the task ID from List Tasks. Idempotent: setting the same status again leaves the task unchanged.',
 		idempotent: true,

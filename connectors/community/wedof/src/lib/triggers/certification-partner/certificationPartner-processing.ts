@@ -8,7 +8,7 @@ export const certificationPartnerProcessing = createTrigger({
   classification: 'READ',
   displayName: 'Demande de partenariat en traitement',
   description: 'Se déclenche quand une demande de partenariat est en traitement.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Fires when a certification partnership request (demande de partenariat) enters the 'processing' state in Wedof, meaning the certifier has begun reviewing the partner organisation's application. The payload describes the partnership webhook event and links to the organisation involved.",
   },
@@ -37,16 +37,7 @@ export const certificationPartnerProcessing = createTrigger({
   },
   type: TriggerStrategy.WEBHOOK,
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       ['certificationPartner.processing'],

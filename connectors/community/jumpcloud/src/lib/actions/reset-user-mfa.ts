@@ -13,7 +13,7 @@ export const resetUserMfaAction = createAction({
     displayName: 'Reset User MFA',
     description: 'Clear the multi-factor authentication enrollment of a user so they set it up again, for example after losing their phone.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             "Resets a JumpCloud user's MFA (TOTP) enrollment so they must enroll again, optionally with a grace period of days during which they can sign in without MFA. Each call resets again, which forces the user to re-enroll if they already did.",
         idempotent: false,

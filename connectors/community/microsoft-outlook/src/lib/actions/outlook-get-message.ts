@@ -11,7 +11,7 @@ export const outlookGetMessageAction = createAction({
 	displayName: 'Get Message',
 	description: 'Retrieves a single message by its ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one Outlook message by ID and returns its headers, plain-text body and metadata. Use this after List Messages or Search Messages to inspect a specific email; use Get Message MIME Content when you need the raw RFC-822 source. Read-only and safe to retry.',
 		idempotent: true,

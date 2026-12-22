@@ -1,8 +1,8 @@
-import { AppConnectionType, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth } from '@civitas/connector-sdk';
 
 import { emailOctopusApi } from './common/api';
 
-export const emailOctopusAuth = PieceAuth.SecretText({
+export const emailOctopusAuth = ConnectorAuth.SecretText({
 	displayName: 'API Key',
 	description: `
     To get your API key:
@@ -15,7 +15,7 @@ export const emailOctopusAuth = PieceAuth.SecretText({
 	validate: async ({ auth }) => {
 		try {
 			await emailOctopusApi.listLists({
-				auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+				auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
 			});
 			return { valid: true };
 		} catch {

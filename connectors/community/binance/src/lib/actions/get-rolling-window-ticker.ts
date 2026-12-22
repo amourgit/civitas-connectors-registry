@@ -12,7 +12,7 @@ export const getRollingWindowTicker = createAction({
   displayName: 'Get Price Change (Rolling Window)',
   description: 'Get price change, high, low and volume for a Binance spot trading pair over the last 1 minute to 7 days.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets price change and percent, open/high/low/last price, volume and trade count for one Binance spot pair over a rolling window ending now, from 1m to 59m, 1h to 23h, or 1d to 7d (default 1h). Use to answer "how much did X move in the last N minutes/hours/days"; use Get 24h Ticker Stats for the 24-hour view with bid/ask, or Get Candles for a time series. Prices and volumes are exact decimal strings. Read-only and idempotent.',
     idempotent: true,

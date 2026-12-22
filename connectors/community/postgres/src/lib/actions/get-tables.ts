@@ -11,7 +11,7 @@ export const getTables = createAction({
   description: 'Returns the tables in the database',
   audience: 'both',
   outputSchema: getTablesOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every base table in the connected PostgreSQL database, each with its schema and table name. Use to discover the schema before reading or writing rows. Takes no input; read-only and idempotent.',
     idempotent: true,
   },

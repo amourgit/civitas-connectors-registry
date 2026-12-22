@@ -11,7 +11,7 @@ export const githubCreatePullRequestReviewCommentAction = createAction({
   displayName: 'Create Pull Request Review Comment',
   description: "Comments on one line of a pull request's diff.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts an inline review comment on a pull request, anchored to a specific commit SHA, file path, and diff position. Use to comment on a particular line of changed code in a PR (not a general PR comment — use Create Comment on a Issue for that). Not idempotent: each call adds a new review comment.',
     idempotent: false,

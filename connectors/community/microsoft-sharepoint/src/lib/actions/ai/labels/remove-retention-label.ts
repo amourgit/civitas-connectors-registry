@@ -13,7 +13,7 @@ export const removeRetentionLabelAction = createAction({
   description: 'Removes the retention label from a file or folder.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the Purview retention label from a file or folder and clears every retention setting it enforced. Works on non-record labels only: removing a label that marks content as a record needs Sites.FullControl.All, which this connection does not request. Set Retention Label applies a label again.',
     idempotent: false,

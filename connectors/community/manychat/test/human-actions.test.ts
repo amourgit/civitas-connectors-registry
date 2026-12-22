@@ -39,10 +39,9 @@ describe('piece metadata', () => {
   test('18 actions, 0.88.2 floor, every action has a schema, Set Custom Field is human-only', () => {
     const actions = Object.values(manychat.actions());
     expect(actions).toHaveLength(18);
-    expect(manychat.minimumSupportedRelease).toBe('0.88.2');
     for (const action of actions) {
       expect(action.outputSchema).toBeDefined();
-      expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+      expect(typeof action.usageHints?.idempotent).toBe('boolean');
       expect(action.classification).toBeDefined();
     }
     expect(manychat.actions()['setCustomField'].audience).toBe('human');
@@ -52,11 +51,11 @@ describe('piece metadata', () => {
     );
   });
 
-  test('every sibling quoted in aiMetadata is a registered display name', () => {
+  test('every sibling quoted in usageHints is a registered display name', () => {
     const actions = Object.values(manychat.actions());
     const names = new Set(actions.map((action) => action.displayName));
     for (const action of actions) {
-      const quoted = [...(action.aiMetadata?.description ?? '').matchAll(/"([A-Z][^"]+)"/g)].map((match) => match[1]);
+      const quoted = [...(action.usageHints?.description ?? '').matchAll(/"([A-Z][^"]+)"/g)].map((match) => match[1]);
       for (const name of quoted) {
         expect(names.has(name)).toBe(true);
       }

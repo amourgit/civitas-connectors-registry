@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { facebookPagesAuth } from './lib/auth';
 import { createPhotoPost } from './lib/actions/create-photo-post';
 import { createPost } from './lib/actions/create-post';
@@ -20,12 +20,11 @@ import { getPagePhotosAction } from './lib/actions/ai/get-page-photos';
 import { getPageVideosAction } from './lib/actions/ai/get-page-videos';
 import { getPostReactionsAction } from './lib/actions/ai/get-post-reactions';
 
-export const facebookPages = createPiece({
+export const facebookPages = createConnector({
   displayName: 'Facebook Pages',
   description: 'Manage your Facebook pages to grow your business',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/facebook.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   auth: facebookPagesAuth,
   actions: [

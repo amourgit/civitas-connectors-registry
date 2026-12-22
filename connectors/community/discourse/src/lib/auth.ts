@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { DiscourseApiError, discourseRequest } from './common/client';
 
-export const discourseAuth = PieceAuth.CustomAuth({
+export const discourseAuth = ConnectorAuth.CustomAuth({
   description: `Connect to your Discourse forum with an API key.
 
 1. In Discourse go to **Admin → Advanced → API Keys** (\`https://your-forum.example.com/admin/api/keys\`) and click **New API Key**.
@@ -10,7 +10,7 @@ export const discourseAuth = PieceAuth.CustomAuth({
 3. Copy the key, and enter the username the requests should act as (for example \`system\` or your admin username).`,
   required: true,
   props: {
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Created in Admin → Advanced → API Keys.',
       required: true,

@@ -10,7 +10,7 @@ export const removeEmail = createAction({
   displayName: 'Remove Email Account',
   description: 'Disconnects an email account from ReachInbox.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a connected email account from ReachInbox, identified by its account id. Use to permanently disconnect a mailbox. Idempotent on the id: once removed, repeating the call leaves the account absent.',
     idempotent: true,

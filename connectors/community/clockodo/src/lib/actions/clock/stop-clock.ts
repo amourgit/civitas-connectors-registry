@@ -12,7 +12,7 @@ export default createAction({
   description: 'Stops the running Clockodo stopwatch',
   audience: 'both',
   outputSchema: clockodoOutputSchemas.entry,
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops a running Clockodo stopwatch and returns the finished entry with its end time and duration. Pass the numeric entry id of the running entry (from Get Running Clock or Start Clock); leave it empty to stop the connection user\'s own running clock. Fails when no clock is running. Not idempotent: a second call fails because the clock is already stopped.',
     idempotent: false,

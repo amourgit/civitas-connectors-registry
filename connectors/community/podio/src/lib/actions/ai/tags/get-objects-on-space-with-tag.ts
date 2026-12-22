@@ -14,7 +14,7 @@ export const getObjectsOnSpaceWithTagAction = createAction({
   description: 'Lists the objects in a workspace that carry a tag.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio objects, such as items and statuses, in a workspace that carry the given tag, most recently tagged first. Tag texts come from Get Tags On Space. The space id comes from List Org Spaces or Get Space.',
     idempotent: true,

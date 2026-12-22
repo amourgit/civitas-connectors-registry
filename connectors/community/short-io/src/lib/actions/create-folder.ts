@@ -13,7 +13,7 @@ export const createFolderAction = createAction({
   description: 'Create a link folder on a domain.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new link folder on a Short.io domain and returns its ID. Not idempotent: a repeat call may create a second folder with the same name.',
     idempotent: false,
   },

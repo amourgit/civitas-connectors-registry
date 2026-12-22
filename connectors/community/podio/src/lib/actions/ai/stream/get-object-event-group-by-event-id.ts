@@ -14,7 +14,7 @@ export const getObjectEventGroupByEventIdAction = createAction({
   description: 'Gets the activity group of an object that holds a given event.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the one activity group of a Podio object, such as an item or status, that holds the given event. The object type and id come from a stream entry, and the event id from the events in its activity groups (Get Object Event Groups or Get Stream Object).',
     idempotent: true,

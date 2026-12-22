@@ -15,7 +15,7 @@ export const updateRecord = createAction({
   description:
     'Change fields of a user, group, group member, organizational unit or Chrome OS device (PATCH: untouched fields stay as they are)',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Partially updates one existing Google Workspace directory record (user, group, group member, organizational unit or Chrome OS device) with the given fields; omitted fields stay unchanged. Use Suspend User for suspensions and Add Record to create. Safe to retry: the record ends in the same state.',
     idempotent: true,

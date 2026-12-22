@@ -12,7 +12,7 @@ export const createContactAttributeKeyAction = createAction({
   displayName: 'Create Contact Attribute Key',
   description: 'Adds a custom contact attribute, such as plan or company.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a custom Formbricks contact attribute key in a workspace picked from a dropdown. Fails if the key exists.',
     idempotent: false,
   },

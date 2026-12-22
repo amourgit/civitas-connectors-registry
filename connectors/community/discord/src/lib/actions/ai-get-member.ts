@@ -14,7 +14,7 @@ export const discordGetMember = createAction({
   displayName: 'Get Member',
   description: 'Fetch a single guild member by user ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single guild member by guild ID and user ID (GET /guilds/{guild_id}/members/{user_id}), returning their nickname, roles, and join date. A single-member GET does NOT require the privileged Server Members intent. Read-only and idempotent.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const createOrUpdateContactAction = createAction({
 	displayName: 'Create or Update Contact',
 	description: 'Updates the contact with this email, or creates it if none exists.',
 	audience: 'both',
-	aiMetadata: { description: 'Upserts a contact keyed on email: updates the contact whose primary email matches (an update keyed on the email itself, not the lagging search index), otherwise creates a new one; if a parallel run created it first, the create conflict falls back to an update, and if HubSpot reports that another contact already holds the email (for example as a secondary email), that contact is updated. Use this safe-to-retry path when you want to set a contact by email without risking duplicates; use Create Contact when you specifically need a new record. Idempotent on the email key.', idempotent: true },
+	usageHints: { description: 'Upserts a contact keyed on email: updates the contact whose primary email matches (an update keyed on the email itself, not the lagging search index), otherwise creates a new one; if a parallel run created it first, the create conflict falls back to an update, and if HubSpot reports that another contact already holds the email (for example as a secondary email), that contact is updated. Use this safe-to-retry path when you want to set a contact by email without risking duplicates; use Create Contact when you specifically need a new record. Idempotent on the email key.', idempotent: true },
 	outputSchema: crmObjectOutputSchema,
 	propertyGroups: [
 		{

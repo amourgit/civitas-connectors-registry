@@ -10,7 +10,7 @@ export const githubLockIssueAiAction = createAction({
   displayName: 'Lock Issue (Agent)',
   description: 'Locks an issue or pull request conversation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Locks an issue (PUT /repos/{owner}/{repo}/issues/{issue_number}/lock) so only collaborators can comment, optionally recording a lock reason (off-topic, too heated, resolved, or spam). Works on pull request numbers too. Use Unlock Issue to reverse. Idempotent: re-locking an already-locked issue leaves it locked.',
     idempotent: true,

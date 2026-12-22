@@ -12,7 +12,7 @@ export const getModelAction = createAction({
 	description: 'Gets one ImageRouter model with its parameters and pricing.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one ImageRouter model by exact id (e.g. "openai/gpt-image-2"): its input and output modalities, supported parameters (quality, size, seconds, mask, or OpenAI text parameters), allowed sizes and durations, context length for text models, and pricing. Use it before a generation to choose valid size, quality or seconds values. Ids come from List Models. Read-only and idempotent.',
 		idempotent: true,

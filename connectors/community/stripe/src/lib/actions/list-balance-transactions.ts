@@ -16,7 +16,7 @@ export const stripeListBalanceTransactions = createAction({
   displayName: 'List Balance Transactions (Agent)',
   description: 'List balance transactions (the reconciliation ledger).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through the balance-transaction ledger — every item that affected the account balance (charges, refunds, fees, payouts), newest first. Optionally filter by type, payout, or created range. Use to reconcile activity to a payout. Read-only and idempotent.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const asanaGetCurrentUserAction = createAction({
   displayName: 'Get Current User',
   description: 'Get the Asana user behind this connection.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected Asana user (gid, name, email) and the workspaces they belong to. Call it first to learn your own user gid and the workspace gids other actions need; "me" also works wherever a user is expected. Read-only and safe to retry.',
     idempotent: true,

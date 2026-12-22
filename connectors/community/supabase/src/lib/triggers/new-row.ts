@@ -8,7 +8,7 @@ export const newRow = createTrigger({
     classification: 'READ',
     displayName: 'New Row',
     description: 'Fires when a new row is created in a table',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new row is inserted into the configured Supabase table, delivering the inserted record. Relies on a Supabase Database Webhook (configured manually in the dashboard) pointed at this trigger and listening for INSERT events on the chosen table and schema.',
     },
     auth: supabaseAuth,

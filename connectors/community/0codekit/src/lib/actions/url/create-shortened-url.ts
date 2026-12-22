@@ -10,7 +10,7 @@ export const createShortenedUrlAction = createAction({
     displayName: 'Create Shortened Url',
     description: 'Create a short lyl.ai link that redirects to a URL.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Create a new shortened URL on lyl.ai that redirects to the given destination URL, with a random 8-letter identifier. Returns the identifier, the full short URL and the destination. Use the identifier to get, update or delete the link later. Creates a new link on each call, so do not retry blindly.',
         idempotent: false,

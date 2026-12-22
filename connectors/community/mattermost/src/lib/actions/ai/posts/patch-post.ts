@@ -14,7 +14,7 @@ export const patchPostAction = createAction({
   description: 'Edits a post, changing only the fields you set.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a post\'s message, pinned state or attached files; fields left empty stay as they are. File IDs replace the attachment list. Set at least one field.',
     idempotent: true,

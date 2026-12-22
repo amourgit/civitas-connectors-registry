@@ -10,7 +10,7 @@ export const getChannelInfo = createAction({
   description: 'Get the title, category, language and tags of one or more channels. Leave empty for your own channel.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get channel settings for up to 100 Twitch broadcaster IDs (numeric user IDs from Get Users or Search Channels). Leave the list empty to read the connected account\'s own channel. Returns channels[] with broadcaster_id, broadcaster_login, broadcaster_name, broadcaster_language, game_id, game_name, title, delay, tags, content_classification_labels and is_branded_content. Works whether or not the channel is live.',
     idempotent: true,

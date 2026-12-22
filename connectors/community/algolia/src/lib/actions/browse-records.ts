@@ -13,7 +13,7 @@ export const browseRecordsAction = createAction({
   displayName: 'Browse Records',
   description: 'Retrieves records from an Algolia index.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves the raw records stored in an Algolia index, paging through them up to an optional limit (at least 1, default 10,000). Use this to dump or inspect index contents; it is a read-only lookup, not a relevance-ranked query, so it does not accept a search term; to find specific records use Search Records instead. The output is the full array of records and can be very large, so keep the limit to what you need (large limits load every record into memory; 10,000 or less recommended). Idempotent.',
     idempotent: true,
   },

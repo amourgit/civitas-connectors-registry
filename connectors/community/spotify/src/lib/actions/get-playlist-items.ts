@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Get Playlist Items',
   description: 'Retrieves the list of items in the playlist',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Lists the tracks and episodes in a playlist, identified by its playlist id, URI or link. Each entry carries the media under both item and track. By default returns one page (limit/offset); enable All to page through every item (up to 5,000) in one call. Development-mode Spotify apps can only read playlists the user owns or collaborates on. Read-only and repeatable.",
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const replyToReview = createAction({
   displayName: 'Reply to Review',
   description: 'Creates or replaces the owner reply to a review.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts the business owner reply to a customer review of a Google Business Profile location, replacing any existing reply. The reply is public on Google Maps and Search. Safe to repeat with the same comment since it upserts.',
     idempotent: true,

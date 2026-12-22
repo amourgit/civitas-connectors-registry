@@ -12,7 +12,7 @@ export const updateTag = createAction({
   displayName: 'Update Tag',
   description: 'Rename a tag.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Renames a tag by ID; time entries keep the tag under its new name. Returns the updated tag. Safe to retry.',
     idempotent: true,

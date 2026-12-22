@@ -13,7 +13,7 @@ export const deleteChatMessageAction = createAction({
     displayName: 'Delete Chat Message',
     description: 'Deletes a message from a chat.',
     audience: 'human',
-    aiMetadata: {
+    usageHints: {
         description: 'Soft-deletes a message in a Microsoft Teams chat, identified by chat ID and message ID, on behalf of the authenticated user. Only messages the current user sent can be deleted. Effectively idempotent — re-running on an already-deleted message leaves it deleted.',
         idempotent: true,
     },

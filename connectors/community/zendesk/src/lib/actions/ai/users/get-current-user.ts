@@ -12,7 +12,7 @@ export const zendeskGetCurrentUser = createAction({
   description: 'Get the user the connection is authenticated as.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the user behind this connection, with role and permissions. Use it to learn the connected agent ID, e.g. to assign tickets to yourself or check admin access.',
     idempotent: true,

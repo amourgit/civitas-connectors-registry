@@ -10,7 +10,7 @@ export const getArticleById = createAction({
   displayName: 'Get Article by ID',
   description: 'Get one or more articles by their IDs.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one or more news articles by their AskNews UUID(s). Choose this when you already hold article UUIDs (e.g. from a prior search) and need their full enriched records. Requires at least one valid UUID. Read-only lookup and idempotent.',
     idempotent: true,

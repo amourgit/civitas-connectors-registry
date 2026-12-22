@@ -11,7 +11,7 @@ export const deleteAnnotation = createAction({
   displayName: 'Delete Annotation',
   description: 'Delete an annotation by its numeric ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes a PostHog annotation by numeric annotation id (from Create Annotation). It disappears from all charts. Repeating it on an already-deleted annotation returns not found.',
     idempotent: false,
   },

@@ -10,7 +10,7 @@ export const findOpportunityAction = createAction({
   displayName: 'Find Opportunity',
   description: 'Find an Opportunity by search criteria. Returns up to 1,000 matches (10 pages); narrow the search if you need more.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       "Finds Capsule CRM opportunities matching a structured filter query (a conditions array of field/operator/value clauses, per Capsule's filter API). Use to locate opportunities by field criteria rather than a free-text term. Idempotent: it is a read-only filter that does not modify any data.",
     idempotent: true,

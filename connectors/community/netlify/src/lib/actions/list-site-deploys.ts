@@ -11,7 +11,7 @@ export const listSiteDeploys = createAction({
   displayName: 'List Site Deploys',
   description: 'List the deploys of a site, newest first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the deploys of one Netlify site, newest first, one page at a time (Per Page up to 100; ask for the next page when a full page comes back). Each deploy has its ID, state, branch, commit, context and URLs; pass an ID to Get Deploy, Cancel Deploy, Restore Deploy or Lock Deploy. Read-only.',
     idempotent: true,
@@ -34,7 +34,7 @@ export const listSiteDeploysById = createAction({
   displayName: 'List Site Deploys by Site ID',
   description: 'List the deploys of a site given its ID or domain.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the deploys of one Netlify site, newest first, one page at a time (Per Page up to 100; ask for the next page when a full page comes back). Each deploy has its ID, state, branch, commit, context and URLs; pass an ID to Get Deploy, Cancel Deploy, Restore Deploy or Lock Deploy. Read-only. Get the site ID from List Sites.',
     idempotent: true,

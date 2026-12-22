@@ -13,7 +13,7 @@ export const upsertGoogleTagsAction = createAction({
 	description: 'Adds Google Tag IDs to a site, or updates the ones it already has.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds the given Google Tag IDs to a site or updates their display name and order; tags not listed are kept. Use Delete Google Tag to remove one. Accepts G-, GT-, AW- and DC- ids, not UA-; a site holds at most 25 tags. Get the site id from List Sites.',
 		idempotent: true,

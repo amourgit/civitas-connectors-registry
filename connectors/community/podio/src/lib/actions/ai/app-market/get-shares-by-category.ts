@@ -14,7 +14,7 @@ export const getSharesByCategoryAction = createAction({
   description: 'Lists the app market shares in a category.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio app market shares in one category, one page at a time with the total. The category id comes from List App Market Categories.',
     idempotent: true,

@@ -46,7 +46,7 @@ export const newConversation = createTrigger({
   description:
     'Triggers when a new conversation starts with your Denser.ai chatbot. Checks for new conversations on the polling interval.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once for each new conversation started with the connected Denser.ai chatbot, checked on the polling interval. Needs no inputs. Each run gets one conversation: id, title, status, clientType, userId, createdAt, updatedAt and the last message.',
   },

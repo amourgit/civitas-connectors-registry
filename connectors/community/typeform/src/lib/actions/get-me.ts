@@ -11,7 +11,7 @@ export const getMeAction = createAction({
   displayName: 'Get Account',
   description: 'Gets the connected Typeform account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the connected Typeform account: alias, email and language. Use it to confirm which account is connected. It does not return the account ID; use List Workspaces for that. Read-only.',
     idempotent: true,

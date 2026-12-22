@@ -11,7 +11,7 @@ export const outlookDeleteMessageAttachmentAction = createAction({
 	displayName: 'Delete Message Attachment',
 	description: 'Removes an attachment from a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Removes one attachment from a message, typically a draft, and it cannot be restored afterwards. Resolve the attachment ID with List Message Attachments first. Not idempotent: repeating the call with the same ID fails once the attachment is gone.',
 		idempotent: false,

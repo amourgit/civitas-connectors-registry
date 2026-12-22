@@ -12,7 +12,7 @@ export const deletePhoneNumberAction = createAction({
   displayName: 'Delete Phone Number',
   description: 'Releases a phone number from the workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Releases one Retell phone number; calls to it stop working and a bought number usually cannot be bought back. Cannot be undone. A number that is already gone returns already_deleted=true.',
     idempotent: false,

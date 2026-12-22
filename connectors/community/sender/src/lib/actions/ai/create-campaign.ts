@@ -16,7 +16,7 @@ export const senderCreateCampaignAction = createAction({
 	description: 'Creates a draft email campaign.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a draft email campaign for the given groups and/or segments, with subject, sender name, reply-to email and HTML or plain-text content. Nothing is sent: follow with Send Campaign. Reply To must be on a sending domain with SPF and DKIM set up in Sender. HTML content gets the unsubscribe link Sender requires appended automatically. Each call creates a separate draft.',
 		idempotent: false,

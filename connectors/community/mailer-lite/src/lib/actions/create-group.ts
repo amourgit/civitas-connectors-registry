@@ -10,7 +10,7 @@ export const createGroupAction = createAction({
 	displayName: 'Create Group',
 	description: 'Create a new group.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a new MailerLite group by name. Use this when a flow needs a segment that does not exist yet, before assigning subscribers to it. Not idempotent: calling twice with the same name creates two groups, since MailerLite does not enforce unique group names.',
 		idempotent: false,

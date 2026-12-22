@@ -1,10 +1,10 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 
 
 const authdec = `
 `
 
-export const videoaskAuth = PieceAuth.OAuth2({
+export const videoaskAuth = ConnectorAuth.OAuth2({
     description: authdec,
     authUrl: 'https://auth.videoask.com/authorize',
     tokenUrl: 'https://auth.videoask.com/oauth/token',

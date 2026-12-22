@@ -13,7 +13,7 @@ export const createLeadAction = createAction({
 	description: 'Adds a lead to a chatflow.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds a lead (name, email, phone) to a chatflow, optionally linked to a chat session. Each call creates another lead.',
 		idempotent: false,

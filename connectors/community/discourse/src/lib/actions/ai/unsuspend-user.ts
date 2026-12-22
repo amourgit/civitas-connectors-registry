@@ -11,7 +11,7 @@ export const unsuspendUserAction = createAction({
   displayName: 'Unsuspend User',
   description: 'Lifts the suspension of a Discourse user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lift the suspension of a Discourse user by numeric user ID so they can log in again. Moderation action: needs an admin or moderator key and should follow an explicit request. Safe to retry.',
     idempotent: true,

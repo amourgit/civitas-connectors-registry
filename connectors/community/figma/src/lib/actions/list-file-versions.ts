@@ -12,7 +12,7 @@ export const listFileVersionsAction = createAction({
   displayName: 'List File Versions',
   description: 'Lists the version history of a Figma file, newest first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists versions of a Figma file newest first as {items, nextCursor, hasMore}; each item has id, label, description, created_at and user. Pass nextCursor back as Cursor for older versions. Named versions have a label; autosaves have none. Needs the file_versions:read scope. Read-only and idempotent.',
     idempotent: true,

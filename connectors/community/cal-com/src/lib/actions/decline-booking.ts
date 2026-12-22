@@ -12,7 +12,7 @@ export const calcomDeclineBooking = createAction({
   description: 'Decline a Cal.com booking that is pending host confirmation.',
   audience: 'ai',
   outputSchema: bookingActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Declines a pending booking, notifying the attendee it was not accepted. Only applies to bookings awaiting confirmation. Not idempotent: a repeat call on an already-declined booking errors.',
     idempotent: false,

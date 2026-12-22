@@ -13,7 +13,7 @@ export const opnformListFormsAction = createAction({
 	description: 'Lists one page of forms in a workspace.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of form summaries in a workspace: numeric id, slug, title, visibility, submission count and share URL. Fields are not included; use Get Form for them. Page through with Page and Per Page using the returned meta.',
 		idempotent: true,

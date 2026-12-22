@@ -17,7 +17,7 @@ export const smartScrape = createAction({
         { key: 'cleanup', display: 'section', label: 'Clean-up', icon: 'filter', props: ['cleanupInfo', 'onlyMainContent', 'includeTags', 'excludeTags'] },
     ],
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Reads one web page and returns it as LLM-ready markdown (default), plain text, HTML and/or the list of links, with title and description, escalating from a plain fetch to a stealth browser when the site blocks bots. Use this to read or summarise a page; use Scrape URL for specific CSS selectors and Capture Screenshot for images. Text fields are cut to Maximum Characters (default 100000) and truncated=true says so. Fails when every strategy fails. Asking for a screenshot or PDF stores a new file on each call.',
         idempotent: false,

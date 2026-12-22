@@ -10,7 +10,7 @@ export const addUsersToGroup = createAction({
   classification: 'WRITE',
   description: 'Add users to a group by username.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add users by username to a Discourse group picked from a dropdown. Agents should use Add Group Members, which takes the group ID as text. Users who are already members or do not exist are reported as skipped, so retries are safe.',
     idempotent: true,

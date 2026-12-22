@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   StaticPropsValue,
 } from '@civitas/connector-sdk';
@@ -20,7 +20,7 @@ const props = {
   course_id: courceID,
 };
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof skyprepAuth>,
+  CredentialValueForAuthProperty<typeof skyprepAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -54,7 +54,7 @@ export const courceFailed = createTrigger({
   name: 'courceFailed',
   displayName: 'Course Failed',
   description: 'Trigger when a user fails a course',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a user fails a course in SkyPrep, emitting that failed course-progress record. Scoped to a single course when a course ID is supplied, or watches failures across all courses when left empty.',
   },

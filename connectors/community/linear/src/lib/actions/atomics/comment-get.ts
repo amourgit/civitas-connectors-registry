@@ -12,7 +12,7 @@ export const linearCommentGetAtomic = createAction({
   displayName: 'Get Comment (AI)',
   description: 'Get one comment by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Linear comment by ID with its markdown body, author, issue, parent comment and resolved state. Use when a comment ID is already known (for example from the New Comment trigger); use List Comments to browse an issue\'s comments. Read-only and idempotent.',
     idempotent: true,

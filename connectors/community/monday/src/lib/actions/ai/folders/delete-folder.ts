@@ -11,7 +11,7 @@ export const deleteFolderAction = createAction({
   displayName: 'Delete Folder',
   description: 'Deletes a folder and everything inside it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Delete a monday.com folder together with ALL boards, docs and sub-folders inside it. Destructive: only use when the user explicitly asks to delete the folder and its contents; to keep the boards, move them out first with Move Board, or archive boards individually with Archive Board. A retry after success fails because the folder is gone.',
     idempotent: false,

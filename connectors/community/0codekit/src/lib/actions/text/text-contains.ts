@@ -10,7 +10,7 @@ export const textContainsAction = createAction({
     displayName: 'Text Contains',
     description: 'Check whether a text contains one or more keywords, and where.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Search a text for one or more keywords and report, per keyword, whether it was found and at which character positions, plus whether any or all keywords matched. Optionally case-sensitive or whole-word only. Read-only and safe to retry.',
         idempotent: true,

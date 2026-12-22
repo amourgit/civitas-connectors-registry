@@ -11,7 +11,7 @@ export const listEventTypeHostsAction = createAction({
   displayName: 'List Event Type Hosts',
   description: 'Lists the hosts of an event type.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the hosts (members) of one Calendly event type, each with the member user URI, name and email. Useful for group, collective and round-robin event types. Paginated with Page Token. Read-only.',
     idempotent: true,

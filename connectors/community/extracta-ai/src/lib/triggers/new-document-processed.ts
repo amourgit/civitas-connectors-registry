@@ -7,7 +7,7 @@ export const newDocumentProcessed = createTrigger({
   name: 'new_document_processed',
   displayName: 'New Document Processed',
   description: 'Triggers when Extracta.ai finishes processing an uploaded batch of documents.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once for each file when Extracta.ai has processed an upload batch, emitting that file (extraction, batch and file IDs, file name, status, extracted result, file URL). A repeated delivery of the same file is skipped. Only signed extraction.processed deliveries are accepted.',
   },
   props: {

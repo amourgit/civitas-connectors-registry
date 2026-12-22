@@ -13,7 +13,7 @@ export const createPostAction = createAction({
   description: 'Posts a message to a channel or replies in a thread.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a message to a channel, or replies in a thread when Root ID is set. Attach files by passing File IDs from Upload File. Not idempotent: each call creates a separate post.',
     idempotent: false,

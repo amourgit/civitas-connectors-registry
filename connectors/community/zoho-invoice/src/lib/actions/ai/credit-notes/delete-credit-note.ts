@@ -13,7 +13,7 @@ export const deleteCreditNoteAction = createAction({
 	description: 'Deletes a credit note.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a credit note. Use List Credit Notes to find the ID. Prefer Void Credit Note to keep a record. Cannot be undone.',
 		idempotent: false,

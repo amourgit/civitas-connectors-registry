@@ -11,7 +11,7 @@ export const findContactAction = createAction({
 	displayName: 'Find Contact',
 	description: 'Finds a contact by email address.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Looks up one contact by exact email address and reports whether it exists. Read-only and safe to repeat.',
 		idempotent: true,
 	},

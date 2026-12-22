@@ -13,7 +13,7 @@ export const makePdfSearchable = createAction({
 	description: 'Run OCR on a scanned PDF so its text can be selected and searched.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs OCR on a scanned PDF or image (public URL or file) and returns a copy with a selectable, searchable text layer. Use before text extraction on scans when Extract Text with OCR is not enough; pages start at 0. Costs 35 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

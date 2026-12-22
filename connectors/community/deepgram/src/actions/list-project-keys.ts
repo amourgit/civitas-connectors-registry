@@ -15,7 +15,7 @@ export const listProjectKeysAction = createAction({
   description:
     'Lists the API keys of a Deepgram project (never the secret values). A member key only sees its own keys.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists API key records of a Deepgram project with ID, comment, scopes, creation date and owner email; the secret key value is never returned. Member keys only see keys they created; admin and owner keys see all. Read-only and idempotent.',
     idempotent: true,

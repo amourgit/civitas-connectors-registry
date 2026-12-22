@@ -13,7 +13,7 @@ export const getBlogPostAction = createAction({
 	description: 'Gets a blog post by ID, with its body.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Confluence blog post by its numeric ID, including the body in the chosen format and optionally its labels, properties and versions.',
 		idempotent: true,

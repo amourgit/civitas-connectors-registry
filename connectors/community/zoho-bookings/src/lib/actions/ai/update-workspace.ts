@@ -13,7 +13,7 @@ export const zohoBookingsUpdateWorkspaceAction = createAction({
 	description: "Update a workspace's name, status, description or settings.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Change a workspace's name, status (active or inactive), description, notification senders or policies. Only the fields you pass change; at least one is required. Use List Workspaces for the ID.",
 		idempotent: true,

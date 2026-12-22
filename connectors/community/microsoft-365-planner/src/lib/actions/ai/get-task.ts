@@ -13,7 +13,7 @@ export const getTaskAction = createAction({
   description: 'Gets a Planner task by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Planner task by its Task ID: title, plan and bucket IDs, assignees, applied categories, dates, priority and percent complete. For the description, checklist and links use Get Task Details.',
     idempotent: true,

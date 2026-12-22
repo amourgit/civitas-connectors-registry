@@ -12,7 +12,7 @@ export const onedriveGetCopyStatus = createAction({
   audience: 'ai',
   outputSchema: onedriveGetCopyStatusOutputSchema,
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the current status of a copy started by Copy File or Folder, once per call, from the monitor URL that action returned. Call it again later while the status is notStarted or inProgress; when it is completed, resourceId is the ID of the new copy, and when it is failed, errorMessage explains why (for example a name conflict). Only accepts monitor URLs on OneDrive and SharePoint hosts.',
     idempotent: true,

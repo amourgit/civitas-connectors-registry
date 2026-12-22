@@ -11,7 +11,7 @@ export const extractTablesFromPdf = createAction({
 	displayName: 'Extract Tables from PDF (using Template)',
 	description: 'Pull the tables a Document Parser template finds in a PDF.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Extracts table data from a source PDF (referenced by URL) using a predefined PDF.co Document Parser template; requires a Template ID created beforehand in the PDF.co dashboard. Agents should use Parse Document (AI), which also returns the template fields. Read-only and idempotent (consumes credits).',
 		idempotent: true,

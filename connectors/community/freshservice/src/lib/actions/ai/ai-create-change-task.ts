@@ -14,7 +14,7 @@ export const aiCreateChangeTask = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: freshserviceSchemas.task,
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a task to a Freshservice change request by numeric change id (from List Changes). Requires a title; agent and group ids come from List Agents and List Groups. Not idempotent — each call creates another task.',
     idempotent: false,

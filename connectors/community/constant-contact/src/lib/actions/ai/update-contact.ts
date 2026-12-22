@@ -12,7 +12,7 @@ export const updateContactAiAction = createAction({
   displayName: 'Update Contact',
   description: 'Updates the given fields of one contact and keeps everything else.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates only the given fields of an existing Constant Contact contact (names, job, company, phone by type, birthday, anniversary, address by type, custom fields, extra lists) and keeps all other fields, list memberships and email permission; it never re-subscribes anyone. Omitted fields are kept; values cannot be cleared. Refuses deleted contacts. Safe to repeat.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const removeLeadFromACampaign = createAction({
   displayName: 'Remove Lead from A Campaign',
   description: 'Removes a lead from a specific campaign.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a lead, identified by email, from one Lemlist campaign (its sequence progress is lost). A second run fails with not found.',
     idempotent: false,

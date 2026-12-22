@@ -12,7 +12,7 @@ export const getCreditMemoAction = createAction({
 	description: 'Gets one credit memo by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Reads one credit memo with its lines, totals, remaining credit and SyncToken. Get the id from List Credit Memos or Create Credit Memo.',
 		idempotent: true,
 	},

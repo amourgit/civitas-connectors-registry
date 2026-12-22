@@ -13,7 +13,7 @@ export const zohoDeskUpdateContractCommentAction = createAction({
 	description: 'Edits a comment on a contract.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Replaces the text of one comment on a contract.', idempotent: true },
+	usageHints: { description: 'Replaces the text of one comment on a contract.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

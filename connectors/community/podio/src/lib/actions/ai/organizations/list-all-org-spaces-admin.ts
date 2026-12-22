@@ -13,7 +13,7 @@ export const listAllOrgSpacesAdminAction = createAction({
   description: 'Lists every workspace in an organization, including ones you are not a member of.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every workspace in an organization with its member count and last activity, including workspaces the user is not in (their name and url are then left out); use List Organization Spaces for only the workspaces the user can see. Requires organization admin rights. The organization id comes from List Organizations.',
     idempotent: true,

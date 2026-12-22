@@ -12,7 +12,7 @@ export const describeTableAction = createAction({
   description: 'Gets a table\'s fields, indexes, events and views.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the defined fields (name, type, readonly, permissions), indexes, events, live queries and views of one table. Schemaless tables may hold fields that are not defined here; Find Records shows real data. Fails when the table does not exist; table names come from List Tables. Read-only.',
     idempotent: true,
   },

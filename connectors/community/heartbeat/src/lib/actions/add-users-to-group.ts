@@ -13,7 +13,7 @@ export const addUsersToGroupAction = createAction({
   displayName: 'Add Members to Group',
   description: 'Adds members to a group by email.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds existing members (by email) to a group, optionally removing them from sibling groups under the same parent to move them between stages. Heartbeat silently ignores emails that are not members, so they are listed in notAdded (if the read-back fails, all emails are listed in unverified with lookupError set). Adding existing group members changes nothing, so it is idempotent.',
     idempotent: true,
   },

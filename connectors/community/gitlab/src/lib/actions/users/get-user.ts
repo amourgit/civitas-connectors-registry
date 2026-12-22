@@ -11,7 +11,7 @@ export const getUserAction = createAction({
   description: 'Gets a user by numeric ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a GitLab user's public profile by numeric user ID. To look a user up by username, use List Users with the Username filter instead.",
     idempotent: true,

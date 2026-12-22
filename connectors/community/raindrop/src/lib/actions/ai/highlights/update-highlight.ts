@@ -14,7 +14,7 @@ export const raindropUpdateHighlightAction = createAction({
   description: 'Changes the text or color of a highlight on a bookmark.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes the text and/or color of one existing highlight; fields left empty stay as they are. Needs the bookmark ID and the highlight ID, both from List Highlights (raindropRef and _id). Use Add Highlight for a new one and Delete Highlight to remove one.',
     idempotent: true,

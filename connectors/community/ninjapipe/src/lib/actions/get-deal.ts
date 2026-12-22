@@ -11,7 +11,7 @@ export const getDeal = createAction({
   displayName: 'Get Deal',
   description: 'Gets one deal by ID.',
   audience: 'human',
-  aiMetadata: { description: 'Fetch a single NinjaPipe deal by ID. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch a single NinjaPipe deal by ID. Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.deal,
   props: {
     dealId: ninjapipeProps.dealRequired(),

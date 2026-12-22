@@ -12,7 +12,7 @@ export const messageReceivedTrigger = createTrigger({
   displayName: 'Message Received',
   description:
     'Triggers when one of your Telnyx numbers receives a message.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when Telnyx delivers an inbound message via its message.received webhook, representing an incoming SMS/MMS received on a configured messaging profile. Requires manually configuring the Telnyx messaging webhook (v2) to the given URL; events for other event types are ignored.',
   },

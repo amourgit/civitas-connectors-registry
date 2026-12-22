@@ -16,7 +16,7 @@ export const emailInvoicesAction = createAction({
   description: 'Emails several invoices to their customers in Zoho Books.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails up to 10 invoices at once to the contact persons of their customers, with the default email content. Each call sends the emails again. Use Email Invoice to email one invoice with custom recipients, subject or body.',
     idempotent: false,

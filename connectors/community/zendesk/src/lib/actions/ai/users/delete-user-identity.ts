@@ -13,7 +13,7 @@ export const zendeskDeleteUserIdentity = createAction({
   description: 'Remove an email, phone or other identity from a user.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one identity (email, phone or social account) from a user. The primary identity cannot be deleted; make another identity primary first with Make User Identity Primary.',
     idempotent: true,

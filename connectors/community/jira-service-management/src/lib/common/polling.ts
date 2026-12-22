@@ -13,8 +13,8 @@ export const newRequestPolling = {
 	relativeJqlDate,
 };
 
-async function onEnable({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Promise<void> {
-	if (isRepublish && !isNil(await store.get<PollingState>(STATE_KEY))) {
+async function onEnable({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Promise<void> {
+	if (isResubscribe && !isNil(await store.get<PollingState>(STATE_KEY))) {
 		return;
 	}
 	await store.put<PollingState>(STATE_KEY, initialState(Date.now()));

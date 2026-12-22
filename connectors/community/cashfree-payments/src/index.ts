@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth, Property } from "@civitas/connector-sdk";
+import { createConnector, ConnectorAuth, Property } from "@civitas/connector-sdk";
 import { createOrder } from "./lib/actions/create-order"
 import { createPaymentLink } from "./lib/actions/create-payment-link"
 import { createRefund } from "./lib/actions/create-refund"
@@ -12,11 +12,10 @@ import { deactivateCashgram } from "./lib/actions/deactivate-cashgram"
 import { cashfreePaymentsAuth } from "./lib/auth/cashgram-auth";
 
 
-export const cashfreeTriggers = createPiece({
+export const cashfreeTriggers = createConnector({
   displayName: "Cashfree Payments",
   description: 'Cashfree Payments integration for processing payments, refunds, and managing payment links and cashgrams.',
   auth: cashfreePaymentsAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl:
     'https://cdn.activepieces.com/pieces/cashfree-payments.png',
   authors: ['kartikvyas', 'sanket-a11y'],

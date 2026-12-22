@@ -15,7 +15,7 @@ export const createOrderAction = createAction({
   displayName: 'Create Order',
   description: 'Creates a new order for a client in Wayfront.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new order for a specific Wayfront client. Identify the service either by a free-text service title or by an existing service ID (supply one of the two); optionally set status, order number, due/start/completion/created dates, assigned employees, tags, linked orders, and metadata. Requires the client user ID. Not idempotent: each call creates a separate order.',
     idempotent: false,

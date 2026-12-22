@@ -11,7 +11,7 @@ export const upsertContactAction = createAction({
   description: 'Create a contact, or update the existing contact with the same email.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upserts an Emailit contact by email address: creates it (optionally subscribed to audiences) or updates names, custom fields (which replace all existing custom fields when given) and the campaign unsubscribed flag. On update, audiences given are added; existing memberships are kept. Returns the contact (id = con_…) with created=true/false. Running it again with the same input leaves the same contact. Use Find Contact to read it later. Needs a Full Access key.',
     idempotent: true,
@@ -31,7 +31,7 @@ export const upsertContactByIdAction = createAction({
   description: 'Create or update a contact, adding it to audiences given by ID.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upserts an Emailit contact by email address: creates it (optionally subscribed to audiences) or updates names, custom fields (which replace all existing custom fields when given) and the campaign unsubscribed flag. On update, audiences given are added; existing memberships are kept. Returns the contact (id = con_…) with created=true/false. Running it again with the same input leaves the same contact. Use Find Contact to read it later. Needs a Full Access key. Audience IDs (aud_…) come from List Audiences.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const updateDocumentAction = createAction({
   displayName: 'Update Document',
   description: 'Change a document\'s data, metadata, file name or template, and optionally generate it again.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a PDFMonkey document by document ID: replaces its payload and/or meta, sets a new file name or template, and with generate=true queues it for (re)generation. Fields left empty are not changed; a new file name keeps the other meta keys. Use Get Document afterwards to see when generation finished.',
     idempotent: false,

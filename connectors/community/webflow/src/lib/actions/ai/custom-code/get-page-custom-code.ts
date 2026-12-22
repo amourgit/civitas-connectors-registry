@@ -13,7 +13,7 @@ export const getPageCustomCodeAction = createAction({
 	description: 'Gets the registered scripts applied to a page.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns the registered scripts applied to one page, with each script's id, version and location (header or footer). A 404 means no custom code is applied to the page yet. Get the page id from List Pages.",
 		idempotent: true,

@@ -13,7 +13,7 @@ export const createEvent = createAction({
     'Register a custom event name on a site and set the currency used for its value. Fathom now creates events automatically the first time they are tracked, so this sets (or updates) the event currency.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Register a custom event on a Fathom Analytics site by name and set the currency of its value (dollar, euro, …, integer or none). Fathom creates events automatically when they are first tracked; this call can run before that and works as an upsert keyed on the event name, so repeating it with the same inputs leaves the event unchanged. Currency is required: running it again with another currency, "none" included, replaces the event\'s currency.',
     idempotent: true,

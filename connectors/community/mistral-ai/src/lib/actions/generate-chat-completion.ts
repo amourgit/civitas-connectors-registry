@@ -11,7 +11,7 @@ export const generateChatCompletion = createAction({
 	displayName: 'Generate Chat Completion',
 	description: 'Generate a reply from a Mistral chat model given a system prompt and a list of messages.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Generates one assistant reply from a Mistral chat model for a multi-turn message list, with an optional system prompt and JSON output mode, and returns the reply text plus finish reason and token usage. Pick this for stateless text generation where you supply the whole history; use Start Conversation instead when Mistral should store the thread or run a Mistral agent. Model ids come from List Models. Not idempotent: each call bills a new completion and the wording varies unless a random seed is set.',
 		idempotent: false,

@@ -14,7 +14,7 @@ export const getMailboxSchemaAction = createAction({
   description: 'Gets the JSON schema of the data a mailbox extracts.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the JSON schema of the parsed data one Parseur mailbox produces: every field and table column with its type. Use it to know which keys a document\'s parsed result will have.',
     idempotent: true,

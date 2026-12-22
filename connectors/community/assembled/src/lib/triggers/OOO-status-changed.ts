@@ -9,7 +9,7 @@ export const timeOffStatusChanged = createTrigger({
   classification: 'READ',
   displayName: 'OOO Status Changed',
   description: 'Triggers on approval/rejection of OOO.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when an existing time-off (out-of-office) request changes status, such as being approved or rejected, polling for time-off updates since the last check. Use to react to decisions on submitted OOO requests.',
   },
   type: TriggerStrategy.POLLING,
@@ -32,7 +32,7 @@ export const timeOffStatusChanged = createTrigger({
     }
   },
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get('lastStatusCheck'))) {
+    if (context.isResubscribe && !isNil(await context.store.get('lastStatusCheck'))) {
       return;
     }
     await context.store.put('lastStatusCheck', Math.floor(Date.now() / 1000));

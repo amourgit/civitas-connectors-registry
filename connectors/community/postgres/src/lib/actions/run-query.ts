@@ -9,7 +9,7 @@ export const runQuery = createAction({
   displayName: 'Run Query',
   description: 'Runs a SQL statement on the database',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Executes an arbitrary SQL statement against the connected PostgreSQL database and returns the resulting rows. Use this to read, write, or otherwise operate on a Postgres database when no more specific tool fits. Always pass dynamic values via the args array with $1/$2 placeholders (never string-interpolate them) to avoid SQL injection. Not idempotent: the statement can be a mutation (INSERT/UPDATE/DELETE/DDL), so repeating the same call may change data or have side effects each time.',
     idempotent: false,
   },
@@ -64,7 +64,7 @@ export const runQuery = createAction({
     const client = await pgClient(context.auth, context.propsValue.query_timeout, context.propsValue.application_name, context.propsValue.connection_timeout_ms);
     const { query } = context.propsValue;
     const queryWithMetadata = `
-    /* Source : /projects/${context.project.id}/flows/${context.flows.current.id}/runs/${context.run.id} */
+    /* Source : request ${context.requestId} */
     ${query}
     `
     const args = context.propsValue.args || [];

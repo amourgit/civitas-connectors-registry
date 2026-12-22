@@ -1,8 +1,8 @@
-import { createPiece, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { createCouchbaseClient, closeCluster, CouchbaseAuthValue } from './lib/common';
 import actions from './lib/actions';
 
-export const couchbaseAuth = PieceAuth.CustomAuth({
+export const couchbaseAuth = ConnectorAuth.CustomAuth({
   description: 'Connect to your Couchbase cluster',
   required: true,
   props: {
@@ -16,7 +16,7 @@ export const couchbaseAuth = PieceAuth.CustomAuth({
       description: 'Username for authentication',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Password for authentication',
       required: true,
@@ -49,11 +49,10 @@ export const couchbaseAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const couchbasePiece = createPiece({
+export const couchbasePiece = createConnector({
   displayName: 'Couchbase',
   description: 'NoSQL document database for modern applications',
   auth: couchbaseAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/couchbase.png',
   authors: ['chedim', 'onyedikachi-david'],
   actions,

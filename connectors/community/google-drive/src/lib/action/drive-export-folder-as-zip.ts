@@ -1,7 +1,7 @@
 import {
   createAction,
   Property,
-  PieceAuth,
+  ConnectorAuth,
   MarkdownVariant,
 } from '@civitas/connector-sdk';
 import { Readable } from 'node:stream';
@@ -457,7 +457,7 @@ export const driveExportFolderAsZip = createAction({
   description:
     'Download a folder and all its subfolders as one zip file.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Recursively downloads every file in a Drive folder (including subfolders) and packages them into a single zip whose internal paths mirror the folder hierarchy. Native Google Docs/Sheets/Slides are converted per user-chosen format (PDF/Office format) or skipped. Fails the whole action if any single file cannot be downloaded/exported. Optionally password-protects the zip.',
     idempotent: true,
@@ -569,7 +569,7 @@ export const driveExportFolderAsZip = createAction({
       displayName: 'Password Options',
       required: false,
       advanced: true,
-      auth: PieceAuth.None(),
+      auth: ConnectorAuth.None(),
       refreshers: ['usePassword'],
       props: async ({ usePassword }) => {
         if (!usePassword) {

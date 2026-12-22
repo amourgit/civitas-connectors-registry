@@ -11,7 +11,7 @@ export const updateProfileAction = createAction({
   description: 'Updates fields of the connected user\'s profile.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the given fields of the connected user\'s own contact profile; fields not named are left unchanged and a field set to null is cleared. Field keys are those returned by Get Profile. For one field use Update Profile Field.',
     idempotent: true,

@@ -1,4 +1,4 @@
-import { aiProviderUtils } from '@civitas/connector-sdk';
+import { isChatModelId } from './chat-model';
 import { encoding_for_model } from 'tiktoken';
 
 export const baseUrl = 'https://api.openai.com/v1';
@@ -211,7 +211,7 @@ export const modelTokenLimit = (model: string) => {
 };
 
 export const isLLM = (modelId: string): boolean =>
-  aiProviderUtils.isChatModelId({ modelId });
+  isChatModelId({ modelId });
 
 export function resolveModelId(model: string): string {
   return isRetiredModel(model) ? RETIRED_MODEL_REPLACEMENTS[model] : model;

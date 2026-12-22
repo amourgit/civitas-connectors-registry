@@ -14,7 +14,7 @@ export const microsoftTodoCreateLinkedResourceAction = createAction({
   description: 'Link a task back to the item it came from.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attach a linked resource to a Microsoft To Do task: a link back to the item that created it (an email, ticket, CRM record or web page), shown in the task details. Identify the task by list ID and task ID from List Tasks. Not idempotent: every call adds another link.',
     idempotent: false,

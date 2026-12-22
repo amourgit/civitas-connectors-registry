@@ -2,8 +2,8 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-  PiecePropValueSchema,
-  AppConnectionValueForAuthProperty,
+  ConnectorPropValueSchema,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -14,7 +14,7 @@ import dayjs from 'dayjs';
 import { servicenowAuth, tableDropdown, createServiceNowClient } from '../common/props';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof servicenowAuth>,
+  CredentialValueForAuthProperty<typeof servicenowAuth>,
   { table: string; filter?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -42,7 +42,7 @@ export const updatedRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Record',
   description: 'Triggers when a record is updated in a table',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing record in the selected ServiceNow table is modified, optionally narrowed by an encoded filter query. Polls by sys_updated_on and excludes records created in the same window, so each item represents an edit to a pre-existing record rather than a new one.',
   },

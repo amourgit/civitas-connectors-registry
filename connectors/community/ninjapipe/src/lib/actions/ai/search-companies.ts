@@ -11,7 +11,7 @@ export const aiSearchCompanies = createAction({
   displayName: 'Search Companies',
   description: 'Searches companies page by page.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search NinjaPipe companies by free text and filter by status or owner_id. Returns one page: items, total, hasMore and nextPage. Use it to find a company_id for contacts, deals or lists. Read-only.',
     idempotent: true,

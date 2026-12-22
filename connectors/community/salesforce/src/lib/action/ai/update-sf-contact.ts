@@ -10,7 +10,7 @@ export const updateSfContact = createAction({
 	displayName: 'Update Contact',
 	description: 'Update fields on an existing contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing Salesforce Contact by id; only the fields you supply change, the rest stay as they are. Set Account ID to move the contact to another account. Use Create Contact for new people and Search Contacts to find the id. At least one field is required; custom fields go in Additional Fields (null clears a value). Safe to retry with the same values.',
 		idempotent: true,

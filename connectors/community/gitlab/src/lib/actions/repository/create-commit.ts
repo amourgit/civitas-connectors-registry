@@ -84,7 +84,7 @@ export const createCommitAction = createAction({
     'Creates a commit that adds, changes, moves or deletes several files at once.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one GitLab commit on a branch that applies several file operations together (create, update, delete, move, chmod). Set Start Branch to create the branch from another one in the same call. Not idempotent: a second call makes another commit or fails because files already exist. For a single file, Create File or Update File is simpler.',
     idempotent: false,

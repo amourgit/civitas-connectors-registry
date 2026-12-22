@@ -11,7 +11,7 @@ export const createClickupTaskFromTemplate = createAction({
   classification: 'WRITE',
   description: 'Create a task in a list from a saved task template.',
   audience: 'both',
-  aiMetadata: { description: 'Create a new ClickUp task in a list by instantiating an existing task template, supplying only the new task name. Pick this when the task should inherit structure (subtasks, fields, defaults) from a saved template; use Create Task for a task built from scratch. Each call creates a distinct task, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Create a new ClickUp task in a list by instantiating an existing task template, supplying only the new task name. Pick this when the task should inherit structure (subtasks, fields, defaults) from a saved template; use Create Task for a task built from scratch. Each call creates a distinct task, so it is not idempotent.', idempotent: false },
   displayName: 'Create Task From Template',
   propertyGroups: [
     {

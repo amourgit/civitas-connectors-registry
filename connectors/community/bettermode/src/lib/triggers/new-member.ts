@@ -12,7 +12,7 @@ export const newMemberTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Member',
   description: 'Triggers when a new member joins the community.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once per newly joined community member, checked on a schedule, oldest first. Emails are only included for admin connections.',
   },
   props: {
@@ -25,7 +25,7 @@ export const newMemberTrigger = createTrigger({
   sampleData: SAMPLE_MEMBER,
   outputSchema: bettermodeSchemas.member,
   async onEnable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       const existing = await context.store.get<Checkpoint>(bettermodePolling.CHECKPOINT_KEY);
       if (existing !== null && existing !== undefined) {
         return;

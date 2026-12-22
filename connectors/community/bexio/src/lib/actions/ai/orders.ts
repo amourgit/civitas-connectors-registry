@@ -11,7 +11,7 @@ export const bexioListOrders = createAction({
   displayName: 'List Orders',
   description: 'List sales orders in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists sales orders in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists sales orders in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.orderListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -28,7 +28,7 @@ export const bexioSearchOrders = createAction({
   displayName: 'Search Orders',
   description: 'Search sales orders in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds sales orders matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds sales orders matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.orderListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'id, kb_item_status_id, document_nr, title, contact_id, contact_sub_id, user_id, currency_id, total_gross, total_net, total, is_valid_from, is_valid_to, updated_at' }),
@@ -46,7 +46,7 @@ export const bexioGetOrder = createAction({
   displayName: 'Get Order',
   description: 'Get a single sales order by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one sales order by its numeric ID with all fields. Includes positions and totals. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one sales order by its numeric ID with all fields. Includes positions and totals. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.orderOutputSchema,
   props: {
     order_id: bexioAi.idProp({ displayName: 'Order ID', description: 'Numeric order ID. Find it with bexio_search_orders or bexio_list_orders.', required: true }),
@@ -63,7 +63,7 @@ export const bexioCreateOrder = createAction({
   displayName: 'Create Order',
   description: 'Create a draft order.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a sales order for a customer, with optional positions given as a JSON array. Use bexio_create_order_from_quote when a quote exists. Each call creates a new order.', idempotent: false },
+  usageHints: { description: 'Creates a sales order for a customer, with optional positions given as a JSON array. Use bexio_create_order_from_quote when a quote exists. Each call creates a new order.', idempotent: false },
   outputSchema: bexioOutputSchemas.orderOutputSchema,
   props: {
     document_nr: Property.ShortText({ displayName: 'Document Number', description: 'Can not be used if “automatic numbering” is activated in frontend-settings. Required if “automatic numbering” deactivated. https://help.bexio.com/s/article/000001784', required: false }),
@@ -104,7 +104,7 @@ export const bexioGetOrderPdf = createAction({
   displayName: 'Get Order PDF',
   description: 'Download an order as a PDF file.',
   audience: 'ai',
-  aiMetadata: { description: 'Renders the sales order as a PDF and returns it as a file. Read-only.', idempotent: true },
+  usageHints: { description: 'Renders the sales order as a PDF and returns it as a file. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.pdfOutputSchema,
   props: {
     order_id: bexioAi.idProp({ displayName: 'Order ID', description: 'Numeric order ID. Find it with bexio_search_orders or bexio_list_orders.', required: true }),
@@ -122,7 +122,7 @@ export const bexioCreateInvoiceFromOrder = createAction({
   displayName: 'Create Invoice from Order',
   description: 'Create a invoice from the order.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a new invoice from the order. Without positions, every position of the order is carried over; pass positions to take only some. Each call creates another invoice.', idempotent: false },
+  usageHints: { description: 'Creates a new invoice from the order. Without positions, every position of the order is carried over; pass positions to take only some. Each call creates another invoice.', idempotent: false },
   outputSchema: bexioOutputSchemas.invoiceOutputSchema,
   props: {
     order_id: bexioAi.idProp({ displayName: 'Order ID', description: 'Numeric order ID. Find it with bexio_search_orders or bexio_list_orders.', required: true }),
@@ -142,7 +142,7 @@ export const bexioDeleteOrder = createAction({
   displayName: 'Delete Order',
   description: 'Delete an order.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a sales order. A second call fails.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a sales order. A second call fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     order_id: bexioAi.idProp({ displayName: 'Order ID', description: 'Numeric order ID. Find it with bexio_search_orders or bexio_list_orders.', required: true }),

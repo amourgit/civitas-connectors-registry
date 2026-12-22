@@ -12,7 +12,7 @@ export const githubListPullRequestFilesAction = createAction({
   displayName: 'List Pull Request Files (Agent)',
   description: 'Lists the files changed in a pull request.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the files changed in a pull request (GET /repos/{owner}/{repo}/pulls/{pull_number}/files), with each file's status, additions/deletions, and patch. Use to find file paths for Create Pull Request Review Comment. Returns all pages. Read-only and idempotent.",
     idempotent: true,

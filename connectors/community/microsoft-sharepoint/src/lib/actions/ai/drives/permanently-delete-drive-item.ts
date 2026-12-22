@@ -13,7 +13,7 @@ export const permanentlyDeleteDriveItemAction = createAction({
   description: 'Permanently deletes a file or folder, skipping the recycle bin.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a file or folder and everything inside it without moving it to the recycle bin, so it cannot be restored. Prefer Delete Drive Item, which keeps the item restorable. List Folder Children, Find File and Search return item IDs.',
     idempotent: false,

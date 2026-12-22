@@ -13,7 +13,7 @@ export const unfollowUser = createAction({
   description: 'Stop following a Bluesky account',
   audience: 'both',
   outputSchema: unfollowOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Stops following a Bluesky account given its handle, DID or profile link. Use to undo Follow User. Idempotent: when the account is not followed it changes nothing and returns removed=false.',
     idempotent: true,

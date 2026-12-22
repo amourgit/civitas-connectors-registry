@@ -1,14 +1,14 @@
-import { createAction, PieceAuth, Property } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getAddressUtxo = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
     name: 'get_address_utxo',
     displayName: 'Get Address UTXO',
     description: 'Returns unspent transaction outputs for an address',
     audience: 'both',
-    aiMetadata: { description: 'Lists the unspent transaction outputs (UTXOs) currently held by a Bitcoin address, each with its txid, output index, value, and confirmation status. Read-only and idempotent, though the set changes as funds are spent or received. Use this to determine spendable coins or compute available balance for an address.', idempotent: true },
+    usageHints: { description: 'Lists the unspent transaction outputs (UTXOs) currently held by a Bitcoin address, each with its txid, output index, value, and confirmation status. Read-only and idempotent, though the set changes as funds are spent or received. Use this to determine spendable coins or compute available balance for an address.', idempotent: true },
     // category: 'Addresses',
     props: {
         address: Property.ShortText({

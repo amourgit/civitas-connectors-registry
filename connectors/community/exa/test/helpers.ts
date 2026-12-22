@@ -1,7 +1,7 @@
 import {
   ActionContext,
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   InputPropertyMap,
   StaticPropsValue,
   Store,
@@ -21,8 +21,8 @@ export function mockHttpClient() {
   };
 }
 
-export const AUTH: AppConnectionValueForAuthProperty<typeof exaAuth> = {
-  type: AppConnectionType.SECRET_TEXT,
+export const AUTH: CredentialValueForAuthProperty<typeof exaAuth> = {
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'exa_test_key',
 };
 
@@ -106,11 +106,10 @@ export function webhookContext<Props extends InputPropertyMap>({
     auth: AUTH,
     propsValue,
     store,
-    project: base.project,
-    flows: base.flows,
-    step: base.step,
-    connections: base.connections,
     server: base.server,
+    requestId: base.requestId,
+    log: base.log,
+    subscriptionId: 'test-subscription',
     webhookUrl,
     payload,
   };

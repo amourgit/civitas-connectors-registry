@@ -12,7 +12,7 @@ export const moxiePaymentCreateAction = createAction({
   displayName: 'Record Payment',
   description: 'Records a payment against an open Moxie invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a payment on an open (sent, not fully paid) invoice matched by formatted invoice number and exact client name. With a Reference Number, the action first checks the invoice and returns it with already_applied true instead of recording the same payment twice; this check is best-effort, since Moxie has no idempotency key, so two runs started at the same moment can both record it. If the first run paid the invoice in full, the invoice is no longer open and a repeat run fails with a not-found error instead of paying twice. Use to sync payments from another system; find invoices with Search Open Invoices. Not idempotent without a Reference Number.',
     idempotent: false,

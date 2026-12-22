@@ -15,7 +15,7 @@ export const lockOrUnlockRecordAction = createAction({
   description: 'Locks or unlocks a file or folder whose retention label marks it as a record.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Locks or unlocks a file or folder whose Purview retention label classifies it as a record; unlocking allows edits under record versioning. Fails on items without a record label. Get Retention Label shows the label and whether it is locked.',
     idempotent: true,

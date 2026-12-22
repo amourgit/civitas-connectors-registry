@@ -13,7 +13,7 @@ export const cloudinaryListUploadPresets = createAction({
   description: 'Lists the upload presets defined in the account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists upload presets (name, unsigned flag and settings). Pass a preset name to Upload Asset to apply its folder, tags, transformations and other upload settings. Pages with next_cursor.',
     idempotent: true,

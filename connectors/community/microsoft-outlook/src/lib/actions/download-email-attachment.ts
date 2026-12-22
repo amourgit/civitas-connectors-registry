@@ -12,7 +12,7 @@ export const downloadAttachmentAction = createAction({
 	displayName: 'Download Attachment',
 	description: 'Save the files attached to an email so later steps can use them.',
 	audience: 'human',
-	aiMetadata: { description: 'Fetches all file attachments from a specific Outlook message (by message ID) and writes them to storage for downstream steps. Use this after locating a message to retrieve its attached files. Requires a valid message ID; idempotent since it only reads.', idempotent: true },
+	usageHints: { description: 'Fetches all file attachments from a specific Outlook message (by message ID) and writes them to storage for downstream steps. Use this after locating a message to retrieve its attached files. Requires a valid message ID; idempotent since it only reads.', idempotent: true },
 	outputSchema: downloadAttachmentActionOutputSchema,
 	props: {
 		messageId: Property.ShortText({

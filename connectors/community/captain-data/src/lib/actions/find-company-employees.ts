@@ -14,7 +14,7 @@ export const findCompanyEmployees = createAction({
   description:
     'Lists employees of a company, optionally filtered by a Sales Navigator query, one page of up to 25 at a time. Costs 1 credit plus 1 credit per result.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page (up to 25) of employees of a company identified by company_id: either its Captain Data uid (from Enrich Company or Search Companies) or its numeric li_company_id (from Find Company), with name, job title, LinkedIn URLs and tenure. Costs 1 credit plus 1 per result, so add a narrow query. query is an optional Sales Navigator query string. It must use Sales Navigator filter syntax, e.g. (keywords:CEO); plain text such as CEO is not rejected but filters nothing and returns all employees, and filters tied to your own Sales Navigator account are not supported. When has_more is true, call again with cursor set to next_cursor; cursors expire after 24 hours, and an expired cursor means starting again from the first page.',
     idempotent: true,

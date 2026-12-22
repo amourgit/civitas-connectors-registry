@@ -13,7 +13,7 @@ export const deleteClientAction = createAction({
 	description: 'Deletes an archived client.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a client. Clockify only deletes archived clients, so archive it first with Update Client. Its projects stay, without a client.',
 		idempotent: false,

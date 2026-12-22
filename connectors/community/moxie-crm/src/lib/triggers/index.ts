@@ -632,7 +632,7 @@ export const moxieCRMTriggers = [
     name: 'client_created',
     displayName: 'Client Created',
     description: 'Triggered when a new client is created.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new client or prospect record is created in Moxie CRM. Use to start automations when an account is added to the CRM.',
     },
     eventType: MoxieCRMEventType.CLIENT_CREATED,
@@ -642,7 +642,7 @@ export const moxieCRMTriggers = [
     name: 'client_updated',
     displayName: 'Client Updated',
     description: 'Triggered when an existing client is updated.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing client record is modified in Moxie CRM, such as a change to contact, address, or billing details.',
     },
     eventType: MoxieCRMEventType.CLIENT_UPDATED,
@@ -652,7 +652,7 @@ export const moxieCRMTriggers = [
     name: 'client_deleted',
     displayName: 'Client Deleted',
     description: 'Triggered when an existing client is deleted.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a client record is deleted from Moxie CRM. Use to clean up or sync downstream systems when an account is removed.',
     },
     eventType: MoxieCRMEventType.CLIENT_DELETED,
@@ -662,7 +662,7 @@ export const moxieCRMTriggers = [
     name: 'project_created',
     displayName: 'Project Created',
     description: 'Triggered when a new project is created.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new project is created for a client in Moxie CRM. Use to kick off engagement setup automations.',
     },
     eventType: MoxieCRMEventType.PROJECT_CREATED,
@@ -672,7 +672,7 @@ export const moxieCRMTriggers = [
     name: 'project_updated',
     displayName: 'Project Updated',
     description: 'Triggered when an existing project is updated.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing project is modified in Moxie CRM, such as a change to dates, fee schedule, or portal access.',
     },
     eventType: MoxieCRMEventType.PROJECT_UPDATED,
@@ -682,7 +682,7 @@ export const moxieCRMTriggers = [
     name: 'project_completed',
     displayName: 'Project Completed',
     description: 'Triggered when an existing project is completed.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a project is marked complete in Moxie CRM. Use to trigger wrap-up steps such as final invoicing or close-out notifications.',
     },
     eventType: MoxieCRMEventType.PROJECT_COMPLETED,
@@ -692,7 +692,7 @@ export const moxieCRMTriggers = [
     name: 'task_created',
     displayName: 'Task Created',
     description: 'Triggered when a new task is created.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new task (deliverable) is created within a project in Moxie CRM.',
     },
     eventType: MoxieCRMEventType.TASK_CREATED,
@@ -702,7 +702,7 @@ export const moxieCRMTriggers = [
     name: 'task_updated',
     displayName: 'Task Updated',
     description: 'Triggered when an existing task is updated.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing task (deliverable) is modified in Moxie CRM, such as a change to status, assignee, or due date.',
     },
     eventType: MoxieCRMEventType.TASK_UPDATED,
@@ -712,7 +712,7 @@ export const moxieCRMTriggers = [
     name: 'task_deleted',
     displayName: 'Task Deleted',
     description: 'Triggered when an existing task is deleted.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a task (deliverable) is deleted from a project in Moxie CRM.',
     },
     eventType: MoxieCRMEventType.TASK_DELETED,
@@ -722,7 +722,7 @@ export const moxieCRMTriggers = [
     name: 'client_task_approval',
     displayName: 'Client Task Approval',
     description: 'Triggered when a task is moved to client approval.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a task (deliverable) is moved into the client-approval stage in Moxie CRM. Use to notify or escalate when work awaits client sign-off.',
     },
     eventType: MoxieCRMEventType.TASK_APPROVAL,
@@ -732,7 +732,7 @@ export const moxieCRMTriggers = [
     name: 'form_submitted',
     displayName: 'Form Submitted',
     description: 'Triggered when a new form is submitted.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a Moxie CRM form (such as an intake or lead form) is submitted. Use to capture inbound leads or client-supplied information.',
     },
     eventType: MoxieCRMEventType.FORM_SUBMITTED,
@@ -742,7 +742,7 @@ export const moxieCRMTriggers = [
     name: 'time_entry_created',
     displayName: 'Time Entry Created',
     description: 'Triggered when a new time entry is created.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new time entry (timer record) is logged in Moxie CRM against a client, project, or task.',
     },
     eventType: MoxieCRMEventType.TIME_ENTRY_CREATED,
@@ -752,7 +752,7 @@ export const moxieCRMTriggers = [
     name: 'time_entry_updated',
     displayName: 'Time Entry Updated',
     description: 'Triggered when an existing time entry is updated.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing time entry (timer record) is modified in Moxie CRM, such as a change to duration or notes.',
     },
     eventType: MoxieCRMEventType.TIME_ENTRY_UPDATED,
@@ -762,7 +762,7 @@ export const moxieCRMTriggers = [
     name: 'time_entry_deleted',
     displayName: 'Time Entry Deleted',
     description: 'Triggered when an existing time entry is deleted.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a time entry (timer record) is deleted in Moxie CRM.',
     },
     eventType: MoxieCRMEventType.TIME_ENTRY_DELETED,
@@ -772,7 +772,7 @@ export const moxieCRMTriggers = [
     name: 'meeting_scheduled',
     displayName: 'Meeting Scheduled',
     description: 'Triggered when a new meeting is scheduled.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new meeting is scheduled in Moxie CRM, including its confirmed time and conferencing details.',
     },
     eventType: MoxieCRMEventType.MEETING_SCHEDULED,
@@ -782,7 +782,7 @@ export const moxieCRMTriggers = [
     name: 'meeting_updated',
     displayName: 'Meeting Updated',
     description: 'Triggered when an existing meeting is updated.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing meeting is modified in Moxie CRM, such as a reschedule or change to its details.',
     },
     eventType: MoxieCRMEventType.MEETING_UPDATED,
@@ -792,7 +792,7 @@ export const moxieCRMTriggers = [
     name: 'meeting_cancelled',
     displayName: 'Meeting Cancelled',
     description: 'Triggered when a meeting is cancelled.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a scheduled meeting is cancelled in Moxie CRM.',
     },
     eventType: MoxieCRMEventType.MEETING_CANCELLED,
@@ -802,7 +802,7 @@ export const moxieCRMTriggers = [
     name: 'opportunity_created',
     displayName: 'Opportunity Created',
     description: 'Triggered when a new pipeline opportunity is created.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new sales-pipeline opportunity is created in Moxie CRM. Use to start automations on incoming deals.',
     },
     eventType: MoxieCRMEventType.OPPORTUNITY_CREATED,
@@ -812,7 +812,7 @@ export const moxieCRMTriggers = [
     name: 'opportunity_updated',
     displayName: 'Opportunity Updated',
     description: 'Triggered when an existing opportunity is updated.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing pipeline opportunity is modified in Moxie CRM, such as a stage change or value update.',
     },
     eventType: MoxieCRMEventType.OPPORTUNITY_UPDATED,
@@ -822,7 +822,7 @@ export const moxieCRMTriggers = [
     name: 'opportunity_deleted',
     displayName: 'Opportunity Deleted',
     description: 'Triggered when an existing pipeline opportunity is deleted.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a pipeline opportunity is deleted from Moxie CRM.',
     },
     eventType: MoxieCRMEventType.OPPORTUNITY_DELETED,
@@ -832,7 +832,7 @@ export const moxieCRMTriggers = [
     name: 'invoice_sent',
     displayName: 'Invoice Sent',
     description: 'Triggered when an invoice is sent.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an invoice is sent to a client in Moxie CRM. Use to track billing or notify on outgoing invoices.',
     },
     eventType: MoxieCRMEventType.INVOICE_SENT,
@@ -842,7 +842,7 @@ export const moxieCRMTriggers = [
     name: 'payment_received',
     displayName: 'Payment Received',
     description: 'Triggered when a payment is received.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a payment against an invoice is received in Moxie CRM. Use to reconcile payments or trigger fulfillment.',
     },
     eventType: MoxieCRMEventType.PAYMENT_RECEIVED,
@@ -852,7 +852,7 @@ export const moxieCRMTriggers = [
     name: 'invoice_voided',
     displayName: 'Invoice Voided',
     description: 'Triggered when a sent invoice is voided.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires once when a sent invoice with no payments is voided in Moxie and moves to VOIDED. Use to cancel the matching invoice or post a reversal in an accounting system.",
     },
     eventType: MoxieCRMEventType.INVOICE_VOIDED,
@@ -863,7 +863,7 @@ export const moxieCRMTriggers = [
     name: 'invoice_write_off',
     displayName: 'Invoice Written Off',
     description: 'Triggered when an invoice is written off.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires once when a sent or partially paid invoice is written off in Moxie and moves to WRITE-OFF. Use to record the bad debt or close the receivable elsewhere.",
     },
     eventType: MoxieCRMEventType.INVOICE_WRITE_OFF,
@@ -874,7 +874,7 @@ export const moxieCRMTriggers = [
     name: 'agreement_sent',
     displayName: 'Agreement Sent',
     description: 'Triggered when an agreement is sent to a client.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires once when an agreement (contract) is sent to a client from Moxie. Use to follow up or log the outgoing contract.",
     },
     eventType: MoxieCRMEventType.AGREEMENT_SENT,
@@ -885,7 +885,7 @@ export const moxieCRMTriggers = [
     name: 'agreement_viewed',
     displayName: 'Agreement Viewed',
     description: 'Triggered when a client views an agreement.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires when a client opens an agreement sent from Moxie. Use to time a follow-up while the client is engaged.",
     },
     eventType: MoxieCRMEventType.AGREEMENT_VIEWED,
@@ -896,7 +896,7 @@ export const moxieCRMTriggers = [
     name: 'agreement_signed',
     displayName: 'Agreement Signed',
     description: 'Triggered when an agreement is signed.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires when an agreement is signed in Moxie. Use to start onboarding, create the project or send the deposit invoice once the contract is signed.",
     },
     eventType: MoxieCRMEventType.AGREEMENT_SIGNED,
@@ -907,7 +907,7 @@ export const moxieCRMTriggers = [
     name: 'ticket_created',
     displayName: 'Ticket Created',
     description: 'Triggered when a new support ticket is created.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires once when a new support ticket is created in Moxie, from the client portal, email or the API. Use to route or acknowledge new client requests.",
     },
     eventType: MoxieCRMEventType.TICKET_CREATED,
@@ -918,7 +918,7 @@ export const moxieCRMTriggers = [
     name: 'ticket_updated',
     displayName: 'Ticket Updated',
     description: 'Triggered when a ticket is updated.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires when an existing ticket changes in Moxie, such as its status, assignee or due date. Use to keep another help desk or task list in sync.",
     },
     eventType: MoxieCRMEventType.TICKET_UPDATED,
@@ -929,7 +929,7 @@ export const moxieCRMTriggers = [
     name: 'ticket_closed',
     displayName: 'Ticket Closed',
     description: 'Triggered when a ticket is closed.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires when a ticket is closed in Moxie. Use to send a satisfaction survey or close the matching item elsewhere.",
     },
     eventType: MoxieCRMEventType.TICKET_CLOSED,
@@ -940,7 +940,7 @@ export const moxieCRMTriggers = [
     name: 'ticket_comment_added',
     displayName: 'Ticket Comment Added',
     description: 'Triggered when a comment is added to a ticket.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires when a comment is added to a ticket in Moxie, by the team or the client. Use to notify the assignee or mirror the conversation.",
     },
     eventType: MoxieCRMEventType.TICKET_COMMENT,
@@ -951,7 +951,7 @@ export const moxieCRMTriggers = [
     name: 'ticket_deleted',
     displayName: 'Ticket Deleted',
     description: 'Triggered when a ticket is deleted.',
-    aiMetadata: {
+    usageHints: {
       description: "Fires when a ticket is deleted in Moxie. Use to remove the matching item from other systems.",
     },
     eventType: MoxieCRMEventType.TICKET_DELETED,

@@ -13,7 +13,7 @@ export const mauticUpdateEmailAction = createAction({
 	description: 'Updates fields of a Mautic email.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates an existing email. Only the fields given are changed.',
 		idempotent: true,
 	},

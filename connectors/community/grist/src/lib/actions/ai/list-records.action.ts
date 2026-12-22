@@ -13,7 +13,7 @@ export const gristListRecordsAction = createAction({
   description: 'Lists rows of a Grist table, optionally filtered and sorted.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads rows from a Grist table with optional exact-match filters, sort and limit (default 100 rows; Grist has no paging, so narrow with a filter or sort to reach other rows). Use it to find row IDs before updating or deleting. Filter values are matched exactly against the listed values for each column.',
     idempotent: true,

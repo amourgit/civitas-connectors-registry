@@ -12,7 +12,7 @@ export const htmlToPdfAction = createAction({
   description: 'Convert a publicly accessible web page URL into a PDF.',
   audience: 'both',
   outputSchema: iloveSchemas.toolResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Render a publicly reachable web page, given its http(s) URL, into a PDF. The URL must be publicly accessible (no auth-gated or private pages). Use Office to PDF or JPG to PDF instead when the source is a local file rather than a live web page. Each run produces a new output.',
     idempotent: false,

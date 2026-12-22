@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 
-export const griptapeAuth = PieceAuth.SecretText({
+export const griptapeAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: '',
   required: true,

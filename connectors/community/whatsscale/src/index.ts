@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { whatsscaleAuth } from './lib/auth';
 
 // Human — messaging actions with a dropdown-picked recipient (covered by an ai/ atomic)
@@ -84,18 +84,17 @@ import { watchSpecificGroupMessagesTrigger } from './lib/triggers/watch-specific
 import { watchSpecificChannelMessagesTrigger } from './lib/triggers/watch-specific-channel-messages';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const whatsscale = createPiece({
+export const whatsscale = createConnector({
   displayName: 'WhatsScale',
   auth: whatsscaleAuth,
-  minimumSupportedRelease: '0.87.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/whatsscale.png',
   authors: ['whatsscale'],
   description:
     'Send WhatsApp messages, manage contacts, and automate conversations via WAHA',
   categories: [
-    PieceCategory.COMMUNICATION,
-    PieceCategory.MARKETING,
-    PieceCategory.SALES_AND_CRM,
+    ConnectorCategory.COMMUNICATION,
+    ConnectorCategory.MARKETING,
+    ConnectorCategory.SALES_AND_CRM,
   ],
   actions: [
     // Human — messaging (dropdown-picked recipient, covered by an ai/ atomic)

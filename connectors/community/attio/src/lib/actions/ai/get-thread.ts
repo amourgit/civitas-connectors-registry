@@ -13,7 +13,7 @@ export const attioGetThreadAction = createAction({
 	description: 'Gets a comment thread and pages through its comments.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets a thread with its comments, oldest first, up to 250 per page. Pass the returned cursor to read more.',
 		idempotent: true,
 	},

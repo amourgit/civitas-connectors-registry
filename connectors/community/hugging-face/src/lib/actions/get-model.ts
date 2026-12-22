@@ -13,7 +13,7 @@ export const getModel = createAction({
   displayName: 'Get Model',
   description: 'Get the Hub metadata of one model repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the Hub metadata of one model: card data, tags, pipeline_tag, library, file list (siblings), gating, downloads and likes, optionally at a specific revision. Use it after Search Models to inspect a model before running it or reading its files with Read Repo File. Legacy un-namespaced IDs such as 'gpt2' are followed to their canonical owner. Read-only and safe to retry.",
     idempotent: true,

@@ -15,7 +15,7 @@ export const createSubscriberListAction = createAction({
   displayName: 'Create Subscriber List',
   description: 'Creates a new subscriber list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Acumbamail subscriber list, requiring a list name and the sender email shown to subscribers when campaigns go out (company name, address, and phone are optional). Use when a contact list does not yet exist and must be provisioned before adding subscribers or sending campaigns. Not idempotent: each call creates a separate list even with the same name.',
     idempotent: false,

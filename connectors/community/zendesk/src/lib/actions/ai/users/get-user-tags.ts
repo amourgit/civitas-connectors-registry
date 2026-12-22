@@ -13,7 +13,7 @@ export const zendeskGetUserTags = createAction({
   description: 'List the tags on a user.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags on one user. Change them with Add User Tags or Remove User Tags.',
     idempotent: true,

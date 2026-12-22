@@ -11,7 +11,7 @@ export const telegramPinMessageAction = createAction({
   displayName: 'Pin Message',
   description: 'Pin a message. The bot must be an admin in the chat.',
   audience: 'human',
-  aiMetadata: { description: 'Pins an existing message in a chat, identified by chat_id and message_id; the bot must be an administrator with pin rights. Use to highlight an announcement or important message. Idempotent: pinning an already-pinned message leaves it pinned with the same result.', idempotent: true },
+  usageHints: { description: 'Pins an existing message in a chat, identified by chat_id and message_id; the bot must be an administrator with pin rights. Use to highlight an announcement or important message. Idempotent: pinning an already-pinned message leaves it pinned with the same result.', idempotent: true },
   props: {
     instructions: telegramCommons.form.chatIdInstructions(),
     chat_id: telegramCommons.form.chatIdProp(),

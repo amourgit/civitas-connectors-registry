@@ -21,7 +21,7 @@ export const onEventChanged = createTrigger({
   name: 'onEventChanged',
   displayName: 'New or Updated Event',
   description: 'Triggers when an event is added or updated.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a calendar event in the selected Webling calendar is created or updated since the last check, using Webling change revisions. Deleted events are not returned. If Webling resets its change history (for example after API key permission changes), changes from that gap are skipped. Represents a new or modified event you may want to act on.',
   },
@@ -79,7 +79,7 @@ export const onEventChanged = createTrigger({
       storeKey: STORE_KEY,
       pendingKey: PENDING_KEY,
       drainKey: DRAIN_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
     if (carried) {
       return;
@@ -88,7 +88,7 @@ export const onEventChanged = createTrigger({
       auth: context.auth,
       store: context.store,
       storeKey: STORE_KEY,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
       pendingKey: PENDING_KEY,
       drainKey: DRAIN_KEY,
     });

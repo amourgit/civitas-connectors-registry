@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { Fathom, HTTPClient } from 'fathom-typescript';
 import { FathomAuthValue } from './auth';
 import { FathomApiError, fathomClient } from './client';
@@ -13,7 +13,7 @@ function createSdk({ auth }: { auth: FathomAuthValue }): FathomSdk {
     const text = await response.clone().text().catch(() => '');
     failures.push({ status: response.status, responseBody: parseBody(text) });
   });
-  const security = auth.type === AppConnectionType.SECRET_TEXT ? { apiKeyAuth: auth.secret_text.trim() } : { bearerAuth: auth.access_token };
+  const security = auth.type === CredentialType.SECRET_TEXT ? { apiKeyAuth: auth.secret_text.trim() } : { bearerAuth: auth.access_token };
   const sdk = new Fathom({
     security,
     httpClient,

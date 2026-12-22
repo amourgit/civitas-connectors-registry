@@ -10,7 +10,7 @@ export default createTrigger({
   classification: 'READ',
   displayName: 'Paste Changed',
   description: 'Triggers when the content (or title) of the paste changes',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when a specific paste (by ID) has new content since the last check, and also on title changes when Include Title is on. Returns the paste as stored (ciphertext for encrypted pastes).',
   },
   type: TriggerStrategy.POLLING,
@@ -36,31 +36,31 @@ export default createTrigger({
     decrypted: false,
   },
   outputSchema: pastefyOutputSchemas.paste,
-  onEnable: async ({ auth, propsValue, store, isRepublish }) => {
-    if (isRepublish && !isNil(await store.get(STORE_KEY, StoreScope.FLOW))) {
+  onEnable: async ({ auth, propsValue, store, isResubscribe }) => {
+    if (isResubscribe && !isNil(await store.get(STORE_KEY, StoreScope.SUBSCRIPTION))) {
       return;
     }
     const paste = await pastefyRequests.getPaste({ auth, pasteId: propsValue.paste_id });
-    await store.put(STORE_KEY, hashOf({ paste, includeTitle: propsValue.include_title === true }), StoreScope.FLOW);
+    await store.put(STORE_KEY, hashOf({ paste, includeTitle: propsValue.include_title === true }), StoreScope.SUBSCRIPTION);
   },
-  onDisable: async ({ store, isRepublish }) => {
-    if (isRepublish) {
+  onDisable: async ({ store, isResubscribe }) => {
+    if (isResubscribe) {
       return;
     }
-    await store.delete(STORE_KEY, StoreScope.FLOW);
+    await store.delete(STORE_KEY, StoreScope.SUBSCRIPTION);
   },
   run: async ({ auth, propsValue, store }) => {
-    const oldHash = await store.get<string>(STORE_KEY, StoreScope.FLOW);
+    const oldHash = await store.get<string>(STORE_KEY, StoreScope.SUBSCRIPTION);
     const paste = await pastefyRequests.getPaste({ auth, pasteId: propsValue.paste_id });
     const newHash = hashOf({ paste, includeTitle: propsValue.include_title === true });
     if (oldHash === newHash) {
       return [];
     }
     if (oldHash === legacyHashOf({ paste, includeTitle: propsValue.include_title === true })) {
-      await store.put(STORE_KEY, newHash, StoreScope.FLOW);
+      await store.put(STORE_KEY, newHash, StoreScope.SUBSCRIPTION);
       return [];
     }
-    await store.put(STORE_KEY, newHash, StoreScope.FLOW);
+    await store.put(STORE_KEY, newHash, StoreScope.SUBSCRIPTION);
     return [paste];
   },
   test: async ({ auth, propsValue }) => {

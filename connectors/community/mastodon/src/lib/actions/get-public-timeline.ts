@@ -11,7 +11,7 @@ export const getPublicTimeline = createAction({
   displayName: 'Get Public Timeline',
   description: 'Get recent public statuses known to the server.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of recent public statuses known to the connected server (optionally only local or only remote, or only with media), newest first, with cursors for further pages. Use Get Hashtag Timeline for a topic or Get Home Timeline for followed accounts. Read-only and safe to retry.',
     idempotent: true,

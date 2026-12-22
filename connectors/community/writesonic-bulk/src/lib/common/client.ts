@@ -1,11 +1,11 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { writesonicBulkAuth } from './auth';
 
 export const BASE_URL = `https://api.writesonic.com/v2/business`;
 
 export async function makeRequest(
-  api_key: AppConnectionValueForAuthProperty<typeof writesonicBulkAuth>,
+  api_key: CredentialValueForAuthProperty<typeof writesonicBulkAuth>,
   method: HttpMethod,
   path: string,
   body?: unknown

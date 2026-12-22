@@ -9,7 +9,7 @@ export const createLead = createAction({
   displayName: 'Create Lead',
   description: 'Adds a new lead.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new lead in Copper CRM with a name, a single categorized email, and optional phone numbers and address. Use to capture a prospect not yet qualified into a person/opportunity. Not idempotent: each call creates a separate lead even with identical input.',
     idempotent: false,

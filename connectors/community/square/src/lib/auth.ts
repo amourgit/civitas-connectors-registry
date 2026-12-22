@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { squareClient } from './common/client';
 
@@ -17,7 +17,7 @@ export const SQUARE_SCOPES = [
   'EMPLOYEES_READ',
 ];
 
-export const squareAuth = PieceAuth.OAuth2({
+export const squareAuth = ConnectorAuth.OAuth2({
   description:
     'Sign in with the Square seller account you want to automate (production accounts only). Connections created before piece version 1.0.0 do not have the payment, inventory and team permissions: reconnect Square to use those actions.',
   authUrl: 'https://connect.squareup.com/oauth2/authorize',

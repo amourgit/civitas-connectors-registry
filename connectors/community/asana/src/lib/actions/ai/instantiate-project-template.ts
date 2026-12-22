@@ -16,7 +16,7 @@ export const asanaInstantiateProjectTemplateAction = createAction({
   displayName: 'Instantiate Project Template',
   description: 'Start creating a new Asana project from a project template (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts an asynchronous job that creates a new project from a custom project template and returns the job (gid, status, new_project). The project may not be ready yet: poll Get Job with the returned job gid until status is succeeded. Get the template gid and its date and role gids from List Project Templates; when the template has dates, give each date variable a value in Requested Dates (gid 1 is the project start date, gid 2 the due date). Custom templates need a paid Asana plan. Each call creates another project, so retries duplicate.',
     idempotent: false,

@@ -13,7 +13,7 @@ export const createCompany = createAction({
   displayName: 'Create Company',
   description: 'Creates a company.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Create a NinjaPipe company. Required: name. Not idempotent: each call creates another company.',
     idempotent: false,
   },

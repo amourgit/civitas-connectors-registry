@@ -10,7 +10,7 @@ export const searchNewsAction = createAction({
   displayName: 'Search News',
   description: 'Find recent news articles with Brave News Search.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches news articles with Brave News Search. Use it for recent news, breaking updates, current events or headlines about a topic, company or person. Returns results with title, url, description, age, page_age, source hostname, breaking flag, thumbnail_url and extra_snippets. count 1-50 (default 20), offset 0-9 pages; more_results_available says whether another page exists. Filter by freshness (pd, pw, pm, py or YYYY-MM-DDtoYYYY-MM-DD), country, search_lang and safesearch (default strict). Cite the result url when you relay a story. Read-only; one billed Brave request per call.',
     idempotent: true,

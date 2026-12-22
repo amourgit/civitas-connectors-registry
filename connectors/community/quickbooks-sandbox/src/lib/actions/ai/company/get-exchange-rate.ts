@@ -13,7 +13,7 @@ export const getExchangeRateAction = createAction({
 	description: 'Gets the exchange rate of one currency.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the exchange rate from one currency to the home currency on a date (today when no date is set). Needs multicurrency on; use List Exchange Rates to see many currencies or dates.',
 		idempotent: true,

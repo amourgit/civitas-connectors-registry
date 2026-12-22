@@ -14,7 +14,7 @@ export const pineconeFetchVectorsAction = createAction({
 	description: 'Gets vector records by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets vector records by exact ID from a namespace, with their values and metadata. IDs that do not exist are simply missing from the result. For similarity search use Query Vectors.',
 		idempotent: true,

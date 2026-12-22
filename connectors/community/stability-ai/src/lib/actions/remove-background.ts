@@ -11,7 +11,7 @@ export const removeBackground = createAction({
   displayName: 'Remove Background',
   description: 'Cut out the subject of an image and make the background transparent (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the background of an image and returns the subject on a transparent PNG or WebP; costs 5 credits. The input must be 4,096 to 4,194,304 pixels. To put the subject on a new background use Replace Background and Relight. Each call is charged.',
     idempotent: false,

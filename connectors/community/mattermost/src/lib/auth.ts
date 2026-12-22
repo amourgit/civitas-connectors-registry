@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const mattermostAuth = PieceAuth.CustomAuth({
+export const mattermostAuth = ConnectorAuth.CustomAuth({
   description: `
 **Workspace URL**: the address you open Mattermost at, for example \`https://your-workspace.cloud.mattermost.com\`.
 

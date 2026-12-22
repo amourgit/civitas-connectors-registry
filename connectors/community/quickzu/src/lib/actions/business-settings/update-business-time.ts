@@ -26,7 +26,7 @@ export const updateBusinessTimeAction = createAction({
   displayName: 'Update Business Time',
   description: 'Updates business hours.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the weekly operating hours for a Quickzu store, supplying start/end times and an open/closed status per weekday. Use to configure when the store accepts orders. Idempotent: submitting the same schedule repeatedly leaves the store settings in the same state.',
     idempotent: true,

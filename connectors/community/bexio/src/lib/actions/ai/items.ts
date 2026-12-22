@@ -11,7 +11,7 @@ export const bexioListItems = createAction({
   displayName: 'List Items',
   description: 'List items (products and services) in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists items (products and services) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists items (products and services) in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.itemListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort field with optional _asc/_desc suffix, e.g. id_desc or updated_at_desc.' }),
@@ -28,7 +28,7 @@ export const bexioSearchItems = createAction({
   displayName: 'Search Items',
   description: 'Search items (products and services) in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds items (products and services) matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds items (products and services) matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.itemListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'intern_name, intern_code' }),
@@ -46,7 +46,7 @@ export const bexioGetItem = createAction({
   displayName: 'Get Item',
   description: 'Get a single item by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one item by its numeric ID with all fields. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one item by its numeric ID with all fields. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.itemOutputSchema,
   props: {
     article_id: bexioAi.idProp({ displayName: 'Item ID', description: 'Numeric item (article) ID. Find it with bexio_search_items or bexio_list_items.', required: true }),
@@ -63,7 +63,7 @@ export const bexioCreateItem = createAction({
   displayName: 'Create Item',
   description: 'Create a product or service item.',
   audience: 'ai',
-  aiMetadata: { description: 'Creates a product or service item. Check bexio_search_items first; each call creates a new item.', idempotent: false },
+  usageHints: { description: 'Creates a product or service item. Check bexio_search_items first; each call creates a new item.', idempotent: false },
   outputSchema: bexioOutputSchemas.itemOutputSchema,
   props: {
     user_id: Property.ShortText({ displayName: 'User ID', description: 'Responsible Bexio user ID from bexio_get_current_user.', required: true }),
@@ -111,7 +111,7 @@ export const bexioUpdateItem = createAction({
   displayName: 'Update Item',
   description: 'Update fields on an item.',
   audience: 'ai',
-  aiMetadata: { description: 'Changes only the given fields of an existing item; omitted fields keep their value. Numbers can be set to 0. Stock management (is_stock) can only be set at creation. Safe to retry.', idempotent: true },
+  usageHints: { description: 'Changes only the given fields of an existing item; omitted fields keep their value. Numbers can be set to 0. Stock management (is_stock) can only be set at creation. Safe to retry.', idempotent: true },
   outputSchema: bexioOutputSchemas.itemOutputSchema,
   props: {
     article_id: bexioAi.idProp({ displayName: 'Item ID', description: 'Numeric item (article) ID. Find it with bexio_search_items or bexio_list_items.', required: true }),
@@ -158,7 +158,7 @@ export const bexioDeleteItem = createAction({
   displayName: 'Delete Item',
   description: 'Delete an item.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes an item. A second call fails because the item is gone.', idempotent: false },
+  usageHints: { description: 'Permanently deletes an item. A second call fails because the item is gone.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     article_id: bexioAi.idProp({ displayName: 'Item ID', description: 'Numeric item (article) ID. Find it with bexio_search_items or bexio_list_items.', required: true }),
@@ -175,7 +175,7 @@ export const bexioListUnits = createAction({
   displayName: 'List Units',
   description: 'List units of measure in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists units of measure in Bexio. Use the IDs as unit_id on items and positions. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists units of measure in Bexio. Use the IDs as unit_id on items and positions. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.namedListOutputSchema,
   props: {
     ...bexioAi.listProps({}),

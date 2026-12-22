@@ -14,7 +14,7 @@ export const getDatabase = createAction({
 	displayName: 'Get Database',
 	description: 'Retrieves a Softr database by its ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one Softr database by ID: name, description, workspace ID and table count. Use List Databases to find the ID. Read-only.',
 		idempotent: true,

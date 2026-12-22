@@ -12,7 +12,7 @@ export const changeItemPositionAction = createAction({
   displayName: 'Change Item Position',
   description: 'Reorders an item relative to another item or to the top/bottom of a group.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reorder a monday.com item: place it before or after another item on the same board, or at the top or bottom of a group. Provide either Relative To Item ID with Position, or Group ID with Group Placement. Subitems cannot be repositioned. Use Move Item to Group for a plain group change. Safe to retry.',
     idempotent: true,

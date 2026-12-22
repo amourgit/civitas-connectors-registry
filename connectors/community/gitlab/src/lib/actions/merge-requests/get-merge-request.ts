@@ -11,7 +11,7 @@ export const getMergeRequestAction = createAction({
   description: 'Gets one merge request of a project by its IID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one GitLab merge request by project and IID: title, description, branches, state, merge status, author, assignees, reviewers, SHA and web URL. Use List Merge Requests to find the IID.',
     idempotent: true,

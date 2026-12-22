@@ -10,7 +10,7 @@ export const newCustomer = createTrigger({
   classification: 'READ',
   displayName: 'New Customer',
   description: 'Triggers when a new customer is added.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new customer record is created in Help Scout (customer.created webhook event), representing a newly registered contact across all mailboxes.',
   },

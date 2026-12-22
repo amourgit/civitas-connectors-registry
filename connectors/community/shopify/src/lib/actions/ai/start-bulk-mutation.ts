@@ -24,7 +24,7 @@ export const shopifyAiStartBulkMutation = createAction({
   displayName: 'Start Bulk Mutation',
   description: 'Run one GraphQL mutation many times in the background, once per variables object.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a Shopify bulk mutation operation that runs the given GraphQL mutation once for every object in variables (for example create or update thousands of products), and returns only the operation (bulk_operation_id and status). In one call it uploads the variables as a JSONL file to Shopify\'s staged upload storage and then starts the operation, so there is nothing else to upload. Poll get_bulk_operation with the id until status is COMPLETED, then download the JSONL result file from its url (one line per input line, including any userErrors per line). The mutation must be a single mutation that takes its input from variables, and it needs the access scopes it would need normally. These are real writes applied in bulk and a started operation cannot be undone, only stopped early with cancel_bulk_operation (lines already processed stay applied), so confirm the mutation and the number of lines with the user first. From API version 2026-01 each app can run up to five bulk mutations per shop at the same time. Each call starts another operation and would apply every line again, so never repeat it after a success.',
     idempotent: false,

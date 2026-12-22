@@ -11,7 +11,7 @@ export const archiveLinkAction = createAction({
   description: 'Hide a short link from the dashboard. Its short URL keeps working.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Archives a short link by link ID, hiding it from the default dashboard list; the short URL keeps working. Reversible with Unarchive Short Link. Idempotent: archiving an archived link changes nothing.',
     idempotent: true,
   },

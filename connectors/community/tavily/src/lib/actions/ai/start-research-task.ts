@@ -11,7 +11,7 @@ export const startResearchTaskAction = createAction({
 	displayName: 'Start Research Task',
 	description: 'Start an asynchronous, in-depth research task on a topic or question.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Queue a background research task that investigates a topic or question in depth and returns a request id. The task runs asynchronously; poll its result with `tavily_get_research_task` using the returned request id. Use for comprehensive, multi-source research beyond what a single search covers. Not idempotent: every call starts a new task.',
 		idempotent: false,

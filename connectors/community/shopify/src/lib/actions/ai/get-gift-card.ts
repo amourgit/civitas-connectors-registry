@@ -15,7 +15,7 @@ export const shopifyAiGetGiftCard = createAction({
   displayName: 'Get Gift Card',
   description: 'Get one gift card with its balance, status and owner.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one gift card: balance and initial value with currency, whether it is enabled and redeemable, expiry, deactivation time, owner customer, originating order, recipient details and note. Only the last characters of the code are ever returned (masked_code, last_characters); the full code is shown once, by create_gift_card. Needs the read_gift_cards access scope. Read-only.',
     idempotent: true,

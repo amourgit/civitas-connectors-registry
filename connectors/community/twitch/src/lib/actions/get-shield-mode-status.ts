@@ -10,7 +10,7 @@ export const getShieldModeStatus = createAction({
   description: 'Check whether Shield Mode is on in a channel.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the Shield Mode status of a Twitch channel (default: the connected account). Requires moderator:manage:shield_mode; the connected account acts as the moderator and must have moderator rights. Returns is_active, the moderator who last changed it (moderator_id, moderator_login, moderator_name) and last_activated_at (an empty string if Shield Mode was never activated; moderator fields are also empty then).',
     idempotent: true,

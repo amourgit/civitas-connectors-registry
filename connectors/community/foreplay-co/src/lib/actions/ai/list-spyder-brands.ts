@@ -12,7 +12,7 @@ const listSpyderBrands = createAction({
   displayName: 'List Spyder Brands',
   description: 'List the brands you track in Spyder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists brands on the user\'s Spyder watchlist, 10 per page. The brand ID works with Get Spyder Brand and List Spyder Brand Ads; the pageId works with the Spyder ranking actions. When hasMore is true call again with offset set to nextOffset. Costs 1 credit per call.',
     idempotent: true,
   },

@@ -12,7 +12,7 @@ export const listPurchaseOrdersAction = createAction({
 	description: 'Lists purchase orders, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists purchase orders one page at a time, with an optional QuickBooks query filter (e.g. "VendorRef = \'56\'" or "TxnDate >= \'2025-01-01\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getRecordByExternalId = createAction({
 	displayName: 'Get Record by External ID',
 	description: 'Get one record by the value of an external id field.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns a single Salesforce record matched on an external id field (a field marked External ID or unique, e.g. My_Ext_Id__c) instead of the Salesforce id. Use it when you know an id from another system; if you have the Salesforce id use Get Record. Fails with 404 when nothing matches and 300 when several records match. Read-only; safe to retry.',
 		idempotent: true,

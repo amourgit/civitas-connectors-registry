@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { sendMessage } from './lib/actions/send-message';
 import { sendMedia } from './lib/actions/send-media';
 import { sendTemplateMessageAction } from './lib/actions/send-from-template';
@@ -28,13 +28,12 @@ import { messageStatusUpdated } from './lib/triggers/message-status-updated';
 import { templateStatusUpdated } from './lib/triggers/template-status-updated';
 import { whatsappAuth } from './lib/auth';
 
-export const whatsapp = createPiece({
+export const whatsapp = createConnector({
 	displayName: 'WhatsApp Business',
 	description: 'Send text, media and template messages from your WhatsApp Business number.',
 	auth: whatsappAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/whatsapp.png',
-	categories: [PieceCategory.COMMUNICATION],
+	categories: [ConnectorCategory.COMMUNICATION],
 	authors: ['LevwTech', 'kishanprmr'],
 	actions: [
 		sendMessage,

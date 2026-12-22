@@ -15,7 +15,7 @@ export const voucherUpdateAction = createAction({
   displayName: 'Resources - Vouchers - Voucher Update',
   description: 'Update a Voucher.',
   audience: 'both',
-  aiMetadata: { description: 'Update an existing voucher identified by its numeric id - status, amount, expiry/validity period, assign-before date, prefix, and localized titles. Targets one known voucher (it does not create); idempotent when sending the same values, since it sets fields to the supplied state.', idempotent: true },
+  usageHints: { description: 'Update an existing voucher identified by its numeric id - status, amount, expiry/validity period, assign-before date, prefix, and localized titles. Targets one known voucher (it does not create); idempotent when sending the same values, since it sets fields to the supplied state.', idempotent: true },
   props: {
         
   voucher: Property.Number({

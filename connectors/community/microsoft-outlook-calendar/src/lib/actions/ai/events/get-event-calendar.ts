@@ -15,7 +15,7 @@ export const outlookCalendarGetEventCalendarAction = createAction({
   description: 'Gets the calendar that contains an event.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets the calendar that holds an event, given the event ID from List Events, Get Calendar View or Create Event. Use it to find which calendar an event lives in, e.g. before deciding whether it is on a shared calendar.',
     idempotent: true,

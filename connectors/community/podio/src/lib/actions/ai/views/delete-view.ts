@@ -11,7 +11,7 @@ export const deleteViewAction = createAction({
   description: 'Deletes a saved view from an app.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a saved view of a Podio app; the app and its items are not touched. The view id comes from List Views or Create View.',
     idempotent: false,

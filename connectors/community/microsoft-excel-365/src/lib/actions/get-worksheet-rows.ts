@@ -26,7 +26,7 @@ dayjs.extend(isSameOrBefore);
 		classification: 'SEARCH',
 		description: 'Retrieve rows from a worksheet, optionally filtered.',
 		audience: 'both',
-		aiMetadata: { description: 'Read rows from a worksheet — either a specific A1-notation range or the entire used range — with optional header-row keying and column filters (text/number/date comparisons, in-list, exists). Use for general worksheet reads; for a defined Excel table use Get Table Rows, or Get Cells in Range for a fixed block. Read-only and idempotent.', idempotent: true },
+		usageHints: { description: 'Read rows from a worksheet — either a specific A1-notation range or the entire used range — with optional header-row keying and column filters (text/number/date comparisons, in-list, exists). Use for general worksheet reads; for a defined Excel table use Get Table Rows, or Get Cells in Range for a fixed block. Read-only and idempotent.', idempotent: true },
 		displayName: 'Get Worksheet Rows',
 		propertyGroups: [
 			{

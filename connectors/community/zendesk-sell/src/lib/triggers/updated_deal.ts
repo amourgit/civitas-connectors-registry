@@ -1,8 +1,8 @@
 import {
     createTrigger,
     TriggerStrategy,
-    PiecePropValueSchema,
-    AppConnectionValueForAuthProperty
+    ConnectorPropValueSchema,
+    CredentialValueForAuthProperty
 } from '@civitas/connector-sdk';
 import { HttpMethod, DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { zendeskSellAuth } from '../common/auth';
@@ -22,7 +22,7 @@ interface ZendeskDeal {
     updated_at: string;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof zendeskSellAuth>, Record<string, never>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const response = await callZendeskApi<{ items: ZendeskDealItem[] }>(
@@ -48,7 +48,7 @@ export const updatedDeal = createTrigger({
     name: 'updated_deal',
     displayName: 'Updated Deal',
     description: 'Fires when an existing deal is modified (polls for updates).',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when an existing deal is modified in Zendesk Sell, including any field change such as value, stage, or owner. Each event represents one changed deal, discovered by polling sorted by last-updated time; to react only to stage transitions, use the Deal Enters New Stage trigger instead.',
     },
     props: {},

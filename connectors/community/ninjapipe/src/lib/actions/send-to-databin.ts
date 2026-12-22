@@ -11,7 +11,7 @@ export const sendToDatabin = createAction({
   displayName: 'Send to Databin',
   description: 'Sends a JSON payload to a Databin webhook URL of your connected NinjaPipe workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Post a JSON object to a NinjaPipe Databin webhook URL. The URL must be https, contain /api/webhooks/, and use the same host as the connection (a www. prefix may differ); anything else is refused. Each call is a new delivery, so it is not idempotent.',
     idempotent: false,

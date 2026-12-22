@@ -13,7 +13,7 @@ export const gmailNewLabelTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Label',
   description: 'Triggers when a new label is created in Gmail.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new label is created in the connected Gmail account. Each event represents one newly added label not seen on a prior poll.',
   },
@@ -22,7 +22,7 @@ export const gmailNewLabelTrigger = createTrigger({
   sampleData: {},
   type: TriggerStrategy.POLLING,
   async onEnable(context) {
-    if (context.isRepublish && !isNil(await context.store.get(TRIGGER_KEY))) {
+    if (context.isResubscribe && !isNil(await context.store.get(TRIGGER_KEY))) {
       return;
     }
     const authClient = await createGoogleClient(context.auth);
@@ -38,7 +38,7 @@ export const gmailNewLabelTrigger = createTrigger({
     await context.store.put(TRIGGER_KEY, JSON.stringify(existingLabelIds));
   },
   async onDisable(context) {
-    if (context.isRepublish) {
+    if (context.isResubscribe) {
       return;
     }
     await context.store.delete(TRIGGER_KEY);

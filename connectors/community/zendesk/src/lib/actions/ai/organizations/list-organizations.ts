@@ -13,7 +13,7 @@ export const zendeskListOrganizations = createAction({
   description: 'List organizations.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists organizations one page at a time. Use Search Organizations to find one by name or external ID.',
     idempotent: true,

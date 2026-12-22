@@ -11,7 +11,7 @@ export const getMedia = createAction({
   displayName: 'Get Media',
   description: 'Check an uploaded media file, including whether it has finished processing.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads an uploaded media attachment to check whether processing has finished (processing false and url non-null); poll it after Upload Media before attaching large video or audio. Only works for media not yet attached to a status; to read attached media use Get Status (media_attachments). Read-only and safe to retry.',
     idempotent: true,

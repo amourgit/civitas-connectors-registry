@@ -11,7 +11,7 @@ export const dismissNotification = createAction({
   displayName: 'Dismiss Notification',
   description: 'Dismiss a single notification.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Dismisses (removes) one notification of the connected account. Use Clear Notifications to remove all of them. Irreversible; repeating the call fails with not found.',
     idempotent: false,

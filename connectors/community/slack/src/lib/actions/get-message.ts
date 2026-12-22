@@ -12,7 +12,7 @@ export const getMessageAction = createAction({
 	displayName: 'Get Message by Timestamp',
 	description: `Retrieves a specific message from a channel history using the message's timestamp.`,
 	audience: 'human',
-	aiMetadata: { description: "Fetch a single message from a channel by its exact timestamp; read-only and repeatable. Use this when you already have the message ts and channel; use Get channel history to read a range of messages or Search messages to find one by content.", idempotent: true },
+	usageHints: { description: "Fetch a single message from a channel by its exact timestamp; read-only and repeatable. Use this when you already have the message ts and channel; use Get channel history to read a range of messages or Search messages to find one by content.", idempotent: true },
 	auth: slackAuth,
 	outputSchema: getMessageActionOutputSchema,
 	propertyGroups: [

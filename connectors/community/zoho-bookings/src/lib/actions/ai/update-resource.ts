@@ -13,7 +13,7 @@ export const zohoBookingsUpdateResourceAction = createAction({
 	description: 'Update a resource.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Change a resource's name, status, description, workspaces, services or person in charge. Only the fields you pass change; the workspace and service lists replace the current ones. Use List Resources for the ID.",
 		idempotent: true,

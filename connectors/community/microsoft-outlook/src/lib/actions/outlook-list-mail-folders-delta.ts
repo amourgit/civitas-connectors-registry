@@ -13,7 +13,7 @@ export const outlookListMailFoldersDeltaAction = createAction({
 	displayName: 'List Folder Changes (Delta)',
 	description: 'Tracks created, renamed and deleted mail folders.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the mail folders created, renamed or removed since a previous delta link, plus a fresh delta link for the next call. Use this to keep a folder tree in sync instead of re-listing it; it pairs with List Message Changes (Delta) for messages. The delta link must be one this action returned on the same connection: any other URL is rejected instead of being followed. Each change carries a removed flag: when it is true the folder was deleted and only its id and removedReason are meaningful. Read-only and safe to retry.',
 		idempotent: true,

@@ -9,7 +9,7 @@ export const getContactByEmailAction = createAction({
   displayName: 'Get Contact by Email',
   description: 'Finds a contact by email address.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up a VBOUT contact by email address, optionally scoped to a specific email list. Use to fetch a contact record or resolve its ID before updating, tagging, or unsubscribing. The email is required; this is a read-only lookup and is idempotent.',
     idempotent: true,
   },

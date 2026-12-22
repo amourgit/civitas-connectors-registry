@@ -10,7 +10,7 @@ export const updateSupplierAction = createAction({
 	displayName: 'Update Supplier',
 	description: 'Updates an existing supplier in Workday.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing supplier (identified by its supplier WID) in Workday, setting any of name, a tax ID with its Tax ID Type (e.g. USA-EIN; other tax IDs are kept), and payment-terms WID. Use to amend supplier master data. Idempotent: keyed on the supplier ID, so re-sending the same field values converges to the same state.',
 		idempotent: true,

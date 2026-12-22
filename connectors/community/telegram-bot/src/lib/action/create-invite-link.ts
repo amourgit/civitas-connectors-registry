@@ -10,7 +10,7 @@ export const telegramCreateInviteLinkAction = createAction({
   classification: 'WRITE',
   description: 'Create an invite link for a group or channel.',
   audience: 'human',
-  aiMetadata: { description: 'Creates a new invite link for a chat by chat_id, optionally with a name, expiry, member limit, or join-request approval. Use to generate a shareable join link; the bot must be an administrator with invite rights. Not idempotent: each call mints a distinct new invite link.', idempotent: false },
+  usageHints: { description: 'Creates a new invite link for a chat by chat_id, optionally with a name, expiry, member limit, or join-request approval. Use to generate a shareable join link; the bot must be an administrator with invite rights. Not idempotent: each call mints a distinct new invite link.', idempotent: false },
   displayName: 'Create Invite Link',
   propertyGroups: [
     { key: 'chat', display: 'section', label: 'Chat', icon: 'users', props: ['instructions', 'chat_id'] },

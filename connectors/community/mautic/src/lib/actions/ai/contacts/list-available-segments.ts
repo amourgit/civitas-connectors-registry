@@ -12,7 +12,7 @@ export const mauticListAvailableSegmentsAction = createAction({
 	description: 'Lists the segments contacts can be added to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the segments the connected user can assign contacts to, with id, name and alias. Use List Contact Segments for the segments one contact belongs to.',
 		idempotent: true,

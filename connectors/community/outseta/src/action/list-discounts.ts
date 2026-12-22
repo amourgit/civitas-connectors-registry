@@ -10,7 +10,7 @@ export const listDiscountsAction = createAction({
   description:
     'Retrieve a paginated list of discount coupons from your Outseta billing catalog.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a paginated list of discount coupons from the billing catalog. Use to discover existing coupon UIDs, e.g. before Apply Discount to Account. Read-only and idempotent.',
     idempotent: true,

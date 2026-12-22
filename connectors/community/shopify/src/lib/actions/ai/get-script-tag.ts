@@ -15,7 +15,7 @@ export const shopifyAiGetScriptTag = createAction({
   displayName: 'Get Script Tag',
   description: 'Get one script tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one script tag: the src URL of the JavaScript file the storefront loads, its display scope, cache flag and timestamps. Find ids with list_script_tags. Needs the read_script_tags access scope. Read-only.',
     idempotent: true,

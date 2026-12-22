@@ -13,7 +13,7 @@ export const unpinChatMessage = createAction({
   description: 'Unpins a message in a chat.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unpins a pinned message in a chat (chat ID from List Chats) by its pinned message ID from List Pinned Chat Messages or Pin Chat Message. The message itself is kept and can be pinned again.',
     idempotent: false,

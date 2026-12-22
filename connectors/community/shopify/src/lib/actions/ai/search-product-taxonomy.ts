@@ -20,7 +20,7 @@ export const shopifyAiSearchProductTaxonomy = createAction({
   displayName: 'Search Product Categories',
   description: 'Search Shopify\'s standard product taxonomy for category ids.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Shopify\'s standard product taxonomy (for example "t-shirts" or "running shoes") and returns categories with their full path, level and id. Pass the id as category_id to create_product_record or update_product_fields. Leave the search empty and give parent_category_id to browse one level down; with neither, the top-level categories are listed. Paged: pass end_cursor back as the cursor while has_next_page is true. Read-only.',
     idempotent: true,

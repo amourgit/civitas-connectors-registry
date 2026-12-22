@@ -11,7 +11,7 @@ export const xeroNewOrUpdatedContact = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Contact',
   description: 'Fires when a contact is created or updated in Xero.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per contact creation or edit in the connected Xero organisation, delivered by a Xero webhook (CONTACT category, CREATE and UPDATE events) that you set up on your own Xero app; deliveries are signature-checked and duplicates are dropped. Each item is the full contact, or the raw webhook event when Fetch Full Contact is off. Use New Contact if only creations are wanted.',
   },

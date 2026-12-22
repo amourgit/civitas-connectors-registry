@@ -13,7 +13,7 @@ export const outlookCalendarForwardEventAction = createAction({
   description: 'Forwards a meeting request to other recipients.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Forwards a meeting request to the given email addresses with an optional comment; an attendee forwarding notifies the organizer, who decides whether to add the new recipients. Takes the event ID from List Events or Get Calendar View. Each call sends a new message.',
     idempotent: false,

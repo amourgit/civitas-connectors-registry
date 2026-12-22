@@ -13,7 +13,7 @@ export const deleteTemplate = createAction({
   outputSchema: deleteTemplateOutputSchema,
   description: 'Permanently remove an email template',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes an email template, identified by ID or alias. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
+  usageHints: { description: 'Permanently deletes an email template, identified by ID or alias. Effectively idempotent — once deleted, repeating the call has no further effect.', idempotent: true },
   props: {
     template_id: resendProps.templateId,
   },

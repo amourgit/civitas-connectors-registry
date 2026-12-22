@@ -11,7 +11,7 @@ export const getCustomEvent = createAction({
   displayName: 'Find Custom Event',
   description: 'Finds custom events by name.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the custom event definitions in a Tarvent account whose name contains the given text; an empty name returns all. Returns up to 50 per call with hasMore and nextCursor. The key field is what Generate A Custom Event needs. Read-only.',
     idempotent: true,

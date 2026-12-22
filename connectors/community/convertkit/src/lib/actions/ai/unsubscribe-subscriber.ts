@@ -14,7 +14,7 @@ export const kitUnsubscribeSubscriber = createAction({
   displayName: 'Unsubscribe Subscriber',
   description: 'Unsubscribe an email address from all forms and sequences.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Unsubscribes an email address from every form, sequence and future email on the account; Kit has no delete-subscriber endpoint, so this is the removal action. Only the subscriber can reliably opt back in. To act on a subscriber ID, get the email with Get Subscriber first. Safe to retry: an already unsubscribed address returns the same cancelled record.',
     idempotent: true,

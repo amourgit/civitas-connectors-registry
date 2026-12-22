@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, QueryParams } from '@civitas/connector-common';
 import { ListBasicPostsResponse, ListCommunityMembersResponse, ListSpacesResponse } from './types';
 import { circleAuth } from './auth';
@@ -133,7 +133,7 @@ async function fetchAllRecords<TRecord>({
 	queryParams,
 	page = 1,
 }: {
-	auth: AppConnectionValueForAuthProperty<typeof circleAuth>;
+	auth: CredentialValueForAuthProperty<typeof circleAuth>;
 	path: string;
 	queryParams: QueryParams;
 	page?: number;

@@ -13,7 +13,7 @@ export const grantBadgeAction = createAction({
   displayName: 'Grant Badge',
   description: 'Grants a badge to a Discourse user.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Grant a badge (numeric badge ID from List Badges) to a Discourse user by username, with an optional reason that must be a link to a post or topic on the forum. Needs an admin key; the user is notified. Badges that allow multiple grants are granted again on each call.',
     idempotent: false,

@@ -2,7 +2,7 @@ import { microsoftTeamsAuth } from '../auth';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import {
 	createTrigger,
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	Store,
 	TriggerStrategy,
 	tryCatch,
@@ -24,7 +24,7 @@ export const newChannelMessageTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Channel Message',
 	description: 'Triggers when a new message is posted in a channel.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new message is posted in the selected Microsoft Teams channel (by team ID and channel ID). Each event represents the posted channel message and its content. Polls periodically, so events appear with a short delay rather than instantly.',
 	},
 	props: {
@@ -87,7 +87,7 @@ export const newChannelMessageTrigger = createTrigger({
 	},
 });
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof microsoftTeamsAuth>, Props> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof microsoftTeamsAuth>, Props> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS, store }) {
 		const { teamId, channelId } = propsValue;

@@ -18,7 +18,7 @@ export const createTranscriptionCallbackAction = createAction({
   description:
     'Starts a transcription and has Deepgram send the result to a callback URL. To receive it in another flow, use the Catch Webhook URL of the Webhook piece.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits an audio file to Deepgram for asynchronous speech-to-text: the action returns only a request ID immediately, and the finished transcript is delivered later to the callback URL you provide. Pick this for long audio or when a webhook endpoint will consume the result; it does not return the transcript itself. Each run submits a new billed transcription job, so it is not idempotent. Agents should use deepgram_transcribe_audio.',
     idempotent: false,

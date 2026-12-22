@@ -11,7 +11,7 @@ export const createDraftPostAiAction = createAction({
 	displayName: 'Create Draft Post',
 	description: 'Creates a draft post from HTML. It is never sent or published by this action.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a beehiiv post as a draft from a title and HTML body; it is never sent or published, a person reviews and sends it in beehiiv. Needs the beehiiv Pro or Enterprise plan (Send API). Each call creates a new draft.',
 		idempotent: false,

@@ -18,7 +18,7 @@ export const newCommentTrigger = createTrigger({
   displayName: 'New Comment',
   description:
     'Triggers when someone comments on a file in a team, project or single file. Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a comment or reply is posted on a watched Figma file (FILE_COMMENT webhook). The event has comment_id, parent_id (set for replies), the comment text parts, mentions and triggered_by. Requires a Figma Professional plan or higher. Watches a team, project or file. Duplicate deliveries from Figma retries are dropped.',
   },
@@ -51,7 +51,7 @@ export const newFileVersionTrigger = createTrigger({
   displayName: 'New File Version',
   description:
     'Triggers when a named version is saved in a file\'s version history. Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a named version is created in the version history of a watched Figma file (FILE_VERSION_UPDATE webhook), with version_id, label, description and triggered_by. Requires a Figma Professional plan or higher. Watches a team, project or file. Duplicate deliveries from Figma retries are dropped.',
   },
@@ -81,7 +81,7 @@ export const fileUpdatedTrigger = createTrigger({
   displayName: 'File Updated',
   description:
     'Triggers when a file is edited (Figma sends this after about 30 minutes without further edits). Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a watched Figma file was saved or edited (FILE_UPDATE webhook); Figma sends it after about 30 minutes of inactivity, so it is not real-time. Only file_key and file_name are included. Requires a Figma Professional plan or higher. Watches a team, project or file. Duplicate deliveries from Figma retries are dropped.',
   },
@@ -103,7 +103,7 @@ export const fileDeletedTrigger = createTrigger({
   displayName: 'File Deleted',
   description:
     'Triggers when a file is deleted. Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a watched Figma file is deleted (FILE_DELETE webhook), with file_key, file_name and triggered_by. Not sent for files inside a deleted folder. Requires a Figma Professional plan or higher. Watches a team, project or file. Duplicate deliveries from Figma retries are dropped.',
   },
@@ -125,7 +125,7 @@ export const libraryPublishedTrigger = createTrigger({
   displayName: 'Library Published',
   description:
     'Triggers when a library file is published (components, styles or variables changed). Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a watched Figma library file is published (LIBRARY_PUBLISH webhook), listing created, modified and deleted components, styles and variables. A large publish may arrive as several events. Requires a Figma Professional plan or higher. Watches a team, project or file. Duplicate deliveries from Figma retries are dropped.',
   },

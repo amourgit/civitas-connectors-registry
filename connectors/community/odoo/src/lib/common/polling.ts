@@ -347,13 +347,13 @@ async function enabledAt({ store, reset = false }: { store: Store; reset?: boole
   return now;
 }
 
-async function onEnable({ client, source, store, isRepublish }: HookParams & { isRepublish?: boolean }): Promise<void> {
-  if (isRepublish && readCursor(await store.get<unknown>(CURSOR_KEY))) return;
+async function onEnable({ client, source, store, isResubscribe }: HookParams & { isResubscribe?: boolean }): Promise<void> {
+  if (isResubscribe && readCursor(await store.get<unknown>(CURSOR_KEY))) return;
   await seed({ client, source, store });
 }
 
-async function onDisable({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Promise<void> {
-  if (isRepublish) return;
+async function onDisable({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Promise<void> {
+  if (isResubscribe) return;
   await store.delete(CURSOR_KEY);
   await store.delete(EMITTED_KEY);
   await store.delete(ENABLED_AT_KEY);

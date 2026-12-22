@@ -16,7 +16,7 @@ export const stripeListPaymentLinks = createAction({
   displayName: 'List Payment Links (Agent)',
   description: 'List Stripe payment links.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through payment links, optionally filtered by active state. Use to enumerate links or resolve a payment link ID; use Get Payment Link when you have the plink_ ID. Read-only and idempotent.',
     idempotent: true,

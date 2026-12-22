@@ -1,5 +1,5 @@
-import { createPiece } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { cursorAuth } from "./lib/common/auth";
 import { addFollowupInstruction } from "./lib/actions/add-followup-instruction";
 import { launchAgent } from "./lib/actions/launch-agent";
@@ -11,13 +11,12 @@ import { agentPullRequestCreatedTrigger } from "./lib/triggers/agent-pull-reques
 import { newAgentConversationMessageTrigger } from "./lib/triggers/new-agent-conversation-message";
 import { agentStatusChangedWebhookTrigger } from "./lib/triggers/agent-status-changed-webhook";
 
-export const cursor = createPiece({
+export const cursor = createConnector({
   displayName: "Cursor",
   description: "AI-powered code editor with cloud agents that can work on your repositories. Launch agents, monitor their status, and automate code-related tasks.",
   auth: cursorAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/cursor.png",
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ["onyedikachi-david"],
   actions: [
     launchAgent,

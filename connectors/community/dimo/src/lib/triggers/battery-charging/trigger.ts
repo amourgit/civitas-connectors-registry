@@ -19,7 +19,7 @@ export const batteryChargingTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Battery is Charging Trigger',
 	description: 'Triggers when vehicle battery charging status changes (True/False).',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Fires via DIMO webhook when a monitored vehicle's traction-battery charging status matches the selected state (charging = true, or not charging = false). Each event represents a single charging-status telemetry signal and includes the vehicle token ID, timestamp, a boolean isCharging flag, and a CHARGING/NOT CHARGING label. Use to detect when a vehicle starts or stops charging.",
 	},

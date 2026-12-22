@@ -12,7 +12,7 @@ export const deleteMessageBatch = createAction({
   auth: amazonSqsAuth,
   description: 'Deletes up to 10 received messages from a queue in one request.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes 2 to 10 received messages (for one message use Delete Message) from one Amazon SQS queue, identified by their receipt handles (not message IDs). Entry IDs in the result are entry1..entryN in input order. Returns per-entry successful and failed lists; partial failure does not fail the step, so check the failed list (an expired handle fails with ReceiptHandleIsInvalid). Repeating with still-valid handles succeeds without effect.',
     idempotent: true,

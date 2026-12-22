@@ -13,7 +13,7 @@ export const zendeskUpdateManyTickets = createAction({
   description: 'Apply the same change to up to 100 tickets.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queues a background job that applies the same field changes to up to 100 tickets and returns the job status. Poll Get Job Status with the returned id for per-ticket results. Additional Tags and Remove Tags change tags without replacing the existing set. Use Update Ticket for a single ticket.',
     idempotent: true,

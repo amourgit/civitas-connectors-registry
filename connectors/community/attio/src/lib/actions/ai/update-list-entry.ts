@@ -13,7 +13,7 @@ export const attioUpdateListEntryAction = createAction({
 	description: 'Updates values on a list entry, appending to multiselect attributes.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates only the supplied values on a list entry; multiselect values are appended. Use Overwrite List Entry to replace multiselect values.',
 		idempotent: false,
 	},

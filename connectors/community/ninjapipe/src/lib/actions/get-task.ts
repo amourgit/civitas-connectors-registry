@@ -11,7 +11,7 @@ export const getTask = createAction({
   displayName: 'Get Task',
   description: 'Gets one task of a project.',
   audience: 'both',
-  aiMetadata: { description: 'Fetch a single task by project ID and task ID. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetch a single task by project ID and task ID. Read-only.', idempotent: true },
   outputSchema: ninjapipeSchemas.task,
   props: {
     projectId: ninjapipeProps.projectRequired(),

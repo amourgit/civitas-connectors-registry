@@ -14,7 +14,7 @@ export const createChannelCategoryAction = createAction({
   description: 'Creates a custom sidebar category for a user in a team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a custom category in a user\'s channel sidebar for one team, optionally moving channels into it from their current categories; pass "me" for the connected account. Only that user sees it. Not idempotent: each call adds a new category.',
     idempotent: false,

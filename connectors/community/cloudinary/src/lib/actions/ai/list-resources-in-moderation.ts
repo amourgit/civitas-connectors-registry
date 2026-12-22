@@ -13,7 +13,7 @@ export const cloudinaryListResourcesInModeration = createAction({
   description: 'Lists assets by moderation type and status.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists assets of one resource type that are in a moderation queue with a given status, for example manual moderation pending review. Add-on moderation kinds (webpurify, aws_rek, perception_point, etc.) only return results when that add-on is enabled. Pages with next_cursor.',
     idempotent: true,

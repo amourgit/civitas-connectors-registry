@@ -13,7 +13,7 @@ export const getItemRevisionAction = createAction({
   description: 'Gets who made one revision of an item, when and through which client.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one revision of an item: its number, who made it, when and through which client. Revision numbers come from Get Item Revisions; use Get Item Revision Difference for what changed.',
     idempotent: true,

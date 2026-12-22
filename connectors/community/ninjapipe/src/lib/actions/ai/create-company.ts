@@ -13,7 +13,7 @@ export const aiCreateCompany = createAction({
   displayName: 'Create Company',
   description: 'Creates a company.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a NinjaPipe company (organisation). Only name is required. NinjaPipe does not block duplicate names, so search with ai_search_companies first when the company may exist. Not idempotent.',
     idempotent: false,

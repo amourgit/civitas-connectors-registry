@@ -13,7 +13,7 @@ export const getRunningBatchesAction = createAction({
   description: 'Lists the import or export batches still running on an app or workspace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio batches of one kind still running on one app or workspace, for example an item import started by Import App Items. The app id comes from List Apps, the space id from List Org Spaces.',
     idempotent: true,

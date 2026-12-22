@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { deleteRows } from './lib/actions/delete-rows';
 import { findRows } from './lib/actions/find-rows';
 import { insertRows } from './lib/actions/insert-rows';
@@ -8,12 +8,11 @@ import { redshiftAuth } from './lib/auth';
 import { newOrUpdatedRow } from './lib/triggers/new-or-updated-row';
 import { newRow } from './lib/triggers/new-row';
 
-export const amazonRedshift = createPiece({
+export const amazonRedshift = createConnector({
   displayName: 'Amazon Redshift',
   description: 'Fully managed cloud data warehouse from AWS.',
-  minimumSupportedRelease: '0.90.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/amazon-redshift.jpg',
-  categories: [PieceCategory.DEVELOPER_TOOLS, PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['kishanprmr'],
   auth: redshiftAuth,
   actions: [insertRows, updateRows, deleteRows, findRows, runQuery],

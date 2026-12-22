@@ -11,7 +11,7 @@ export const listPipelineStagesAction = createAction({
 	description: 'Lists the stages of one pipeline.',
 	audience: 'ai',
 	outputSchema: listPipelineStagesOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the stages of a single pipeline, returning each stage id and label in display order. Use it to turn a stage name such as "Closed Won" into the stage id that creating or moving a deal requires. List Pipelines already returns these stages inline, so prefer this only when the pipeline id is already known and refetching every pipeline would be wasteful. Read-only and idempotent.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const listEstimateCommentsAction = createAction({
 	description: 'Lists the comments and history of an estimate.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the comments and activity history of one estimate, with the comment_id that Update Estimate Comment and Delete Estimate Comment need. Use List Estimates to find the estimate ID.',
 		idempotent: true,

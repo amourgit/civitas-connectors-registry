@@ -13,7 +13,7 @@ export const listUsersAction = createAction({
 	description: 'Lists the users of a Zoho Invoice organization.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the users of an organization with user_id, name, email, role and status, one page at a time. Filter by status. Needs the Admin role.',
 		idempotent: true,

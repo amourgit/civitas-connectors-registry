@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
   tryCatch,
 } from '@civitas/connector-sdk';
@@ -84,7 +84,7 @@ export const jotformCommon = {
   subscribeWebhook: async (
     formId: string,
     webhookUrl: string,
-    authentication: AppConnectionValueForAuthProperty<typeof jotformAuth>
+    authentication: CredentialValueForAuthProperty<typeof jotformAuth>
   ) => {
     const subscribeRequest: HttpRequest = {
       method: HttpMethod.POST,
@@ -106,7 +106,7 @@ export const jotformCommon = {
   unsubscribeWebhook: async (
     formId: string,
     webhookUrl: string,
-    authentication: AppConnectionValueForAuthProperty<typeof jotformAuth>
+    authentication: CredentialValueForAuthProperty<typeof jotformAuth>
   ) => {
     const getWebhooksRequest: HttpRequest = {
       method: HttpMethod.GET,

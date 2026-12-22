@@ -10,7 +10,7 @@ export const unsubscribeSubscriberAction = createAction({
 	displayName: 'Unsubscribe Subscriber',
 	description: 'Set a subscriber status to unsubscribed.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Mark a MailerLite subscriber as unsubscribed by email address, so they stop receiving campaigns while their record and history are retained. Use this for opt-out handling; use Delete Subscriber only when the record itself must go. Idempotent: unsubscribing an already-unsubscribed contact leaves them unchanged.',
 		idempotent: true,

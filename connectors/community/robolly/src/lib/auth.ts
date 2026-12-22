@@ -1,4 +1,4 @@
-import { AppConnectionType, PieceAuth, tryCatch } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorAuth, tryCatch } from '@civitas/connector-sdk';
 
 import { robollyApi } from './common/api';
 
@@ -9,14 +9,14 @@ To get your API key:
 3. Copy the API key and paste it here.
 `;
 
-export const robollyAuth = PieceAuth.SecretText({
+export const robollyAuth = ConnectorAuth.SecretText({
 	description: markdownDescription,
 	displayName: 'API Key',
 	required: true,
 	validate: async ({ auth }) => {
 		const { error } = await tryCatch(() =>
 			robollyApi.listTemplates({
-				auth: { type: AppConnectionType.SECRET_TEXT, secret_text: auth },
+				auth: { type: CredentialType.SECRET_TEXT, secret_text: auth },
 			}),
 		);
 		if (error) {

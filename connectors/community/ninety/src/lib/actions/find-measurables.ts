@@ -16,7 +16,7 @@ export const findMeasurables = createAction({
   displayName: 'Find Measurables',
   description: 'Search the Ninety scorecard for measurables',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Ninety scorecard measurables, the tracked weekly or monthly numbers of the EOS model. Use it to find the measurable id that Set Measurable Score needs. Read-only and safe to retry.',
     idempotent: true,

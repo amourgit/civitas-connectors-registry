@@ -13,7 +13,7 @@ export const deleteInvoiceAction = createAction({
 	description: 'Deletes an invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an invoice. Use List Invoices to find the ID. Prefer Void Invoice to keep a record. Cannot be undone.',
 		idempotent: false,

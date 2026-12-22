@@ -13,7 +13,7 @@ export const mauticGenerateFocusItemJsAction = createAction({
 	description: 'Gets the embed JavaScript of a Mautic focus item.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the JavaScript that shows a focus item on a website. Read-only. Needs the Focus plugin.',
 		idempotent: true,

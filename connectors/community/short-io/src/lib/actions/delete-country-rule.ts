@@ -13,7 +13,7 @@ export const deleteCountryRuleAction = createAction({
   description: 'Remove the country redirect rule for one country from a short link.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the country-targeting rule for one country (2-letter code) from a short link; visitors from that country then go to the default destination. A repeat call reports alreadyDeleted.',
     idempotent: true,

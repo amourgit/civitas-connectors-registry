@@ -13,7 +13,7 @@ export const createDocumentFromFile = createAction({
   displayName: 'Create Document from File',
   description: 'Creates a document from a PDF (or DOCX) file or a public file URL.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a PandaDoc document from a PDF/DOCX file or public URL, with recipients. If the PDF has PandaDoc field tags, every tag must get a value in Field Values (keyed by tag name) and recipient roles must match the tag roles; set Parse Form Fields for PDFs with fillable form fields instead. By default waits until the document is ready to send. Not idempotent: each call creates a new document.',
     idempotent: false,

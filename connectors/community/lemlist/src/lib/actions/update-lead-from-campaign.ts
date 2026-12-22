@@ -11,7 +11,7 @@ export const updateLeadFromCampaign = createAction({
   displayName: 'Update Lead From Campaign',
   description: 'Updates a lead in a specific campaign. Empty fields are left unchanged.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the details of a lead already in a Lemlist campaign, identified by campaign and lead email. Only filled fields are sent. Idempotent.',
     idempotent: true,

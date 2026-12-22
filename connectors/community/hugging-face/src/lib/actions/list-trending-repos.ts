@@ -12,7 +12,7 @@ export const listTrendingRepos = createAction({
   displayName: 'List Trending Repos',
   description: 'List the repositories currently trending on the Hugging Face Hub.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the models, datasets and Spaces currently trending on the Hugging Face Hub (up to 20), each tagged with its repo_type. Use it to answer "what is popular right now"; for keyword or tag search use Search Models, Search Datasets or Search Spaces instead. Read-only and safe to retry.',
     idempotent: true,

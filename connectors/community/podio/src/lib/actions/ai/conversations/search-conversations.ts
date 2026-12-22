@@ -14,7 +14,7 @@ export const searchConversationsAction = createAction({
   description: 'Finds your conversations by text in their subject and messages, or by participant.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds the connected user\'s Podio conversations whose subject or messages match a text, most recently active first; with Search Participants set to "true" it matches participant names and emails instead. To list all conversations use Get Conversations.',
     idempotent: true,

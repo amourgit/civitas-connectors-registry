@@ -15,7 +15,7 @@ export const shopifyAiResolveRequestedOrderEdit = createAction({
   displayName: 'Resolve Requested Order Edit',
   description: 'Mark a buyer request to edit an order as completed.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks one pending (status REQUESTED) buyer-requested order edit as completed; the status becomes RESOLVED. Use it after the merchant has handled the request (for example removed the items in the Shopify admin). Get the requested_order_edit_id from list_requested_order_edits; use decline_requested_order_edit to refuse a request instead. Returns the edit with the resolved quantity per line item. Needs the write_orders access scope. Not idempotent: an edit that is already resolved or declined is rejected, so check its status with list_requested_order_edits before retrying.',
     idempotent: false,

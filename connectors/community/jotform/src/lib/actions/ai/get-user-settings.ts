@@ -12,7 +12,7 @@ export const getUserSettings = createAction({
   displayName: 'Get User Settings',
   description: "Get the connected account's account settings.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the connected account's account settings as a key/value map. Use Get User Setting by Key to read a single one.",
     idempotent: true,

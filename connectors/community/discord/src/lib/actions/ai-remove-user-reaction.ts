@@ -14,7 +14,7 @@ export const discordRemoveUserReaction = createAction({
   displayName: 'Remove User Reaction',
   description: "Remove another user's reaction from a message (moderation).",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a specific user's reaction from a message by channel ID, message ID, emoji, and user ID (DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji}/{user_id}). Use for moderation. Emoji format: unicode char for standard, name:id for custom (resolve via List Emojis). Idempotent: removing an absent reaction returns success (alreadyAbsent). Requires Manage Messages permission.",
     idempotent: true,

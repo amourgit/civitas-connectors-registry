@@ -12,7 +12,7 @@ export const githubUpdateLabelAction = createAction({
   displayName: 'Update Label (Agent)',
   description: 'Renames or recolors an existing repository label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing repository label by its current name (PATCH /repos/{owner}/{repo}/labels/{name}) — set a new name, color, or description. Resolve label names via List Repository Labels. Idempotent: applying the same values again leaves the label in the same state.',
     idempotent: true,

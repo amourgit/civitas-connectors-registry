@@ -12,7 +12,7 @@ export const updateProductAction = createAction({
   displayName: 'Update Product',
   description: 'Updates an existing product in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Sage Accounting product, identified by its ID. Only the fields you provide are changed. Safe to retry with the same values.',
     idempotent: true,

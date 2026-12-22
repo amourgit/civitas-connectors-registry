@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk';
 import '../src';
 import type { wordpressAuth } from '../src';
 import { wordpressNewPost } from '../src/lib/trigger/new-post.trigger';
@@ -167,18 +167,18 @@ function memoryStore() {
 
 type TestStore = ReturnType<typeof memoryStore>['store'];
 
-const auth: AppConnectionValueForAuthProperty<typeof wordpressAuth> = {
-  type: AppConnectionType.CUSTOM_AUTH,
+const auth: CredentialValueForAuthProperty<typeof wordpressAuth> = {
+  type: CredentialType.CUSTOM_AUTH,
   props: { website_url: SITE, username: 'editor', password: 'app pass' },
 };
 
-function hookContext({ store, isRepublish, authors }: { store: TestStore; isRepublish?: boolean; authors?: string }) {
+function hookContext({ store, isResubscribe, authors }: { store: TestStore; isResubscribe?: boolean; authors?: string }) {
   return {
     ...createMockPollingTriggerContext<typeof trigger.props>({ propsValue: { authors } }),
     auth,
     store,
     files: createMockActionContext({ propsValue: {} }).files,
-    isRepublish,
+    isResubscribe,
   };
 }
 
@@ -203,8 +203,8 @@ async function enable({ store, authors }: { store: TestStore; authors?: string }
 }
 
 async function republish({ store, authors }: { store: TestStore; authors?: string }) {
-  await trigger.onDisable(hookContext({ store, isRepublish: true, authors }));
-  await trigger.onEnable(hookContext({ store, isRepublish: true, authors }));
+  await trigger.onDisable(hookContext({ store, isResubscribe: true, authors }));
+  await trigger.onEnable(hookContext({ store, isResubscribe: true, authors }));
 }
 
 function seedHistory() {

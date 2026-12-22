@@ -44,7 +44,7 @@ export const bulkUpdateRecords = createAction({
 	displayName: 'Update Records (Bulk)',
 	description: `Updates up to ${MAX_BULK} records in one request.`,
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with solution and table pickers; agents should use Update Records (Bulk, by ID). Updates 1-25 records. Each item has "id" plus the field slugs to change; omitted fields keep their value. Returns the updated records. Idempotent: sending the same values again leaves the records unchanged.',
 		idempotent: true,
 	},
@@ -66,7 +66,7 @@ export const bulkUpdateRecordsById = createAction({
 	displayName: 'Update Records (Bulk, by ID)',
 	description: `Updates up to ${MAX_BULK} records in one request, by table ID.`,
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Updates 1-25 SmartSuite records in one table (Table ID from List Tables (by ID)) with a single request. Get record ids from List Records and slugs from Get Table Schema (by ID). Each item has "id" plus the field slugs to change; omitted fields keep their value. Returns the updated records. Idempotent: sending the same values again leaves the records unchanged.',
 		idempotent: true,
 	},

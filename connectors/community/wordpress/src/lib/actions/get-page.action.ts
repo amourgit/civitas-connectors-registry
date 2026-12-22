@@ -12,7 +12,7 @@ export const getPageAction = createAction({
   displayName: 'Get Page',
   description: 'Gets one site page by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one WordPress static page by ID, including drafts the connected user can edit. Get the ID from list_pages or search_site_content; use get_post_by_id for blog posts. Read-only and safe to retry.',
     idempotent: true,

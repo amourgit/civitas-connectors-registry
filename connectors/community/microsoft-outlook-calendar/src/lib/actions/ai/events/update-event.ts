@@ -24,7 +24,7 @@ export const outlookCalendarUpdateEventAction = createAction({
   description: 'Updates the fields you set on a calendar event.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields that are set on an event, by its ID from List Events, Get Calendar View or Create Event; use Clear Fields to empty body, location, attendees, categories or recurrence. Attendees replaces the whole list, and when the signed-in user organizes the meeting, attendees receive an updated invitation. Updating a series master changes every occurrence.',
     idempotent: true,

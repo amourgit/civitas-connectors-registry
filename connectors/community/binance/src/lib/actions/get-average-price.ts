@@ -10,7 +10,7 @@ export const getAveragePrice = createAction({
   displayName: 'Get Average Price',
   description: "Get Binance's current average price of a spot trading pair over its short averaging window (5 minutes).",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Gets Binance's current average price for one spot pair such as BTCUSDT, computed over a short window (mins, usually 5 minutes). Use when a smoothed price is better than the last trade, for example for price-based order limits; use Get Price for the latest trade. The price is an exact decimal string. Read-only and idempotent.",
     idempotent: true,

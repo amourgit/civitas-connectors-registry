@@ -10,7 +10,7 @@ export const removeBackground = createAction({
   displayName: 'Remove background',
   description: 'Remove the background of the image given as input',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes the background from an input image using the Photoroom segmentation API and writes the cutout to a file. Choose this to isolate a subject or produce a transparent-background version of a photo; for AI backgrounds, shadows or other edits use edit_image instead. Requires the raw image as a file input plus a filename for the generated output. Not idempotent: each call performs a fresh server-side segmentation that produces a new file and consumes Photoroom account credits.',
     idempotent: false,

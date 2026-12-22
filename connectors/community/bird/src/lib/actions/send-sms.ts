@@ -13,7 +13,7 @@ export const sendSmsAction = createAction({
   description: 'Send an SMS with your own text.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Send an SMS text message with a category. The response confirms acceptance, not delivery; use Get SMS with the returned ID. This sends a message and may incur charges. A stable Idempotency key is needed for deliberate retries; do not assume repeated calls are idempotent.',
     idempotent: false,

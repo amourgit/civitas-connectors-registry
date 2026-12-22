@@ -20,7 +20,7 @@ export const shopifyAiListEnabledCurrencies = createAction({
   displayName: 'List Store Currencies',
   description: 'List the currencies the store sells in, with manual exchange rates.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the store\'s currency settings: each currency code and name, whether it is enabled for selling, and its manual exchange rate if the merchant set one (null means Shopify converts automatically). Also returns shop_currency_code, the currency the store reports in, and enabled_presentment_currencies, the currency codes customers can pay in. items can be empty on a store without multi-currency settings (for example without Shopify Payments); enabled_presentment_currencies still lists what customers can pay in, so do not read an empty items list as "no currencies". Paged: pass end_cursor back as the cursor while has_next_page is true. The required access scope is not documented (expected: none beyond the connection). Read-only.',
     idempotent: true,

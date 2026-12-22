@@ -10,7 +10,7 @@ export const contactUnsubscribesTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Unsubscribes',
   description: 'Triggers when a contact unsubscribes from a list.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact unsubscribes from an EmailOctopus list (a contact.unsubscribed webhook event), representing an opt-out. Can be scoped to a single list id, or left unfiltered to catch unsubscribes across all lists.',
   },
   props: {

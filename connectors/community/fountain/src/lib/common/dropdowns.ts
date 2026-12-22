@@ -1,9 +1,9 @@
-import { PiecePropValueSchema, DropdownOption, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { ConnectorPropValueSchema, DropdownOption, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { fountainAuth } from '../auth';
 import { getAuthHeaders, getApiUrl } from './auth';
 
-export async function getFunnelsDropdown(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): Promise<DropdownOption<string>[]> {
+export async function getFunnelsDropdown(auth: CredentialValueForAuthProperty<typeof fountainAuth>): Promise<DropdownOption<string>[]> {
   try {
     const response = await httpClient.sendRequest({
       method: HttpMethod.GET,
@@ -22,7 +22,7 @@ export async function getFunnelsDropdown(auth: AppConnectionValueForAuthProperty
   }
 }
 
-export async function getLocationsDropdown(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): Promise<DropdownOption<string>[]> {
+export async function getLocationsDropdown(auth: CredentialValueForAuthProperty<typeof fountainAuth>): Promise<DropdownOption<string>[]> {
   try {
     const response = await httpClient.sendRequest({
       method: HttpMethod.GET,
@@ -49,7 +49,7 @@ export async function getLocationsDropdown(auth: AppConnectionValueForAuthProper
   }
 }
 
-export async function getUsersDropdown(auth: AppConnectionValueForAuthProperty<typeof fountainAuth>): Promise<DropdownOption<string>[]> {
+export async function getUsersDropdown(auth: CredentialValueForAuthProperty<typeof fountainAuth>): Promise<DropdownOption<string>[]> {
   try {
     const response = await httpClient.sendRequest({
       method: HttpMethod.GET,
@@ -77,7 +77,7 @@ export async function getUsersDropdown(auth: AppConnectionValueForAuthProperty<t
 }
 
 export async function getStagesForFunnelDropdown(
-  auth: AppConnectionValueForAuthProperty<typeof fountainAuth>,
+  auth: CredentialValueForAuthProperty<typeof fountainAuth>,
   funnelId?: string
 ): Promise<DropdownOption<string>[]> {
   if (!funnelId) {

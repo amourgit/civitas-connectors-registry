@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const acumbamailAuth = PieceAuth.SecretText({
+export const acumbamailAuth = ConnectorAuth.SecretText({
   displayName: 'Auth Token',
   required: true,
   description: `

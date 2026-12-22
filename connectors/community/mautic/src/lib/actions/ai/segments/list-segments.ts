@@ -13,7 +13,7 @@ export const mauticListSegmentsAction = createAction({
 	description: 'Lists Mautic segments.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists segments (contact lists) with their filters. Use Search for free text or Where for exact column conditions. Page with Start and Limit; the response has the total count.',
 		idempotent: true,

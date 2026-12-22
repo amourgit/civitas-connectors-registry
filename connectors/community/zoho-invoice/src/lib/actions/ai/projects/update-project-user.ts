@@ -14,7 +14,7 @@ export const updateProjectUserAction = createAction({
 	description: "Changes a project user's role, rate or budget hours.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a user's role, hourly rate or budget hours on one project. Fields left empty are not sent. Use List Projects for the project ID and List Project Users for the user ID.",
 		idempotent: true,

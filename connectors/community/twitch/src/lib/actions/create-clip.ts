@@ -10,7 +10,7 @@ export const createClip = createAction({
   description: 'Create a clip from a live stream.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a clip of the last seconds of a live Twitch stream. Requires clips:edit; the broadcaster (default: the connected account) must be live. Set has_delay to "yes" to add a short delay so the clip matches what viewers saw. Twitch processes the clip asynchronously and responds 202: returns id and edit_url; use Get Clips with the id after about 15 seconds to confirm it exists. Not idempotent: each call creates a clip.',
     idempotent: false,

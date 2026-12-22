@@ -12,7 +12,7 @@ export const getGlobalEmailContactAction = createAction({
   description: 'Gets the personal task email-in address.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected user\'s personal Podio task email-in address (name and mail): sending an email there creates a task. Use Get Email Contact for Reference for the address of a workspace, app or item.',
     idempotent: true,

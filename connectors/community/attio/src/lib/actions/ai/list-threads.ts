@@ -13,7 +13,7 @@ export const attioListThreadsAction = createAction({
 	description: 'Lists comment threads on a record or list entry.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists comment threads on a record (Object with Record ID) or a list entry (List with Entry ID). Each thread includes up to 80 replies; use Get Thread for more.',
 		idempotent: true,
 	},

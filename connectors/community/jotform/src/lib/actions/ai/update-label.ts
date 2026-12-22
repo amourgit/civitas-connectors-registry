@@ -12,7 +12,7 @@ export const updateLabel = createAction({
   displayName: 'Update Label',
   description: "Update a label's name or color.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a label from a key/value map, e.g. {"name":"Priority"} or {"color":"#00FF00"}. Only the supplied keys change. Idempotent — setting the same value again is a no-op.',
     idempotent: true,

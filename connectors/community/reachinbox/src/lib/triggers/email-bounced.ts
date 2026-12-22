@@ -11,7 +11,7 @@ export const emailBounced = createTrigger({
   classification: 'READ',
   displayName: 'Email Bounced',
   description: 'Triggers when an email bounces.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an outreach email bounces (EMAIL_BOUNCED) and was not delivered to the lead. Use to detect undeliverable addresses; payload includes the lead, sending account, and campaign. Requires the webhook to be configured in ReachInbox.',
   },

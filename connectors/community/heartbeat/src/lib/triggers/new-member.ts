@@ -13,7 +13,7 @@ export const newMemberTrigger = createTrigger({
   displayName: 'New Member Joined',
   description: 'Fires when a new member joins the community.',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires once when a person joins the Heartbeat community themselves (for example through an invitation link; members added through the API do not fire it) and returns their full member profile (ID, email, name, role, groups), re-read from Heartbeat so it cannot be forged.',
   },
   props: {

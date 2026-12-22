@@ -14,7 +14,7 @@ export const deletePageAction = createAction({
   description: 'Deletes a page from a SharePoint site.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one page from the Site Pages library of a SharePoint site. List Pages returns the page IDs.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const aiCreateRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Creates a record in any table.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Dynamics 365 record (any table, including contacts, accounts, leads, opportunities) from a fields object; call Describe Entity first for column names and lookup bind keys. Not idempotent: each call creates a new record.',
     idempotent: false,

@@ -9,9 +9,6 @@ const actions = Object.values(firefliesAi.actions());
 const triggers = Object.values(firefliesAi.triggers());
 
 describe('piece metadata', () => {
-  test('minimumSupportedRelease is 0.88.2, the floor for ai atomics and for propertyGroups/advanced props', () => {
-    expect(firefliesAi.minimumSupportedRelease).toBe('0.88.2');
-  });
 
   test('audiences match the plan', () => {
     const audience = Object.fromEntries(actions.map((action) => [action.name, action.audience]));
@@ -42,21 +39,21 @@ describe('piece metadata', () => {
     });
   });
 
-  test('every action, including Custom API Call, has an outputSchema, classification and aiMetadata', () => {
+  test('every action, including Custom API Call, has an outputSchema, classification and usageHints', () => {
     for (const action of actions) {
       expect(action.outputSchema, action.name).toBeDefined();
       expect(action.classification, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(action.usageHints?.description, action.name).toBeTruthy();
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
     }
   });
 
-  test('every trigger has sampleData, an outputSchema and aiMetadata', () => {
+  test('every trigger has sampleData, an outputSchema and usageHints', () => {
     expect(triggers.map((trigger) => trigger.name).sort()).toEqual(['meeting_summarized', 'new_transcription_completed']);
     for (const trigger of triggers) {
       expect(trigger.sampleData, trigger.name).toBeDefined();
       expect(trigger.outputSchema, trigger.name).toBeDefined();
-      expect(trigger.aiMetadata?.description, trigger.name).toBeTruthy();
+      expect(trigger.usageHints?.description, trigger.name).toBeTruthy();
     }
   });
 

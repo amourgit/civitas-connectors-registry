@@ -11,7 +11,7 @@ export const renameGroupAction = createAction({
 	displayName: 'Rename Group',
 	description: 'Rename a subscriber group.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Rename a MailerLite group by ID. Only the name changes; members are untouched. Get the ID from list_groups or find_groups_by_name. Idempotent: the same name twice leaves the same state.',
 		idempotent: true,

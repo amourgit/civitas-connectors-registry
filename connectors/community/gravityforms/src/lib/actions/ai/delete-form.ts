@@ -14,7 +14,7 @@ export const deleteFormAction = createAction({
   description: 'Moves a form to the trash, or deletes it permanently.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a form to the trash by default, which can be restored in WordPress; Delete Permanently "true" removes it and all its entries for good. Trashing an already trashed form fails. Form ids come from List Forms.',
     idempotent: false,

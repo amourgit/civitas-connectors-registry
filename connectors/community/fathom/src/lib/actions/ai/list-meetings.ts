@@ -1,4 +1,4 @@
-import { AppConnectionType, createAction, Property } from '@civitas/connector-sdk';
+import { CredentialType, createAction, Property } from '@civitas/connector-sdk';
 import { fathomAuth } from '../../common/auth';
 import { fathomClient } from '../../common/client';
 import { fathomInputs } from '../../common/props';
@@ -10,7 +10,7 @@ export const aiListMeetings = createAction({
   displayName: 'List Meetings (AI)',
   description: 'Returns one page of Fathom meetings with optional filters. Built for AI agents.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of Fathom meetings, newest first, with recording IDs, links, invitees and recorder, optionally filtered by date window, recorder email, team, company domain, internal/external or meeting type, and optionally embedding action items, highlights, CRM matches, summary or transcript. Use it to find a recording ID before getting its summary or transcript; pass next_cursor to continue. Summary and transcript flags work only on API-key connections (use the Get Recording actions under OAuth). Read-only and idempotent.',
     idempotent: true,
@@ -44,7 +44,7 @@ export const aiListMeetings = createAction({
   },
   outputSchema: fathomOutputSchemas.meetingsPage,
   async run({ auth, propsValue }) {
-    if ((propsValue.include_summary === true || propsValue.include_transcript === true) && auth.type !== AppConnectionType.SECRET_TEXT) {
+    if ((propsValue.include_summary === true || propsValue.include_transcript === true) && auth.type !== CredentialType.SECRET_TEXT) {
       throw new Error(
         'Fathom does not return summaries or transcripts in List Meetings for OAuth connections. Set include_summary and include_transcript to false and call Get Recording Summary (AI) or Get Recording Transcript (AI) with the recording_id instead.'
       );

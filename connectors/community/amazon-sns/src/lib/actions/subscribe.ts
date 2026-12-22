@@ -71,7 +71,7 @@ export const subscribeAction = createAction({
   description:
     'Subscribes an endpoint (email, phone, URL, SQS queue, Lambda function, ...) to a topic. Email and HTTP/S endpoints receive a confirmation message first.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Subscribes an endpoint to an SNS topic so it receives every message published there. Endpoint format depends on protocol: email address for email/email-json, E.164 phone for sms, URL for http/https, ARN for sqs/lambda/firehose/application; firehose also needs Subscription Role ARN. Email and http/https subscriptions, and subscriptions to an endpoint in a different AWS account (for example a cross-account SQS queue or Lambda function), stay pending until the endpoint owner confirms. Optional filter policy (JSON) limits which messages are delivered. Idempotent: subscribing the same endpoint to the same topic returns the existing subscription.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const driveRemovePermission = createAction({
   displayName: 'Remove Permission',
   description: 'Revoke a role from a user on a Drive file or folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Revokes a specific role from a user (matched by email and role) on a file or folder, resolving the permission ID internally. Use to unshare or remove access; to lower a role instead of removing it use drive_update_permission. Safe to retry — if no matching permission exists it is a no-op.',
     idempotent: true,

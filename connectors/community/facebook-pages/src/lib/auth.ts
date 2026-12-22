@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 const markdown = `
 To Obtain a Client ID and Client Secret:
@@ -16,7 +16,7 @@ To Obtain a Client ID and Client Secret:
 10. Finally, get your application ID and application secret from your app dashboard in Settings > Basic.
 `;
 
-export const facebookPagesAuth = PieceAuth.OAuth2({
+export const facebookPagesAuth = ConnectorAuth.OAuth2({
   description: markdown,
   authUrl: 'https://graph.facebook.com/oauth/authorize',
   tokenUrl: 'https://graph.facebook.com/oauth/access_token',

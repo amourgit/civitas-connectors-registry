@@ -1,5 +1,5 @@
 
-import { createTrigger, TriggerStrategy, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@civitas/connector-common';
 import { smooveAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
@@ -20,7 +20,7 @@ interface ListData {
     [key: string]: any;
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof smooveAuth>, {
+const polling: Polling<CredentialValueForAuthProperty<typeof smooveAuth>, {
     fields?: string;
     sortBy?: string;
     maxItems?: number;
@@ -75,7 +75,7 @@ export const newListCreated = createTrigger({
     classification: 'READ',
     displayName: 'New List Created',
     description: 'Fires when a new mailing list is created in your Smoove account',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new mailing list is created in the connected Smoove account, polling the Lists endpoint to detect newly added lists.',
     },
     props: {

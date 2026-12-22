@@ -14,7 +14,7 @@ export const aiCreateTask = createAction({
   displayName: 'Create Task',
   description: 'Creates a task in a project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a task in a NinjaPipe project (project_id from ai_list_projects) with a title and optional description, status, priority, assignee_id (account_id from ai_list_workspace_members), due_date (YYYY-MM-DD) and parent_id for a subtask. Not idempotent: each call creates another task.',
     idempotent: false,

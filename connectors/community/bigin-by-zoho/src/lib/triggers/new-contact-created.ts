@@ -8,7 +8,7 @@ export const newContactCreated = createTrigger({
   name: 'newContactCreated',
   displayName: 'New Contact Created',
   description: 'Triggers when a new contact is created. Full records are fetched for the first 10 IDs.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new contact (person) record is created in Bigin CRM, via a Contacts.create webhook. Represents a newly added person. The output includes every notified record id (ids) and the full records of the first 10 ids only (records); a bulk change can notify more ids than that, so use ids for the complete list. If a record read fails, records holds the ones fetched so far and records_error says why.',
   },

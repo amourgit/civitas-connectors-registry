@@ -9,7 +9,7 @@ export const inviteUser = createAction({
     displayName: 'Invite User by Email',
     description: 'Sends an invite email to a new user, who sets their own password when accepting. Requires the Service Role Key.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description: 'Creates a new user and sends them an invite email with a link to set their own password. Requires the Service Role Key. Use for user-facing onboarding; use Create User instead when you need to provision a login programmatically without an email step. Not idempotent: calling twice for the same email errors on the second call once the account exists.',
         idempotent: false,
     },

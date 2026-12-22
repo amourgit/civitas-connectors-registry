@@ -44,7 +44,7 @@ export const queryRelatedRecordsAction = createAction({
   description: 'Pages through the related records of one module linked to a Vtiger record.',
   classification: 'SEARCH',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page (up to 100) of the records of a related module linked to a record, e.g. Potentials of an Account. When hasMore is true, call again with offset + limit. Take the relation label and related module from List Relation Types; they differ for some relations (Calendar is labelled Activities).',
     idempotent: true,

@@ -1,8 +1,8 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
 import { HttpMethod } from '@civitas/connector-common';
 
-export const quadernoAuth = PieceAuth.CustomAuth({
+export const quadernoAuth = ConnectorAuth.CustomAuth({
   displayName: 'API Key',
   description: 'Quaderno API Key',
   required: true,
@@ -13,7 +13,7 @@ export const quadernoAuth = PieceAuth.CustomAuth({
         'Your Quaderno account name https://<your_account_name>.quadernoapp.com/ (the subdomain part of your Quaderno URL) https://<your_account_name>.sandbox-quadernoapp.com/',
       required: true,
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Quaderno Private API Key',
       required: true,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { BASE_URL } from './common/props';
 
-export const motionAuth = PieceAuth.SecretText({
+export const motionAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `You can obtain API key from [API Settings](https://app.usemotion.com/web/settings/api).`,
   required: true,

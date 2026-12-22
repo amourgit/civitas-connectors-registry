@@ -1,6 +1,6 @@
-import type { AppConnectionType } from '@civitas/connector-sdk';
+import type { CredentialType } from '@civitas/connector-sdk';
 
-export type ScrapegraphaiAuthValue = { type: AppConnectionType.SECRET_TEXT; secret_text: string };
+export type ScrapegraphaiAuthValue = { type: CredentialType.SECRET_TEXT; secret_text: string };
 
 export type ScrapegraphaiFormat = {
 	type: string;

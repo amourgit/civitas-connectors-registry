@@ -40,7 +40,7 @@ export const getCountryOfOrigin = createAction({
   description:
     'Find the likely countries of origin of a name, from a first name, full name or email address',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Estimates the most likely countries of origin (up to 25, with probabilities), the language of origin and the meaning of a name via the Gender API. Choose the input type (first_name, full_name or email) and pass the value. Costs 2 credits per call. Read-only lookup that is safe to repeat.',
     idempotent: true,

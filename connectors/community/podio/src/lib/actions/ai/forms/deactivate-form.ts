@@ -11,7 +11,7 @@ export const deactivateFormAction = createAction({
   description: 'Turns off a web form so it no longer creates items.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Disables a Podio web form: it stops creating items and shows a "form disabled" message instead. Reversible with Activate Form, so prefer it over Delete Form. The form id comes from List Forms or Create Form.',
     idempotent: true,

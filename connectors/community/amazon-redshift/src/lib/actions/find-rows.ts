@@ -13,7 +13,7 @@ export const findRows = createAction({
   description: 'Finds rows where a column equals a value.',
   audience: 'both',
   outputSchema: findRowsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Reads rows from an Amazon Redshift table, optionally only those whose search column equals the search value, up to a row limit (100 by default). Use Run Query for joins, ranges or aggregates. Read-only and idempotent.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const deleteTask = createAction({
   description: 'Permanently delete a task.',
   audience: 'human',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a Nifty task picked from project and task dropdowns; it cannot be undone. Prefer Complete or Reopen Task when the work should stay on record. Idempotent in end state: a repeat call fails with not found because the task is already gone.',
     idempotent: true,

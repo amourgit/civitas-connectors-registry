@@ -1,4 +1,4 @@
-import { PieceCategory, createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory, createConnector } from '@civitas/connector-sdk';
 import { mssqlAuth } from './lib/auth';
 import { findRowsAction } from './lib/actions/find-rows';
 import { insertRowAction } from './lib/actions/insert-row';
@@ -10,13 +10,12 @@ import { runQueryAction } from './lib/actions/run-query';
 import { newOrUpdatedRowTrigger } from './lib/triggers/new-or-updated-row';
 import { microsoftSqlServerAiActions } from './lib/actions/ai';
 
-export const mssql = createPiece({
+export const mssql = createConnector({
   displayName: 'Microsoft SQL Server',
   description:
     "Microsoft's relational database engine, on-premise or as Azure SQL",
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-sql-server.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['OdaiAhmed99'],
   auth: mssqlAuth,
   actions: [

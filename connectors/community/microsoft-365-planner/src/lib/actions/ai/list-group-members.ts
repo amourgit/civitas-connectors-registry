@@ -13,7 +13,7 @@ export const listGroupMembersAction = createAction({
   description: 'Lists the users in a Microsoft 365 group.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the users in a Microsoft 365 group (Group ID from List Groups or from a plan’s owner), one page at a time: the people tasks in that group’s plans can be assigned to. Non-user members such as devices and nested groups are left out, so a page can hold fewer than Limit users. Pass Next Cursor to continue.',
     idempotent: true,

@@ -1,5 +1,5 @@
 import {
-  PieceAuth,
+  ConnectorAuth,
   OAuth2AuthorizationMethod,
 } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
@@ -12,7 +12,7 @@ Connect a Pinterest **business** account.
 3. New apps start with trial access: Pins and boards created through the API stay visible only to you until Pinterest grants standard access.
 `;
 
-export const pinterestAuth = PieceAuth.OAuth2({
+export const pinterestAuth = ConnectorAuth.OAuth2({
   description: authGuide,
   authUrl: 'https://www.pinterest.com/oauth/',
   tokenUrl: 'https://api.pinterest.com/v5/oauth/token',

@@ -11,7 +11,7 @@ export const listPolicyHostsAction = createAction({
   displayName: 'List Hosts by Policy Result',
   description: 'Lists the hosts that are failing (or passing) one Fleet policy.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the Fleet hosts whose latest result for one policy is failing (default) or passing, optionally limited to one fleet. The policy can be any global or fleet policy; pass its ID from List Policies. Each host has a numeric id; pass it to Get Host, Run Script, Lock Host or Unlock Host as id:<n> (for example id:42). Hosts that have not reported a result for the policy yet are not included. Read-only and safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const getProjectAiAction = createAction({
 	description: 'Retrieves the details of a TickTick project by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches one project\'s metadata (name, color, view mode, group, permission, kind) by projectId from ticktick_list_projects. Use ticktick_get_project_data instead when you also need its tasks. Read-only.',
 		idempotent: true,

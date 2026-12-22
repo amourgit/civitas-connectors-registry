@@ -19,7 +19,7 @@ export const chatGemini = createAction({
   classification: 'READ',
   displayName: 'Chat with Gemini',
   description: 'Chat with Gemini, optionally remembering earlier messages.',
-  aiMetadata: { description: 'Sends a prompt as one turn of a Gemini chat and returns the reply, with two modes: supply a memory key (max 128 characters) to load and persist the conversation history in project storage so later runs remember earlier turns, or leave it empty for a stateless single turn. Pick it over generate_content when the exchange spans multiple runs and must retain context; generate_content is the better choice for one-shot generation or when a built-in tool such as Google Search or File Search is needed. Not idempotent: each call produces a new reply and, when a memory key is set, rewrites the stored history.', idempotent: false },
+  usageHints: { description: 'Sends a prompt as one turn of a Gemini chat and returns the reply, with two modes: supply a memory key (max 128 characters) to load and persist the conversation history in project storage so later runs remember earlier turns, or leave it empty for a stateless single turn. Pick it over generate_content when the exchange spans multiple runs and must retain context; generate_content is the better choice for one-shot generation or when a built-in tool such as Google Search or File Search is needed. Not idempotent: each call produces a new reply and, when a memory key is set, rewrites the stored history.', idempotent: false },
   propertyGroups: [
     { key: 'message', display: 'section', label: 'Message', icon: 'text', props: ['prompt'] },
     { key: 'settings', display: 'section', label: 'Settings', icon: 'sliders', props: ['model'] },
@@ -60,7 +60,7 @@ export const chatGemini = createAction({
     let history: Content[] = [];
 
     if (memoryKey) {
-      const storedHistory = await store.get(memoryKey, StoreScope.PROJECT);
+      const storedHistory = await store.get(memoryKey, StoreScope.SHARED);
       if (Array.isArray(storedHistory)) {
         history = storedHistory;
       }
@@ -75,7 +75,7 @@ export const chatGemini = createAction({
     const returnedHistory = memoryKey ? await chat.getHistory() : history;
 
     if (memoryKey) {
-      await store.put(memoryKey, returnedHistory, StoreScope.PROJECT);
+      await store.put(memoryKey, returnedHistory, StoreScope.SHARED);
     }
 
     return {

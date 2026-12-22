@@ -11,7 +11,7 @@ export const newLead = createTrigger({
   classification: 'READ',
   displayName: 'New Lead',
   description: 'Fires when a lead is added in ChargeKeep.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new lead is created in the ChargeKeep/Sperse CRM, emitting the lead\'s full contact record (personal, business, tracking, application, and classification info).',
   },
   props: {

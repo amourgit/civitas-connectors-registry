@@ -14,7 +14,7 @@ export const listDatabases = createAction({
   description:
     'List the databases shared with your integration, newest edits first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Notion databases the connected account can access, sorted by last edited time. Use when an agent needs to discover available databases before querying or writing items; supports pagination via cursor. Idempotent read-only lookup.',
     idempotent: true,

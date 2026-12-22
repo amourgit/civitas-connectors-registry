@@ -13,7 +13,7 @@ export const copyFileAction = createAction({
   description: 'Copies a file so it can be attached to another object.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Copies a Podio file and returns the new file id, ready to attach to another object with Attach File; the original stays where it is. The file id comes from Upload File, Get Files, Get Files On App or Get Files On Space. Each call creates another copy.',
     idempotent: false,

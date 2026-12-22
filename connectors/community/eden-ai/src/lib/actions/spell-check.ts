@@ -169,7 +169,7 @@ export const spellCheckAction = createAction({
   displayName: 'Check Spelling',
   description: 'Find spelling and grammar mistakes and suggest fixes.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Spell- and grammar-check a text via Eden AI, routed to a chosen provider, returning detected errors with their offsets and suggested corrections. Use it to find and propose fixes for spelling/grammar issues in a passage. Requires a provider and the text; language defaults to auto-detection. Read-only analysis with no side effect, so it is safe to repeat.',
     idempotent: true,

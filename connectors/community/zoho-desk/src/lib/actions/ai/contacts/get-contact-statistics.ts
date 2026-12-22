@@ -14,7 +14,7 @@ export const zohoDeskGetContactStatisticsAction = createAction({
 	description: 'Gets ticket statistics for a contact.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets one contact's ticket statistics: open, closed and overdue counts, and response and satisfaction figures.",
 		idempotent: true,

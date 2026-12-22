@@ -12,7 +12,7 @@ export const aiUpdateRecordAction = createAction({
   displayName: 'Update Record',
   description: 'Updates an existing record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the given columns of an existing Dynamics 365 record by entitySet and GUID; other columns are unchanged and null clears a column. Fails with 404 rather than creating a record when the ID does not exist. Idempotent for the same values.',
     idempotent: true,

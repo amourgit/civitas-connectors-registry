@@ -15,7 +15,7 @@ export const stripeUpdateProduct = createAction({
   displayName: 'Update Product (Agent)',
   description: 'Update or archive a Stripe product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Stripe product (rename, change description/metadata, or set active=false to archive it). Archiving is the agent path to "delete" a product, since products with prices cannot be hard-deleted. active takes true, false or unchanged; leave it out or pass unchanged to keep the product active or archived as it is. Only the fields you supply change. Idempotent: re-applying the same update converges.',
     idempotent: true,

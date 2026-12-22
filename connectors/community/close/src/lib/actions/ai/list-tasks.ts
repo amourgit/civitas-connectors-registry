@@ -18,7 +18,7 @@ const listTasks = createAction({
   displayName: 'List Tasks',
   description: 'List tasks with optional filters.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Close lead tasks one page at a time (set includeNotifications to true to also get inbox items such as opportunity_due or missed_call), ordered by due date. Filter by lead (lead_...), assignee (user_...), completion, due date range (ISO 8601) or view (inbox = due now, future = due later, archive = completed). When hasMore is true, call again with skip set to nextSkip.',
     idempotent: true,
   },

@@ -11,7 +11,7 @@ export const findTasksAction = createAction({
   displayName: 'Find Tasks',
   description: 'Searches tasks.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Searches Flowlu tasks by text and optional filters for status, assignee and project, returning one page of tasks with has_more for paging. Use to find a task ID before reading, updating or deleting it, or to list a project's open tasks. Read-only and idempotent.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const addUsersToWorkspaceAction = createAction({
   displayName: 'Add Users to Workspace',
   description: 'Adds users to a workspace as subscribers or owners.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Add users to a monday.com workspace as subscribers or owners so they can see its boards and docs. Use for individual people; to add a whole team use Add Teams to Workspace. It sets each user role to the chosen kind, so adding an existing owner as a subscriber demotes them; repeating the same call is safe to retry.",
     idempotent: true,

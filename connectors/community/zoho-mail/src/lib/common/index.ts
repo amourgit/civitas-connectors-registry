@@ -5,12 +5,12 @@ import {
 	QueryParams,
 	httpClient,
 } from '@civitas/connector-common';
-import { FilesService, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { FilesService, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { Attachment, ParsedMail, simpleParser } from 'mailparser';
 import { zohoMailAuth } from './auth';
 
 export type ZohoMailApiCallParams = {
-	auth: PiecePropValueSchema<typeof zohoMailAuth>;
+	auth: ConnectorPropValueSchema<typeof zohoMailAuth>;
 	method: HttpMethod;
 	resourceUri: string;
 	query?: Record<string, string | number | string[] | undefined>;

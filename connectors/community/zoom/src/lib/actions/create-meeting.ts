@@ -13,7 +13,7 @@ const action = () => {
     displayName: 'Create Zoom Meeting',
     description: 'Create a new Zoom Meeting',
     audience: 'both',
-    aiMetadata: { description: 'Schedules a new Zoom meeting on the authenticated user\'s account, returning the meeting ID and join URL. Use to set up a video call; only the topic is required, with optional start time and timezone, duration, password, sign-in requirement and audio/recording settings. Each call creates a distinct meeting, so it is not idempotent.', idempotent: false },
+    usageHints: { description: 'Schedules a new Zoom meeting on the authenticated user\'s account, returning the meeting ID and join URL. Use to set up a video call; only the topic is required, with optional start time and timezone, duration, password, sign-in requirement and audio/recording settings. Each call creates a distinct meeting, so it is not idempotent.', idempotent: false },
     outputSchema: createMeetingOutputSchema,
     props: {
       topic: Property.ShortText({

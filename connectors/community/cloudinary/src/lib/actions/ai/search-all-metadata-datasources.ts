@@ -13,7 +13,7 @@ export const cloudinarySearchAllMetadataDatasources = createAction({
   description: 'Searches allowed values across every enum and set metadata field.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches allowed values across all enum and set metadata fields, returning field_id, value id and value for each match. Use when you know a value (e.g. a color) but not which field holds it.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zendeskGetOrganizationTags = createAction({
   description: 'List the tags on an organization.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the tags on one organization. Change them with Add Organization Tags or Remove Organization Tags.',
     idempotent: true,

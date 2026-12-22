@@ -13,7 +13,7 @@ export const createTaskAiAction = createAction({
 	description: 'Creates a new task in a TickTick project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a task in a project (projectId from ticktick_list_projects, or "inbox") and returns it with its id. Supports dates, time zone, reminders, tags, repeat rule, priority and subtasks. Not idempotent: each call creates a new task, so search first when unsure. Use ticktick_batch_save_tasks for many tasks.',
 		idempotent: false,

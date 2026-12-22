@@ -12,7 +12,7 @@ export const listBillsAction = createAction({
 	description: 'Lists bills, optionally filtered.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists bills one page at a time, with an optional QuickBooks query filter (e.g. "VendorRef = \'56\'" or "Balance > \'0\'") and sort. Page with startPosition and the returned nextStartPosition (null on the last page).',
 		idempotent: true,

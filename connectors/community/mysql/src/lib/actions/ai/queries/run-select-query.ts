@@ -11,7 +11,7 @@ export const runSelectQuery = createAction({
   description: 'Runs a read-only SQL query and returns up to a limit of rows.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs one read-only statement (SELECT, WITH, SHOW, DESCRIBE, EXPLAIN, TABLE, VALUES) inside a read-only transaction and returns up to Limit rows, with hasMore when the query produced more; add your own LIMIT for large tables. Pass dynamic values as ? placeholders in Arguments. Use for joins and aggregates that Find Rows cannot express; use Run Query to change data. Read-only.',
     idempotent: true,
   },

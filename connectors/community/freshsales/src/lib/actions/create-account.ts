@@ -13,7 +13,7 @@ export const createAccount = createAction({
   description: 'Create a new account (company)',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Freshsales account (company) and returns it with its ID. Name is required. Not idempotent: each call creates a new account; check with Find Account by Name first to avoid duplicates.',
     idempotent: false,

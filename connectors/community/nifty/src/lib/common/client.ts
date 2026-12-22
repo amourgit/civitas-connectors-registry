@@ -5,7 +5,7 @@ import {
   HttpResponse,
   QueryParams,
 } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { niftyAuth } from '../auth';
 
 const BASE_URL = 'https://openapi.niftypm.com/api/v1.0';
@@ -315,5 +315,5 @@ export const niftyClient = {
   text,
 };
 
-export type NiftyAuth = AppConnectionValueForAuthProperty<typeof niftyAuth>;
+export type NiftyAuth = CredentialValueForAuthProperty<typeof niftyAuth>;
 export type NiftyRecord = Record<string, unknown>;

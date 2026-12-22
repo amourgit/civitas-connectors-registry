@@ -18,7 +18,7 @@ export const listBoardLabels = createAction({
   description: "List a board's labels.",
   audience: 'ai',
   outputSchema: listBoardLabelsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the labels defined on a Trello board, returning each label id, name, and color. Use it to resolve a label_id for Add Label To Card / Remove Label From Card. Obtain board_id from List Boards. Read-only and idempotent.",
     idempotent: true,

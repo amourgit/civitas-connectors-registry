@@ -14,7 +14,7 @@ export const discordRenameChannel = createAction({
   classification: 'WRITE',
   description: 'Give a channel a new name.',
   audience: 'human',
-  aiMetadata: { description: 'Renames an existing channel, identified by channel ID, to a new name. Use to update a channel title. Requires the bot to have Manage Channels permission; idempotent, since setting the same name repeatedly yields the same result.', idempotent: true },
+  usageHints: { description: 'Renames an existing channel, identified by channel ID, to a new name. Use to update a channel title. Requires the bot to have Manage Channels permission; idempotent, since setting the same name repeatedly yields the same result.', idempotent: true },
   displayName: 'Rename Channel',
   outputSchema: discordSuccessActionOutputSchema,
   propertyGroups: [

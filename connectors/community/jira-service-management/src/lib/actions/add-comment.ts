@@ -13,7 +13,7 @@ export const addCommentAction = createAction({
 	displayName: 'Add Comment',
 	description: 'Adds a reply to the customer or an internal note to a request.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Add a comment to a Jira Service Management request, either as a public reply the customer sees or as an internal note only agents see. Pick the visibility carefully: a public reply notifies the customer. Each call adds a new comment, so a retry duplicates it.',
 		idempotent: false,

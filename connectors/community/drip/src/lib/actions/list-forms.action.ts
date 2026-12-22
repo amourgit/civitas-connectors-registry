@@ -12,7 +12,7 @@ export const listFormsAction = createAction({
   description: 'Lists the opt-in forms in the Drip account.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every Drip opt-in form in an account with ID, headline, description and whether it shows as a widget or can be embedded. Read-only and idempotent.',
     idempotent: true,
   },

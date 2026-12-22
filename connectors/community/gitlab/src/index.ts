@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createIssueAction } from './lib/actions/create-issue-action';
 import { addIssueSpentTimeAction } from './lib/actions/issues/add-issue-spent-time';
 import { createIssueNoteAction } from './lib/actions/issues/create-issue-note';
@@ -118,14 +118,13 @@ import { issuesEventTrigger } from './lib/trigger/issue-event';
 import { gitlabAuth } from './lib/auth';
 import { GITLAB_API_BASE } from './lib/common/constants';
 
-export const gitlab = createPiece({
+export const gitlab = createConnector({
   displayName: 'GitLab',
   description: 'Collaboration tool for developers',
 
   auth: gitlabAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/gitlab.png',
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
   actions: [
     createIssueAction,

@@ -11,7 +11,7 @@ export const apifyGetTaskInput = createAction({
   description: 'Retrieves the stored input body of a saved Actor task by task ID.',
   audience: 'ai',
   outputSchema: getTaskInputActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the saved input body of a task by its task ID. Use this to inspect a task\'s current configuration before running it (Run Task) or before overwriting it (Update Task Input). Obtain the task ID from List Tasks. Read-only and idempotent.',
     idempotent: true,

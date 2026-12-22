@@ -12,7 +12,7 @@ export const aiListDevices = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: pushbulletOutputSchemas.listDevices,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the active devices (phones, browsers, desktop apps) connected to the Pushbullet account, with their iden, nickname, model and whether they can receive pushes. Use the iden as deviceIden in Send Note or Send Link to target one device. An empty list means no device is installed, and pushes then only reach the account history.',
     idempotent: true,

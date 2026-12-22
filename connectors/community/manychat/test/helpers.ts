@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 import { manychatTransport } from '../src/lib/common/client';
@@ -49,7 +49,7 @@ const FAKE_DISPATCHER = { fake: true };
 
 export const API_KEY = '1234567:abcdef0123456789';
 
-export const AUTH = { type: AppConnectionType.SECRET_TEXT, secret_text: ` ${API_KEY} ` };
+export const AUTH = { type: CredentialType.SECRET_TEXT, secret_text: ` ${API_KEY} ` };
 
 export const SUBSCRIBER_ID = '1234567890123';
 

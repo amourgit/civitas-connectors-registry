@@ -13,7 +13,7 @@ export const mailjetGetCampaignDraftStatusAction = createAction({
 	description: 'Gets the sending status of a campaign draft.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets the sending status of a campaign draft after Send Campaign Draft or Schedule Campaign Draft.',
 		idempotent: true,

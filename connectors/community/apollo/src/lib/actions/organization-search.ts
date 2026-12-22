@@ -14,7 +14,7 @@ export const organizationSearch = createAction({
   displayName: 'Organization Search',
   description: 'Find companies in Apollo by name, location, size and more.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Search the Apollo database for companies using filters such as name, location, employee-count range, domain, and industry tags. Use to discover organizations or to resolve a company to its Apollo organization ID for downstream actions. Read-only and idempotent.',
     idempotent: true,
   },
@@ -156,7 +156,7 @@ export const organizationSearch = createAction({
     const cacheKey = `_apollo_org_search_${queryParams.toString()}`;
 
     if (propsValue.cacheResponse) {
-      const cachedResult = await store.get(cacheKey, StoreScope.PROJECT);
+      const cachedResult = await store.get(cacheKey, StoreScope.SHARED);
       if (cachedResult) {
         return cachedResult;
       }
@@ -176,7 +176,7 @@ export const organizationSearch = createAction({
     });
 
     if (propsValue.cacheResponse) {
-      await store.put(cacheKey, result.body, StoreScope.PROJECT);
+      await store.put(cacheKey, result.body, StoreScope.SHARED);
     }
 
     return result.body;

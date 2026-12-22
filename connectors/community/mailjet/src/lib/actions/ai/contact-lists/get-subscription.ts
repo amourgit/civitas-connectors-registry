@@ -13,7 +13,7 @@ export const mailjetGetSubscriptionAction = createAction({
 	description: 'Gets one contact-in-list subscription record.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one subscription record (a contact in a list) by its ID, from List Subscriptions.',
 		idempotent: true,

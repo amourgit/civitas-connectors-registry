@@ -11,7 +11,7 @@ export const createOneOffEventTypeAction = createAction({
   displayName: 'Create One-Off Meeting Link',
   description: 'Creates a one-off meeting and returns its booking link.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Create a Calendly one-off meeting: a temporary event type bookable only between Start Date and End Date, outside the host's regular event types. Returns the one-off event type with its scheduling_url to send to the invitee. Not idempotent: each call creates another one-off meeting.",
     idempotent: false,

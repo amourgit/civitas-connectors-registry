@@ -1,6 +1,6 @@
 import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   TriggerStrategy,
@@ -160,7 +160,7 @@ export const newOrUpdatedRecord = createTrigger({
   classification: 'READ',
   displayName: 'New or Updated Record',
   description: 'Fires when a record is created or updated. Deletions are not included.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a record in the selected Vtiger module (element type) is created or modified, polling the sync API. Whether new records, updated records, or both fire is governed by the watched timestamp column (created time vs. modified time); the sync scope can be limited to the user, their groups, or the whole application. Deletions are not emitted.',
   },
@@ -239,7 +239,7 @@ function syncIds(value: unknown): string[] {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof vtigerAuth>,
+  CredentialValueForAuthProperty<typeof vtigerAuth>,
   { elementType?: string; watchBy?: string; limit?: number; syncType?: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,

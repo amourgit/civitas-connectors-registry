@@ -13,7 +13,7 @@ export const getTopAppsForOrganizationAction = createAction({
   description: 'Lists the apps the user uses the most inside one organization.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio apps the connected user has interacted with the most inside one organization. Across all organizations use Get Top Apps. The org id comes from List Organizations.',
     idempotent: true,

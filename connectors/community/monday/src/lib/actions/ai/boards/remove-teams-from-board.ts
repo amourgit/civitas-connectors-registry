@@ -12,7 +12,7 @@ export const removeTeamsFromBoardAction = createAction({
   displayName: 'Remove Teams from Board',
   description: 'Removes teams from a board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Revoke whole teams' access to a monday.com board. Use to unshare a board with a team; to remove individual people use Remove Users from Board. Requires board-owner rights. Removing teams that are no longer on the board has no further effect.",
     idempotent: true,

@@ -12,7 +12,7 @@ export const parseJqlAiAction = createAction({
 	displayName: 'Parse JQL',
 	description: 'Validates JQL queries and returns their structure.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Validate one or more JQL queries and return, for each, its parsed structure plus any errors or warnings such as unknown fields or values. Use it to check a generated query before Search Issues by JQL or Count Issues. Read-only.',
 		idempotent: true,

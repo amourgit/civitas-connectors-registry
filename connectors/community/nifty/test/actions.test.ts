@@ -33,19 +33,18 @@ function call(index: number) {
 }
 
 describe('piece metadata', () => {
-  it('every action has audience, classification and aiMetadata; triggers are READ with sample data', () => {
+  it('every action has audience, classification and usageHints; triggers are READ with sample data', () => {
     for (const action of Object.values(nifty.actions())) {
       if (action.name === 'custom_api_call') continue;
       expect(action.audience, action.name).toBeDefined();
       expect(action.classification, action.name).toBeDefined();
-      expect(action.aiMetadata?.description, action.name).toBeTruthy();
+      expect(action.usageHints?.description, action.name).toBeTruthy();
     }
     for (const trigger of Object.values(nifty.triggers())) {
       expect(trigger.classification).toBe('READ');
       expect(trigger.sampleData).toBeTruthy();
-      expect(trigger.aiMetadata?.description).toBeTruthy();
+      expect(trigger.usageHints?.description).toBeTruthy();
     }
-    expect(nifty.minimumSupportedRelease).toBe('0.88.2');
   });
 
   it('keeps create_task prop keys and makes milestone and portfolio optional', () => {

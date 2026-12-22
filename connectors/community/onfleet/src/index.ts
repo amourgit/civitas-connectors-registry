@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 
 import { cloneTask } from './lib/actions/clone-task';
 import { completeTask } from './lib/actions/complete-task';
@@ -34,7 +34,7 @@ import { updateTeam } from './lib/actions/update-team';
 import { updateWorker } from './lib/actions/update-worker';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { autoDispatchCompleted } from './lib/triggers/auto-dispatch-completed';
 import { smsRecipientOptOut } from './lib/triggers/sms-recipient-opt-out';
 import { smsRecipientResponseMissed } from './lib/triggers/sms-recipient-response-missed';
@@ -61,18 +61,17 @@ To get an API key, follow the steps below:
 3. Enter API key name and click create key.
 4. Copy the generated key to the input below.
 `;
-export const onfleetAuth = PieceAuth.SecretText({
+export const onfleetAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: authDescription,
   required: true,
 });
 
-export const onfleet = createPiece({
+export const onfleet = createConnector({
   displayName: 'Onfleet',
   description: 'Last mile delivery software',
 
   auth: onfleetAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/onfleet.png',
   categories: [],
   authors: ["kishanprmr","MoShizzle","abuaboud"],

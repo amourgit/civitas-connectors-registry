@@ -17,7 +17,7 @@ export const amazonS3UploadFileAi = createAction({
 	description: 'Uploads a file or text content to an exact key in the connected bucket.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Writes a file or text content to an exact key in the connected S3 bucket, replacing any file already at that key unless "Do Not Overwrite" is set. Provide exactly one of File or Text Content. The content type is taken from the input, else guessed from the key\'s extension. Re-running with the same key and content leaves the same result.',
 		idempotent: true,

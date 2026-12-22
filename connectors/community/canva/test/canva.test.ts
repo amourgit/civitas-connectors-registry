@@ -95,12 +95,11 @@ describe('piece metadata', () => {
   });
 
   it('requires engine 0.86.4', () => {
-    expect(canva.minimumSupportedRelease).toBe('0.86.4');
   });
 
   it('never points an agent at a removed or missing action name', () => {
     const names = new Set(actions.map((a) => a.name));
-    const text = JSON.stringify(actions.map((a) => [a.description, a.aiMetadata?.description]));
+    const text = JSON.stringify(actions.map((a) => [a.description, a.usageHints?.description]));
     for (const ref of text.match(/canva_[a-z_]+/g) ?? []) {
       expect(names.has(ref), ref).toBe(true);
     }

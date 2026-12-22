@@ -73,7 +73,7 @@ export const sendMessage = createAction({
       required: true,
     }),
   },
-  async run({ auth, propsValue, run, step }) {
+  async run({ auth, propsValue, requestId, idempotencyKey }) {
     const message = matrixClient.messageText({ value: propsValue.message, label: 'Message' });
     const picked = matrixClient.optionalText(propsValue.room);
     const alias = matrixClient.optionalText(propsValue.room_alias);
@@ -87,8 +87,8 @@ export const sendMessage = createAction({
     const content = await matrixCommon.buildTextContent({ text: message, msgtype: 'm.text', format: 'markdown' });
     return matrixIds.withTransactionId({
       value: undefined,
-      run,
-      step,
+      run: { id: idempotencyKey ?? requestId },
+      step: { name: "matrix" },
       parts: [roomId, content],
       send: (txnId) => matrixCommon.sendEvent({ auth: auth.props, roomId, eventType: 'm.room.message', content, txnId }),
     });

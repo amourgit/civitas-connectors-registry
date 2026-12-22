@@ -13,7 +13,7 @@ export const listProjectsAiAction = createAction({
 	displayName: 'List Projects',
 	description: 'Lists or searches the projects visible to the user.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the projects visible to the connected user, optionally filtered by text in the project name or key and by project type, with each project ID, key, name and type. The starting point for resolving a project name to the key or ID that other actions need. Paginated with Start At. Read-only.',
 		idempotent: true,

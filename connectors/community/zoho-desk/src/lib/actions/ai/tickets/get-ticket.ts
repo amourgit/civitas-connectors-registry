@@ -14,7 +14,7 @@ export const zohoDeskGetTicketAction = createAction({
 	description: 'Gets a ticket by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one ticket by its ID with all fields, including status, assignee, contact, department and custom fields (`cf`). To find a ticket by its number (e.g. "#123"), use Search Tickets with Ticket Number.',
 		idempotent: true,

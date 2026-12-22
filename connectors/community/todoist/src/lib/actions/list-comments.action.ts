@@ -28,7 +28,7 @@ export const todoistListCommentsAction = createAction({
   displayName: 'List Comments',
   description: 'Lists all comments on a Todoist task or project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every comment on one Todoist task OR one project. Provide exactly one of task_id (resolve via Find Task) or project_id (resolve via List Projects) — not both. Use to read a comment thread or to resolve a comment_id before Get Comment. Read-only and idempotent.',
     idempotent: true,

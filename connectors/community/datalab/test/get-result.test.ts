@@ -399,8 +399,8 @@ describe('getResultAction', () => {
     expect(getResultAction.displayName).toBe('Get Result');
     expect(getResultAction.audience).toBe('both');
     expect(getResultAction.classification).toBe('READ');
-    expect(getResultAction.aiMetadata?.idempotent).toBe(true);
-    expect(getResultAction.aiMetadata?.description).toMatch(/does not spend Datalab credits/);
+    expect(getResultAction.usageHints?.idempotent).toBe(true);
+    expect(getResultAction.usageHints?.description).toMatch(/does not spend Datalab credits/);
     expect(Object.keys(getResultAction.props)).toEqual(['operation', 'request_id']);
     expect(getResultAction.props.operation.required).toBe(true);
     expect(getResultAction.props.request_id.required).toBe(true);

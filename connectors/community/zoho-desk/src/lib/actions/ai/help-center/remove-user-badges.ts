@@ -12,7 +12,7 @@ export const zohoDeskRemoveUserBadgesAction = createAction({
 	description: 'Removes badges from a help-center user.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: { description: 'Removes badges from one help-center user.', idempotent: true },
+	usageHints: { description: 'Removes badges from one help-center user.', idempotent: true },
 	props: {
 		orgId: zohoDeskProps.orgId({
 			required: true,

@@ -1,15 +1,14 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { mailercheckAuth } from './lib/common/auth';
 import { verifyAnEmailAddress } from './lib/actions/verify-an-email-address';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const mailercheck = createPiece({
+export const mailercheck = createConnector({
   displayName: 'Mailercheck',
   auth: mailercheckAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/mailercheck.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'MailerCheck is an easy-to-use email and campaign analysis tool. Anyone using an email service provider can keep their email lists clean and their campaigns deliverable.',
   authors: ['sanket-a11y'],

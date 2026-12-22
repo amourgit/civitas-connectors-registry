@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { awsSecretsManagerCombinedAuth } from './lib/common/auth';
 import { getSecretValue } from './lib/actions/get-secret-value';
 import { updateSecret } from './lib/actions/update-secret';
@@ -6,15 +6,14 @@ import { createSecret } from './lib/actions/create-secret';
 import { deleteSecret } from './lib/actions/delete-secret';
 import { findSecret } from './lib/actions/find-secret';
 import { getARandomPassword } from './lib/actions/get-a-random-password';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const amazonSecretsManager = createPiece({
+export const amazonSecretsManager = createConnector({
   displayName: 'AWS Secrets Manager',
   auth: awsSecretsManagerCombinedAuth,
-  minimumSupportedRelease: '0.90.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/amazon-secrets-manager.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.DEVELOPER_TOOLS],
+  categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [
     createSecret,
     getSecretValue,

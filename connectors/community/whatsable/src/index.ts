@@ -1,7 +1,7 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { sendMessage } from './lib/actions/send-message';
 
-export const whatsableAuth = PieceAuth.SecretText({
+export const whatsableAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `To get your API key:
 1. Log in to your WhatsAble dashboard.
@@ -12,11 +12,10 @@ You need a Pro or Agency plan and a connected WhatsApp number.`,
   required: true,
 });
 
-export const whatsable = createPiece({
+export const whatsable = createConnector({
   displayName: 'Whatsable',
   description: 'Send WhatsApp messages from your WhatsAble account',
   auth: whatsableAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/whatsable.png',
   authors: ["abuaboud"],
   actions: [sendMessage],

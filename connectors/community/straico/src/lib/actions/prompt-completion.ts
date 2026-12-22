@@ -17,7 +17,7 @@ export const promptCompletion = createAction({
   displayName: 'Ask AI',
   description:
     'Send a question or instruction to a Straico model and get a text reply.',
-  aiMetadata: { description: 'Sends a single prompt to any chat model in the Straico catalog and returns the completion text, optionally grounding it in attached context: up to four file URLs, up to four YouTube video URLs and image URLs, with transcripts returned when requested. This is the general-purpose text action; prefer RAG Prompt Completion to search an indexed knowledge base, Agent Prompt Completion to reuse a saved persona, and Image Generation for pictures. Requires a model and a prompt; attached files and images must first be hosted by Upload File, and enabling transcripts without a file or YouTube URL fails. Not idempotent: each call spends credits and returns a fresh completion.', idempotent: false },
+  usageHints: { description: 'Sends a single prompt to any chat model in the Straico catalog and returns the completion text, optionally grounding it in attached context: up to four file URLs, up to four YouTube video URLs and image URLs, with transcripts returned when requested. This is the general-purpose text action; prefer RAG Prompt Completion to search an indexed knowledge base, Agent Prompt Completion to reuse a saved persona, and Image Generation for pictures. Requires a model and a prompt; attached files and images must first be hosted by Upload File, and enabling transcripts without a file or YouTube URL fails. Not idempotent: each call spends credits and returns a fresh completion.', idempotent: false },
   propertyGroups: [
     {
       key: 'settings',

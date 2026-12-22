@@ -12,7 +12,7 @@ export const zendeskListTicketForms = createAction({
   description: 'List ticket forms.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists ticket forms with the ticket field IDs each one shows, for Ticket Form ID on Create Ticket.',
     idempotent: true,

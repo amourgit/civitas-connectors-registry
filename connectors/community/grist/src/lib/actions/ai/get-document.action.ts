@@ -13,7 +13,7 @@ export const gristGetDocumentAction = createAction({
   description: 'Gets the metadata of a document.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a Grist document's name, access level, pinned state and workspace. Use it to confirm a document ID before working on its tables.",
     idempotent: true,

@@ -13,7 +13,7 @@ export const raindropGetUserByNameAction = createAction({
   description: 'Gets the public profile of a Raindrop.io user by username.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the public profile (ID, full name, Pro status, registration date) of any Raindrop.io user by username. Use Get Current User for the connected account's own details. Fails with 404 when the username does not exist.",
     idempotent: true,

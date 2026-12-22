@@ -11,7 +11,7 @@ export const verifyEmailAction = createAction({
   displayName: 'Verify Email',
   description: 'Check email deliverability. Uses 0.5 credit per new email verified.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Verifies one email address: status (valid, invalid, accept_all, webmail, disposable, unknown), score and checks (format, MX, SMTP, disposable, webmail, accept-all). Waits up to 60 seconds while Hunter is still checking, then fails asking to retry. Costs 0.5 Hunter credit (unknown results and repeats of the same email in a billing month are free).',
     idempotent: true,

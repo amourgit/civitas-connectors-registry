@@ -12,7 +12,7 @@ export const listEventDefinitions = createAction({
   displayName: 'List Event Names',
   description: 'List the event names tracked in the project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the event names (event definitions) PostHog has seen in the project, optionally filtered by search (partial name). Use it to find the exact event name before Run HogQL Query or Capture Event. Returns name, description, lastSeenAt and verified, plus hasMore/nextOffset (limit 1-100). Read-only.',
     idempotent: true,
   },

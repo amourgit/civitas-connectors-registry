@@ -16,7 +16,7 @@ export const sendNotification = createAction({
   displayName: 'Send Notification',
   description: 'Send a push notification to a ntfy topic.',
   audience: 'human',
-  aiMetadata: { description: 'Publishes a push notification to a ntfy topic using ntfy\'s header format, optionally with a title, priority, tags, icon, click URL, action buttons, attachment URL, Markdown, email, sequence ID or scheduled delay. Agents should prefer Publish Message (ntfy_publish_message), which takes typed fields. Not idempotent: each call sends a new notification.', idempotent: false },
+  usageHints: { description: 'Publishes a push notification to a ntfy topic using ntfy\'s header format, optionally with a title, priority, tags, icon, click URL, action buttons, attachment URL, Markdown, email, sequence ID or scheduled delay. Agents should prefer Publish Message (ntfy_publish_message), which takes typed fields. Not idempotent: each call sends a new notification.', idempotent: false },
   props: {
     topic: ntfyProps.topic({ description: TOPIC_DESCRIPTIONS.publish }),
     title: ntfyProps.title(),

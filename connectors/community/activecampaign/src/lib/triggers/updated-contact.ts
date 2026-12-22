@@ -12,7 +12,7 @@ export const updatedContactTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Updated Contact',
 	description: 'Triggers when a contact\'s details are updated.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an existing contact\'s details are updated. The payload contains the updated contact record including its current field values and tags.',
 	},
 	outputSchema: updatedContactTriggerOutputSchema,

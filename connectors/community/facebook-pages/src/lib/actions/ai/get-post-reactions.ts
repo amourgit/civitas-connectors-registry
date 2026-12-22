@@ -13,7 +13,7 @@ export const getPostReactionsAction = createAction({
   displayName: 'Get Post Reactions',
   description: 'Counts the reactions on a Facebook Page post.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Count the reactions on a Facebook Page post, either all reactions or only one type such as LOVE or HAHA. Returns the total count only, not the people who reacted. Very new posts can report partial counts. Read-only.',
     idempotent: true,

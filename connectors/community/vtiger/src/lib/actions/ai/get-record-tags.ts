@@ -31,7 +31,7 @@ export const getRecordTagsAction = createAction({
   description: 'Lists the tags on a Vtiger record.',
   classification: 'READ',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the tags attached to one Vtiger record. Use it to check tags before adding or removing them.',
     idempotent: true,

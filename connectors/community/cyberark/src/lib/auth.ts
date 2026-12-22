@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const cyberarkAuth = PieceAuth.CustomAuth({
+export const cyberarkAuth = ConnectorAuth.CustomAuth({
   description: 'CyberArk PVWA Authentication',
   props: {
     serverUrl: Property.ShortText({

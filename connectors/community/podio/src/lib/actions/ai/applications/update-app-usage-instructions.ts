@@ -12,7 +12,7 @@ export const updateAppUsageInstructionsAction = createAction({
   description: 'Replaces the usage instructions of an app.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces the usage instructions of a Podio app (how members should use it) and changes nothing else; to change several settings at once use Update App. The app id comes from List Apps, List Apps in Space or Get App.',
     idempotent: true,

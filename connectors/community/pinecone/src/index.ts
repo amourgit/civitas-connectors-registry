@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createIndexAction } from './lib/actions/create-index';
 import { upsertVectorAction } from './lib/actions/upsert-vector';
 import { updateVectorAction } from './lib/actions/update-vector';
@@ -12,12 +12,11 @@ import { pineconeAiActions } from './lib/actions/ai';
 import { pineconeAuth } from './lib/auth';
 import { pineconeClient } from './lib/common/client';
 
-export const pinecone = createPiece({
+export const pinecone = createConnector({
   displayName: 'Pinecone',
   description: 'Manage vector databases, store embeddings, and perform similarity searches',
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: pineconeAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/pinecone.png',
   authors: ['fortunamide', 'onyedikachi-david', 'Talaljaber'],
   actions: [

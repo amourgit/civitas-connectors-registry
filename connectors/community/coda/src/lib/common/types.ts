@@ -1,5 +1,5 @@
 import { HttpMethod } from "@civitas/connector-common";
-import { AppConnectionValueForAuthProperty } from "@civitas/connector-sdk";
+import { CredentialValueForAuthProperty } from "@civitas/connector-sdk";
 import { codaAuth } from '../auth';
 import { CODA_BASE_URL, CodaQueryValue, codaApi } from './client';
 
@@ -218,7 +218,7 @@ export interface CodaAPIClient {
     }) => Promise<CodaListDocsResponse>;
 }
 
-export const codaClient = ({ secret_text }: AppConnectionValueForAuthProperty<typeof codaAuth>): CodaAPIClient => {
+export const codaClient = ({ secret_text }: CredentialValueForAuthProperty<typeof codaAuth>): CodaAPIClient => {
     const call = <T>({ method, path, operation, query, body }: { method: HttpMethod; path: string; operation: string; query?: Record<string, CodaQueryValue>; body?: unknown }): Promise<T> =>
         codaApi.request<T>({ token: secret_text, method, path, operation, query, body });
 

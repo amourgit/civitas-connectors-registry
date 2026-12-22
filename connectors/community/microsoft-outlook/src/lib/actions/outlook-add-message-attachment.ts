@@ -11,7 +11,7 @@ export const outlookAddMessageAttachmentAction = createAction({
 	displayName: 'Add Attachment to Draft',
 	description: 'Attaches a file to a draft message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Attaches one file to an existing draft message and returns the created attachment metadata without echoing the file bytes back. Only meaningful on drafts, and only for files under 3 MB; larger files need an upload session, which this piece does not expose yet. Pair it with Create Draft and Send Draft. Not idempotent: each call adds another attachment, even with the same file name.',
 		idempotent: false,

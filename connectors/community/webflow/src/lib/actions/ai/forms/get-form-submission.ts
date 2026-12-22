@@ -12,7 +12,7 @@ export const getFormSubmissionAction = createAction({
 	description: 'Gets one form submission.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns one form submission: its form name, submit date, locale and field values. Get the submission id from List Form Submissions or List Site Form Submissions. Webflow answers 409 until the site has been published, so run Publish Site first if it does.",
 		idempotent: true,

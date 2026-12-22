@@ -13,7 +13,7 @@ export const answerApprovalAction = createAction({
 	displayName: 'Answer Approval',
 	description: 'Approves or declines a request that is waiting for approval.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Approve or decline the pending approval on a Jira Service Management request. The connected account must be one of the approvers. The decision is final for that approver, so a second call fails; it does not undo the first.',
 		idempotent: false,

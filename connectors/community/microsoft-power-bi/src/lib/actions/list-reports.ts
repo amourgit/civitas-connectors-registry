@@ -11,7 +11,7 @@ export const listReportsAction = createAction({
   displayName: 'List Reports',
   description: 'Lists all reports in a Power BI workspace.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists every report in a Power BI workspace, including each report\'s ID, dataset ID, and web/embed URLs. Use this to discover which reports exist before exporting, cloning, or otherwise referencing one by ID. Read-only and idempotent.',
     idempotent: true,
   },

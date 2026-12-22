@@ -1,6 +1,6 @@
 import { createCustomApiCallAction, httpClient, HttpMethod } from '@civitas/connector-common';
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 // Account actions
 import { get_me } from './lib/actions/account/get-me';
@@ -53,12 +53,11 @@ import { get_tags } from './lib/actions/metadata/get-tags';
 import { get_zones } from './lib/actions/metadata/get-zones';
 import { simplirouteAuth } from './lib/auth';
 
-export const simpliroute = createPiece({
+export const simpliroute = createConnector({
   displayName: 'SimpliRoute',
   description: 'Connect with SimpliRoute, the last-mile delivery optimization platform. Manage clients, vehicles, visits, routes, and optimize your delivery operations.',
   logoUrl: 'https://cdn.activepieces.com/pieces/simpliroute.png',
-  minimumSupportedRelease: '0.30.0',
-  categories: [PieceCategory.PRODUCTIVITY, PieceCategory.BUSINESS_INTELLIGENCE],
+  categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.BUSINESS_INTELLIGENCE],
   authors: ['rfjaimes-simpli'],
   auth: simplirouteAuth,
   actions: [

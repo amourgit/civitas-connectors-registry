@@ -1,6 +1,6 @@
 import { createMockActionContext } from '@civitas/connector-sdk';
 import {
-  AppConnectionType,
+  CredentialType,
   InputPropertyMap,
   StaticPropsValue,
   Action,
@@ -144,7 +144,7 @@ export function runAction<Props extends InputPropertyMap>({
 }) {
   return action.run({
     ...createMockActionContext<Props>({ propsValue }),
-    auth: { type: AppConnectionType.CUSTOM_AUTH, props: AUTH },
+    auth: { type: CredentialType.CUSTOM_AUTH, props: AUTH },
   });
 }
 export const fake = createFakeApi();

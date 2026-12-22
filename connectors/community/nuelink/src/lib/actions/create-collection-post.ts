@@ -12,7 +12,7 @@ export const createCollectionPost = createAction({
   displayName: 'Create Post in Collection',
   description: 'Creates a post in a Nuelink collection as a draft, in the queue, at a scheduled time or right away. It goes to every channel in the collection.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a post in a Nuelink collection; it goes to every channel connected to that collection. DRAFT (the default) saves without publishing, QUEUE takes the collection\'s next time slot, SCHEDULE needs scheduledAt at least 10 minutes ahead, and IMMEDIATE publishes now. Use IMMEDIATE only when the user explicitly asks to post now. Each call creates a new post, so do not retry after a timeout without checking List Posts first.',
     idempotent: false,

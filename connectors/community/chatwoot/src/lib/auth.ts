@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from "@civitas/connector-sdk";
+import { ConnectorAuth, Property } from "@civitas/connector-sdk";
 
 const authDesc = `
 To connect your Chatwoot account:
@@ -19,7 +19,7 @@ To connect your Chatwoot account:
 
 `;
 
-export const chatwootAuth = PieceAuth.CustomAuth({
+export const chatwootAuth = ConnectorAuth.CustomAuth({
   displayName: 'Chatwoot Connection',
   required: true,
   description: authDesc,
@@ -31,7 +31,7 @@ export const chatwootAuth = PieceAuth.CustomAuth({
       required: true,
       defaultValue: 'https://app.chatwoot.com',
     }),
-    apiAccessToken: PieceAuth.SecretText({
+    apiAccessToken: ConnectorAuth.SecretText({
       displayName: 'API Access Token',
       description: 'In Chatwoot: your avatar > Profile Settings > Access Token.',
       required: true,

@@ -42,17 +42,16 @@ describe('human actions keep their names and props, and are human-only', () => {
   });
 
   test('piece requires 0.88.2 and only Add Subscription to Automation, List Automations and List Posts serve both audiences', () => {
-    expect(beehiiv.minimumSupportedRelease).toBe('0.88.2');
     const both = Object.values(beehiiv.actions()).filter((action) => action.audience === 'both');
     expect(both.map((action) => action.name).sort()).toEqual([...BOTH_AUDIENCE].sort());
     for (const action of both.filter((action) => action.name !== 'add_subscription_to_automation')) {
-      expect(action.aiMetadata?.description).toContain('Page + 1');
-      expect(action.aiMetadata?.idempotent).toBe(true);
+      expect(action.usageHints?.description).toContain('Page + 1');
+      expect(action.usageHints?.idempotent).toBe(true);
     }
     const automation = beehiiv.actions()['add_subscription_to_automation'];
-    expect(automation.aiMetadata?.idempotent).toBe(false);
-    expect(automation.aiMetadata?.description).toContain('exactly one of Subscription Email or Subscription ID');
-    expect(automation.aiMetadata?.description).toContain('"api" in its trigger_events');
+    expect(automation.usageHints?.idempotent).toBe(false);
+    expect(automation.usageHints?.description).toContain('exactly one of Subscription Email or Subscription ID');
+    expect(automation.usageHints?.description).toContain('"api" in its trigger_events');
   });
 });
 

@@ -1,4 +1,4 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { BASE_URL } from './common/constants';
 
@@ -13,20 +13,20 @@ function getBaseUrl(auth: { projectId: string, datasourceId: string }) {
     return `${BASE_URL}/project/${auth.projectId}/datasource/${auth.datasourceId}`;
 }
 
-export const instasentAuth = PieceAuth.CustomAuth({
+export const instasentAuth = ConnectorAuth.CustomAuth({
     description: authDescriptionMarkdown,
     props: {
-        projectId: PieceAuth.SecretText({
+        projectId: ConnectorAuth.SecretText({
             displayName: 'Project ID',
             description: 'Shown in your Activepieces data source settings.',
             required: true,
         }),
-        datasourceId: PieceAuth.SecretText({
+        datasourceId: ConnectorAuth.SecretText({
             displayName: 'Datasource ID',
             description: 'Shown in your Activepieces data source settings.',
             required: true,
         }),
-        apiKey: PieceAuth.SecretText({
+        apiKey: ConnectorAuth.SecretText({
             displayName: 'API Key',
             description: 'The API token shown when you created the data source.',
             required: true,

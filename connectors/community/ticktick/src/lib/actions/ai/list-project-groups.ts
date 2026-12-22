@@ -12,7 +12,7 @@ export const listProjectGroupsAction = createAction({
 	description: 'Lists the project groups (folders) of the connected account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists project groups with their ids and names. Use to get the projectGroupId for ticktick_update_project_group or ticktick_delete_project_group. Read-only.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const listModelsAction = createAction({
   description: 'List the models available to the Agent API.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the model ids (provider/model form, e.g. "openai/gpt-6-luna") that Create Agent Response accepts in Model and Models. For Orchestrator models and their prices use List Orchestrator Models.',
     idempotent: true,

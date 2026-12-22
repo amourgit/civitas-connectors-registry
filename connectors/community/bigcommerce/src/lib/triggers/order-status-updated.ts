@@ -12,7 +12,7 @@ export const orderStatusUpdated = createTrigger({
   classification: 'READ',
   displayName: 'Order Status Updated',
   description: 'Triggers when an order status has changed',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires specifically when an order’s status changes in the BigCommerce store (e.g. moves to shipped or completed). Use this instead of Order Updated when you only care about status transitions. The event identifies the affected order.',
   },

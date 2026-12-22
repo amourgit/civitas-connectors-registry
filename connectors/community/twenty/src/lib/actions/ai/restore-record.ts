@@ -13,7 +13,7 @@ export const restoreRecordAction = createAction({
 	description: 'Restores a soft-deleted record.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Restores one soft-deleted record (deleted by Delete Record without Permanent) by its UUID. Find soft-deleted ids with List Records and the filter deletedAt[is]:NOT_NULL. Permanently deleted records cannot be restored.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const getFieldAction = createAction({
   description: 'Get a field (column) by ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns one field's metadata: name, display name, base and semantic type, visibility, foreign-key target and table.",
     idempotent: true,

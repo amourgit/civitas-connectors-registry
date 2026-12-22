@@ -21,7 +21,7 @@ export const recordPaymentAction = createAction({
   displayName: 'Record Payment',
   description: 'Records a customer payment against open invoices, or a vendor bill payment by check or credit card, in QuickBooks Desktop.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Record a payment in QuickBooks Desktop — either a customer payment against open invoices (Accounts Receivable) or a vendor bill payment by check or credit card (Accounts Payable), chosen via Payment Type. Not idempotent — each call records a new payment, so retries duplicate it.',
     idempotent: false,

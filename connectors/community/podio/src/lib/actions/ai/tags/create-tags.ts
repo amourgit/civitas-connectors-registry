@@ -11,7 +11,7 @@ export const createTagsAction = createAction({
   description: 'Adds tags to an object, keeping the tags it already has.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to a Podio object such as an item or status; existing tags stay and a tag already on the object is ignored. Use Update Tags to replace the whole set and Remove Tag to take one off. Item ids come from Filter Items.',
     idempotent: true,

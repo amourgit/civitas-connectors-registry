@@ -13,7 +13,7 @@ export const getRatingAction = createAction({
   description: 'Gets one user\'s rating of one type on an object.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the rating value a given user gave a Podio object for one rating type. For the connected user use Get Own Rating. The user id comes from List Space Members or Get Ratings.',
     idempotent: true,

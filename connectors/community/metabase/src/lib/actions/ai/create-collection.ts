@@ -13,7 +13,7 @@ export const createCollectionAction = createAction({
   description: 'Create a collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a collection (folder), optionally inside another one. Each call creates a new collection, even with the same name.',
     idempotent: false,

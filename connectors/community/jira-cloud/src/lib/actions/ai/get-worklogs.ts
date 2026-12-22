@@ -14,7 +14,7 @@ export const getWorklogsAiAction = createAction({
 	displayName: 'Get Worklogs',
 	description: 'Lists the worklogs of an issue.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the worklog entries of an issue, oldest first, with author, time spent in seconds, start time and comment, optionally limited to work started within a date range. Use it for time reports or to find a worklog ID for Delete Worklog. Read-only.',
 		idempotent: true,

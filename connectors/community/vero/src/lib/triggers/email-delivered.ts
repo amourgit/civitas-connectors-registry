@@ -9,7 +9,7 @@ export const emailDelivered = createTrigger({
   name: 'emailDelivered',
   displayName: 'Email Delivered',
   description: '',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an email sent through Vero is successfully delivered to the recipient mail server, representing confirmed delivery for a specific user and campaign.',
   },

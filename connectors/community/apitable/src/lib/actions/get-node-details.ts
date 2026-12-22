@@ -10,7 +10,7 @@ export const getNodeDetailsAction = createAction({
   displayName: 'Get Node Details',
   description: 'Reads the details of a single file node, including its children.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads a single AITable node (datasheet, folder, form, dashboard, etc.) by ID, returning its name, type, and, for a folder, the child nodes inside it. Use to confirm a node\'s type or list a folder\'s contents; obtain the node ID from Search Nodes or List Datasheets. Idempotent: it only reads data.',
     idempotent: true,

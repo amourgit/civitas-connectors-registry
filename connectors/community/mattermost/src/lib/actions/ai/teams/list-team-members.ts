@@ -14,7 +14,7 @@ export const listTeamMembersAction = createAction({
   description: 'Lists the members of a team, one page at a time.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of team memberships (user ID, roles, admin flag). For specific users use Get Team Member or Get Team Members By IDs; for the member count use Get Team Stats.',
     idempotent: true,

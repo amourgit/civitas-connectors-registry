@@ -10,7 +10,7 @@ export const insertRowAction = createAction({
   displayName: 'Insert Row',
   description: 'Insert one row into a table, with one field per column.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts one row into a table picked from dropdowns, with one input per column. Human-only; agents use Insert Row (JSON). Each call appends a new row, so retries duplicate it.',
     idempotent: false,

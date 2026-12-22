@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { bokioAuth } from './lib/common/auth';
 import { createCustomer } from './lib/actions/create-customer';
 import { createInvoice } from './lib/actions/create-invoice';
@@ -11,15 +11,14 @@ import { getDraftInvoiceByCustomerName } from './lib/actions/get-draft-invoice-b
 import { getAnInvoice } from './lib/actions/get-an-invoice';
 import { getAJournalEntry } from './lib/actions/get-a-journal-entry';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const bokio = createPiece({
+export const bokio = createConnector({
   displayName: 'Bokio',
   auth: bokioAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/bokio.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   description:
     'Bokio is an accounting software platform which offers digital bookkeeping, invoicing, and financial management tools to help simplify accounting processes.',
   actions: [

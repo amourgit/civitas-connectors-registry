@@ -12,7 +12,7 @@ export const createTimelineEventAction = createAction({
   description: 'Add an event to a timeline.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an event (e.g. a launch or outage) to a timeline so it shows on time-series charts. Each call creates a new event.',
     idempotent: false,

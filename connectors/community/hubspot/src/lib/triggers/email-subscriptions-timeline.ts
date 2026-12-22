@@ -9,7 +9,7 @@ import {
 } from '@civitas/connector-common';
 import { getHubspotAccessToken, hubspotAuth } from '../auth';
 import {
-	AppConnectionValueForAuthProperty,
+	CredentialValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -21,7 +21,7 @@ type SubscriptionTimeLineResponse = {
 	timeline: Array<Record<string, any>>;
 };
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>, Record<string, any>> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof hubspotAuth>, Record<string, any>> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, lastFetchEpochMS }) {
 		const qs: QueryParams = { limit: '100' };
@@ -68,7 +68,7 @@ export const newEmailSubscriptionsTimelineTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New Email Subscription Change',
 	description: "Triggers when a contact's email subscription status changes.",
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a new email-subscription timeline event is recorded for the HubSpot portal. Each event represents one subscription change (such as a bounce, unsubscribe, or opt-in) for a recipient, including the change type, source, and the underlying event that caused it. Polls the portal-wide email subscription timeline by timestamp.',
 	},

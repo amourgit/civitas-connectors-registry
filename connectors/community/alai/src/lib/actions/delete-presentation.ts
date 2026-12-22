@@ -13,7 +13,7 @@ export const deletePresentation = createAction({
   description: 'Permanently delete a presentation.',
   audience: 'both',
   outputSchema: alaiOutputSchemas.deletePresentation,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an Alai presentation by its ID; this cannot be undone. Fails with a not-found error if the ID does not exist or was already deleted, so a repeated call errors.',
     idempotent: false,

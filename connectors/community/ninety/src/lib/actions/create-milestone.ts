@@ -15,7 +15,7 @@ export const createMilestone = createAction({
   displayName: 'Create Milestone',
   description: 'Add a milestone step to an existing rock',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one milestone under a Ninety rock, the smaller step a quarterly goal is broken into. It needs the parent rock and its team, so create the rock first. Ninety always creates a milestone as not done, so there is no way to record a completed one here. Each call creates a new milestone, so retries duplicate.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const updateCurrencyAction = createAction({
 	description: "Changes a currency's code, symbol, precision or format.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Changes a currency's code, symbol, decimal precision or number format. Fields left empty keep their current value. Use List Currencies to find the ID. Needs the Admin role.",
 		idempotent: true,

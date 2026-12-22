@@ -13,7 +13,7 @@ export const moxieUpdateExpenseAction = createAction({
   displayName: 'Update Expense',
   description: 'Update fields on an existing expense.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Moxie expense by id (amount, tax, category, dates, paid and billable flags, client or project); only the fields you pass change and Clear Fields blanks text fields. The expense id comes from Create Expense (Moxie has no expense search). Idempotent: repeating the same update leaves the expense unchanged.',
     idempotent: true,

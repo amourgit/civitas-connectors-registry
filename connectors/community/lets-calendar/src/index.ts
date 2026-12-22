@@ -1,17 +1,16 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { letsCalendarAuth } from './lib/common/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addContactToCampaign } from './lib/actions/add-contact-to-campaign';
 import { newCampaign } from './lib/triggers/new-campaign';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const letsCalendar = createPiece({
+export const letsCalendar = createConnector({
   displayName: `Let's Calendar`,
   auth: letsCalendarAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/lets-calendar.png',
   description: `Let's Calendar is a powerful calendar management tool that helps you organize your schedule, set reminders, and share events with ease.`,
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   authors: ['sanket-a11y'],
   actions: [
     addContactToCampaign,

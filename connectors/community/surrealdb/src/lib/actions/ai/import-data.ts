@@ -12,7 +12,7 @@ export const importDataAction = createAction({
   description: 'Imports a SurrealQL script or export file into the database.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Runs a SurrealQL script (such as a file from Export Database) against the connection\'s database in import mode: events and field processing are skipped. Pass the script as text or as a file, not both. Statements that fail are reported with HTTP 422, but earlier statements stay applied (no rollback), and DEFINE ... OVERWRITE or DELETE statements in the script replace data. Not idempotent.',
     idempotent: false,
   },

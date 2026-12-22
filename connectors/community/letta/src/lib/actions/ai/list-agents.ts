@@ -13,7 +13,7 @@ export const lettaListAgents = createAction({
   classification: 'SEARCH',
   audience: 'ai',
   outputSchema: lettaSchemas.agentList,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Letta agents (newest first by default) with optional filters: exact name, free-text query over agent names, and tags (match any, or all when Match All Tags is yes). Returns one page plus next_cursor; pass it as After to page. Use to find an agent ID for other Letta tools. Read-only.',
     idempotent: true,

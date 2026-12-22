@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
   BETTERMODE_REGIONS,
   BettermodeApiError,
@@ -8,7 +8,7 @@ import {
   normalizeDomain,
 } from './common/client';
 
-export const bettermodeAuth = PieceAuth.CustomAuth({
+export const bettermodeAuth = ConnectorAuth.CustomAuth({
   displayName: 'Bettermode',
   description: `Connect with the email and password of a Bettermode member.
 
@@ -35,7 +35,7 @@ export const bettermodeAuth = PieceAuth.CustomAuth({
       description: 'Email of the member the flows act as.',
       required: true,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Password of that same member.',
       required: true,

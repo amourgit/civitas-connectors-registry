@@ -10,7 +10,7 @@ export const clickupCreateSpace = createAction({
   classification: 'WRITE',
   description: 'Create a new space in a ClickUp workspace',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new space in a ClickUp workspace (team) to hold folders and lists. Pick this to add a new top-level container in a workspace; to add a folder or list within an existing space, use Create Folder or Create Folderless List. Each call creates a new space even with the same name, so retries duplicate it.',
     idempotent: false,

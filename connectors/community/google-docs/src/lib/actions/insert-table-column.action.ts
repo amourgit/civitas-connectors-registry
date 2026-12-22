@@ -11,7 +11,7 @@ export const insertTableColumn = createAction({
   displayName: 'Insert Table Column',
   description: 'Insert a column into an existing table in a Google Docs document',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Inserts a new column into an existing table in a Google Docs document. The column is inserted to the left or right of the cell identified by rowIndex and columnIndex. Use "insertRight" to control the insertion side. Not idempotent: each call inserts another column.',
     idempotent: false,

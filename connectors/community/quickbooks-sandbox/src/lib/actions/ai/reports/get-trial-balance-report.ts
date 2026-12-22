@@ -12,7 +12,7 @@ export const getTrialBalanceReportAction = createAction({
 	description: 'Runs the Trial Balance report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Trial Balance report: the debit or credit balance of every account for a date range or named period, to check that debits equal credits. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

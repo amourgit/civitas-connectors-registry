@@ -158,7 +158,7 @@ describe('new lead trigger', () => {
     });
     const store = memoryStore({ [LAST_LEAD_ID_KEY]: 500 });
     await newLeadTrigger.onDisable(fakeContext({ store }));
-    await newLeadTrigger.onEnable(fakeContext({ store, isRepublish: true }));
+    await newLeadTrigger.onEnable(fakeContext({ store, isResubscribe: true }));
     expect(store.data.get(LAST_LEAD_ID_KEY)).toBe(500);
     const output = await newLeadTrigger.run(fakeContext({ store }));
     expect(output).toEqual([{ id: 501 }]);
@@ -177,7 +177,7 @@ describe('new lead trigger', () => {
       return { body: { data: { leads: all.slice(offset, offset + limit) } } };
     });
     const store = memoryStore({ lastPoll: new Date('2026-10-26 10:00:00 UTC').valueOf() });
-    await newLeadTrigger.onEnable(fakeContext({ store, isRepublish: true }));
+    await newLeadTrigger.onEnable(fakeContext({ store, isResubscribe: true }));
     expect(store.data.get(LAST_LEAD_ID_KEY)).toBe(501);
     const output = await newLeadTrigger.run(fakeContext({ store }));
     expect(output).toMatchObject([{ id: 502 }, { id: 503 }]);
@@ -187,17 +187,17 @@ describe('new lead trigger', () => {
   test('a republish without a stored cursor sets the baseline', async () => {
     stubFetch(() => ({ body: { data: { leads: [{ id: 42 }] } } }));
     const store = memoryStore();
-    await newLeadTrigger.onEnable(fakeContext({ store, isRepublish: true }));
+    await newLeadTrigger.onEnable(fakeContext({ store, isResubscribe: true }));
     expect(store.data.get(LAST_LEAD_ID_KEY)).toBe(42);
   });
 });
 
 function fakeContext({
   store,
-  isRepublish = false,
+  isResubscribe = false,
 }: {
   store: ReturnType<typeof memoryStore>;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }): Parameters<typeof newLeadTrigger.run>[0] {
-  return Object.assign(Object.create(null), { auth: { type: 'SECRET_TEXT', secret_text: API_KEY }, store, propsValue: {}, isRepublish });
+  return Object.assign(Object.create(null), { auth: { type: 'SECRET_TEXT', secret_text: API_KEY }, store, propsValue: {}, isResubscribe });
 }

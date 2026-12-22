@@ -4,7 +4,7 @@ import {
   pollingHelper,
 } from '@civitas/connector-common';
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   TriggerStrategy,
 } from '@civitas/connector-sdk';
@@ -15,7 +15,7 @@ import { zohoCampaignsProps } from '../common/props';
 import { zohoCampaignsContactOutputSchema } from '../output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof zohoCampaignsAuth>,
+  CredentialValueForAuthProperty<typeof zohoCampaignsAuth>,
   { listkey: string | undefined }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -46,7 +46,7 @@ export const newContactTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Contact',
   description: 'Fires when a new contact is added to a selected mailing list.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new contact appears in the selected Zoho Campaigns mailing list, representing a newly added subscriber. Polls the list and emits each new contact record.',
   },

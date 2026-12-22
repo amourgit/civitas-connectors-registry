@@ -12,7 +12,7 @@ export const amazonBedrockUpdatePrompt = createAction({
   description: 'Changes the working draft of a saved prompt.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the working DRAFT of an Amazon Bedrock prompt, by the id or ARN from Create Prompt or List Prompts; only the fields you set change, and the template, model and inference settings apply to its default variant. Write template variables in single braces ({ticket}), which Bedrock stores as {{ticket}}. Published versions never change: use Create Prompt Version afterwards to publish the new DRAFT.',
     idempotent: true,

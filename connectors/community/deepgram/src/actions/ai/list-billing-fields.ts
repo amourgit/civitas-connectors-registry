@@ -15,7 +15,7 @@ export const listBillingFieldsAction = createAction({
   description:
     'Lists the API keys, deployments, tags and line items billed to a Deepgram project in a date range.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the API key IDs, deployments, tags and line items (with descriptions) billed to a Deepgram project in a date range (YYYY-MM-DD). Use to find valid line items and tags for deepgram_get_billing_breakdown. Needs an admin or owner key. Read-only.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getBulkQueryResults = createAction({
 	displayName: 'Get Bulk Query Results',
 	description: 'Get one page of rows from a completed Bulk API 2.0 query job.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one page of rows from a Bulk API 2.0 query job once Get Bulk Query Job reports JobComplete. Pass the returned next_locator to fetch the next page; next_locator is null when there are no more rows. Page size defaults to 1000 and is capped at 10000. Read-only; safe to retry.',
 		idempotent: true,

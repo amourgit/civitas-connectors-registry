@@ -24,7 +24,7 @@ const newAdInSpyder = createTrigger({
   name: 'newAdInSpyder',
   displayName: 'New Ad in Spyder',
   description: 'Triggers when Spyder finds a new ad for a tracked brand.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new ad appears among the newest ads Foreplay Spyder has collected for the selected tracked brand, optionally narrowed by platform, format, niche, market, language and live status. Each event is one ad. Costs 1 Foreplay credit per ad checked on every poll.',
   },
   classification: 'READ',
@@ -58,8 +58,8 @@ const newAdInSpyder = createTrigger({
     polling_interval: foreplayPolling.legacyPollingIntervalProp(),
     ...foreplayProps.humanAdFilterProps({ withDates: false }),
   },
-  async onEnable({ auth, propsValue, store, isRepublish }) {
-    await foreplayPolling.seed({ store, fetchAds: fetcher({ auth, propsValue }), isRepublish });
+  async onEnable({ auth, propsValue, store, isResubscribe }) {
+    await foreplayPolling.seed({ store, fetchAds: fetcher({ auth, propsValue }), isResubscribe });
   },
   async onDisable() {
     return;

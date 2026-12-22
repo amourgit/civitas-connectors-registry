@@ -12,7 +12,7 @@ export const deleteGroupAction = createAction({
   description: 'Delete a permission group.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a permission group and its memberships; members lose the access it granted. Needs an admin key.',
     idempotent: false,

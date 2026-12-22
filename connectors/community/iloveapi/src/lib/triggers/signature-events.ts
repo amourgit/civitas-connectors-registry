@@ -15,7 +15,7 @@ export const signatureCreatedTrigger = buildSignatureTrigger({
   name: 'signature_created',
   displayName: 'Signature Created',
   description: 'Fires when a new signature request is created.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new signature request is created. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -27,7 +27,7 @@ export const signatureSentTrigger = buildSignatureTrigger({
   name: 'signature_sent',
   displayName: 'Signature Sent',
   description: 'Fires when a signature request is sent to all receivers.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a signature request is sent to all receivers. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -40,7 +40,7 @@ export const signatureCompletedTrigger = buildSignatureTrigger({
   displayName: 'Signature Completed',
   description:
     'Fires when every signer has finished. Use this to drive contract-completion automations.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when every signer has finished. Use this to drive contract-completion automations. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -53,7 +53,7 @@ export const signatureDeclinedTrigger = buildSignatureTrigger({
   displayName: 'Signature Declined',
   description:
     'Fires when a signer or validator declines the signature request.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a signer or validator declines the signature request. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -65,7 +65,7 @@ export const signatureExpiredTrigger = buildSignatureTrigger({
   name: 'signature_expired',
   displayName: 'Signature Expired',
   description: 'Fires when a signature request reaches its expiration date.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a signature request reaches its expiration date. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -77,7 +77,7 @@ export const signatureVoidedTrigger = buildSignatureTrigger({
   name: 'signature_voided',
   displayName: 'Signature Voided',
   description: 'Fires when the requester cancels an in-progress signature.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when the requester cancels an in-progress signature. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -89,7 +89,7 @@ export const signerViewedTrigger = buildSignatureTrigger({
   name: 'signer_viewed',
   displayName: 'Signer Viewed Document',
   description: 'Fires when an individual receiver opens the document.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an individual receiver opens the document. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -101,7 +101,7 @@ export const signerSignedTrigger = buildSignatureTrigger({
   name: 'signer_signed',
   displayName: 'Signer Signed',
   description: 'Fires when an individual signer completes their signature.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an individual signer completes their signature. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },
@@ -113,7 +113,7 @@ export const signerDeclinedTrigger = buildSignatureTrigger({
   name: 'signer_declined',
   displayName: 'Signer Declined',
   description: 'Fires when an individual signer declines to sign.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an individual signer declines to sign. Delivered by an iLoveSign webhook registered manually in the iLoveAPI dashboard; the payload holds the signature request and, for signer events, the signer.',
   },

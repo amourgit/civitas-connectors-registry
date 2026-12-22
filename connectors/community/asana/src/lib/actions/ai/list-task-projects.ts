@@ -10,7 +10,7 @@ export const asanaListTaskProjectsAction = createAction({
   displayName: 'List Task Projects',
   description: 'List the projects an Asana task belongs to.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the projects a task is directly in (a task can be in several). Use it before Remove Task from Project or to find where a task lives. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

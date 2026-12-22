@@ -11,7 +11,7 @@ export const createSprintAiAction = createAction({
 	displayName: 'Create Sprint',
 	description: 'Creates a future sprint on a Scrum board.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Create a sprint on a Scrum board with optional start date, end date and goal. The sprint is always created in the future state; starting it is done in Jira. Board IDs come from List Boards. Not idempotent: each call creates another sprint.',
 		idempotent: false,

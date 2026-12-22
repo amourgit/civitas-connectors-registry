@@ -9,7 +9,7 @@ export const replyFromAdmin = createTrigger({
 	classification: 'READ',
 	displayName: 'Reply from Admin',
 	description: 'Triggers when an admin replies. Outputs the full notification.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when an Intercom admin or teammate replies to a conversation. Does not fire for replies sent by a user or lead. Outputs the whole webhook notification (id, topic, created_at); the conversation, with the new parts, is under data.item.',
 	},
 	props: {},

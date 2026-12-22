@@ -19,7 +19,7 @@ export const sheetsUpdateMultipleRows = createAction({
 	displayName: 'Update Multiple Rows',
 	description: 'Update several existing rows in one batch call.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Overwrites several existing rows in one batch call, each targeted by its own row id. Use to edit multiple known rows efficiently rather than calling sheets_update_row repeatedly; rows without a row id are skipped. Safe to retry — same row ids and values converge.',
 		idempotent: true,

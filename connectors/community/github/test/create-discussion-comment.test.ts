@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { githubDiscussionComments } from '../src/lib/actions/create-discussion-comment';
 import { githubApiCall } from '../src/lib/common';
 import { GithubAuthValue } from '../src/lib/common/auth-helpers';
@@ -12,7 +12,7 @@ vi.mock('../src/lib/common', async (importOriginal) => {
 const apiCall = vi.mocked(githubApiCall);
 
 const auth: GithubAuthValue = {
-  type: AppConnectionType.SECRET_TEXT,
+  type: CredentialType.SECRET_TEXT,
   secret_text: 'ghp_test',
 };
 

@@ -16,7 +16,7 @@ export const blueskyGetPosts = createAction({
   description: 'Fetch up to 25 posts by link or AT-URI in one call',
   audience: 'ai',
   outputSchema: getPostsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches up to 25 Bluesky posts in one call, given their bsky.app links or AT-URIs, with text, author and engagement counts; inputs that are deleted or hidden are listed in notFound. Use Find Thread for replies around a post. Read-only and idempotent.',
     idempotent: true,

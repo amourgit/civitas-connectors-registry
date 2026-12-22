@@ -11,7 +11,7 @@ export const createChannelAction = createAction({
   displayName: 'Create Channel',
   description: 'Creates a new channel.',
   audience: 'human',
-  aiMetadata: { description: 'Create a new public or private channel with the given name. Not idempotent: calling again with a name that already exists fails with a name-taken error rather than reusing the existing channel. Channel names are normalized by Slack (lowercased, spaces to hyphens).', idempotent: false },
+  usageHints: { description: 'Create a new public or private channel with the given name. Not idempotent: calling again with a name that already exists fails with a name-taken error rather than reusing the existing channel. Channel names are normalized by Slack (lowercased, spaces to hyphens).', idempotent: false },
   outputSchema: channelResponseOutputSchema,
   propertyGroups: [
     {

@@ -13,7 +13,7 @@ export const zendeskCountViewTickets = createAction({
   description: 'Count the tickets in a view.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the number of tickets in one view. Counts are cached by Zendesk and can be a few minutes old; fresh is false while a new count is computed.',
     idempotent: true,

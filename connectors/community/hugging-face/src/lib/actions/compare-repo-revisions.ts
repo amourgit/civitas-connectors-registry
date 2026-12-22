@@ -16,7 +16,7 @@ export const compareRepoRevisions = createAction({
   displayName: 'Compare Revisions',
   description: 'Get the git diff between two revisions of a Hub repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns the raw git diff between two revisions (branches, tags or commit ids) of a Hub repository, for example to see what a pull request ref changes against main. The diff is cut at 100000 characters and truncated is set when that happens; large binary or LFS changes appear only as pointer changes. Read-only and safe to retry.",
     idempotent: true,

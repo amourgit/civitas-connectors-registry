@@ -10,7 +10,7 @@ export const markLeadFromAllCampaignsAsNotInterested = createAction({
   displayName: 'Mark Lead From All Campaigns as Not Interested',
   description: 'Mark a lead as “not interested” across all campaigns.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the "not interested" status on a lead, identified by email, in every Lemlist campaign the lead belongs to. Returns the updated lead records. For a single campaign use the per-campaign variant. Idempotent: re-running leaves the lead not interested.',
     idempotent: true,

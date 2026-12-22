@@ -9,7 +9,7 @@ export const asanaListCustomTypesAction = createAction({
   displayName: 'List Custom Types',
   description: 'List the custom task types of an Asana project or workspace (Advanced Asana plans and up).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists custom task types (for example Bug or Request) with their status options (name, color, enabled, completion state). Set exactly one of Project GID (types used in that project) or Workspace GID (every type in the workspace, including ones created by Asana products). Custom types need an Advanced or higher Asana plan. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

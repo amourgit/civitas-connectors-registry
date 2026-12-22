@@ -13,7 +13,7 @@ export const raindropDownloadBackupAction = createAction({
   description: 'Downloads a backup as an HTML or CSV file.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads one backup as an HTML (browser bookmarks format) or CSV file and returns the stored file. Get the Backup ID from List Backups; a backup started with Create Backup only appears there once it is ready.',
     idempotent: true,

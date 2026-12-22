@@ -12,7 +12,7 @@ export const aiDeletePost = createAction({
   displayName: 'Delete Post',
   description: 'Permanently deletes a post from Nuelink, in any status. Content already on a social network stays there.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one post from Nuelink (any status, published included); what is already on a social network stays there. To only stop a post from going out, use nuelink_update_post with publishMode DRAFT instead. Nuelink refuses this (403) unless the account owner enabled "Allow AI to perform sensitive actions" in Settings → API. Cannot be undone; a repeat call returns 404.',
     idempotent: false,

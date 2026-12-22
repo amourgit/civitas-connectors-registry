@@ -13,7 +13,7 @@ export const listPlansAction = createAction({
   description: 'Lists your Planner plans, or the plans of a group.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Planner plans shared with the signed-in user, or, when Group ID is set, the plans owned by that Microsoft 365 group (from List Groups). Title Contains narrows the result to plans whose title contains the text, case-insensitive. Use it to turn a plan name into the Plan ID other actions need. Without Group ID, Microsoft can leave out plans created recently; set Group ID to be sure a new plan is listed.',
     idempotent: true,

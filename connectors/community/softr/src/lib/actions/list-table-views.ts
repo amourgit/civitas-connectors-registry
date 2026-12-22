@@ -14,7 +14,7 @@ export const listTableViews = createAction({
 	displayName: 'List Table Views',
 	description: 'Lists the views of a Softr table.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the views of a Softr table, with view IDs and names. Read-only.',
 		idempotent: true,

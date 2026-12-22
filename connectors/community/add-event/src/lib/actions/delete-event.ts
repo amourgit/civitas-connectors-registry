@@ -11,7 +11,7 @@ export const addEventDeleteEventAction = createAction({
   displayName: 'Delete Event',
   description: 'Deletes an event on your AddEvent calendar.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an AddEvent event identified by its event ID. Use when an agent needs to remove an event entirely. Requires a valid event ID; idempotent, since once the event is deleted, repeating the call leaves it absent.',
     idempotent: true,

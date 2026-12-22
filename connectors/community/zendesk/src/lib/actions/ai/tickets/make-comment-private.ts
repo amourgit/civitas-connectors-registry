@@ -13,7 +13,7 @@ export const zendeskMakeCommentPrivate = createAction({
   description: 'Turn a public ticket comment into an internal note.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes one public comment on a ticket private, hiding it from the requester; it cannot be made public again. The comment ID comes from List Ticket Comments. Use Redact Comment to remove sensitive text instead of hiding the whole comment.',
     idempotent: true,

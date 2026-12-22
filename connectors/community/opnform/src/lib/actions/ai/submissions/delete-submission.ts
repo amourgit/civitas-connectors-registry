@@ -13,7 +13,7 @@ export const opnformDeleteSubmissionAction = createAction({
 	description: 'Permanently deletes a submission.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes one submission of a form. Cannot be undone.',
 		idempotent: false,
 	},

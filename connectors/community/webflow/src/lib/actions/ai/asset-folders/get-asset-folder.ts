@@ -12,7 +12,7 @@ export const getAssetFolderAction = createAction({
 	description: 'Gets the details of an asset folder.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Returns one asset folder's name, parent folder and the ids of the assets it holds. Get the folder id from List Asset Folders or Create Asset Folder.",
 		idempotent: true,

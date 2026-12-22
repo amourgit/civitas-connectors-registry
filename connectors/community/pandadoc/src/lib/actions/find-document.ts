@@ -22,7 +22,7 @@ export const findDocument = createAction({
   displayName: 'Find Document(s)',
   description: 'Finds documents using filters such as name, status, template, folder, contact and dates.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Search PandaDoc documents with filters (text, status, template, folder, contact, tag, dates, metadata). Read-only.',
     idempotent: true,
   },

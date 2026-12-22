@@ -15,7 +15,7 @@ export const stripeCloseDispute = createAction({
   displayName: 'Close Dispute (Agent)',
   description: 'Concede a dispute (DESTRUCTIVE — forfeits the funds).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'DESTRUCTIVE AND IRREVERSIBLE: closing a dispute concedes the chargeback and permanently forfeits the disputed funds — the money is lost and cannot be recovered. Almost always prefer Update Dispute (submit evidence to contest) instead. Only use when you explicitly intend to give up the dispute. Not idempotent.',
     idempotent: false,

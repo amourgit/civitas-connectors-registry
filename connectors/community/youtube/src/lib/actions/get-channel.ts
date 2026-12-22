@@ -15,7 +15,7 @@ export const youtubeGetChannelAction = createAction({
   displayName: 'Get Channel',
   description: "Get a channel's details, including subscriber and view counts.",
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a YouTube channel using channels.list, by channel ID or by @handle, returning title, description, country, subscriber count, view count and video count. Use it to resolve a channel reference into its statistics or its uploads playlist ID. Read-only and idempotent.',
     idempotent: true,

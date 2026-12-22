@@ -10,7 +10,7 @@ export const aiGetOpportunity = createAction({
   displayName: 'Get Opportunity',
   description: 'Gets one opportunity by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads one Capsule CRM opportunity by its numeric ID, with party, milestone, value, probability, expected close date, owner and tags. Read-only.',
     idempotent: true,
   },

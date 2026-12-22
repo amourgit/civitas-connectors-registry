@@ -11,7 +11,7 @@ export const getDatabaseSchemaAi = createAction({
 	displayName: 'Get Database Schema (Agent)',
 	description: 'Gets every table and column in a Softr database.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns every table in a Softr database with all its columns: field ID, column name, type, required, read-only and select options (ID and label). Call this first, before you create, update or search records. Needs the database ID from List Databases. Read-only.',
 		idempotent: true,

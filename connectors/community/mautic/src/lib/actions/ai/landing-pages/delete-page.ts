@@ -13,7 +13,7 @@ export const mauticDeletePageAction = createAction({
 	description: 'Permanently deletes a Mautic landing page.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a landing page and its hit stats. Cannot be undone.',
 		idempotent: false,
 	},

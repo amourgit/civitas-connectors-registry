@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -38,7 +38,7 @@ type GreenhouseApplication = {
   prospect_details: ProspectDetails;
 };
 
-type GreenhouseAuth = AppConnectionValueForAuthProperty<typeof greenhouseAuth>;
+type GreenhouseAuth = CredentialValueForAuthProperty<typeof greenhouseAuth>;
 
 const polling: Polling<GreenhouseAuth, Record<string, never>> = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -92,7 +92,7 @@ export const newCandidateApplicationTrigger = createTrigger({
   name: 'new_candidate_application',
   displayName: 'New Candidate Application',
   description: 'Triggers when a new application is submitted by a candidate.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new candidate application is created in Greenhouse, representing a candidate applying to (or being added against) a job or prospect pool. Polls for newly created applications and emits each one once.',
   },

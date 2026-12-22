@@ -13,7 +13,7 @@ export const searchCompanies = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.companies,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Folk companies and returns one page (up to 100) with hasMore and nextCursor; pass nextCursor back as Cursor to read further pages. Text filters are contains-matches. Extra Filters accept any Folk company filter, e.g. {"field": "customFieldValues.grp_....Status", "operator": "in", "value": "Customer"}. With no filters it lists every company. count is the number of items on this page, not a total. Read-only.',
     idempotent: true,

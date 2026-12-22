@@ -13,7 +13,7 @@ export const senderListTransactionalBouncesAction = createAction({
 	description: 'Lists one page of the bounces of a transactional campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of bounced emails sent from the campaign, with the bounce type and reason. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

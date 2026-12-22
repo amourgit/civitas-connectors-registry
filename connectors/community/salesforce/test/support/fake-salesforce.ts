@@ -65,8 +65,8 @@ export function table({ name }: { name: string }): Row[] {
     return created
 }
 
-export function hookContext<P extends InputPropertyMap>({ store, propsValue, isRepublish }: { store: Store, propsValue: StaticPropsValue<P>, isRepublish?: boolean }) {
-    return pollingContext<P>({ store, propsValue, isRepublish })
+export function hookContext<P extends InputPropertyMap>({ store, propsValue, isResubscribe }: { store: Store, propsValue: StaticPropsValue<P>, isResubscribe?: boolean }) {
+    return pollingContext<P>({ store, propsValue, isResubscribe })
 }
 
 function noHook(): RequestHook | undefined {

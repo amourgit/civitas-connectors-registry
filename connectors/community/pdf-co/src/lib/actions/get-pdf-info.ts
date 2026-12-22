@@ -13,7 +13,7 @@ export const getPdfInfo = createAction({
 	description: 'Read a PDF\'s page count, metadata, page size and security settings.',
 	audience: 'both',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads a PDF\'s metadata (public URL or file): page count, title, author, dates, page size, encryption and permission flags. Use to check the page count or protection before other steps. Costs 7 credits per page. Read-only and idempotent.',
 		idempotent: true,

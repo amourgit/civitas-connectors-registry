@@ -13,7 +13,7 @@ export const addUserRoleAction = createAction({
 	description: 'Gives a user an admin or manager role.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gives a workspace member the Workspace Admin, Team Manager or Project Manager role over an entity (see Entity ID). Workspace Admin grants full control of the workspace. Needs workspace admin. Returns the user roles after the change.',
 		idempotent: true,

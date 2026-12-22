@@ -13,7 +13,7 @@ export const mailjetGetCsvImportErrorsAction = createAction({
 	description: 'Gets the rows a CSV import rejected.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the CSV text of the rows a CSV import job rejected, with the error per row. Use the import job ID from Create CSV Import.',
 		idempotent: true,

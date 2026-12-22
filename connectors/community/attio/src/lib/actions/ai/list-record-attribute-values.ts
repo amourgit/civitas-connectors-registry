@@ -13,7 +13,7 @@ export const attioListRecordAttributeValuesAction = createAction({
 	description: 'Lists current or historic values of one attribute on a record.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the values of one attribute on a record, optionally including historic values to see how it changed over time. Historic values are not available for some attribute types (e.g. COMINT or enriched attributes).',
 		idempotent: true,
 	},

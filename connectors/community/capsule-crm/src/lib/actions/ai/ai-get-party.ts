@@ -10,7 +10,7 @@ export const aiGetParty = createAction({
   displayName: 'Get Contact',
   description: 'Gets one person or organisation by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads one Capsule CRM party (person or organisation) by its numeric ID, including emails, phone numbers, addresses, websites, organisation, owner and tags. Read-only.',
     idempotent: true,
   },

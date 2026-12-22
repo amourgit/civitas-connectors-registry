@@ -11,7 +11,7 @@ export const deleteWorkspaceAction = createAction({
 	displayName: 'Delete Workspace',
 	description: 'Permanently delete a workspace and everything inside it',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a workspace along with every form, folder, and submission inside it — irreversible, no trash/undo. Only use this when the caller explicitly wants to remove the entire workspace, not a single form (use Delete Form for that). A repeat call errors once the workspace is gone, so this is not idempotent.',
 		idempotent: false,

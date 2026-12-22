@@ -11,7 +11,7 @@ export const getAccountAction = createAction({
   displayName: 'Get CRM Account',
   description: 'Gets a CRM contact or organization by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Flowlu CRM account (contact or organization: names, phones, website, owner, category, addresses) by its numeric account_id. Use to read an account before updating it or linking it; use flowlu_find_accounts to look one up by name or email. Fails if the account does not exist. Read-only and idempotent.',
     idempotent: true,

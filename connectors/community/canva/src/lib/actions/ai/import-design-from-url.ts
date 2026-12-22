@@ -12,7 +12,7 @@ export const canvaImportDesignFromUrlAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: canvaOutputSchemas.job,
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns a file at a public URL (PDF, PPTX, DOCX, XLSX, Keynote, Pages, Numbers, PSD, AI, OpenDocument) into a new editable Canva design. Starts an import job and waits up to about 25 seconds. If status is success, designs holds the new design(s). If still in_progress, call canva_get_import_job with job_id. Fails when Canva reports the import failed. Each call creates new designs.',
     idempotent: false,

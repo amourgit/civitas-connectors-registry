@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { streamStarted } from './lib/triggers/stream-started';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { twitchAuth } from './lib/auth';
@@ -54,10 +54,9 @@ import { checkUserSubscription } from './lib/actions/check-user-subscription';
 import { startCommercial } from './lib/actions/start-commercial';
 import { getAdSchedule } from './lib/actions/get-ad-schedule';
 
-export const twitch = createPiece({
+export const twitch = createConnector({
   displayName: 'Twitch',
   auth: twitchAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/twitch.png',
   authors: ['arinmakk', 'sanket-a11y', 'OdaiAhmed99'],
   description:

@@ -9,7 +9,7 @@ export const getLead = createAction({
   displayName: "Get Lead",
   description: "Get the lead via ID.",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Fetch a single Housecall Pro lead by its lead ID. Read-only and repeatable. Requires a known lead ID.",
     idempotent: true,
   },

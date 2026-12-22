@@ -10,7 +10,7 @@ export const listSpacesAction = createAction({
   displayName: 'List Spaces',
   description: 'Lists the spaces available to the authenticated account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every space (workspace) the authenticated AITable account can access, returning each space\'s ID and name. Use to discover a space ID before listing its datasheets. Idempotent: it only reads data.',
     idempotent: true,

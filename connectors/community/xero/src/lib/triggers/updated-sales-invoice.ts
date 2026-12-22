@@ -11,7 +11,7 @@ export const xeroUpdatedSalesInvoice = createTrigger({
   classification: 'READ',
   displayName: 'Updated Sales Invoice',
   description: 'Fires when a sales invoice is updated in Xero.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per edit of a sales invoice (Type ACCREC) in the connected Xero organisation, delivered by a Xero webhook (INVOICE category, UPDATE events) that you set up on your own Xero app; bills (ACCPAY) are skipped when Fetch Full Invoice is on, and duplicates are dropped. Each item is the full updated invoice, or the raw webhook event when Fetch Full Invoice is off.',
   },

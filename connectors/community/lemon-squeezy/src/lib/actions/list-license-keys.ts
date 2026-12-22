@@ -11,7 +11,7 @@ export const listLicenseKeys = createAction({
   description: 'List license keys, filtered by store, order or product.',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists Lemon Squeezy license keys (full key included), optionally filtered by store, order ID, order item ID or product ID, with page-based pagination. Use Get License Key to look up a single key string. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const kitListTags = createAction({
   displayName: 'List Tags',
   description: 'List the tags on the account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every tag with its ID and name. Use it to resolve a tag name to the ID that Tag Subscriber, Remove Tag and List Tag Subscriptions need.',
     idempotent: true,

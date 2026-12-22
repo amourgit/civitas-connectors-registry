@@ -12,7 +12,7 @@ export const getContactSurveyLinkAction = createAction({
   displayName: 'Get Personal Survey Link',
   description: 'Generates a survey link tied to one contact, so the response is linked to them.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Generate a personal link to a survey picked from a dropdown for one contact ID. Creates no record; safe to retry.',
     idempotent: true,
   },

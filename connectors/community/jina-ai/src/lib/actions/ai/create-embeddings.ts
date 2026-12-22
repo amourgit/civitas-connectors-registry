@@ -12,7 +12,7 @@ export const createEmbeddingsAction = createAction({
   description: 'Convert text into embedding vectors.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Convert one or more text strings into embedding vectors with a Jina embedding model; use it to prepare text for semantic search, clustering or similarity. Stateless compute with no side effects. For thousands of texts use Create Batch Embeddings instead, and use List Models to see available models.',
     idempotent: true,

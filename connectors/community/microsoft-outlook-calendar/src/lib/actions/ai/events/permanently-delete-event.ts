@@ -13,7 +13,7 @@ export const outlookCalendarPermanentlyDeleteEventAction = createAction({
   description: 'Permanently deletes a calendar event so it cannot be recovered.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes an event by its ID (from List Events, Get Calendar View or Create Event); unlike Delete Event it skips Deleted Items and cannot be undone. If the signed-in user organizes a meeting with attendees, they receive a cancellation.',
     idempotent: false,

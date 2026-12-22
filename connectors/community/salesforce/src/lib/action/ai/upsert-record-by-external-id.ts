@@ -12,7 +12,7 @@ export const upsertRecordByExternalId = createAction({
 	displayName: 'Upsert Record by External ID',
 	description: 'Create or update one record matched on an external id field.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates or updates a single Salesforce record matched on an external id field: updates the match if one exists, otherwise creates it, and reports which happened. Use it to sync from another system without duplicates; for up to 200 records use Upsert Records Batch, and to update by Salesforce id use Update Record. Do not include the external id field inside Fields. Idempotent on the external id: rerunning updates rather than duplicates.',
 		idempotent: true,

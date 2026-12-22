@@ -12,7 +12,7 @@ export const deleteFolderAction = createAction({
 	description: 'Moves a folder to the trash.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes a Confluence folder by ID, moving it to the trash. Content inside the folder moves up to its parent. Not idempotent: deleting again returns an error.',
 		idempotent: false,

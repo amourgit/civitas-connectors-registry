@@ -14,7 +14,7 @@ export const biginUpdateTaskAi = createAction({
   description: 'Update an existing task in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiUpdateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates an existing Bigin task by id; set Status to Completed to close it. Only the fields you provide are changed. Idempotent. Returns the saved record.',
     idempotent: true,

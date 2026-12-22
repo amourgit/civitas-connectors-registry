@@ -14,7 +14,7 @@ export const listArchivedChannelsAction = createAction({
   description: 'Lists the archived channels of a team.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns a page of a team\'s archived channels, the ones Archive Channel hid. Pass a channel\'s ID to Restore Channel to bring it back.',
     idempotent: true,

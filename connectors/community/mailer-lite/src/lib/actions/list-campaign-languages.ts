@@ -11,7 +11,7 @@ export const listCampaignLanguagesAction = createAction({
 	displayName: 'List Campaign Languages',
 	description: 'List the languages available for campaigns.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List the languages MailerLite supports for campaigns, with their IDs. Pass an ID as language_id to create_campaign_draft or update_campaign_draft. Read-only.',
 		idempotent: true,

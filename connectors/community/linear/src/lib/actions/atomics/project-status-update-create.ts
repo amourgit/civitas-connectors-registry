@@ -13,7 +13,7 @@ export const linearProjectStatusUpdateCreateAtomic = createAction({
   displayName: 'Post Project Status Update (AI)',
   description: 'Post a progress report (status update with health) on a project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a project status update, the progress report in a Linear project\'s Updates tab: a markdown body with an optional health of onTrack, atRisk or offTrack. This does not edit the project; use Update Project for its fields. Not idempotent: each call posts another update.',
     idempotent: false,

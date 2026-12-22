@@ -13,7 +13,7 @@ export const convertUrlToPdf = createAction({
 	description: 'Turn a public web page into a PDF.',
 	audience: 'both',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renders a public web page URL into a PDF with optional paper size, orientation, margins, header and footer, returning a temporary link and optionally the file. The page must be reachable without login. Costs 9 credits per page. Not idempotent: each call runs a new job and creates a new output.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const getAccountAction = createAction({
   description: 'Retrieves your AltText.ai account usage, credit limit and default language.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected AltText.ai account: credits used, credit limit, credits remaining and default alt text language. Use before generating alt text in bulk to check there are enough credits. Free (no credit spent), read-only and idempotent.',
     idempotent: true,

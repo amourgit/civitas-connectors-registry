@@ -11,7 +11,7 @@ export const searchWalmart = createAction({
   displayName: 'Search Walmart',
   description: 'Find products on Walmart for a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Walmart for products matching a query, to check prices, ratings, and availability. Use to look up Walmart product listings for price checks or stock research. Filter by price range and minimum rating, sort, and paginate by page.',
     idempotent: true,

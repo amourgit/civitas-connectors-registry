@@ -20,7 +20,7 @@ export const postFailed = createTrigger({
   displayName: 'Post Failed',
   description: 'Triggers when a post fails to publish to a platform',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when SendIt fails to publish a post to a connected social platform, representing a failed publication attempt. Each event carries the platform, the post content, and an error message describing why it failed. Deliveries are verified with the X-SendIt-Signature header and deduplicated by delivery ID.',
   },

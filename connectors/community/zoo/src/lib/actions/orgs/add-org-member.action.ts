@@ -8,7 +8,7 @@ export const addOrgMemberAction = createAction({
   displayName: 'Add Organization Member',
   description: 'Add a new member to your organization',
   audience: 'both',
-  aiMetadata: { description: 'Add a user to the organization by email with a role of admin or member. Use to invite or grant access to a new member. Not idempotent: repeated calls for the same email may error or create duplicate invitations, so check existing membership first.', idempotent: false },
+  usageHints: { description: 'Add a user to the organization by email with a role of admin or member. Use to invite or grant access to a new member. Not idempotent: repeated calls for the same email may error or create duplicate invitations, so check existing membership first.', idempotent: false },
   auth: zooAuth,
   // category: 'Organizations',
   props: {

@@ -12,7 +12,7 @@ export default createAction({
   description: 'Updates a user in Clockodo',
   audience: 'human',
   outputSchema: clockodoOutputSchemas.user,
-  aiMetadata: { description: 'Update an existing Clockodo user identified by their numeric user ID, changing only the fields you supply (name, email, role, team, language, wage type, absence/customer permissions, active flag). Idempotent: re-sending the same values leaves the user unchanged. Requires a user ID; use Create User to add a new one.', idempotent: true },
+  usageHints: { description: 'Update an existing Clockodo user identified by their numeric user ID, changing only the fields you supply (name, email, role, team, language, wage type, absence/customer permissions, active flag). Idempotent: re-sending the same values leaves the user unchanged. Requires a user ID; use Create User to add a new one.', idempotent: true },
   props: {
     user_id: clockodoCommon.user_id(true, null),
     name: Property.ShortText({

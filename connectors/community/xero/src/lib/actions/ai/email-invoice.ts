@@ -12,7 +12,7 @@ export const xeroEmailInvoiceAi = createAction({
   displayName: 'Email Invoice',
   description: 'Emails a sales invoice to its contact through Xero.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Emails a SUBMITTED, AUTHORISED or PAID sales invoice (ACCREC) to its contact\'s email address through Xero, using the organisation\'s email template; the contact must have an email address. Not idempotent: each call sends another email.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const runQueryAction = createAction({
   description: 'Run an ad-hoc SQL or query-builder query.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a query without saving it and returns rows and columns. For SQL use a native query; get database ids from List Databases. SQL can write to the database, and repeating a call repeats the write. Results are capped by Metabase (2,000 rows by default).',
     idempotent: false,

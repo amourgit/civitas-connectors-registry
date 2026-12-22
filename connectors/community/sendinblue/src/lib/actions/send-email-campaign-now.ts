@@ -10,7 +10,7 @@ export const sendEmailCampaignNow = createAction({
 	displayName: 'Send Email Campaign Now',
 	description: 'Immediately send a draft Brevo email campaign to its recipient lists.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Immediately sends the given Brevo email campaign to every contact in its recipient lists, with no confirmation step and no way to recall it once sent. The campaign must currently be a draft. Not idempotent — retrying after a successful send fails because the campaign is no longer a draft, and a second successful call would email every recipient twice.',
 		idempotent: false,

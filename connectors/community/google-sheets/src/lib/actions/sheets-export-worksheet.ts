@@ -10,7 +10,7 @@ export const sheetsExportWorksheet = createAction({
 	displayName: 'Export Worksheet (CSV/TSV)',
 	description: 'Download a worksheet as a CSV or TSV file.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Exports one worksheet as a CSV or TSV file (returned as a file reference or raw text). Use to get a tab\'s contents in a flat delimited format for downstream processing or attachment. Read-only and safe to retry.',
 		idempotent: true,

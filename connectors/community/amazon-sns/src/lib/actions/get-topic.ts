@@ -48,7 +48,7 @@ export const getTopicAction = createAction({
   displayName: 'Get Topic',
   description: 'Gets the settings and subscription counts of a topic.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one SNS topic\'s details by ARN: display name, owner account, whether it is FIFO and uses content-based deduplication, confirmed/pending/deleted subscription counts, KMS key and access policy (as a JSON string). Use it to check a topic before publishing or subscribing. Read-only.',
     idempotent: true,

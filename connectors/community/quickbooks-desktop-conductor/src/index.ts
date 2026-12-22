@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { quickbooksDesktopConductorAuth } from './lib/auth';
 import { upsertCustomerAction } from './lib/actions/upsert-customer';
 import { upsertVendorAction } from './lib/actions/upsert-vendor';
@@ -11,14 +11,13 @@ import { listItemsAction } from './lib/actions/list-items';
 import { newOrUpdatedInvoiceTrigger } from './lib/triggers/new-or-updated-invoice';
 import { newPaymentTrigger } from './lib/triggers/new-payment';
 
-export const quickbooksDesktopConductor = createPiece({
+export const quickbooksDesktopConductor = createConnector({
   displayName: 'QuickBooks Desktop (via Conductor)',
   description:
     'Sync invoices, bills, customers, vendors and payments with QuickBooks Desktop through the Conductor API bridge.',
   auth: quickbooksDesktopConductorAuth,
-  minimumSupportedRelease: '0.87.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/quickbooks.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   authors: ['OdaiAhmed99'],
   actions: [
     upsertCustomerAction,

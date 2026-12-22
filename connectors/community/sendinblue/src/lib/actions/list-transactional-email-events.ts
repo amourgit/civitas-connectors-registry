@@ -12,7 +12,7 @@ export const listTransactionalEmailEvents = createAction({
 	displayName: 'List Transactional Email Events',
 	description: 'List transactional email events (delivered, opened, clicked, bounced, etc) from Brevo.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists historical transactional email events (delivery, open, click, bounce, spam and similar), optionally filtered by recipient, event type, tags, message id or template. Use this to pull events already recorded by Brevo on demand instead of waiting for the email_delivered/email_opened/email_clicked/email_bounced webhook triggers, for example to audit a specific send or backfill data from before a webhook was configured. Read-only and idempotent.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const deleteLibrary = createAction({
 	displayName: 'Delete Library',
 	description: 'Permanently delete a document library and all its documents (Beta).',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a document library (Beta) and every document in it by UUID; agents that use it lose access. Use Delete Library Document to remove a single document instead. Not idempotent: a repeat call fails because the library is gone.',
 		idempotent: false,

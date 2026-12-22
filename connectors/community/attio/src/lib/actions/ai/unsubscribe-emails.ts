@@ -13,7 +13,7 @@ export const attioUnsubscribeEmailsAction = createAction({
 	description: 'Adds email addresses to the sequence unsubscribe list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds email addresses to the workspace sequence unsubscribe list, so they cannot be enrolled in sequences and active enrolments stop. The API cannot remove addresses again. Re-adding an address is harmless.',
 		idempotent: true,
 	},

@@ -12,7 +12,7 @@ export const addDocumentRecipient = createAction({
   displayName: 'Add Document Recipient',
   description: 'Adds a contact as a recipient of a draft document.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Add an existing PandaDoc contact (by contact ID from Find Contacts or Create Contact) as a recipient of a document that is still in draft. Not idempotent: adding the same contact twice can create a duplicate recipient.',
     idempotent: false,

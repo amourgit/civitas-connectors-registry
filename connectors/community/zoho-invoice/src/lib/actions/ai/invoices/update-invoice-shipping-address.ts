@@ -14,7 +14,7 @@ export const updateInvoiceShippingAddressAction = createAction({
 	description: 'Changes the shipping address shown on one invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the shipping address on one invoice only; the customer record is not changed. Fields left empty are not sent. Use List Invoices to find the ID.',
 		idempotent: true,

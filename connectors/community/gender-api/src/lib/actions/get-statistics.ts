@@ -28,7 +28,7 @@ export const getStatistics = createAction({
   description:
     'Get account statistics including remaining credits and usage information',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves the Gender API account statistics, including remaining credits, whether the limit is reached and last month usage. Use to check quota before running batches of name lookups. Takes no input, costs no credits; read-only and safe to repeat.',
     idempotent: true,

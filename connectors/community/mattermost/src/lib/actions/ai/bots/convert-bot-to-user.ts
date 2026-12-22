@@ -14,7 +14,7 @@ export const convertBotToUserAction = createAction({
   description: 'Turns a bot account into a regular user account.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns a bot into a regular user account that signs in with the given email and password; the bot record is removed. Takes the bot\'s user ID from Create Bot or List Bots. Needs a system admin connection. Not idempotent: once converted the bot no longer exists.',
     idempotent: false,

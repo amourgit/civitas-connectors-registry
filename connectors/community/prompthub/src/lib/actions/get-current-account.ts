@@ -8,7 +8,7 @@ export const getCurrentAccount = createAction({
   displayName: 'Get Current Account',
   description: 'Get the authenticated PromptHub account associated with the API token, including its current team context.',
   audience: 'ai',
-  aiMetadata: { description: 'Get the PromptHub account authenticated by the current API token, including its current team context. Use this first when you do not already have a team ID: it yields the `current_team_id` that List Team Projects requires, making it the head of the resolution chain (account -> team -> projects -> head/run). Read-only.', idempotent: true },
+  usageHints: { description: 'Get the PromptHub account authenticated by the current API token, including its current team context. Use this first when you do not already have a team ID: it yields the `current_team_id` that List Team Projects requires, making it the head of the resolution chain (account -> team -> projects -> head/run). Read-only.', idempotent: true },
   props: {},
   auth: prompthubAuth,
   outputSchema: getCurrentAccountActionOutputSchema,

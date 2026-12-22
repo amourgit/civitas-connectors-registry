@@ -1,10 +1,10 @@
 import {
-  AppConnectionValueForAuthProperty,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { baremetricsApiCall } from './client';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
 const BAREMETRICS_SCOPES = [
   'read',
@@ -12,7 +12,7 @@ const BAREMETRICS_SCOPES = [
 ] as const;
 
 export const baremetricsAuth = [
-  PieceAuth.OAuth2({
+  ConnectorAuth.OAuth2({
     description: 'Connect your Baremetrics account using OAuth2. Requires approval from Baremetrics support to get Client ID and Client Secret.',
     authUrl: 'https://app.baremetrics.com/oauth/authorize',
     tokenUrl: 'https://app.baremetrics.com/oauth/token',
@@ -24,7 +24,7 @@ export const baremetricsAuth = [
           method: HttpMethod.GET,
           path: '/account',
           auth: {
-            type: AppConnectionType.OAUTH2,
+            type: CredentialType.OAUTH2,
             access_token: auth.access_token,
           },
         });
@@ -37,7 +37,7 @@ export const baremetricsAuth = [
       }
     },
   }),
-  PieceAuth.SecretText({
+  ConnectorAuth.SecretText({
     displayName: 'API Key',
     required: true,
     description: 'API key found in Baremetrics Settings area',
@@ -47,7 +47,7 @@ export const baremetricsAuth = [
           method: HttpMethod.GET,
           path: '/account',
           auth: {
-            type: AppConnectionType.SECRET_TEXT,
+            type: CredentialType.SECRET_TEXT,
             secret_text: auth,
           },
         });
@@ -62,6 +62,6 @@ export const baremetricsAuth = [
   }),
 ];
 
-export type BaremetricsAuthValue = AppConnectionValueForAuthProperty<
+export type BaremetricsAuthValue = CredentialValueForAuthProperty<
   typeof baremetricsAuth
 >;

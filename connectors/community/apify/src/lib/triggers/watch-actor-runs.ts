@@ -21,7 +21,7 @@ export const watchActorRunsTrigger = createTrigger({
   displayName: 'Watch Actor Runs',
   description: 'Fires when a run of the Actor ends with a chosen status.',
   outputSchema: watchRunsTriggerOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a run of the selected Apify Actor reaches one of the chosen statuses (e.g. succeeded, failed, aborted). Use to react to an Actor finishing, delivering the run event payload via webhook.',
   },
   type: TriggerStrategy.WEBHOOK,

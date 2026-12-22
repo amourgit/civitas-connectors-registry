@@ -12,7 +12,7 @@ export const sheetsUpdateDimensionProperties = createAction({
 	displayName: 'Resize / Hide Rows or Columns',
 	description: 'Set a fixed pixel size for rows/columns, or hide/unhide them.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets a fixed pixel width/height for a range of columns/rows, or hides/unhides them. Use for an exact size (vs. content-fit via sheets_auto_resize_dimensions). Safe to retry — re-applying the same size/hidden state is a no-op.',
 		idempotent: true,

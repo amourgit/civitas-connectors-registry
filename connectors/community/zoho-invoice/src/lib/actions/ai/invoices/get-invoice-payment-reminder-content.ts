@@ -13,7 +13,7 @@ export const getInvoicePaymentReminderContentAction = createAction({
 	description: 'Gets the default payment reminder email for an invoice.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the default subject, body and recipients Zoho Invoice would use for a payment reminder on this invoice, without sending anything. Use it to prepare Send Invoice Payment Reminder. Use List Invoices to find the ID.',
 		idempotent: true,

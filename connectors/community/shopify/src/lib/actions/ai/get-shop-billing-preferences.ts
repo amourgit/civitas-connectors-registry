@@ -10,7 +10,7 @@ export const shopifyAiGetShopBillingPreferences = createAction({
   displayName: 'Get Shop Billing Currency',
   description: 'Get the currency the merchant pays Shopify and apps in.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the currency the merchant uses to pay for Shopify apps and services (their billing currency). This is not the currency customers pay in; for that use get_shop (currency_code) or list_enabled_currencies. No access scope needed. Read-only.',
     idempotent: true,

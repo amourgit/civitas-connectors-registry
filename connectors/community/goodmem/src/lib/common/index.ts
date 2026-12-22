@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   OutputSchema,
   Property,
 } from '@civitas/connector-sdk';
@@ -7,7 +7,7 @@ import { goodmemAuth } from '../../index';
 import { goodmemApi, goodmemParsers, GoodMemAuthConfig } from './client';
 
 export function extractAuthFromContext(
-  auth: AppConnectionValueForAuthProperty<typeof goodmemAuth>
+  auth: CredentialValueForAuthProperty<typeof goodmemAuth>
 ): GoodMemAuthConfig {
   const props = auth.props;
   if (!props || !props.baseUrl || !props.apiKey) {
@@ -20,7 +20,7 @@ function describeError(error: unknown): string {
   return goodmemParsers.readString({ source: error, key: 'message' }) ?? 'Unknown error';
 }
 
-async function loadSpaceOptions(auth: AppConnectionValueForAuthProperty<typeof goodmemAuth> | undefined) {
+async function loadSpaceOptions(auth: CredentialValueForAuthProperty<typeof goodmemAuth> | undefined) {
   if (!auth) {
     return { disabled: true, placeholder: 'Connect your GoodMem account first', options: [] };
   }

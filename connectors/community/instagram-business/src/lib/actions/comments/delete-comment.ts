@@ -12,7 +12,7 @@ export const deleteComment = createAction({
   displayName: 'Delete Comment',
   description: 'Permanently delete a comment.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Instagram comment by its id. This cannot be undone, and only comments on the connected account\u2019s own media can be deleted. To silence a comment reversibly, use Hide or Unhide Comment instead. Not idempotent — deleting an already deleted comment fails.',
     idempotent: false,

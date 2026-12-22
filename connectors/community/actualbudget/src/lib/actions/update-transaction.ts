@@ -23,7 +23,7 @@ export const updateTransaction = createAction({
   description:
     'Changes fields of an existing transaction. Empty fields are left unchanged.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one transaction by ID (from Find Transactions). Only the fields you pass change: date (YYYY-MM-DD), amount (decimal, negative = expense), payee_id (from Find Payees), category_id (from List Categories), notes, cleared ("true"/"false"). Set clear_notes=true to blank the notes. Fails when the transaction does not exist or nothing to change was given. Returns the updated transaction. Idempotent: repeating it with the same values changes nothing further.',
     idempotent: true,

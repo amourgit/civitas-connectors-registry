@@ -13,7 +13,7 @@ export const searchContentAction = createAction({
 	description: 'Searches content with CQL and returns matches with excerpts.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches Confluence pages, blog posts, attachments, comments and spaces with a CQL query, returning each match with a highlighted excerpt and its content ID. Use List Pages for a simple title or space filter. For the next page, pass nextCursor from the previous call with the same query as Cursor.',
 		idempotent: true,

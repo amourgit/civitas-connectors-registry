@@ -12,7 +12,7 @@ export const searchAnalytics = createAction({
   displayName: 'Search Analytics',
   description: 'Gets clicks, impressions, CTR and position for a site.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Queries clicks, impressions, CTR and position for a property picked from a list. Agents use Search Analytics (by Site URL). Read-only and safe to retry.',
     idempotent: true,

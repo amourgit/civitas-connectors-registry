@@ -10,7 +10,7 @@ export const createRow = createAction({
     displayName: 'Create Row',
     description: 'Create a new row in a table',
     audience: 'both',
-    aiMetadata: { description: 'Inserts a new row into a Postgres table via the Supabase REST API, mapping provided field values to columns. Use to add a record when you do not need to match or replace an existing one (use Upsert Row for insert-or-update). Not idempotent: each call appends another row and will error on unique-constraint, foreign-key, or not-null violations.', idempotent: false },
+    usageHints: { description: 'Inserts a new row into a Postgres table via the Supabase REST API, mapping provided field values to columns. Use to add a record when you do not need to match or replace an existing one (use Upsert Row for insert-or-update). Not idempotent: each call appends another row and will error on unique-constraint, foreign-key, or not-null violations.', idempotent: false },
     auth: supabaseAuth,
     props: {
         table_name: supabaseCommon.table_name,

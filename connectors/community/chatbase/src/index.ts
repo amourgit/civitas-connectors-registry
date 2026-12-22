@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createChatbotAction } from './lib/actions/create-chatbot';
 import { listChatbotsAction } from './lib/actions/list-all-chatbots';
 import { searchConversationsAction } from './lib/actions/search-conversations-by-query';
@@ -8,13 +8,12 @@ import { sendPromptToChatbotAction } from './lib/actions/send-prompt-to-chatbot'
 import { chatbaseAuth } from './lib/auth';
 import { chatbaseCommon } from './lib/common';
 
-export const chatbase = createPiece({
+export const chatbase = createConnector({
 	displayName: 'Chatbase',
 	description: 'Build and manage AI chatbots with custom sources.',
 	auth: chatbaseAuth,
-	minimumSupportedRelease: '0.88.2',
 	logoUrl: 'https://cdn.activepieces.com/pieces/chatbase.png',
-	categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
 	authors: ['krushnarout'],
 	actions: [
 		createChatbotAction,

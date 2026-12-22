@@ -12,7 +12,7 @@ export const amazonBedrockGetPromptRouter = createAction({
   description: 'Gets the details of one prompt router.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one Amazon Bedrock prompt router by the promptRouterArn from List Prompt Routers: the models it chooses between, its fallback model, its routing criteria and status.',
     idempotent: true,

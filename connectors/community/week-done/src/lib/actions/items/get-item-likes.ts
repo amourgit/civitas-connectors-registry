@@ -18,7 +18,7 @@ export const getItemLikesAction = createAction({
   displayName: 'Get Item Likes',
   description: 'Get likes for an item.',
   audience: 'both',
-  aiMetadata: { description: 'Retrieve the list of likes on a specific Weekdone item by its ID; the user/team/period filters only help locate the item. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieve the list of likes on a specific Weekdone item by its ID; the user/team/period filters only help locate the item. Read-only and idempotent.', idempotent: true },
   props: {
     user_id_filter: Property.Dropdown({
       auth: weekdoneAuth,

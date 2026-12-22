@@ -13,7 +13,7 @@ export const raindropCreateBackupAction = createAction({
   description: 'Starts generating a new backup of all bookmarks.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts generating a new full backup in the background; Raindrop.io emails the account owner when it is ready. Returns no backup ID: poll List Backups until a new entry appears, then fetch it with Download Backup. Not idempotent: each call queues another backup and another email.',
     idempotent: false,

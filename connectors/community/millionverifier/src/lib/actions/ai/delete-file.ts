@@ -14,7 +14,7 @@ export const deleteFileAction = createAction({
   description: 'Permanently deletes a bulk verification file and its results.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes a bulk verification file and its results; this cannot be undone. Download Bulk Report first if the results are still needed.',
     idempotent: false,
   },

@@ -11,7 +11,7 @@ export const searchYelp = createAction({
   displayName: 'Search Yelp',
   description: 'Find businesses and reviews on Yelp for a category and location.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Yelp for local businesses matching a description in a location: restaurants, shops, and services with ratings, review counts, categories, and price levels. Use to find well-rated businesses nearby or in a named city. Both what to search (Find Description) and where (Find Location) are required.',
     idempotent: true,

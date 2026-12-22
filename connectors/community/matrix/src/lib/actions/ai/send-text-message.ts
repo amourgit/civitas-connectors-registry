@@ -12,7 +12,7 @@ export const sendTextMessage = createAction({
   displayName: 'Send Text Message',
   description: 'Send a text, notice or emote message to a room, optionally as a reply.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Posts a message to a Matrix room the account has joined. room accepts a room ID (!abc:server) or an alias (#room:server). format markdown (default) also sends sanitized HTML; plain sends text only. msgtype m.text (default), m.notice (bot-style) or m.emote (/me). Set replyToEventId to send it as a reply to that event. Each call posts a new message. If a send fails (for example a timeout after the server stored it), the automatic retry of that same send reuses its transaction ID, so the server returns the original eventId instead of posting twice. Passing a transactionId that repeats a previous call from the same connection also returns the original eventId. Text sent into an end-to-end encrypted room is delivered unencrypted.',
     idempotent: false,
@@ -40,7 +40,7 @@ export const sendTextMessage = createAction({
       required: false,
     }),
   },
-  async run({ auth, propsValue, run, step }) {
+  async run({ auth, propsValue, requestId, idempotencyKey }) {
     const text = matrixClient.messageText({ value: propsValue.text, label: 'Text' });
     const replyText = matrixClient.optionalText(propsValue.replyToEventId);
     const replyTo = replyText === undefined ? undefined : matrixIds.eventId(replyText);
@@ -53,8 +53,8 @@ export const sendTextMessage = createAction({
     const roomId = await matrixCommon.resolveRoom({ auth: auth.props, room: propsValue.room });
     return matrixIds.withTransactionId({
       value: propsValue.transactionId,
-      run,
-      step,
+      run: { id: idempotencyKey ?? requestId },
+      step: { name: "matrix" },
       parts: [roomId, content],
       send: (txnId) => matrixCommon.sendEvent({ auth: auth.props, roomId, eventType: 'm.room.message', content, txnId }),
     });

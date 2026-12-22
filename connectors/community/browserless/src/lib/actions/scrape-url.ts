@@ -16,7 +16,7 @@ export const scrapeUrl = createAction({
     displayName: 'Scrape URL',
     description: 'Read the text and HTML of chosen elements on a web page.',
     audience: 'both',
-    aiMetadata: { description: 'Loads a web page in a headless browser and extracts the elements matched by the CSS selectors you supply. Use when you know which CSS selectors hold the data; for a whole page as markdown or text use Smart Scrape, for raw HTML use Get Page Content. The page URL and at least one selector are required. Read-only and safe to retry.', idempotent: true },
+    usageHints: { description: 'Loads a web page in a headless browser and extracts the elements matched by the CSS selectors you supply. Use when you know which CSS selectors hold the data; for a whole page as markdown or text use Smart Scrape, for raw HTML use Get Page Content. The page URL and at least one selector are required. Read-only and safe to retry.', idempotent: true },
     auth: browserlessAuth,
     propertyGroups: [
         {

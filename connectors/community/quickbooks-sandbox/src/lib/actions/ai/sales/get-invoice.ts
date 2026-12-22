@@ -12,7 +12,7 @@ export const getInvoiceAction = createAction({
 	description: 'Gets one invoice by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one invoice with its lines, totals, open Balance, linked payments and SyncToken. Get the id from List Invoices or Create Invoice.',
 		idempotent: true,

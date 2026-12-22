@@ -13,7 +13,7 @@ export const getSitemap = createAction({
   displayName: 'Get Sitemap',
   description: 'Gets the status of one submitted sitemap.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the health of one submitted sitemap by its URL: errors, warnings, pending state, last submitted and downloaded times, and submitted URL counts. Use List Sitemaps (by Site URL) when the sitemap URL is unknown. Read-only and safe to retry.',
     idempotent: true,

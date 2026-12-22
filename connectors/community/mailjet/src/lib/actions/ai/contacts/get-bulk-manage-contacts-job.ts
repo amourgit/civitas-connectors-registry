@@ -13,7 +13,7 @@ export const mailjetGetBulkManageContactsJobAction = createAction({
 	description: 'Gets the status of a Bulk Manage Contacts job.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the status, counts and error file of a job started by Bulk Manage Contacts. Call again until Status is Completed or Error.',
 		idempotent: true,

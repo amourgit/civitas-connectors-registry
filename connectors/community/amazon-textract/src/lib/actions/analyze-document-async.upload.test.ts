@@ -7,7 +7,7 @@ import {
   UploadPartCommand,
 } from '@aws-sdk/client-s3';
 import { TextractClient } from '@aws-sdk/client-textract';
-import { ApFile, ApStreamingFile, AppConnectionType, createMockActionContext } from '@civitas/connector-sdk';
+import { ApFile, ApStreamingFile, CredentialType, createMockActionContext } from '@civitas/connector-sdk';
 import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { analyzeDocumentAsync } from './analyze-document-async';
@@ -190,7 +190,7 @@ function runAction(file: ApFile | ApStreamingFile): Promise<unknown> {
       },
     }),
     auth: {
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: { accessKeyId: 'AKIATEST', secretAccessKey: 'test-secret', region: 'us-east-1' },
     },
   });

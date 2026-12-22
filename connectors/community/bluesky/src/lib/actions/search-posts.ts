@@ -15,7 +15,7 @@ export const searchPosts = createAction({
   description: 'Search public Bluesky posts',
   audience: 'both',
   outputSchema: postListOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches public Bluesky posts by query, with optional author, mention, language, domain, link, tag and date-range filters, sorted latest or top and paginated with a cursor. Use Get User\'s Posts to read one account\'s feed instead. Read-only and idempotent.',
     idempotent: true,

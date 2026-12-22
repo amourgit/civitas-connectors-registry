@@ -14,7 +14,7 @@ export const peopleSearch = createAction({
   displayName: 'People Search',
   description: 'Find people in Apollo. Results have no email or phone.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Search the Apollo database for people using filters such as keywords, job titles, seniority, location, and their organization (domain, location, employee-count range). Use to find prospects matching criteria; note the results do not include email or phone, so use Match Person enrichment for contact details. Read-only and idempotent.',
     idempotent: true,
   },
@@ -166,7 +166,7 @@ export const peopleSearch = createAction({
     const cacheKey = `_apollo_people_search_${queryParams.toString()}`;
 
     if (propsValue.cacheResponse) {
-      const cachedResult = await store.get(cacheKey, StoreScope.PROJECT);
+      const cachedResult = await store.get(cacheKey, StoreScope.SHARED);
       if (cachedResult) {
         return cachedResult;
       }
@@ -191,7 +191,7 @@ export const peopleSearch = createAction({
     };
 
     if (propsValue.cacheResponse) {
-      await store.put(cacheKey, response, StoreScope.PROJECT);
+      await store.put(cacheKey, response, StoreScope.SHARED);
     }
 
     return response;

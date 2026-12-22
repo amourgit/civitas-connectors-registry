@@ -13,7 +13,7 @@ export const opnformListWorkspaceUsersAction = createAction({
 	description: 'Lists the members of a workspace and their roles.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every member of a workspace with their user id, name, email and role. Use it to find the User ID for Update Workspace User Role.',
 		idempotent: true,

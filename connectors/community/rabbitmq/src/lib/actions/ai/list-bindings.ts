@@ -24,7 +24,7 @@ export const listBindings = createAction({
       { key: 'count', label: 'Count', format: 'number' },
     ],
   },
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the bindings that route messages from exchanges to queues or other exchanges in the connection\'s virtual host. Filter by exchange to see which routing keys reach which queues before calling Publish to Exchange. Default-exchange bindings are left out. Requires the Management API URL in the connection; without it the call fails with a message saying so.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const createRecordAction = createAction({
   displayName: 'Create Record',
   description: 'Creates a record in any module, including custom fields.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates one record in a chosen Zoho CRM module (standard or custom) from a form of that module\'s fields, custom fields included. Use to add a lead, contact, deal or custom-module record; use Create or Update Record instead when the record may already exist. Not idempotent: each call creates a new record.',
     idempotent: false,

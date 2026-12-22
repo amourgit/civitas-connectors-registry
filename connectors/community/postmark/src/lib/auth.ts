@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
 import { postmarkClient, MessageStreamListResponse } from './common/client';
 
-export const postmarkAuth = PieceAuth.SecretText({
+export const postmarkAuth = ConnectorAuth.SecretText({
   displayName: 'Server API Token',
   description:
     'Create or copy a Postmark Server API Token from Servers → API Tokens in Postmark.',

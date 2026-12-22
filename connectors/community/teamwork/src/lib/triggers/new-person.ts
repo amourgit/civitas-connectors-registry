@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ export const newPerson = createTrigger({
 	classification: 'READ',
 	displayName: 'New Person',
 	description: 'Fires when a new person (user/contact) is added.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a new person — a user, collaborator, or contact — is added in Teamwork (USER.CREATED webhook). Each event represents one newly created person across the account.',
 	},
 	auth: teamworkAuth,

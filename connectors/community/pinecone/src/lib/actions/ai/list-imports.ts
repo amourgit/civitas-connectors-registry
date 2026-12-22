@@ -13,7 +13,7 @@ export const pineconeListImportsAction = createAction({
 	description: 'Lists the bulk imports of an index.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the recent bulk imports of an index with status and progress, one page at a time. Pass the returned pagination token for the next page.',
 		idempotent: true,

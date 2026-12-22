@@ -12,7 +12,7 @@ export const getStandardTemplate = createAction({
   description: 'Get a standard template with its layouts and schemas.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one standard template, including its slide layouts and the content schema of each layout. Use before presentation_create_presentation_from_json to learn valid layout names and content shapes. Get the template id from presentation_list_standard_templates.',
     idempotent: true,

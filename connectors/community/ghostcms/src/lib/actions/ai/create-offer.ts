@@ -12,7 +12,7 @@ export const ghostCreateOffer = createAction({
   displayName: 'Create Offer',
   description: 'Create a discount or free-trial offer for a paid tier.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a public discount or free-trial offer on a paid tier; anyone with the code or offer link can redeem it, so confirm the terms before calling. Percent and fixed offers need Duration, and a fixed offer needs Currency. Ghost rejects a code already in use.',
     idempotent: false,

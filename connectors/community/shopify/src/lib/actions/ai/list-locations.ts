@@ -20,7 +20,7 @@ export const shopifyAiListLocations = createAction({
   displayName: 'List Locations',
   description: 'List the store\'s locations (warehouses, shops, fulfillment services), one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the store\'s locations with name, address, whether they are active, fulfill online orders or ship inventory, and whether they belong to a fulfillment service. The ids are needed by the inventory actions. Optionally filter with search syntax such as "name:Warehouse*". Inactive and legacy (fulfillment service) locations are left out unless asked for. Paged: pass end_cursor back as the cursor while has_next_page is true. Needs the read_locations access scope. Read-only.',
     idempotent: true,

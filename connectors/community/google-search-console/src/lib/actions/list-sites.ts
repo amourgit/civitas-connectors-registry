@@ -10,7 +10,7 @@ export const listSites = createAction({
   displayName: 'List Sites',
   description: 'Lists your Search Console sites.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Search Console property the connected Google account can see, with its permission level (siteOwner, siteFullUser, siteRestrictedUser, siteUnverifiedUser). Call it first to get the exact Site URL string the other actions need; unverified properties cannot be queried. Read-only and safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const outlookCalendarPermanentlyDeleteCalendarAction = createAction({
   description: 'Permanently deletes a calendar and its events.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a calendar and every event in it, bypassing Recoverable Items so nothing can be restored; prefer Delete Calendar when recovery may be needed. Calendar IDs come from List Calendars or List Calendars in Group.',
     idempotent: false,

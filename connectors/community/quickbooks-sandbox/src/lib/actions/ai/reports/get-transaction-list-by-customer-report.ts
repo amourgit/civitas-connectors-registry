@@ -12,7 +12,7 @@ export const getTransactionListByCustomerReportAction = createAction({
 	description: 'Runs the Transaction List by Customer report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Transaction List by Customer report: every transaction in the period, grouped under each customer. Pick Get Transaction List Report for one flat list. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

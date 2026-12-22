@@ -1,8 +1,8 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { createApiClient } from './common';
 
-export const docusignAuth = PieceAuth.CustomAuth({
+export const docusignAuth = ConnectorAuth.CustomAuth({
   required: true,
   props: {
     clientId: Property.ShortText({
@@ -11,7 +11,7 @@ export const docusignAuth = PieceAuth.CustomAuth({
         'This can be obtained in your developer account from the<https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page. See the https://support.docusign.com/guides/ndse-admin-guide-api-and-keys|Docusign eSignature Admin Guide> for more information.',
       required: true,
     }),
-    privateKey: PieceAuth.SecretText({
+    privateKey: ConnectorAuth.SecretText({
       displayName: 'RSA private key',
       description:
         'This is for the integration key you obtained above and can also be created on the <https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page. You only need the private key, and it can only be copied once. Make sure to retain it for your records.',
@@ -45,7 +45,7 @@ export const docusignAuth = PieceAuth.CustomAuth({
     try {
       await createApiClient({
         props: auth,
-        type: AppConnectionType.CUSTOM_AUTH,
+        type: CredentialType.CUSTOM_AUTH,
       });
       return { valid: true };
     } catch (error) {

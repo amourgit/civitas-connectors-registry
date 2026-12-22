@@ -11,7 +11,7 @@ export const createFolder = createAction({
   displayName: 'Create Folder',
   description: 'Create a folder in your Canva projects, in Uploads, or inside another folder.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a Canva folder. Human step; agents use canva_create_folder. Not idempotent: each run creates another folder, even with the same name.',
     idempotent: false,
   },

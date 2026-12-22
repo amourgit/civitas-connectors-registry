@@ -14,7 +14,7 @@ export const raindropUploadCollectionCoverAction = createAction({
   description: 'Uploads an image file as the cover of a collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Uploads a PNG, GIF or JPEG file and sets it as the cover of a collection, replacing the current one. Get the collection ID from List Collections or List Child Collections. To set a cover from a URL use Update Collection instead.',
     idempotent: false,

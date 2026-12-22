@@ -10,7 +10,7 @@ export const shopifyAiGetShop = createAction({
   displayName: 'Get Shop',
   description: 'Get the store name, domain, currency, timezone and plan.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the connected store: name, domains, shop currency and enabled presentment currencies, IANA timezone, weight unit and plan. Call it first when you need the currency for money fields or the timezone to build date filters for search_orders and other searches. Read-only.',
     idempotent: true,

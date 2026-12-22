@@ -17,7 +17,7 @@ export const updateOrganizationAction = createAction({
   displayName: 'Update CRM Organization',
   description: 'Updates an existing organization in CRM.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates fields on an existing CRM organization in Flowlu picked from a list. Only filled fields are sent; the account type is never changed. For agents use flowlu_account_update. Idempotent: repeating the same update leaves the organization unchanged.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const updateTagsAction = createAction({
   description: 'Replaces all tags on an object with the given tags.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replaces every tag on a Podio object such as an item or status with the given list; tags not in the list are removed. Set Clear All Tags to "true" (with no tags) to remove them all. Use Create Tags to add without removing. Item ids come from Filter Items.',
     idempotent: true,

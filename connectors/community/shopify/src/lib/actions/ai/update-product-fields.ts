@@ -17,7 +17,7 @@ export const shopifyAiUpdateProductFields = createAction({
   displayName: 'Update Product',
   description: 'Change the title, description, vendor, type, status, handle, tags, category, SEO or collections of a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one product; fields left empty are not sent and keep their values, and variants, options and media are never touched. Sending tags replaces all tags, so use add_tags or remove_tags for single tags. Setting status to ACTIVE makes the product visible on its sales channels. Re-running with the same values is safe.',
     idempotent: true,

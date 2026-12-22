@@ -13,7 +13,7 @@ export const exportEstimatesPdfAction = createAction({
 	description: 'Exports one or more estimates as a single PDF file.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Renders the given estimates into one PDF file and returns it as a file reference that later steps can attach or upload. Use List Estimates to find the IDs.',
 		idempotent: true,

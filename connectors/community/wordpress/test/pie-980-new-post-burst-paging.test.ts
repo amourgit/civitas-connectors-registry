@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AppConnectionType, AppConnectionValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk'
+import { CredentialType, CredentialValueForAuthProperty, createMockActionContext, createMockPollingTriggerContext, TriggerStrategy } from '@civitas/connector-sdk'
 import '../src'
 import type { wordpressAuth } from '../src'
 import { wordpressNewPost } from '../src/lib/trigger/new-post.trigger'
@@ -74,8 +74,8 @@ const store = {
     },
 }
 
-const auth: AppConnectionValueForAuthProperty<typeof wordpressAuth> = {
-    type: AppConnectionType.CUSTOM_AUTH,
+const auth: CredentialValueForAuthProperty<typeof wordpressAuth> = {
+    type: CredentialType.CUSTOM_AUTH,
     props: { website_url: 'https://blog.example.com', username: 'editor', password: 'app-pass' },
 }
 

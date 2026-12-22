@@ -12,7 +12,7 @@ export const lettaResetAgentMessages = createAction({
   classification: 'DESTRUCTIVE',
   audience: 'ai',
   outputSchema: lettaSchemas.resetMessages,
-  aiMetadata: {
+  usageHints: {
     description:
       'Resets a Letta agent\'s message history so the conversation starts fresh; core memory blocks are kept. Removed messages cannot be restored. Idempotent: resetting twice leaves the same empty history.',
     idempotent: true,

@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { raindropClient } from './common/client';
 import type { RaindropUser } from './common/types';
 
-export const raindropAuth = PieceAuth.OAuth2({
+export const raindropAuth = ConnectorAuth.OAuth2({
   required: true,
   authUrl: 'https://raindrop.io/oauth/authorize',
   tokenUrl: 'https://raindrop.io/oauth/access_token',

@@ -12,7 +12,7 @@ export const notionQueryDatabase = createAction({
   description:
     "Queries a Notion database with the API's native filter and sort JSON objects (compound AND/OR, ranges, dates, contains, etc.).",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Queries a database using Notion's native filter and sort JSON (compound AND/OR, ranges, dates, contains — the full query surface). Use when the match is more than simple field-equals (for which use notion_find_database_item). Call notion_get_database FIRST to learn the property names and types the filter must reference. Read-only and safe to retry.",
     idempotent: true,

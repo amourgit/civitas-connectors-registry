@@ -1,6 +1,6 @@
 import {
-  AppConnectionType,
-  PieceAuth,
+  CredentialType,
+  ConnectorAuth,
   Property,
   tryCatch,
 } from '@civitas/connector-sdk';
@@ -15,11 +15,11 @@ const markdownDescription = `
 3. Add your username and password only to make private pastes, use folders, or read your private pastes.
 `;
 
-export const pastebinAuth = PieceAuth.CustomAuth({
+export const pastebinAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdownDescription,
   props: {
-    token: PieceAuth.SecretText({
+    token: ConnectorAuth.SecretText({
       displayName: 'Developer Key',
       description: 'Shown on pastebin.com/doc_api once you are signed in.',
       required: true,
@@ -29,7 +29,7 @@ export const pastebinAuth = PieceAuth.CustomAuth({
       description: 'Only needed for private pastes and folders.',
       required: false,
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Only needed with a username.',
       required: false,
@@ -37,7 +37,7 @@ export const pastebinAuth = PieceAuth.CustomAuth({
   },
   validate: async ({ auth }) => {
     const connection: PastebinAuthValue = {
-      type: AppConnectionType.CUSTOM_AUTH,
+      type: CredentialType.CUSTOM_AUTH,
       props: auth,
     };
     if (Boolean(auth.username) !== Boolean(auth.password)) {

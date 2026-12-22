@@ -10,7 +10,7 @@ export const getRandomNameAction = createAction({
     displayName: 'Get Random Name',
     description: 'Generate a random person name for test data.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Generate a random first, middle and last name for mock or test data. Use "Get Random Name with Gender" to force a male or female name. Each call returns a different value and has no side effects.',
         idempotent: true,

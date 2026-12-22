@@ -57,7 +57,7 @@ export const newOrUpdatedRowTrigger = createTrigger({
   displayName: 'New or Updated Row',
   description:
     'Fires for each row whose updated-at time is newer than the last check.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per row whose chosen "updated at" timestamp moved past the newest one already seen (inserts and updates alike), oldest first, up to 1000 rows per poll (all rows sharing one exact timestamp are sent together, up to 10,000). The column must be refreshed on every change; a row updated without advancing it does not fire.',
   },
@@ -82,7 +82,7 @@ export const newOrUpdatedRowTrigger = createTrigger({
   },
   async onEnable(context) {
     if (
-      context.isRepublish &&
+      context.isResubscribe &&
       (await context.store.get(ROW_CURSOR_STORE_KEY))
     ) {
       return;

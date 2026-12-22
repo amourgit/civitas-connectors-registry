@@ -27,7 +27,7 @@ export const listSmartViews = createAction({
   displayName: 'List Smart Views',
   description: 'List saved Smart Views.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Close Smart Views (saved searches) of one type, lead by default (also contact, opportunity, call, email, sms, meeting, note, whatsapp_message, custom_activity, form_submission). Returns id (save_...), name, type, description, whether it is shared and the owner user id. Paged with limit (1-100) and skip (use nextSkip). Read-only.',
     idempotent: true,
   },

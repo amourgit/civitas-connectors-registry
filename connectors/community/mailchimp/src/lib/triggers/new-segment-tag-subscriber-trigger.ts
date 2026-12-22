@@ -125,7 +125,7 @@ export const mailChimpNewSegmentTagSubscriberTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Segment Tag Subscriber',
   description: 'Fires when a subscriber joins a specific segment or tag',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a subscriber in the selected audience (list) joins a segment or is given a tag; an optional segment ID or tag name narrows it to a specific segment/tag, otherwise it monitors all of them. The event carries the subscriber email and segment/tag details.',
   },
   type: TriggerStrategy.WEBHOOK,

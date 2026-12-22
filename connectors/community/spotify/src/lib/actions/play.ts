@@ -21,7 +21,7 @@ export default createAction({
   displayName: 'Play / Resume',
   description: 'Resumes or starts playback',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts or resumes playback on the active (or a specified) Spotify device, either for a context URI (album, artist, playlist or show) or for an explicit list of track/episode URIs, never both. With a context you can start at an offset position or URI. Needs Spotify Premium and an open Spotify app. Not idempotent: each call re-issues the playback command and can restart or re-seek the player.',
     idempotent: false,
   },

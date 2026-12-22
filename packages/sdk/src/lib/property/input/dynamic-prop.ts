@@ -2,11 +2,11 @@ import * as z from "zod/mini";
 import { StaticDropdownProperty, StaticMultiSelectDropdownProperty } from "./dropdown/static-dropdown";
 import { ShortTextProperty } from "./text-property";
 import { BasePropertySchema, TPropertyValue } from "./common";
-import { AppConnectionValueForAuthProperty, PropertyContext } from "../../context";
+import { CredentialValueForAuthProperty, PropertyContext } from "../../context";
 import { PropertyType } from "./property-type";
 import { JsonProperty } from "./json-property";
 import { ArrayProperty } from "./array-property";
-import { ExtractPieceAuthPropertyTypeForMethods, InputPropertyMap, PieceAuthProperty } from "..";
+import { ExtractConnectorAuthPropertyTypeForMethods, InputPropertyMap, ConnectorAuthProperty } from "..";
 
 export const DynamicProp = z.union([
   ShortTextProperty,
@@ -34,11 +34,11 @@ export const DynamicProperties = z.object({
   ...TPropertyValue(z.unknown(), PropertyType.DYNAMIC).shape,
 })
 
-export type DynamicProperties<R extends boolean, PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined> = BasePropertySchema &
+export type DynamicProperties<R extends boolean, ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = undefined> = BasePropertySchema &
 {
    //dummy property to define auth property value inside props value
-  auth: PieceAuth
-  props: DynamicPropertiesOptions<PieceAuth>
+  auth: ConnectorAuth
+  props: DynamicPropertiesOptions<ConnectorAuth>
   refreshers: string[];
 } &
   TPropertyValue<
@@ -47,9 +47,9 @@ export type DynamicProperties<R extends boolean, PieceAuth extends PieceAuthProp
     R
   >;
 
-  type DynamicPropertiesOptions<PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined = undefined> = (
+  type DynamicPropertiesOptions<ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined = undefined> = (
     propsValue: Record<string, unknown> & {
-      auth?: AppConnectionValueForAuthProperty<ExtractPieceAuthPropertyTypeForMethods<PieceAuth>>;
+      auth?: CredentialValueForAuthProperty<ExtractConnectorAuthPropertyTypeForMethods<ConnectorAuth>>;
     },
     ctx: PropertyContext,
   ) => Promise<InputPropertyMap>;

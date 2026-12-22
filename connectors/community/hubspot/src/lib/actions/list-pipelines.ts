@@ -11,7 +11,7 @@ export const listPipelinesAction = createAction({
 	description: 'Lists the pipelines defined for deals or tickets.',
 	audience: 'ai',
 	outputSchema: listPipelinesOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the pipelines defined for deals or tickets, returning each pipeline id and label together with its stages. Use it to turn a pipeline name such as "Sales Pipeline" into the pipeline id that creating or updating a deal or ticket requires; the stages come back inline, so a separate lookup is usually unnecessary. Read-only and idempotent.',
 		idempotent: true,

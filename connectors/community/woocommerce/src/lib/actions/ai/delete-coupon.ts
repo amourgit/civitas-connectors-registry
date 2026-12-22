@@ -11,7 +11,7 @@ export const wooAiDeleteCoupon = createAction({
   displayName: 'Delete Coupon',
   description: 'Move a coupon to the trash, or delete it permanently.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes one coupon by id (find it with list_coupons by code) so it can no longer be used. By default it goes to the trash, which a person can restore from the WordPress admin; with permanent it is deleted for good. Trashing an already-trashed coupon fails, so a retry is not safe.',
     idempotent: false,

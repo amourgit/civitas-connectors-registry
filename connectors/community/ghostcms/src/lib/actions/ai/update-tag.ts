@@ -15,7 +15,7 @@ export const ghostUpdateTag = createAction({
   displayName: 'Update Tag',
   description: 'Update the name or settings of a tag.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Edits a tag by ID; only the inputs you supply change, and Clear Fields blanks the description, accent color or SEO fields. Changing the slug changes the tag page URL.',
     idempotent: true,

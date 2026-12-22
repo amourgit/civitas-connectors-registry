@@ -10,7 +10,7 @@ export const createFinetune = createAction({
   displayName: 'Create Finetune',
   description: 'Adds a new fine-tune (question + suggested answer) for the specified chatbot in SiteSpeakAI.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a fine-tune entry on a SiteSpeakAI chatbot, pairing a question with a suggested answer so the bot responds that way in future. Use to teach a bot a specific Q&A. Not idempotent: each call appends a new fine-tune even if the same question already exists.',
     idempotent: false,

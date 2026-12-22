@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   OAuth2PropertyValue,
   createTrigger
 } from '@civitas/connector-sdk';
@@ -39,7 +39,7 @@ async function getWorksheets(
   }
 }
 
-const polling: Polling<AppConnectionValueForAuthProperty<typeof excelAuth>, { storageSource: string; siteId?: string; documentId?: string; workbookId: string }> = {
+const polling: Polling<CredentialValueForAuthProperty<typeof excelAuth>, { storageSource: string; siteId?: string; documentId?: string; workbookId: string }> = {
   strategy: DedupeStrategy.LAST_ITEM,
   items: async ({ auth, propsValue, store }) => {
     const { storageSource, siteId, documentId, workbookId } = propsValue;
@@ -68,7 +68,7 @@ export const newWorksheetTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Worksheet',
   description: 'Fires when a new worksheet is created in a workbook.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new worksheet (tab) is added to the selected Excel workbook. Each event represents one newly created worksheet and returns its id, name, position, and visibility. Use this to react to sheets being added to a workbook.',
   },
   propertyGroups: [

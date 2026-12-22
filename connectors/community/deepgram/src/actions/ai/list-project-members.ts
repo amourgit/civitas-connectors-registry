@@ -16,7 +16,7 @@ export const listProjectMembersAiAction = createAction({
   displayName: 'List Project Members (Agent)',
   description: 'Lists the members of a Deepgram project with their scopes.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every member of a Deepgram project with email, name and scopes (roles), so it also answers which scopes each member holds. Use to audit who has access. Needs an admin or owner key; a member key gets a permission error. Read-only.',
     idempotent: true,

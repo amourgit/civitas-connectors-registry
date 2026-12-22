@@ -12,7 +12,7 @@ export const getNextQueryPage = createAction({
 	displayName: 'Get Next Query Page',
 	description: 'Fetch the next page of a query result.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches the next batch of records for a query whose result had a non-null next_records_url, from Run SOQL Query, Run SOQL Query All, Run Tooling Query or Get Child Records. Pass that next_records_url exactly as returned (or just the query locator); keep calling until next_records_url is null. Read-only; safe to retry while the cursor is alive (about 15 minutes of inactivity).',
 		idempotent: true,

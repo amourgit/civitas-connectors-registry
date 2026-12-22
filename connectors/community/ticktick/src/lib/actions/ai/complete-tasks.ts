@@ -13,7 +13,7 @@ export const completeTasksAction = createAction({
 	description: 'Completes up to 50 tasks in one project.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Completes up to 50 tasks that all belong to one project. projectId defaults to the Inbox when omitted. Returns the ids actually completed; ids missing from that list were not. Re-applying is harmless.',
 		idempotent: true,

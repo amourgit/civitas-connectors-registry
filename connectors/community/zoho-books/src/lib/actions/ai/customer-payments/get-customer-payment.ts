@@ -15,7 +15,7 @@ export const getCustomerPaymentAction = createAction({
   description: 'Gets a payment received from a customer in Zoho Books.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one customer payment by ID, with the invoices it is applied to, the amount refunded and its custom fields (with their customfield_id).',
     idempotent: true,

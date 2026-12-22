@@ -10,7 +10,7 @@ export const newPayment = createTrigger({
   classification: 'READ',
   displayName: 'New Payment',
   description: 'Fires when a payment is recorded in ChargeKeep.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new payment is recorded in the ChargeKeep/Sperse CRM, emitting the payment transaction along with its related contact and invoice.',
   },
   props: {

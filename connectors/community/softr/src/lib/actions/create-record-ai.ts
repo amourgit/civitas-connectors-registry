@@ -12,7 +12,7 @@ export const createRecordAi = createAction({
 	displayName: 'Create Record (Agent)',
 	description: 'Adds a record to a Softr table using column names.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one new record to a Softr table. Agents: use this instead of Create Database Record. Needs the database ID, the table name or ID, and a JSON object of values keyed by column name or field ID (see Get Database Schema (Agent)). Returns the new record with values keyed by column name. Each call adds a new record, so a retry makes a duplicate; use Upsert Record (Agent) to avoid that.',
 		idempotent: false,

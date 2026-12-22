@@ -13,7 +13,7 @@ export const updateEmployeeAction = createAction({
 	description: 'Changes fields of an existing employee.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes the fields you set on one employee: reads the employee, applies your changes and sends the whole record back, so unset fields keep their values. Employees cannot be deleted in QuickBooks: set Active to No to deactivate one. With Payroll on, Display Name is read-only and Bill Rate is not supported. Get the id from List Employees.',
 		idempotent: true,

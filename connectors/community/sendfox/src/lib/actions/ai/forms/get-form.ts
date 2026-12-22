@@ -12,7 +12,7 @@ export const getFormAction = createAction({
   description: 'Get one SendFox signup form',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one signup form by ID with its title, URL, redirect URL, GDPR setting and the lists it adds contacts to. Form IDs come from List Forms.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const insertText = createAction({
   displayName: 'Insert Text',
   description: 'Insert text into a shape, text box or table cell (appends by default).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Insert text into one shape, text box, placeholder or table cell (set Row and Column for a cell), at the end by default or at a 0-based character index. Use it to add to existing text; to replace the whole text use Set Element Text, and to change words across the deck use Replace Text. The element objectId comes from List Slide Elements, Get Presentation Outline or Create Shape. Not idempotent: each call inserts the text again.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const sendEmailAction = createAction({
   displayName: 'Send Email',
   description: 'Send an email to one or more recipients via Emailit.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends a transactional email through Emailit from an address on a verified sending domain to up to 50 To recipients (each of CC and BCC also takes up to 50), as HTML or plain text or from a stored template, optionally scheduled. Returns the HTTP status, response headers and the email in body (body.id is the email ID). Not idempotent: a repeat call sends again unless the same Idempotency Key is given within 24 hours.',
     idempotent: false,

@@ -12,7 +12,7 @@ export const updateServiceAction = createAction({
   displayName: 'Update Service',
   description: 'Updates an existing service in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update fields on an existing Sage Accounting service, identified by its ID. Only the fields you provide are changed. Safe to retry with the same values.',
     idempotent: true,

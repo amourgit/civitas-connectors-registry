@@ -17,16 +17,16 @@ async function enable({
   store,
   storeKey,
   watchKey,
-  isRepublish,
+  isResubscribe,
   legacyResume,
 }: {
   store: Store;
   storeKey: string;
   watchKey: string;
-  isRepublish: boolean;
+  isResubscribe: boolean;
   legacyResume: LegacyResume;
 }): Promise<void> {
-  if (isRepublish) {
+  if (isResubscribe) {
     const existing = await readCheckpoint({
       store,
       storeKey,

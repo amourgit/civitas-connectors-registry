@@ -16,7 +16,7 @@ export const chargePointEvseUpdateAction = createAction({
   displayName: 'Resources - Charge Points - Charge Point Evse Update',
   description: 'Update an EVSE within the Charge Point.',
   audience: 'both',
-  aiMetadata: { description: 'Update an individual EVSE within a charge point (by charge point ID and EVSE ID), changing fields such as physical reference, current type, label, status, tariff group, reservation/booking flags, and power options. Only supplied fields change; idempotent on the given values. Note roaming EVSEs only accept status/tariff changes when manual EVSE management is enabled for the CPO.', idempotent: true },
+  usageHints: { description: 'Update an individual EVSE within a charge point (by charge point ID and EVSE ID), changing fields such as physical reference, current type, label, status, tariff group, reservation/booking flags, and power options. Only supplied fields change; idempotent on the given values. Note roaming EVSEs only accept status/tariff changes when manual EVSE management is enabled for the CPO.', idempotent: true },
   props: {
         
   chargePoint: Property.Number({

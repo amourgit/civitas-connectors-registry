@@ -12,7 +12,7 @@ export const outlookGetSupportedTimeZonesAction = createAction({
 	displayName: 'Get Supported Time Zones',
 	description: 'Lists the time zones Outlook accepts for this account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the time zone names Outlook accepts, so a time zone string can be validated before it is used elsewhere. Works on delegated connections only: Microsoft exposes no application permission for it, so app-only connections are rejected with an explanatory error. Read-only and safe to retry.',
 		idempotent: true,

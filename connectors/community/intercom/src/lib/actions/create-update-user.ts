@@ -11,7 +11,7 @@ export const createOrUpdateUserAction = createAction({
 	displayName: 'Create or Update User',
 	description: 'Updates the user with this email, or creates one if none exists.',
 	audience: 'both',
-	aiMetadata: { description: 'Upsert a user-role contact keyed by email: updates the existing user if one matches that email, otherwise creates a new one. Repeating with the same email and fields converges on the same record, so it is effectively idempotent. Use for users (signed-up contacts); for prospects use Create or Update Lead.', idempotent: true },
+	usageHints: { description: 'Upsert a user-role contact keyed by email: updates the existing user if one matches that email, otherwise creates a new one. Repeating with the same email and fields converges on the same record, so it is effectively idempotent. Use for users (signed-up contacts); for prospects use Create or Update Lead.', idempotent: true },
 	props: {
 		info: Property.MarkDown({
 			value: 'Empty fields keep their current value.',

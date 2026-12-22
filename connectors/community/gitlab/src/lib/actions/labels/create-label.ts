@@ -23,7 +23,7 @@ export const createLabelAction = createAction({
   description: 'Creates a label in a project.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a project label with a name and color, optionally a description and priority. A label with the same name already in the project fails with 409; check List Labels first. Apply labels to issues with Update Issue.',
     idempotent: false,
   },

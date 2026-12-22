@@ -12,7 +12,7 @@ export const createKbTextDocument = createAction({
   description: 'Add text to the knowledge base',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Adds a text snippet as a knowledge base document and returns its id. Not idempotent: each call adds another document.',
     idempotent: false,
   },

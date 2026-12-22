@@ -12,7 +12,7 @@ export const crawlWebsite = createAction({
   description: 'Crawl a website starting from a base URL and return the content of many pages.',
   audience: 'ai',
   outputSchema: crawlWebsiteActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts at a base URL, follows links across the site, and returns the content of many pages in one chosen format. Pick this to gather a whole site or section; use Scrape URL for a single page, Map Website to only list URLs without content, or Batch Scrape for a fixed list of known URLs. Runs as a job polled inline up to the timeout (long crawls may hit the action time limit); read-only against the site, so re-running is safe.',
     idempotent: true,

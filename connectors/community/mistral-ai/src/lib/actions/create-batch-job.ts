@@ -12,7 +12,7 @@ export const createBatchJob = createAction({
 	displayName: 'Create Batch Job',
 	description: 'Start a batch inference job over many requests.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts an asynchronous batch inference job that runs many requests against one endpoint and model at reduced cost, and returns the job id and initial status (not the results). Give either uploaded .jsonl input file ids (Upload File with purpose batch) or inline requests. Poll Get Batch Job until the status is SUCCESS, then fetch the output file with Download File. Not idempotent: each call starts and bills a new job.',
 		idempotent: false,

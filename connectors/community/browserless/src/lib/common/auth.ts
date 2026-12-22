@@ -1,15 +1,15 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { browserlessApi } from './client';
 
-export const browserlessAuth = PieceAuth.CustomAuth({
+export const browserlessAuth = ConnectorAuth.CustomAuth({
     description: `Connect your Browserless account.
 
 1. Sign up or log in at https://www.browserless.io.
 2. Copy the API Token from your dashboard.
 3. Pick the region your account uses, or Custom Endpoint for a dedicated or self-hosted instance.`,
     props: {
-        apiToken: PieceAuth.SecretText({
+        apiToken: ConnectorAuth.SecretText({
             displayName: 'API Token',
             description: 'Copy it from your Browserless dashboard.',
             required: true,

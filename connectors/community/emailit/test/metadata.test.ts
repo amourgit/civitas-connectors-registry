@@ -24,13 +24,12 @@ describe('piece metadata', () => {
     expect(actions.map((action) => action.name)).toContain('custom_api_call');
     expect(actions.map((action) => action.name)).not.toContain('trigger_automation');
     expect(Object.keys(emailit.triggers())).toEqual([]);
-    expect(emailit.minimumSupportedRelease).toBe('0.88.2');
   });
-  test.each(nonCustom.map((action) => [action.name, action]))('%s has audience, classification, aiMetadata and outputSchema', (_name, action) => {
+  test.each(nonCustom.map((action) => [action.name, action]))('%s has audience, classification, usageHints and outputSchema', (_name, action) => {
     expect(['both', 'ai', 'human']).toContain(action.audience);
     expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE']).toContain(action.classification);
-    expect(action.aiMetadata?.description?.length ?? 0).toBeGreaterThan(80);
-    expect(typeof action.aiMetadata?.idempotent).toBe('boolean');
+    expect(action.usageHints?.description?.length ?? 0).toBeGreaterThan(80);
+    expect(typeof action.usageHints?.idempotent).toBe('boolean');
     expect(action.outputSchema?.fields.length).toBeGreaterThan(0);
   });
   test('7 human, 7 AI twins, 13 both', () => {

@@ -14,7 +14,7 @@ export const aggregateDocumentsAction = createAction({
   description: 'Run an aggregation pipeline on a collection',
   audience: 'human',
   outputSchema: aggregateDocumentsOutputSchema,
-  aiMetadata: { description: 'Runs a MongoDB aggregation pipeline over a collection and returns the resulting documents. Use for grouping, joining, computed fields, faceting, or any read that goes beyond a simple find filter. The pipeline must be an array of stage objects (e.g. $match, $group, $sort). Read-only and idempotent for read-only pipelines (avoid write stages like $out/$merge).', idempotent: true },
+  usageHints: { description: 'Runs a MongoDB aggregation pipeline over a collection and returns the resulting documents. Use for grouping, joining, computed fields, faceting, or any read that goes beyond a simple find filter. The pipeline must be an array of stage objects (e.g. $match, $group, $sort). Read-only and idempotent for read-only pipelines (avoid write stages like $out/$merge).', idempotent: true },
   propertyGroups: [
     { key: 'where', display: 'section', label: 'Where', icon: 'location', props: ['database', 'collection'] },
   ],

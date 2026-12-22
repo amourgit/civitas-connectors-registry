@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { getPersonProfileAction } from './lib/actions/get-person-profile';
 import { getCompanyProfileAction } from './lib/actions/get-company-profile';
 import { searchPeopleAction } from './lib/actions/search-people';
@@ -16,19 +16,18 @@ Authentication note:
 - Proxycurl's public SDK/docs show Bearer token authorization for API requests.
 `;
 
-export const proxycurlAuth = PieceAuth.SecretText({
+export const proxycurlAuth = ConnectorAuth.SecretText({
   displayName: 'Proxycurl API Key',
   description: markdownDescription,
   required: true,
 });
 
-export const proxycurl = createPiece({
+export const proxycurl = createConnector({
   displayName: 'Proxycurl',
   description: 'Enrich LinkedIn people and company profiles with Proxycurl.',
   auth: proxycurlAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/proxycurl.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['Harmatta'],
   actions: [
     getPersonProfileAction,

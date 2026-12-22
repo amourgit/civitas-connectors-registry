@@ -12,7 +12,7 @@ export const listOrganizationsAction = createAction({
 	description: 'Lists the Zoho Invoice organizations the connected user belongs to.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every Zoho Invoice organization the connected user can access, with organization_id, name, currency and is_default_org. Call this first: every other Zoho Invoice action needs an Organization ID.',
 		idempotent: true,

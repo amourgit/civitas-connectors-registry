@@ -12,7 +12,7 @@ export const getSurveyAction = createAction({
   displayName: 'Get Survey',
   description: 'Gets a survey with its questions and their IDs.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Get one Formbricks survey picked from a dropdown, with its questions. Read-only, safe to retry.',
     idempotent: true,
   },

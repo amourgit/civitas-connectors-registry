@@ -13,7 +13,7 @@ export const listContactSegments = createAction({
   outputSchema: listContactSegmentsOutputSchema,
   description: 'List the segments a contact belongs to',
   audience: 'ai',
-  aiMetadata: { description: 'Retrieves every segment a contact (identified by ID or email) currently belongs to. Use this to check segment membership before adding or removing a contact from a segment. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Retrieves every segment a contact (identified by ID or email) currently belongs to. Use this to check segment membership before adding or removing a contact from a segment. Read-only and idempotent.', idempotent: true },
   props: {
     contact_identifier: resendProps.contactIdentifier,
   },

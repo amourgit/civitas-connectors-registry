@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { sageAccountingAuth } from './lib/auth';
 import { createCustomerAction } from './lib/actions/create-customer';
@@ -39,12 +39,11 @@ import { newServiceTrigger } from './lib/triggers/new-service';
 import { newStockItemTrigger } from './lib/triggers/new-stock-item';
 import { newSalesQuoteTrigger } from './lib/triggers/new-sales-quote';
 
-export const sageAccounting = createPiece({
+export const sageAccounting = createConnector({
   displayName: 'Sage Accounting',
   description: 'Cloud accounting for small businesses — manage contacts, sales invoices, purchase invoices, and payments.',
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/sage-accounting.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   auth: sageAccountingAuth,
   authors: ['kishanprmr'],
   actions: [

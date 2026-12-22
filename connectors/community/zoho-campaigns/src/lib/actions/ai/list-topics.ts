@@ -13,7 +13,7 @@ export const listTopicsAction = createAction({
 	description: 'Lists the subscription topics in the account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the subscription topics in the account with their topic IDs and names. Use a topic ID in Create Campaign, Subscribe Contact or Unsubscribe Contact.',
 		idempotent: true,

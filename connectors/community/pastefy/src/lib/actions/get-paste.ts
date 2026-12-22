@@ -11,7 +11,7 @@ export default createAction({
   displayName: 'Get Paste',
   description: 'Retrieves a paste.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Gets one paste by its 8-character ID: content, title, visibility, folder ID, tags, owner and raw URL. For an encrypted paste give the encryption password to get plain text (decrypted: true); a wrong password fails the step, and without one the content stays ciphertext. Read-only and idempotent. Works without an API key for public and unlisted pastes.',
     idempotent: true,
   },

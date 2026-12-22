@@ -14,7 +14,7 @@ export const mailjetListImagesAction = createAction({
 	description: 'Lists images in the image gallery.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists gallery images with their IDs, names, URLs and status. Filter by name or starred flag. Page with Limit and Offset.',
 		idempotent: true,

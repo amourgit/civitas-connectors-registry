@@ -13,7 +13,7 @@ export const mailjetUpdateCampaignDraftAction = createAction({
 	description: 'Updates a campaign draft.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates the settings of a campaign draft that has not been sent. Only the fields you set change. Content is changed with Set Campaign Draft Content.',
 		idempotent: true,

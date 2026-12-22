@@ -11,7 +11,7 @@ export const apifyGetActorLastRunDatasetItems = createAction({
   description: 'Retrieves the dataset items of an Actor\'s most recent run by actor ID.',
   audience: 'ai',
   outputSchema: getActorLastRunDatasetItemsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Read the result rows of an Actor\'s most recent run directly by actor ID, with optional offset/limit paging. Use this one-shot shortcut to get "the latest results of this actor" without chaining run/dataset IDs. Optionally restrict to a status (e.g. SUCCEEDED) so you only read a completed run. Resolve the actor ID with Find Actor or List Actors. Read-only and idempotent.',
     idempotent: true,

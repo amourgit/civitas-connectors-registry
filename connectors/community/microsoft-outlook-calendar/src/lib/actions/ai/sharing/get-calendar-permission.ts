@@ -15,7 +15,7 @@ export const outlookCalendarGetCalendarPermissionAction = createAction({
   description: 'Gets one share recipient or delegate of a calendar.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one permission on a calendar: the recipient or delegate, their role, the roles they could be given and whether they can be removed. Calendar ID comes from List Calendars or Get Calendar; Permission ID from List Calendar Permissions.',
     idempotent: true,

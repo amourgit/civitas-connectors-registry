@@ -13,7 +13,7 @@ export const getRecurringInvoice = createAction({
   displayName: 'Get Recurring Invoice',
   description: 'Get one recurring invoice by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Invoice Ninja recurring invoice by ID: status, frequency, next send date, remaining cycles and line items. Read-only.',
     idempotent: true,
   },
@@ -31,7 +31,7 @@ export const listRecurringInvoices = createAction({
   displayName: 'List Recurring Invoices',
   description: 'List recurring invoices, one page at a time.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists Invoice Ninja recurring invoices, optionally for one client or by schedule state (active, paused, completed). Returns {items, page, perPage, total, hasMore}. Read-only.',
     idempotent: true,
   },
@@ -77,7 +77,7 @@ export const createRecurringInvoiceAi = createAction({
   displayName: 'Create Recurring Invoice (from line items)',
   description: 'Create a draft recurring invoice from line items and a schedule.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a draft Invoice Ninja recurring invoice for client_id from line_items, billing every frequency_id (1 daily, 2 weekly, 3 two weeks, 4 four weeks, 5 monthly, 6 two months, 7 quarterly, 8 four months, 9 six months, 10 annually, 11 two years, 12 three years) starting next_send_date (YYYY-MM-DD) for remaining_cycles (-1 or empty = endless). It stays a draft until Start Recurring Invoice. Not idempotent.',
     idempotent: false,
   },
@@ -114,7 +114,7 @@ export const startRecurringInvoice = createAction({
   displayName: 'Start Recurring Invoice',
   description: 'Start (or resume) the schedule of a recurring invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Starts or resumes an Invoice Ninja recurring invoice so it generates invoices on its schedule (status 2 active). Idempotent.',
     idempotent: true,
   },
@@ -132,7 +132,7 @@ export const stopRecurringInvoice = createAction({
   displayName: 'Pause Recurring Invoice',
   description: 'Pause the schedule of a recurring invoice.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Pauses an Invoice Ninja recurring invoice (status 3 paused); no invoices are generated until Start Recurring Invoice. Idempotent.',
     idempotent: true,
   },
@@ -150,7 +150,7 @@ export const sendRecurringInvoiceNow = createAction({
   displayName: 'Send Recurring Invoice Now',
   description: 'Generate and send the next invoice of a recurring invoice now.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Generates the next invoice from an Invoice Ninja recurring invoice immediately (and emails it if the schedule sends emails), then moves next_send_date forward. Not idempotent: each call creates another invoice.',
     idempotent: false,
   },
@@ -168,7 +168,7 @@ export const deleteRecurringInvoice = createAction({
   displayName: 'Delete Recurring Invoice',
   description: 'Delete a recurring invoice (soft delete; invoices already generated stay).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Deletes an Invoice Ninja recurring invoice by ID (soft delete) so it stops generating invoices; invoices it already created are kept. Ask the user before calling.',
     idempotent: false,
   },

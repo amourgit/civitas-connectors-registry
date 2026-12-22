@@ -21,7 +21,7 @@ export const sheetsAddRowAtTop = createAction({
 	displayName: 'Add Row at Top',
 	description: 'Insert a new row near the top of a worksheet, just below the header row.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Inserts a new row near the top of a worksheet (default: just under the header row), shifting existing rows down. Use to prepend an entry; to append at the end use sheets_add_row. Not idempotent — each call inserts another row and renumbers rows below.',
 		idempotent: false,

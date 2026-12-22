@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { discordAddRoleToMember } from './lib/actions/add-role-to-member';
 import { discordFindChannel } from './lib/actions/find-channel';
 import { discordFindGuildMemberByUsername } from './lib/actions/find-guild-member';
@@ -9,7 +9,6 @@ import { discordRemoveRoleFromMember } from './lib/actions/remove-role-from-memb
 import { discordRenameChannel } from './lib/actions/rename-channel';
 import { discordCreateChannel } from './lib/actions/create-channel';
 import { discordDeleteChannel } from './lib/actions/delete-channel';
-import { discordSendApprovalMessage } from './lib/actions/send-approval-message';
 import { discordSendMessageWebhook } from './lib/actions/send-message-webhook';
 import { newMessage } from './lib/triggers/new-message';
 import { discordRemoveBanFromUser } from './lib/actions/remove-ban-from-user';
@@ -67,17 +66,15 @@ import { discordRevokeInvite } from './lib/actions/ai-revoke-invite';
 import { discordCreateDm } from './lib/actions/ai-create-dm';
 import { discordGetUser } from './lib/actions/ai-get-user';
 
-export const discord = createPiece({
+export const discord = createConnector({
   displayName: 'Discord',
   description: 'Instant messaging and VoIP social platform',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/discord.png',
-  categories: [PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.COMMUNICATION],
   auth: discordAuth,
   actions: [
     sendMessageWithBot,
     discordSendMessageWebhook,
-    discordSendApprovalMessage,
     discordAddRoleToMember,
     discordRemoveRoleFromMember,
     discordRemoveMemberFromGuild,

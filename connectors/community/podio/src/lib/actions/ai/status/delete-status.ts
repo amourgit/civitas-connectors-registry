@@ -11,7 +11,7 @@ export const deleteStatusAction = createAction({
   description: 'Permanently deletes a status message.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Podio status message so nobody can see it again; it cannot be restored. The status id comes from Create Status or a stream action such as Get Space Stream.',
     idempotent: false,

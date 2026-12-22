@@ -15,7 +15,7 @@ export const explainQueryAction = createAction({
   description:
     'Show the execution plan of a read-only query without running it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the Snowflake execution plan (EXPLAIN USING JSON) of one SELECT or WITH query without running it, to check cost (partitions, bytes) or validity before Run Select Query. Uses no warehouse credits for the query itself. Safe to retry.',
     idempotent: true,

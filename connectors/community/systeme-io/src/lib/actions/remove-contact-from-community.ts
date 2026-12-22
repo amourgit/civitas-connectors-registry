@@ -12,7 +12,7 @@ export const removeContactFromCommunity = createAction({
   displayName: 'Remove Contact from Community',
   description: 'Remove a contact from a community',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Removes a Systeme.io contact from a community by deleting their membership; the contact and community stay. Use to revoke community access after a refund or cancellation. Idempotent: if the contact is not a member it returns not_found=true and changes nothing.",
     idempotent: true,

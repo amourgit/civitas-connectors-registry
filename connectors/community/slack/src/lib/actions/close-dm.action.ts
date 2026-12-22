@@ -10,7 +10,7 @@ export const closeDmAction = createAction({
   displayName: 'Close Direct Message',
   description: 'Closes a direct message or group DM conversation.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Close a direct message (IM) or group DM (MPIM) conversation view. Idempotent: closing an already-closed conversation succeeds without changing anything. This only hides the conversation from the sidebar; it does not delete any messages. Use the conversation ID returned when the DM was opened.',
     idempotent: true,

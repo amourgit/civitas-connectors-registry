@@ -11,7 +11,7 @@ export const clickupGetRunningTimeEntry = createAction({
   displayName: 'Get Running Time Entry',
   description: 'Retrieve the time entry currently being tracked.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Retrieve the time entry whose timer is currently running for the authenticated user in a workspace. Pick this to check whether a timer is active before calling Stop Time Entry; use Get Time Entry for a specific completed entry by ID. Read-only and idempotent; returns empty when no timer is running.",
     idempotent: true,

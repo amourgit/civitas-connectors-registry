@@ -1,7 +1,7 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const typeformAuth = PieceAuth.OAuth2({
+export const typeformAuth = ConnectorAuth.OAuth2({
   required: true,
   tokenUrl: 'https://api.typeform.com/oauth/token',
   authUrl: 'https://admin.typeform.com/oauth/authorize',

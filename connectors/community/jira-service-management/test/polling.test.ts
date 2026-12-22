@@ -106,14 +106,14 @@ describe('newRequestPolling.relativeJqlDate', () => {
 describe('newRequestPolling.onEnable', () => {
 	it('starts a new window on a first enable', async () => {
 		const store = memoryStore();
-		await newRequestPolling.onEnable({ store, isRepublish: false });
+		await newRequestPolling.onEnable({ store, isResubscribe: false });
 		expect(store.saved()).toMatchObject({ seen: {} });
 	});
 
 	it('keeps the saved window on a republish, so requests created since the last poll are not lost', async () => {
 		const saved: PollingState = { windowStart: T0, seen: { '7': T0 + 1000 } };
 		const store = memoryStore(saved);
-		await newRequestPolling.onEnable({ store, isRepublish: true });
+		await newRequestPolling.onEnable({ store, isResubscribe: true });
 		expect(store.saved()).toEqual(saved);
 	});
 });

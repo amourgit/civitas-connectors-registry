@@ -13,7 +13,7 @@ export const upsertRecordAction = createAction({
   description: 'Creates a record or merges fields into it if it exists.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates the record with the given "table:id" id when it does not exist, otherwise merges the given fields into it, and returns the record. Repeating it with the same data gives the same result. Use Create Record when the id should be generated.',
     idempotent: true,
   },

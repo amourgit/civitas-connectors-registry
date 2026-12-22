@@ -11,7 +11,7 @@ export const listMembers = createAction({
 	displayName: 'List Members',
 	description: 'Lists the members of your SmartSuite workspace.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns one page of SmartSuite workspace members (member ID, full name, emails, role, job title). Use member IDs for user fields and comment assignment. Page with offset. Read-only and idempotent.',
 		idempotent: true,
 	},

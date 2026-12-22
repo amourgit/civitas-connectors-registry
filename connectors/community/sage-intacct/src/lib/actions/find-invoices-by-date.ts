@@ -13,7 +13,7 @@ export const findInvoicesByDateAction = createAction({
   description: 'Find AR invoices whose invoice date falls in a date range.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Sage Intacct AR invoices by invoice date. from_date and to_date are strict YYYY-MM-DD dates and both are inclusive. customer_id optionally limits results to one customer (exact customer ID). Returns count, truncated (true when more than 500 invoices matched) and up to 500 records ordered oldest first, each with key, invoice number, state, dates, customer, totals and timestamps. Read-only.',
     idempotent: true,

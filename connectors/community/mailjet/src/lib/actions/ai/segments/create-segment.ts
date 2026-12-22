@@ -12,7 +12,7 @@ export const mailjetCreateSegmentAction = createAction({
 	description: 'Creates a contact segment.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a segment that selects contacts by a rule over contact properties, for use as the segment of a campaign draft.',
 		idempotent: false,

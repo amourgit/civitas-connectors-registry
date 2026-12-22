@@ -31,7 +31,7 @@ export const getQuota = createAction({
   displayName: 'Get Quota',
   description: 'Gets the storage and message quota for a folder.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the storage (in bytes) and message-count usage and limits of the quota root that applies to a folder, via the IMAP QUOTA extension. Use to check whether the mailbox is near full. has_quota=false means the server reports no quota for that folder. Fails with a clear message when the server lacks QUOTA. Read-only, safe to retry.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const askDeepseek = createAction({
   classification: 'READ',
   displayName: 'Ask DeepSeek',
   description: 'Send a question or instruction to a DeepSeek model and get a reply.',
-  aiMetadata: { description: 'Sends a question to a DeepSeek chat model and returns the generated text, with optional sampling controls and a text-or-JSON response format (JSON mode also requires instructing the model to emit JSON in the prompt); it runs stateless by default, or keeps conversation history across runs and flows when a memory key is set. It is the only action this piece exposes, so use it for any DeepSeek completion and pick a different vendor piece when the model must not be DeepSeek. Requires a model, a question, and a maximum token count; not idempotent: each call produces a fresh completion and, when a memory key is set, appends to the stored history.', idempotent: false },
+  usageHints: { description: 'Sends a question to a DeepSeek chat model and returns the generated text, with optional sampling controls and a text-or-JSON response format (JSON mode also requires instructing the model to emit JSON in the prompt); it runs stateless by default, or keeps conversation history across runs and flows when a memory key is set. It is the only action this piece exposes, so use it for any DeepSeek completion and pick a different vendor piece when the model must not be DeepSeek. Requires a model, a question, and a maximum token count; not idempotent: each call produces a fresh completion and, when a memory key is set, appends to the stored history.', idempotent: false },
   propertyGroups: [
     { key: 'settings', display: 'section', label: 'Settings', icon: 'sliders', props: ['model', 'maxTokens'] },
     { key: 'message', display: 'section', label: 'Message', icon: 'text', props: ['responseFormat', 'prompt'] },
@@ -175,7 +175,7 @@ export const askDeepseek = createAction({
       }),
     );
 
-    const storedHistory = memoryKey ? await store.get(memoryKey, StoreScope.PROJECT) : null;
+    const storedHistory = memoryKey ? await store.get(memoryKey, StoreScope.SHARED) : null;
     const parsedHistory = messageListSchema.safeParse(storedHistory ?? []);
     if (!parsedHistory.success) {
       throw new Error('The conversation saved under this memory ID is unreadable. Use a new ID.');
@@ -213,7 +213,7 @@ export const askDeepseek = createAction({
       await store.put(
         memoryKey,
         [...messageHistory, { role: reply.role, content: reply.content ?? '' }],
-        StoreScope.PROJECT,
+        StoreScope.SHARED,
       );
     }
 

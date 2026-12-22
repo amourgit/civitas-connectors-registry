@@ -13,7 +13,7 @@ export const attioGetListEntryAction = createAction({
 	description: 'Gets a list entry by its ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets one list entry by list and entry ID, with its list-specific values.',
 		idempotent: true,
 	},

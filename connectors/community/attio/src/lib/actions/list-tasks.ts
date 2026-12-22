@@ -13,7 +13,7 @@ export const listTasksAction = createAction({
 	displayName: 'List Tasks',
 	description: 'Lists tasks, filtered by linked record, assignee or status.',
 	audience: 'human',
-	aiMetadata: { description: 'Lists tasks in Attio, optionally narrowed by linked object type, linked record, assignee (member email/ID, or "null" for unassigned), and completion status. With no filters it returns all tasks. Use this to find tasks before getting or updating one. Read-only and idempotent.', idempotent: true },
+	usageHints: { description: 'Lists tasks in Attio, optionally narrowed by linked object type, linked record, assignee (member email/ID, or "null" for unassigned), and completion status. With no filters it returns all tasks. Use this to find tasks before getting or updating one. Read-only and idempotent.', idempotent: true },
 	propertyGroups: [
 		{ key: 'link', display: 'section', label: 'Linked To', icon: 'paperclip', props: ['linked_object', 'linked_record_id'] },
 		{ key: 'filters', display: 'section', label: 'Filters', icon: 'filter', props: ['assignee', 'is_completed'] },

@@ -12,7 +12,7 @@ export const listObjectsAction = createAction({
     displayName: 'List Objects (Batch)',
     description: 'List users, devices, groups or applications, one page at a time or all pages at once.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Lists JumpCloud objects of one type (users, systems/devices, user groups, device groups or SSO applications) in a stable order, with paging. Returns items plus total_count and next_skip; pass next_skip back as Skip to continue. Use Search Objects to filter by name or field. Safe to retry.',
         idempotent: true,

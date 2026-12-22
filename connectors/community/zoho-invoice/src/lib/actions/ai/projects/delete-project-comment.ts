@@ -13,7 +13,7 @@ export const deleteProjectCommentAction = createAction({
 	description: 'Deletes a comment from a project.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes one comment from a project. Use List Projects for the project ID and List Project Comments for the comment ID. Cannot be undone.',
 		idempotent: false,

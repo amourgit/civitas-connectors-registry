@@ -11,7 +11,7 @@ export const wooAiListProductCategories = createAction({
   displayName: 'List Product Categories',
   description: 'List product categories, optionally filtered by name, slug or parent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists product categories with their ids, slugs, parents and product counts. Use it to find a category id for list_products, create_product or update_product, and before create_product_category to avoid a duplicate. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

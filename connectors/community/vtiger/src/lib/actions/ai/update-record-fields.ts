@@ -27,7 +27,7 @@ export const updateRecordFieldsAction = createAction({
   description: 'Changes only the given fields of a Vtiger record.',
   classification: 'WRITE',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you pass on one record (Vtiger revise); every other field keeps its value and mandatory fields need not be restated. Send an empty string to clear a field. Re-running with the same values leaves the record unchanged.',
     idempotent: true,

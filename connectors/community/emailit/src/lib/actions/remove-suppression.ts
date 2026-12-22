@@ -11,7 +11,7 @@ export const removeSuppressionAction = createAction({
   description: 'Remove a suppression so Emailit can send to the address again.',
   audience: 'both',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes one Emailit suppression by suppression ID (sup_…) or email address so the address can receive email again. An address with several suppression types needs one call per type (use the ID to target one). If nothing matches, returns alreadyRemoved=true instead of failing. Needs a Full Access key.',
     idempotent: true,

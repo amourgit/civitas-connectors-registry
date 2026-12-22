@@ -12,7 +12,7 @@ export const updateAssetAction = createAction({
 	description: 'Updates the display name or alt text of an asset.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sets an asset's display name and/or alt text; fields left empty keep their value. Set at least one. Alt text is per locale, the display name is not. Get the asset id from List Assets or Upload Asset.",
 		idempotent: true,

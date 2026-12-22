@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { ApitemplateAuth } from './lib/common/auth';
 import { createImage } from './lib/actions/create-image';
 import { createPdf } from './lib/actions/create-pdf';
@@ -12,16 +12,15 @@ import { listTemplates } from './lib/actions/list-templates';
 import { getTemplate } from './lib/actions/get-template';
 import { updateTemplate } from './lib/actions/update-template';
 import { mergePdfs } from './lib/actions/merge-pdfs';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { ApitemplateAuthConfig, ApitemplateRegion, getRegionalBaseUrl } from './lib/common/client';
 
-export const apitemplateIo = createPiece({
+export const apitemplateIo = createConnector({
   displayName: 'APITemplate.io',
   auth: ApitemplateAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/apitemplate-io.png',
-  categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
   authors: ['Sanket6652'],
   actions: [
     createImage,

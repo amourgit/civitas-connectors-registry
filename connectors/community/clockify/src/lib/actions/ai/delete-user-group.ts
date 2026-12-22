@@ -13,7 +13,7 @@ export const deleteUserGroupAction = createAction({
 	description: 'Deletes a user group.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a user group. Its members stay in the workspace; only the grouping and its project memberships go. Needs workspace admin.',
 		idempotent: false,

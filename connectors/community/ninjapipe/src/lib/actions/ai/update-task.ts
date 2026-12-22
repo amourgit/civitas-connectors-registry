@@ -14,7 +14,7 @@ export const aiUpdateTask = createAction({
   displayName: 'Update Task',
   description: 'Updates a task in a project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Change a task by project_id and task_id (from ai_list_tasks): title, description, status (e.g. Done to complete it), priority, assignee_id or due_date. Only the fields you give change; clear_fields empties them. Repeating the same call gives the same result.',
     idempotent: true,

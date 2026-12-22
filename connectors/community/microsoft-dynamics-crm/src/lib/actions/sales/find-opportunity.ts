@@ -12,7 +12,7 @@ export const findOpportunityAction = createAction({
   displayName: 'Find Opportunity',
   description: 'Finds opportunities by topic. Returns the most recently modified match first.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Dynamics 365 opportunities by topic (exact or contains). Read-only and safe to retry.',
     idempotent: true,

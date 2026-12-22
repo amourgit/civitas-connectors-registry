@@ -10,7 +10,7 @@ export const pageAction = createAction({
   description: 'Record that a user viewed a web page.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: { description: 'Sends a page event to Dittofeed recording that a user viewed a web page, optionally with a page name and properties such as url, path or referrer. Use for website page views; use the screen action for mobile app screens. Provide exactly one of userId or anonymousId. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Sends a page event to Dittofeed recording that a user viewed a web page, optionally with a page name and properties such as url, path or referrer. Use for website page views; use the screen action for mobile app screens. Provide exactly one of userId or anonymousId. Each call appends a new event with a fresh messageId, so it is not idempotent.', idempotent: false },
   props: {
     userId: dittofeedProps.userIdProp(),
     anonymousId: dittofeedProps.anonymousIdProp(),

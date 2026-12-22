@@ -12,7 +12,7 @@ export const listGroupCustomFields = createAction({
   audience: 'ai',
   classification: 'SEARCH',
   outputSchema: folkOutputSchemas.customFields,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists a Folk group\'s custom fields (name, type, select options) for people, companies or an object type such as "Deals". Use the names and option labels to fill Custom Field Values or custom field filters. Paged with hasMore and nextCursor. Read-only.',
     idempotent: true,

@@ -15,7 +15,7 @@ export const stripeUpdatePrice = createAction({
   displayName: 'Update Price (Agent)',
   description: 'Update or archive a Stripe price.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates a Stripe price (set active=false to archive it, or edit its nickname/metadata). The unit amount is immutable — create a new price to change it. active takes true, false or unchanged; leave it out or pass unchanged to keep the price active or archived as it is. Only the fields you supply change. Idempotent: re-applying the same update converges.',
     idempotent: true,

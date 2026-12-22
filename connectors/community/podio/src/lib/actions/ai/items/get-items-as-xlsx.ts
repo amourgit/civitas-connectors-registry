@@ -13,7 +13,7 @@ export const getItemsAsXlsxAction = createAction({
   description: 'Downloads the items of an app as an Excel (xlsx) file.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns up to 1000 of an app\'s items, matching a saved view and/or filters, as an Excel xlsx file. Filter values are strings: "1;2" for lists, "20-100" for ranges, "user:1" for created_by. Use Export Items for larger exports. The app id comes from List Apps in Space, view ids from List Views and field ids from Get App.',
     idempotent: true,

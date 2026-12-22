@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { smartsuiteAuth } from './lib/auth';
 import { SMARTSUITE_API_URL } from './lib/common/constants';
@@ -39,13 +39,12 @@ import { attachFileByIdAi } from './lib/actions/ai/attach-file-by-id';
 import { newRecord } from './lib/triggers/new-record';
 import { updatedRecord } from './lib/triggers/updated-record';
 
-export const smartsuite = createPiece({
+export const smartsuite = createConnector({
 	displayName: 'SmartSuite',
 	description: 'Collaborative work management platform combining databases with spreadsheets.',
 	logoUrl: 'https://cdn.activepieces.com/pieces/smartsuite.png',
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	auth: smartsuiteAuth,
-	minimumSupportedRelease: '0.88.2',
 	authors: ['Kunal-Darekar', 'kishanprmr'],
 	actions: [
 		createRecord,

@@ -14,7 +14,7 @@ export const updateTask = createAction({
   displayName: 'Update Task',
   description: 'Updates a task. Fields left blank keep their value; use Clear Fields to empty them.',
   audience: 'human',
-  aiMetadata: { description: 'Update a task in a NinjaPipe project. Only filled fields change. Re-running with the same input gives the same result.', idempotent: true },
+  usageHints: { description: 'Update a task in a NinjaPipe project. Only filled fields change. Re-running with the same input gives the same result.', idempotent: true },
   outputSchema: ninjapipeSchemas.task,
   props: {
     projectId: ninjapipeProps.projectRequired(),

@@ -13,7 +13,7 @@ export const senderListCampaignsAction = createAction({
 	description: 'Lists one page of email campaigns.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of email campaigns with their ID, title, subject, status, schedule and send stats, optionally filtered by status. Use it to find a campaign ID. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

@@ -11,7 +11,7 @@ export const asanaCreateSectionAction = createAction({
   displayName: 'Create Section',
   description: 'Create a section (list heading or board column) in an Asana project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new section in a project, at the end or before/after an existing section. Sections are list headings or board columns; move tasks into one with Move Task to Section. Each call creates a separate section, so retries duplicate.',
     idempotent: false,

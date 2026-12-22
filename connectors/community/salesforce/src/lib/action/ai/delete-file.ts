@@ -12,7 +12,7 @@ export const deleteFile = createAction({
 	displayName: 'Delete File',
 	description: 'Delete a Salesforce file and all its versions.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a Salesforce File, all of its versions and its links to records, by its content document id (starts with 069). Destructive: confirm the id with Get File Info first; the file goes to the Recycle Bin and disappears from every record it was shared on. Not idempotent: a second call fails because the file no longer exists.',
 		idempotent: false,

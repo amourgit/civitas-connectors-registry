@@ -10,7 +10,7 @@ export const listSpaces = createAction({
   displayName: 'List Spaces',
   description: 'List the spaces in your GoodMem account, optionally filtered by name.',
   audience: 'both',
-  aiMetadata: { description: 'Lists GoodMem spaces (memory containers) with their IDs, names and embedders. Use it to find the space ID needed by Store Memory, List Memories or Retrieve Memories. Optionally filter by name. Returns up to Maximum Results spaces plus a nextToken when more exist; pass that token back to get the next page. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists GoodMem spaces (memory containers) with their IDs, names and embedders. Use it to find the space ID needed by Store Memory, List Memories or Retrieve Memories. Optionally filter by name. Returns up to Maximum Results spaces plus a nextToken when more exist; pass that token back to get the next page. Read-only and idempotent.', idempotent: true },
   outputSchema: goodmemOutputSchemas.listSpaces,
   props: {
     name: Property.ShortText({

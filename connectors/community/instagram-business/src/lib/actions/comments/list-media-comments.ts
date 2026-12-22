@@ -12,7 +12,7 @@ export const listMediaComments = createAction({
   displayName: 'List Comments',
   description: 'List the top-level comments on one Instagram post.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the top-level comments on one Instagram post, with author, text, timestamp, like count and whether the comment is hidden. Replies are not included — use List Comment Replies for those. Read-only and idempotent.',
     idempotent: true,

@@ -9,7 +9,7 @@ export const mergePdfsAction = createAction({
   description: 'Join two or more PDFs into one, in the order given.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Joins two or more PDF files into a single PDF with Pdfcrowd, keeping the order in which they are listed. Each item must be a PDF file (a file reference from an earlier step or a public URL to the file). Returns the merged PDF as a file reference plus the page count. Each call creates a new file and consumes Pdfcrowd credits.',
     idempotent: false,

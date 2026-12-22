@@ -14,7 +14,7 @@ export const ghostGetTier = createAction({
   displayName: 'Get Tier',
   description: 'Get a membership tier by ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one membership tier by ID with its prices, currency, benefits, visibility and active state.',
     idempotent: true,
   },

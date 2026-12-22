@@ -1,15 +1,15 @@
 import {
 	createAction,
 	Property,
-	PiecePropValueSchema,
-	AppConnectionValueForAuthProperty,
+	ConnectorPropValueSchema,
+	CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { HttpMethod } from '@civitas/connector-common';
 import { teamworkRequest } from '../common/client';
 
 // Helper to fetch all tasks, handling pagination
-async function getAllTasks(auth: AppConnectionValueForAuthProperty<typeof teamworkAuth>) {
+async function getAllTasks(auth: CredentialValueForAuthProperty<typeof teamworkAuth>) {
 	let allTasks: any[] = [];
 	let page = 1;
 	let moreTasks = true;
@@ -38,7 +38,7 @@ export const updateTask = createAction({
 	displayName: 'Update Task',
 	description: 'Modify a task’s fields (due date, assignee, content, priority, etc.).',
 	audience: 'both',
-	aiMetadata: { description: 'Updates fields on an existing Teamwork task identified by task ID — only the fields you supply (content, description, assignees, start/due dates, priority, tags) are changed. Use to edit a task after it exists. Idempotent — repeating the same update yields the same final task state.', idempotent: true },
+	usageHints: { description: 'Updates fields on an existing Teamwork task identified by task ID — only the fields you supply (content, description, assignees, start/due dates, priority, tags) are changed. Use to edit a task after it exists. Idempotent — repeating the same update yields the same final task state.', idempotent: true },
 	auth: teamworkAuth,
 	props: {
 		taskId: Property.Dropdown({

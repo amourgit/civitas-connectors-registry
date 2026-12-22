@@ -15,7 +15,7 @@ export const updateInvoiceCustomFieldsAction = createAction({
   description: 'Updates custom field values of an existing Zoho Books invoice.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the values of the given custom fields on an invoice without touching its other fields. Custom field IDs come from Get Invoice Custom Fields or the custom_fields of Get Invoice.',
     idempotent: true,

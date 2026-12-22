@@ -15,7 +15,7 @@ export const deleteOneDocumentAction = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   outputSchema: deleteDocumentsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently deletes at most one document, the first that matches the filter; there is no undo. Pick it over Delete Documents when exactly one record should go, e.g. by _id ({"_id": {"$oid": "<id>"}}). An empty filter is rejected.',
     idempotent: false,
   },

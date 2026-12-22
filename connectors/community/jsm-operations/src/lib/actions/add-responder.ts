@@ -12,7 +12,7 @@ export const addResponderAction = createAction({
     displayName: 'Add Responder to Alert',
     description: 'Add a team, user, schedule or escalation as a responder.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Adds one responder (team, user, schedule or escalation) to a JSM Operations alert so they are notified. Use Assign Alert to change the owner instead. Needs an Atlassian account connection. Adding an existing responder has no further effect, so it is safe to retry.',
         idempotent: true,

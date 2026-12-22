@@ -12,7 +12,7 @@ export const addCampaignRecipientsByIdAction = createAction({
   displayName: 'Add Campaign Recipients by ID',
   description: 'Add emails or leads to a campaign (sequence) by campaign ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds up to 50 emails and/or 50 numeric lead IDs (from Search Leads) as recipients of a Hunter campaign (ID from List Campaigns). Recipients already in the campaign, invalid, bounced or unsubscribed come back in skipped_recipients with a reason, so a repeat call adds nothing new. A started campaign emails new recipients automatically.',
     idempotent: false,

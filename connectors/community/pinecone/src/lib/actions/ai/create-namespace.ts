@@ -14,7 +14,7 @@ export const pineconeCreateNamespaceAction = createAction({
 	description: 'Creates an empty namespace in a serverless index.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an empty namespace in a serverless index, optionally listing the metadata fields to index for filtering (other fields are then not filterable). Writing records to a new namespace also creates it, so this is only needed to set filterable fields up front.',
 		idempotent: false,

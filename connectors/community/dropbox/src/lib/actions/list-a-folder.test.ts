@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpRequest, httpClient } from '@civitas/connector-common';
 import {
-  AppConnectionType,
-  AppConnectionValueForAuthProperty,
+  CredentialType,
+  CredentialValueForAuthProperty,
   createMockActionContext,
 } from '@civitas/connector-sdk';
 import { dropboxAuth } from '../auth';
 import { dropboxListAFolder } from './list-a-folder';
 
-const AUTH: AppConnectionValueForAuthProperty<typeof dropboxAuth> = {
-  type: AppConnectionType.OAUTH2,
+const AUTH: CredentialValueForAuthProperty<typeof dropboxAuth> = {
+  type: CredentialType.OAUTH2,
   access_token: 'test-token',
   client_id: 'client',
   client_secret: 'secret',

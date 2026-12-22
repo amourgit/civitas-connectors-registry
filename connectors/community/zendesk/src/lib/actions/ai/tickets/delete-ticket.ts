@@ -13,7 +13,7 @@ export const zendeskDeleteTicket = createAction({
   description: 'Move a ticket to deleted tickets.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Soft-deletes one ticket: it moves to deleted tickets for 30 days and can be brought back with Restore Ticket until Zendesk purges it. Requires an admin or an agent with permission to delete tickets. Use Mark Tickets as Spam instead for spam, which also suspends the requester.',
     idempotent: true,

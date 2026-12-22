@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
   Property,
   StaticPropsValue,
@@ -59,7 +59,7 @@ interface QueryResponse {
 }
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bigQueryAuth>,
+  CredentialValueForAuthProperty<typeof bigQueryAuth>,
   StaticPropsValue<typeof props>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -152,7 +152,7 @@ export const updatedRowTrigger = createTrigger({
   displayName: 'Updated Row',
   description:
     'Triggers when a row changes, using a column that records the update time.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires for each row whose updated-at TIMESTAMP column advances past the previous check, representing a modified row in a BigQuery table. Requires that column to be set whenever a row changes; supplying an optional created-at column excludes brand-new rows so only genuine updates fire.',
   },

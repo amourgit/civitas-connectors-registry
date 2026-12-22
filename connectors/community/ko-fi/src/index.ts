@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { koFiAuth } from './lib/auth';
 import { newCommission } from './lib/triggers/new-commission';
@@ -7,15 +7,14 @@ import { newDonation } from './lib/triggers/new-donation';
 import { newShopOrder } from './lib/triggers/new-shop-order';
 import { newSubscription } from './lib/triggers/new-subscription';
 
-export const koFi = createPiece({
+export const koFi = createConnector({
   displayName: 'Ko-fi',
   description:
     'Receive triggers for donations, subscriptions, commissions, and shop orders from Ko-fi.',
   auth: koFiAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/ko-fi.png',
   authors: ['zeiyre', 'sanket-a11y'],
-  categories: [PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.PAYMENT_PROCESSING],
   actions: [],
   triggers: [newDonation, newSubscription, newCommission, newShopOrder],
 });

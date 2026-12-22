@@ -1,4 +1,4 @@
-import { AppConnectionType, AppConnectionValueForAuthProperty, PieceAuth } from '@civitas/connector-sdk';
+import { CredentialType, CredentialValueForAuthProperty, ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, HttpMethod, httpClient } from '@civitas/connector-common';
 
 const INVALID_TOKEN_STATUSES = [400, 401, 403];
@@ -15,7 +15,7 @@ function isInvalidTokenError(error: unknown): boolean {
 }
 
 export const hubspotAuth = [
-	PieceAuth.OAuth2({
+	ConnectorAuth.OAuth2({
 		authUrl: 'https://app.hubspot.com/oauth/authorize',
 		tokenUrl: 'https://api.hubapi.com/oauth/v1/token',
 		required: true,
@@ -52,7 +52,7 @@ export const hubspotAuth = [
 			// 'business_units_view.read'
 		],
 	}),
-	PieceAuth.CustomAuth({
+	ConnectorAuth.CustomAuth({
 		displayName: 'Private App Access Token',
 		description: `In HubSpot, go to **Development > Legacy Apps** in the left sidebar, create (or open) a private app, and on the **Scopes** tab grant the scopes for the actions you plan to use. They group roughly as:
   - **Contacts, companies & deals** — \`crm.objects.contacts.read\`, \`crm.objects.contacts.write\`, \`crm.objects.companies.read\`, \`crm.objects.companies.write\`, \`crm.objects.deals.read\`, \`crm.objects.deals.write\`, \`crm.objects.line_items.read\`, \`crm.schemas.contacts.read\`, \`crm.schemas.companies.read\`, \`crm.schemas.deals.read\`, \`crm.schemas.line_items.read\`
@@ -66,7 +66,7 @@ export const hubspotAuth = [
 Then copy the **Access Token** from the **Auth** tab and paste it below. Private app tokens never expire.`,
 		required: true,
 		props: {
-			access_token: PieceAuth.SecretText({
+			access_token: ConnectorAuth.SecretText({
 				displayName: 'Private App Access Token',
 				description: 'The access token generated for your HubSpot private app.',
 				required: true,
@@ -93,7 +93,7 @@ Then copy the **Access Token** from the **Auth** tab and paste it below. Private
 	}),
 ];
 
-export type HubspotAuthValue = AppConnectionValueForAuthProperty<typeof hubspotAuth>;
+export type HubspotAuthValue = CredentialValueForAuthProperty<typeof hubspotAuth>;
 
 export const getHubspotAccessToken = (auth: HubspotAuthValue): string =>
-	auth.type === AppConnectionType.CUSTOM_AUTH ? auth.props.access_token:auth.access_token;
+	auth.type === CredentialType.CUSTOM_AUTH ? auth.props.access_token:auth.access_token;

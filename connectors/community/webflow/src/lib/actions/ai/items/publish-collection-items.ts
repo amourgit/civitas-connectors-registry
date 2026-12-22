@@ -13,7 +13,7 @@ export const publishCollectionItemsAction = createAction({
 	description: 'Publishes staged CMS collection items to the live site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Publishes the staged version of one or more items of a CMS collection to the live site, without publishing the rest of the site. The response lists the published item ids and any per-item errors. A collection created since the last site publish returns 404 here until a site publish finishes (Publish Site returns before the publish is done; retry after a few seconds). Get the collection id from List Collections and the item ids from List Collection Items or Create Collection Item.',
 		idempotent: true,

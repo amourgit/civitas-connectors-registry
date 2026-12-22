@@ -127,8 +127,8 @@ describe('QA: Postgres New Row edge cases', () => {
     await db.exec(`INSERT INTO ${table} (created_at, name) VALUES ('2026-11-01T10:00:00Z', 'a'), ('2026-11-01T11:00:00Z', 'b'), ('2026-11-01T12:00:00Z', 'c')`);
     const { store } = memoryStore();
     await trigger.onEnable(hookContext({ store, table }));
-    await trigger.onDisable(hookContext({ store, table, direction: 'ASC', isRepublish: true }));
-    await trigger.onEnable(hookContext({ store, table, direction: 'ASC', isRepublish: true }));
+    await trigger.onDisable(hookContext({ store, table, direction: 'ASC', isResubscribe: true }));
+    await trigger.onEnable(hookContext({ store, table, direction: 'ASC', isResubscribe: true }));
     expect(await poll({ store, table, direction: 'ASC' })).toEqual([]);
     await db.exec(`INSERT INTO ${table} (created_at, name) VALUES ('2026-11-01T09:00:00Z', 'asc-new')`);
     expect(await poll({ store, table, direction: 'ASC' })).toEqual(['asc-new']);

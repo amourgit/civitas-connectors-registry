@@ -14,7 +14,7 @@ export const zohoDeskListTicketResolutionHistoryAction = createAction({
 	description: "Lists earlier versions of a ticket's resolution note.",
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the earlier versions of one ticket's resolution note, with who changed it and when.",
 		idempotent: true,

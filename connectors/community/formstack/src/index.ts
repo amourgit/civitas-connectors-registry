@@ -1,5 +1,5 @@
 import {
-  createPiece,
+  createConnector,
   OAuth2PropertyValue,
 } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
@@ -14,10 +14,9 @@ import { newSubmission } from './lib/triggers/new-submission';
 import { newForm } from './lib/triggers/new-form';
 import { BASE_URL } from './lib/common/client';
 
-export const formstack = createPiece({
+export const formstack = createConnector({
   displayName: 'Formstack',
   auth: formStackAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/formstack.png',
   authors: ['Sanket6652', 'onyedikachi-david'],
   actions: [

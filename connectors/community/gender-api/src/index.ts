@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { genderApiAuth } from './lib/common/auth';
 import { getStatistics } from './lib/actions/get-statistics';
 import { getGenderByFullName } from './lib/actions/get-gender-by-full-name';
@@ -8,10 +8,9 @@ import { getCountryOfOrigin } from './lib/actions/get-country-of-origin';
 import { genderApiCommon } from './lib/common/client';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
-export const genderApi = createPiece({
+export const genderApi = createConnector({
   displayName: 'Gender API',
   auth: genderApiAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/gender-api.png',
   authors: ['sanket-a11y', 'OdaiAhmed99'],
   description: 'Predict gender from a first name, full name or email, and find the likely country of origin of a name, using Gender API.',

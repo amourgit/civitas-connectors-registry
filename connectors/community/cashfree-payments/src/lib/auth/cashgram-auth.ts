@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
 export interface CashgramAuthCredentials {
   clientId: string;
@@ -122,7 +122,7 @@ export function validateCashgramCredentials(credentials: CashgramAuthCredentials
   return validateAuthCredentials('client_credentials_with_public_key', credentials);
 }
 
-export const cashfreePaymentsAuth = PieceAuth.CustomAuth({
+export const cashfreePaymentsAuth = ConnectorAuth.CustomAuth({
   description: `Connect your Cashfree account
 
 This connector requires Cashfree API credentials (Client ID and Client Secret). Important: each Cashfree product is a separate product and requires its own credentials. For example, the Payments API and the Payouts API each need their own Client ID / Client Secret pairs.

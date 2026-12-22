@@ -14,7 +14,7 @@ export const clickupRemoveTagFromTaskAi = createAction({
   classification: 'WRITE',
   description: 'Remove a tag from a task',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Remove a tag from a ClickUp task by tag name. This only detaches the tag from this task; the tag itself remains in the space. Use Add Tag To Task to attach one. Removing a tag the task does not have is a no-op, so it is idempotent.',
     idempotent: true,

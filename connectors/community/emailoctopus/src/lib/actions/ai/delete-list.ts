@@ -13,7 +13,7 @@ export const deleteListAction = createAction({
 	description: 'Permanently deletes a list and all its contacts.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes an EmailOctopus list together with all of its contacts, fields and tags. Cannot be undone.',
 		idempotent: false,

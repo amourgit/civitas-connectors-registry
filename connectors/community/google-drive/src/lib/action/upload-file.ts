@@ -12,7 +12,7 @@ export const googleDriveUploadFile = createAction({
   classification: 'WRITE',
   description: 'Upload a file to Google Drive.',
   audience: 'human',
-  aiMetadata: { description: 'Uploads a binary file (from a URL or base64 input) into Google Drive, optionally inside a parent folder. Use to store an existing file or attachment in Drive; the MIME type is inferred from the file extension. Not idempotent: each call creates a new file.', idempotent: false },
+  usageHints: { description: 'Uploads a binary file (from a URL or base64 input) into Google Drive, optionally inside a parent folder. Use to store an existing file or attachment in Drive; the MIME type is inferred from the file extension. Not idempotent: each call creates a new file.', idempotent: false },
   displayName: 'Upload File',
   props: {
     fileName: Property.ShortText({

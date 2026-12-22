@@ -14,7 +14,7 @@ export const createConversationOnObjectAction = createAction({
   description: 'Starts a new private conversation attached to an object such as an item, task or status.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a new private Podio conversation attached to an object, such as an item, task or status, with the given users. For a conversation not tied to an object use Create Conversation. User ids come from List Space Members or Get Organization Members, file ids from Upload File, embed ids from Create Embed.',
     idempotent: false,

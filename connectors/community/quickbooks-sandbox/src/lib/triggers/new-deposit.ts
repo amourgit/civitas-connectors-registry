@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
     TriggerStrategy,
     createTrigger,
 } from "@civitas/connector-sdk";
@@ -11,7 +11,7 @@ import dayjs from 'dayjs';
 import { newDepositOutputSchema } from '../output-schemas';
 
 const polling: Polling<
- AppConnectionValueForAuthProperty<typeof quickbooksAuth>,
+ CredentialValueForAuthProperty<typeof quickbooksAuth>,
   Record<string, unknown>
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -45,7 +45,7 @@ export const newDeposit = createTrigger({
     outputSchema: newDepositOutputSchema,
     displayName: 'New Deposit',
     description: 'Triggers when a Deposit is created.',
-    aiMetadata: {
+    usageHints: {
       description: 'Fires when a new deposit is created in the connected QuickBooks company, emitting the newly created deposit record. Use to react to funds being deposited into an account.',
     },
     props: {},

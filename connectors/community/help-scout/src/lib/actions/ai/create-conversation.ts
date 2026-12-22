@@ -11,7 +11,7 @@ export const aiCreateConversation = createAction({
   displayName: 'Create Conversation (by ID)',
   description: 'Starts a new conversation using plain mailbox, customer and user IDs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Help Scout conversation in a mailbox with one initial thread. Identify the customer by customerId (from Find Customer) or customerEmail (a new customer is created if unknown). Get mailboxId from List Mailboxes and user IDs from List Users. Thread type "customer" records a message from the customer; "reply" sends an email to the customer. Not idempotent: every call creates a separate conversation, so search first if a duplicate would matter.',
     idempotent: false,

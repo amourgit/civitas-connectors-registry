@@ -11,7 +11,7 @@ export const todoistCreateProjectAction = createAction({
   displayName: 'Create Project',
   description: 'Create a new Todoist project.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Todoist project with the given name and optional color, parent project, view style, description and favorite flag. Use to add a fresh project; to nest it under another project pass that project\'s ID as parent_id (resolve via List Projects). Not idempotent: each call creates a separate project even with an identical name.',
     idempotent: false,

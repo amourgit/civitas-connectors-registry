@@ -11,7 +11,7 @@ export const countIssuesAiAction = createAction({
 	displayName: 'Count Issues',
 	description: 'Returns an approximate count of issues matching a JQL query.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Return an approximate count of the issues matching a JQL query without fetching them. Use it for totals and reporting; to read the issues use Search Issues by JQL. The JQL must be bounded by at least one restriction such as a project, assignee or date clause, otherwise Jira rejects it. Read-only.',
 		idempotent: true,

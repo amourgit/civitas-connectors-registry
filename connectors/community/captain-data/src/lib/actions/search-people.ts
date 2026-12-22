@@ -13,7 +13,7 @@ export const searchPeople = createAction({
   description:
     'Searches LinkedIn Sales Navigator people with a query and returns one page of up to 25 results. Costs 1 credit plus 1 credit per result.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs a Sales Navigator people search and returns one page (up to 25) of people with uid, name, job title, company and LinkedIn URLs. Costs 1 credit plus 1 per result, so keep queries narrow. query is the Sales Navigator query string (the part after "?query=" in a Sales Navigator people search URL). It must use Sales Navigator filter syntax, e.g. (keywords:CEO); plain text such as CEO is rejected, and account-specific filters are not supported. When has_more is true, call again with cursor set to next_cursor; cursors expire after 24 hours, and an expired cursor means starting again from the first page.',
     idempotent: true,

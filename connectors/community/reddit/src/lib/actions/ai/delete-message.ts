@@ -12,7 +12,7 @@ export const redditDeleteMessage = createAction({
   description: 'Deletes a private message from your inbox.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a received private message from your inbox; the other party keeps their copy. Accepts the message id with or without the t4_ prefix, from List Messages. Cannot be undone. Needs the `privatemessages` scope: older connections must reconnect.',
     idempotent: false,

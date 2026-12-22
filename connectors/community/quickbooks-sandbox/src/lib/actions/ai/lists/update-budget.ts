@@ -13,7 +13,7 @@ export const updateBudgetAction = createAction({
 	description: 'Changes fields of an existing budget.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one budget: it reads the current budget and sends it back with your changes, so unset fields keep their values. Setting Budget Details replaces every amount, so pass the full list (from Get Budget) with your changes. Needs QuickBooks Online Plus or Advanced. Get the id from List Budgets.',
 		idempotent: true,

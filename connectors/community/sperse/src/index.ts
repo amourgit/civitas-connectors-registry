@@ -1,9 +1,9 @@
 import {
-  createPiece,
-  PieceAuth,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { addOrUpdateContactExtended } from './lib/actions/add-or-update-contact-extended';
 import { addOrUpdateContact } from './lib/actions/add-or-update-contact';
 import { addOrUpdateSubscription } from './lib/actions/add-or-update-subscription';
@@ -20,7 +20,7 @@ const markdownDescription = `
   2. Once on the website, locate and click on the admin to obtain your sperse API Key.
 `;
 
-export const sperseAuth = PieceAuth.CustomAuth({
+export const sperseAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
@@ -46,7 +46,7 @@ export const sperseAuth = PieceAuth.CustomAuth({
         ],
       },
     }),
-    api_key: PieceAuth.SecretText({
+    api_key: ConnectorAuth.SecretText({
       displayName: 'Secret API Key',
       description: 'Enter the API Key',
       required: true,
@@ -54,14 +54,13 @@ export const sperseAuth = PieceAuth.CustomAuth({
   },
 });
 
-export const sperse = createPiece({
+export const sperse = createConnector({
   displayName: 'Sperse',
   description:
     'Sperse CRM enables secure payment processing and affiliate marketing for online businesses',
   auth: sperseAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/sperse.png',
-  categories: [PieceCategory.COMMERCE, PieceCategory.PAYMENT_PROCESSING],
+  categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
   authors: ['Trayshmhirk'],
   actions: [
     addOrUpdateContact,

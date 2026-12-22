@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const sageAccountingAuth = PieceAuth.OAuth2({
+export const sageAccountingAuth = ConnectorAuth.OAuth2({
   required: true,
   authUrl: 'https://www.sageone.com/oauth2/auth/central?filter=apiv3.1',
   tokenUrl: 'https://oauth.accounting.sage.com/token',

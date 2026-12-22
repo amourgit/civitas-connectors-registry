@@ -14,7 +14,7 @@ export const moveChannelAction = createAction({
   description: 'Moves a channel to another team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Moves a public or private channel, with its messages, to another team. Fails if some members are not in the target team unless Force is "true", which removes them from the channel. Needs the manage_system permission.',
     idempotent: false,

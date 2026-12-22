@@ -8,7 +8,7 @@ export const conversationClosedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Conversation Closed',
 	description: 'Triggers when a conversation is closed.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a conversation is closed in Intercom, typically when an admin marks it as resolved or finished. Outputs the closed conversation object, including its participants, assignee, tags, state, and statistics.',
 	},
 	props: {},

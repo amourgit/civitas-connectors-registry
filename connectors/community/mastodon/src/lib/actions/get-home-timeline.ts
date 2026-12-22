@@ -11,7 +11,7 @@ export const getHomeTimeline = createAction({
   displayName: 'Get Home Timeline',
   description: 'Get statuses from accounts and hashtags you follow.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of the connected account\'s home timeline (posts and boosts from followed accounts and hashtags), newest first, with cursors for older or newer pages. Use Get Public Timeline for posts from everyone. Read-only and safe to retry.',
     idempotent: true,

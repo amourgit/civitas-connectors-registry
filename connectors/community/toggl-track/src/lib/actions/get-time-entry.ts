@@ -12,7 +12,7 @@ export const getTimeEntry = createAction({
   displayName: 'Get Time Entry',
   description: 'Get a time entry by its ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one time entry by ID. A running entry has duration -1 and no stop. Fails clearly when it does not exist. Read-only.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const sketchToImage = createAction({
   displayName: 'Sketch to Image',
   description: 'Turn a sketch or line drawing into a finished image guided by a prompt (5 credits).',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns a rough sketch or line art into a finished image that follows its outlines and an English prompt; costs 5 credits. For a photo or 3D render whose overall structure should be kept use Structure to Image. Each call is charged.',
     idempotent: false,

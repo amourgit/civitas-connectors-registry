@@ -1,15 +1,14 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { barcodeLookupAuth } from './lib/common/auth';
 import { searchByBarcode } from './lib/actions/search-by-barcode';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const barcodeLookup = createPiece({
+export const barcodeLookup = createConnector({
   displayName: 'Barcode Lookup',
   auth: barcodeLookupAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/barcode-lookup.png',
   authors: ['sanket-a11y'],
-  categories: [PieceCategory.COMMERCE],
+  categories: [ConnectorCategory.COMMERCE],
   description: 'Lookup product information by barcode number',
   actions: [searchByBarcode],
   triggers: [],

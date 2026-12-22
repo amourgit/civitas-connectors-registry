@@ -11,7 +11,7 @@ export const aiAddNote = createAction({
   displayName: 'Add Note (by ID)',
   description: 'Adds an internal note to a conversation identified by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an internal note, visible only to teammates and never emailed to the customer, to a Help Scout conversation. Use for agent-only context; use Send Reply to answer the customer. Not idempotent: each call appends another note.',
     idempotent: false,

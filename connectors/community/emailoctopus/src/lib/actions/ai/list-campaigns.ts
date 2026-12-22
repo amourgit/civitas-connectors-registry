@@ -13,7 +13,7 @@ export const listCampaignsAction = createAction({
 	description: 'Lists the campaigns in the account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists EmailOctopus campaigns one page at a time, with status, subject, sender and send time. Use it to find the campaign ID the report actions need. Returns `paging.next.starting_after` for the next page.',
 		idempotent: true,

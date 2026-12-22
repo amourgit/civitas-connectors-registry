@@ -8,7 +8,7 @@ export default createAction({
   displayName: 'Transfer Playback',
   description: 'Moves playback to another device',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Moves the user's playback to the given device (get ids from Get Devices). Pass play 'yes' to start playing there, 'no' to keep it paused, or omit it to keep the current play state. Needs Spotify Premium. Idempotent: transferring to the device that already plays changes nothing.",
     idempotent: true,
   },

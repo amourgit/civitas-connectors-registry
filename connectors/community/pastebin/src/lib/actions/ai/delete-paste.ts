@@ -12,7 +12,7 @@ export const pastebinDeletePasteAction = createAction({
   description: "Permanently deletes one of the account's pastes.",
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Permanently deletes one of the connected account's own pastes by its paste key; it can't be undone. Get the key from List Pastes or Create Paste. Needs the username and password on the connection.",
     idempotent: false,

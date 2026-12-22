@@ -13,7 +13,7 @@ export const xeroUploadAttachmentAi = createAction({
   displayName: 'Upload Attachment',
   description: 'Attaches a file to an existing invoice, bill, credit note, quote, purchase order, contact or other record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Attaches a file (max 10 MB) to an existing Xero record given by resource type and record ID, such as an invoice, bill, credit note, purchase order, quote, contact, bank transaction or manual journal. Include Online only applies to sales invoices and credit notes. Attachments cannot be deleted through the API. Not idempotent: each call adds another attachment.',
     idempotent: false,

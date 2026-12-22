@@ -9,7 +9,7 @@ export const getFollowedStreams = createAction({
   description: 'List live streams of channels your account follows.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the channels the connected account follows that are live right now, sorted by viewer count. Requires user:read:follows. Returns streams[] (id, user_id, user_login, user_name, game_id, game_name, type, title, viewer_count, started_at, language, thumbnail_url template, tags, is_mature), count and next_cursor.',
     idempotent: true,

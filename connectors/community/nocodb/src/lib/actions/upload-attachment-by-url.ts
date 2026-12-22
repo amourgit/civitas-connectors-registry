@@ -11,7 +11,7 @@ export const uploadAttachmentByUrlAction = createAction({
 	displayName: 'Upload Attachment By URL',
 	description: 'Uploads a file to NocoDB storage from a public URL, for use in an attachment column.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fetches a file from a public URL and stores it in NocoDB storage, returning the attachment metadata to place into an attachment column value on a subsequent create/update record call. Not idempotent: each call stores another copy of the file.',
 		idempotent: false,

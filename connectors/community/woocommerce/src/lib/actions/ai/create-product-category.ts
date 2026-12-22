@@ -11,7 +11,7 @@ export const wooAiCreateProductCategory = createAction({
   displayName: 'Create Product Category',
   description: 'Create a product category.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new product category, optionally under a parent category. Look it up with list_product_categories first: a category with the same name under the same parent is rejected, and the error message then gives the existing category id to use instead.',
     idempotent: false,

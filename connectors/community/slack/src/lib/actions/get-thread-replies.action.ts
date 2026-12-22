@@ -13,7 +13,7 @@ export const slackGetThreadRepliesAiAction = createAction({
   displayName: 'Get Thread Replies',
   description: 'Retrieve the replies in a Slack thread.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieve the replies in a thread given the channel ID and the parent message timestamp; read-only and repeatable. Returns up to 10,000 replies per call; when has_more is true, pass response_metadata.next_cursor as the cursor to continue. The timestamp must be the parent message ts, not a reply ts. Use Get Channel History for top-level channel messages, or Search Messages to find a message by content.',
     idempotent: true,

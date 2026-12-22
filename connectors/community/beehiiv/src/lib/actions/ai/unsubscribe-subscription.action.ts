@@ -11,7 +11,7 @@ export const unsubscribeSubscriptionAiAction = createAction({
 	displayName: 'Unsubscribe Subscriber',
 	description: 'Unsubscribes a subscriber from the publication.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Unsubscribes one beehiiv subscriber, found by Subscription ID or exact Email (exactly one); status becomes inactive and they stop receiving emails, but the record and history are kept. Use "Delete Subscription (AI)" only to erase the record. Running it again on an unsubscribed subscriber changes nothing.',
 		idempotent: true,

@@ -14,7 +14,7 @@ export const microsoftTodoGetTaskAction = createAction({
   description: 'Get one task by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read one Microsoft To Do task (title, notes, status, importance, dates, categories, recurrence) by its list ID and task ID. Use List Tasks first when you only know the title. Read-only.',
     idempotent: true,

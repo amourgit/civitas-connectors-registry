@@ -11,7 +11,7 @@ export const getObjectFieldsAction = createAction({
   description: 'Lists the fields of a Knack object.',
   audience: 'ai',
   outputSchema: getObjectFieldsOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the fields of one Knack object: field key (e.g. "field_12"), name, type, whether it is required or unique, and the allowed options for multiple-choice fields. Use it to map human field names to the field keys that Search, Create and Update Record (Agent) expect. Read-only and idempotent.',
     idempotent: true,
   },

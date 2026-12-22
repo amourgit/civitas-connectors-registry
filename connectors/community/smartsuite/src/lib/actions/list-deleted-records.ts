@@ -18,7 +18,7 @@ export const listDeletedRecords = createAction({
 	displayName: 'List Deleted Records',
 	description: 'Lists the records in a solution\'s trash.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Builder version with a solution picker; agents should use List Deleted Records (by ID). Returns the deleted records (trash) of one SmartSuite solution with record ID, title, table and deletion date. Read-only and idempotent.',
 		idempotent: true,
 	},
@@ -38,7 +38,7 @@ export const listDeletedRecordsById = createAction({
 	displayName: 'List Deleted Records (by ID)',
 	description: 'Lists the records in a solution\'s trash, by solution ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Returns the deleted records (trash) of one SmartSuite solution with record ID, title, table and deletion date. Read-only and idempotent. Needs a Solution ID from List Solutions. Next: pass a returned id and application_id to Restore Record (by ID) to bring it back.',
 		idempotent: true,
 	},

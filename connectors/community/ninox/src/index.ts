@@ -1,4 +1,4 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { NinoxAuth } from './lib/common/auth';
 import { createRecord } from './lib/actions/create-record';
 import { updateRecord } from './lib/actions/update-record';
@@ -11,10 +11,9 @@ import { newRecord } from './lib/triggers/new-record';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
-export const ninox = createPiece({
+export const ninox = createConnector({
 	displayName: 'Ninox',
 	auth: NinoxAuth,
-	minimumSupportedRelease: '0.36.1',
 	logoUrl: 'https://cdn.activepieces.com/pieces/ninox.png',
 	authors: ['Sanket6652'],
 	actions: [

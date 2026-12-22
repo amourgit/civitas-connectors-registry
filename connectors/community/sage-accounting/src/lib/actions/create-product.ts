@@ -12,7 +12,7 @@ export const createProductAction = createAction({
   displayName: 'Create Product',
   description: 'Creates a new product in Sage Accounting.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Create a new product in Sage Accounting, for use as a line item on invoices and quotes. Each call creates a new product, so retries duplicate.',
     idempotent: false,

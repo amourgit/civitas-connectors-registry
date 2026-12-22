@@ -13,7 +13,7 @@ export const zohoDeskGetCurrentAgentAction = createAction({
 	description: 'Gets the agent behind the connection.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description: 'Gets the agent the connection signs in as, with their ID, role and departments.',
 		idempotent: true,
 	},

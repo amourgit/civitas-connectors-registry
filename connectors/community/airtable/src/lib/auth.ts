@@ -1,7 +1,7 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { AuthenticationType, httpClient, HttpMethod } from '@civitas/connector-common';
 
-export const airtableAuth = PieceAuth.SecretText({
+export const airtableAuth = ConnectorAuth.SecretText({
   displayName: 'Personal Access Token',
   required: true,
   description: `

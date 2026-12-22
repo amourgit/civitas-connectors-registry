@@ -12,7 +12,7 @@ export const triggerAutomationAction = createAction({
 	displayName: 'Trigger Automation',
 	description: 'Runs a doc automation whose trigger is "Webhook invoked".',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Runs a Coda automation rule set to "Webhook invoked", passing an optional JSON payload the rule can read. The rule does whatever the doc owner configured (edit rows, notify people). Use only for that rule ID. Not idempotent: each call runs the rule again.',
 		idempotent: false,
 	},

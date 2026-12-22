@@ -11,7 +11,7 @@ export const sendContentToUserAction = createAction({
 	displayName: 'Send Content to Subscriber',
 	description: 'Sends a text, image, video, audio or file message to a subscriber.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends one message to a ManyChat subscriber by subscriber ID: text, or an image, video, audio or file by public URL. Use for a single ad-hoc message; to run a prepared ManyChat flow use "Send Flow to Subscriber". The subscriber must have interacted in the last 24 hours unless a Message Tag applies (Messenger only), otherwise ManyChat rejects it with code 3011. Each call sends another message.',
 		idempotent: false,

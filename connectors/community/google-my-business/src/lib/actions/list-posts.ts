@@ -13,7 +13,7 @@ export const listPosts = createAction({
   displayName: 'List Posts',
   description: 'List the posts published on a location.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the local posts published to a Google Business Profile location, newest first, following pagination up to Maximum Results. Use to read existing posts or to find a post name for Get, Update or Delete Post. Read-only and safe to repeat.',
     idempotent: true,

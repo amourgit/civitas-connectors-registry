@@ -15,7 +15,7 @@ export const shopifyAiGetProductDetails = createAction({
   displayName: 'Get Product',
   description: 'Get one product with its options, variants and media.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one product by id: title, status, vendor, type, tags, price range, SEO, its options with their values, the first 100 variants (price, SKU, stock, option values, inventory item id) and the first 50 media items. Use search_products to find a product by title, SKU, vendor or tag first. Read-only.',
     idempotent: true,

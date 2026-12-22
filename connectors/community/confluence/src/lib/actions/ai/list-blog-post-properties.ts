@@ -13,7 +13,7 @@ export const listBlogPostPropertiesAction = createAction({
 	description: 'Lists the content properties stored on a blog post.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the content properties (key/value JSON metadata) stored on a Confluence blog post, optionally filtered by key. Each result has the property ID and version that Update Blog Post Property needs. Pass nextCursor back as Cursor for the next page.',
 		idempotent: true,

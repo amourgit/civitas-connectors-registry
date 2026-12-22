@@ -9,7 +9,7 @@ export const findReferral = createAction({
   displayName: 'Find Referral',
   description: 'Get details of a specific referral by ID.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetch a single referral by its PromoteKit referral ID. Use when you already have the exact ID and need that referral\'s details; to discover IDs, list referrals first. Read-only and safe to repeat.',
     idempotent: true,
   },

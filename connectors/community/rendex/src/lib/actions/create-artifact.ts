@@ -43,7 +43,7 @@ export const createArtifact = createAction({
   displayName: 'Create Branded Document',
   description: 'Turn Markdown or HTML into a branded PDF and/or PNG with your logo, colour, header and footer, and get hosted links. Rendex offers no wait option here, so this call can fail with HTTP 408 TIMEOUT on the vendor side; if it does, use Render Screenshot with Format PDF and Wait Until Load event instead.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Turns Markdown or HTML (a report, invoice or summary) into a branded PDF and/or PNG with optional logo, accent colour, font, header and footer, and returns hosted download links plus a share link that expire. Use Render Screenshot for a plain capture of a URL or HTML without branding. Known vendor limitation: Rendex has no wait option for this endpoint and it can fail with 408 TIMEOUT; then fall back to Render Screenshot with Format pdf and Wait Until load. Costs one Rendex credit per requested format (refunded on failure); each call creates new documents, so retries create more.',
     idempotent: false,

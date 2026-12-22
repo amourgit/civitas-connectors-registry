@@ -12,7 +12,7 @@ export const listRowsAction = createAction({
 	displayName: 'List Rows',
 	description: 'Lists a table\'s rows one page at a time, optionally filtered by a column.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists rows of a Coda table one page at a time, optionally only those whose column equals a value, with values keyed by column name. Use to find row IDs before Get Row, Update Row or Delete Rows; pass Next Page Token to continue. Read-only and idempotent.',
 		idempotent: true,
 	},

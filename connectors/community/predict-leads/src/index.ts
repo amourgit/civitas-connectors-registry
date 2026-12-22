@@ -1,9 +1,9 @@
 import {
-  createPiece,
-  PieceAuth,
-  PiecePropValueSchema,
+  createConnector,
+  ConnectorAuth,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
-import { AppConnectionType, PieceCategory } from '@civitas/connector-sdk';
+import { CredentialType, ConnectorCategory } from '@civitas/connector-sdk';
 import { findCompaniesAction, findCompanyByDomainAction } from './lib/actions/companies';
 import { findJobOpeningsAction, getAJobOpeningByIdAction, getCompanyJobOpeningsActions } from './lib/actions/jobs';
 import { makeClient } from './lib/common';
@@ -13,13 +13,12 @@ import { findConnectionsAction, findConnectionsByDomainAction } from './lib/acti
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { PredictLeadsAuth } from './lib/auth';
 
-export const predictLeads = createPiece({
+export const predictLeads = createConnector({
   displayName: 'PredictLeads',
   auth: PredictLeadsAuth,
   description: `Company Intelligence Data Source`,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/predict-leads.png',
-  categories: [PieceCategory.BUSINESS_INTELLIGENCE, PieceCategory.SALES_AND_CRM, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
   authors: [
     'codegino',
   ],

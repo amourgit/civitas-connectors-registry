@@ -14,7 +14,7 @@ export const zohoDeskGetTicketApprovalAction = createAction({
 	description: 'Gets one approval request on a ticket.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one approval request on a ticket, with its status, requester, approver and timestamps.',
 		idempotent: true,

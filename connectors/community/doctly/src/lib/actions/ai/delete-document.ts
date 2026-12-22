@@ -13,7 +13,7 @@ export const deleteDocumentAction = createAction({
 	description: 'Permanently deletes a document and its files.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes one document and its uploaded and output files; this cannot be undone. Get the id from List Documents.',
 		idempotent: false,
 	},

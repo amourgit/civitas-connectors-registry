@@ -8,7 +8,7 @@ export const findListByName = createAction({
   displayName: 'Find List by Name',
   description: 'Search for a list by its name',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Finds SendGrid marketing lists whose name matches the given value (case-insensitive, exact). Returns every matching list since names are not guaranteed unique. Read-only and idempotent.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const outlookGetMessageMimeAction = createAction({
 	displayName: 'Get Message MIME Content',
 	description: 'Downloads the raw MIME (RFC-822) content of a message.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stores the raw RFC-822 MIME source of one Outlook message, including full internet headers, as a byte-exact .eml file and returns that file plus its size. The content is not returned inline, because MIME can carry 8-bit and non-UTF-8 bytes that no text field round-trips; read the file when you need the headers. Use this for archival or forensic inspection; use Get Message when the parsed fields are enough. Read-only and safe to retry.',
 		idempotent: true,

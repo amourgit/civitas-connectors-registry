@@ -10,7 +10,7 @@ export const findTestimonialsAction = createAction({
   displayName: 'Find Testimonials',
   description: 'Search and list testimonials from your Senja project.',
   audience: 'ai',
-  aiMetadata: { description: 'Searches and lists Senja testimonials, returning all of them or only those matching optional filters (full-text query, approval status, type, rating, source platform, tags, language) with sorting and pagination. Pick this over Get Testimonial when you do not yet have a testimonial ID — it is the resolver that returns the IDs the get/update/delete atomics require. Read-only.', idempotent: true },
+  usageHints: { description: 'Searches and lists Senja testimonials, returning all of them or only those matching optional filters (full-text query, approval status, type, rating, source platform, tags, language) with sorting and pagination. Pick this over Get Testimonial when you do not yet have a testimonial ID — it is the resolver that returns the IDs the get/update/delete atomics require. Read-only.', idempotent: true },
   outputSchema: findTestimonialsActionOutputSchema,
   props: {
     query: Property.ShortText({

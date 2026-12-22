@@ -13,7 +13,7 @@ export const zendeskGetTicketTrigger = createAction({
   description: 'Get a ticket trigger by its ID.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one ticket trigger with its conditions and actions. Requires an admin.',
     idempotent: true,

@@ -12,7 +12,7 @@ export const addProductImageAction = createAction({
   displayName: 'Add Product Image',
   description: 'Adds one image to a product from a file or a public link, keeping its other images. A product can have up to 10 images.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one image to a Salla product, by numeric product ID, from an uploaded file (up to 10 MB) or a public https:// link, and keeps the existing images. A product can have up to 10 images. Each call adds another image, so do not retry blindly.',
     idempotent: false,

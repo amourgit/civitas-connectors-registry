@@ -13,7 +13,7 @@ export const getFlaggedConversationCountsAction = createAction({
   description: 'Counts your unread or starred conversations.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many of the connected user\'s Podio conversations carry a flag: "unread" or "starred". To list those conversations use Get Flagged Conversations.',
     idempotent: true,

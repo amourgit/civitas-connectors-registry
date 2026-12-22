@@ -19,7 +19,7 @@ export const newTagAddedToMessage = createTrigger({
   name: 'newTagAddedToMessage',
   displayName: 'New Tag Added to Message',
   description: 'Fires when a tag is applied to a conversation.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a tag is added to the selected Front conversation, whether applied manually by a teammate or automatically by a rule. Represents a single tagging event and emits the applied tag along with the parent conversation, enabling an agent to react to categorization or labeling changes on a thread.',
   },
@@ -203,10 +203,10 @@ export const newTagAddedToMessage = createTrigger({
     return await frontEventPoller.test({ auth: context.auth, filter: buildFilter(context.propsValue) });
   },
   async onEnable(context) {
-    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isRepublish: context.isRepublish });
+    await frontEventPoller.onEnable({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue), isResubscribe: context.isResubscribe });
   },
   async onDisable(context) {
-    await frontEventPoller.onDisable({ store: context.store, isRepublish: context.isRepublish });
+    await frontEventPoller.onDisable({ store: context.store, isResubscribe: context.isResubscribe });
   },
   async run(context) {
     return await frontEventPoller.poll({ auth: context.auth, store: context.store, filter: buildFilter(context.propsValue) });

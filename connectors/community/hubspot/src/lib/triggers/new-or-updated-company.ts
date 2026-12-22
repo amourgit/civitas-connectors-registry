@@ -12,7 +12,7 @@ import { OBJECT_TYPE } from '../common/constants';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 
 import { crmObjectOutputSchema } from '../output-schemas';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 const polling = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS, store }) {
@@ -31,7 +31,7 @@ const polling = {
 			properties: propertiesToRetrieve,
 		});
 	},
-} satisfies Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>,{ additionalPropertiesToRetrieve?: string[] | string }>;
+} satisfies Polling<CredentialValueForAuthProperty<typeof hubspotAuth>,{ additionalPropertiesToRetrieve?: string[] | string }>;
 
 export const newOrUpdatedCompanyTrigger = createTrigger({
 	auth: hubspotAuth,
@@ -39,7 +39,7 @@ export const newOrUpdatedCompanyTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'New or Updated Company',
 	description: 'Triggers when a company is created or updated.',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Fires when a company is created or modified in HubSpot. Each event represents one company record with properties such as name, domain, industry, address, employee count, revenue, and lifecycle stage. Polls by last-modified date, so both new and edited companies trigger it.',
 	},

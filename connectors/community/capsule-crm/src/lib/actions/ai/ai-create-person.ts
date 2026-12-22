@@ -11,7 +11,7 @@ export const aiCreatePerson = createAction({
   displayName: 'Create Person',
   description: 'Creates a person.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Creates a new person in Capsule CRM and returns the created party with its id. Optionally links the person to an existing organisation (Organisation ID from Search Contacts) and sets owner, job title, one work email, one work phone and tags (new tag names are created). Not idempotent: every call creates another person, so search first to avoid duplicates.',
     idempotent: false,
   },

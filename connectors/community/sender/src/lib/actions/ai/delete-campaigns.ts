@@ -13,7 +13,7 @@ export const senderDeleteCampaignsAction = createAction({
 	description: 'Deletes one or more email campaigns.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Deletes the listed email campaigns, with their reports. Cannot be undone.',
 		idempotent: false,
 	},

@@ -13,7 +13,7 @@ export const mauticCreateContactAction = createAction({
 	description: 'Creates a Mautic contact.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a contact from the given field values. Mautic merges into an existing contact when a unique identifier field (email by default) matches, so the returned contact may be an existing one with updated fields.',
 		idempotent: false,

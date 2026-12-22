@@ -1,15 +1,14 @@
-import { PieceAuth, createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorAuth, createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { advancedMapping } from './lib/actions/advanced-mapping';
 
-export const dataMapper = createPiece({
+export const dataMapper = createConnector({
   displayName: 'Data Mapper',
   description: 'Reshape data from earlier steps into a new object.',
 
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/new-core/data-mapper.svg',
-  auth: PieceAuth.None(),
-  categories: [PieceCategory.CORE],
+  auth: ConnectorAuth.None(),
+  categories: [ConnectorCategory.CORE],
   authors: ["kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
   actions: [advancedMapping],
   triggers: [],

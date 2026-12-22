@@ -12,7 +12,7 @@ export const calculateAgentLlmUsage = createAction({
   description: 'Estimate the LLM cost of an agent',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Estimates the expected LLM price per minute for an agent across the available LLMs. Read-only despite using POST.',
     idempotent: true,
   },

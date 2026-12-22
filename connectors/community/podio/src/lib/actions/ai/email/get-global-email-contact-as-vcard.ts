@@ -12,7 +12,7 @@ export const getGlobalEmailContactAsVcardAction = createAction({
   description: 'Gets the personal task email-in address as a vCard.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the connected user\'s personal Podio task email-in address as vCard text, for import into an address book. Use Get Global Email Contact for structured data.',
     idempotent: true,

@@ -14,7 +14,7 @@ export const postTextStatusAction = createAction({
   displayName: 'Post a Text Status',
   description: 'Post a text-only WhatsApp Status (story) with an optional background color.',
   audience: 'both',
-  aiMetadata: { description: 'Posts a text-only WhatsApp Status update visible to your contacts for 24 hours, with an optional background color (hex, defaults to WhatsApp green). This broadcasts to your status feed, not to a specific recipient; the post completes asynchronously. Not idempotent: each call posts another status.', idempotent: false },
+  usageHints: { description: 'Posts a text-only WhatsApp Status update visible to your contacts for 24 hours, with an optional background color (hex, defaults to WhatsApp green). This broadcasts to your status feed, not to a specific recipient; the post completes asynchronously. Not idempotent: each call posts another status.', idempotent: false },
   outputSchema: sendMessageResultOutputSchema,
   props: {
     session: whatsscaleProps.session,

@@ -13,7 +13,7 @@ export const ghostListUsers = createAction({
   displayName: 'List Users',
   description: 'List staff users such as authors and editors.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists staff users (owner, admins, editors, authors, contributors), not members, with their roles and post counts. Use it to find the author IDs that Create Post and Update Post accept.',
     idempotent: true,

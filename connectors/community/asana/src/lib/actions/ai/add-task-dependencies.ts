@@ -13,7 +13,7 @@ export const asanaAddTaskDependenciesAction = createAction({
   displayName: 'Add Task Dependencies',
   description: 'Mark other Asana tasks as dependencies that block a task (paid Asana plans only).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks the given tasks as dependencies of a task, meaning the task is blocked until they are complete. A task can have at most 30 dependencies and dependents combined, so check List Task Dependencies first when it already has many. Undo with Remove Task Dependencies. Dependencies need a paid Asana plan; a free workspace gets a paid-plan error. Tasks that are already dependencies are left as they are, so it is safe to retry.',
     idempotent: true,

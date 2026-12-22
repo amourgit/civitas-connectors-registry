@@ -14,7 +14,7 @@ export const runQueryAction = createAction({
   description:
     'Runs any SQL statement on a SQL warehouse and returns the result rows.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Run an arbitrary Databricks SQL statement (SELECT, INSERT, MERGE, DDL, ...) on a SQL warehouse and return its rows. Prefer the table actions for simple reads and writes; use this for joins, aggregates or anything they cannot express. Pass user values as :named parameters, never inline. Retry safety depends on the statement.',
     idempotent: false,

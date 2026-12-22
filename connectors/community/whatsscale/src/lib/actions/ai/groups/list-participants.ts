@@ -12,7 +12,7 @@ export const listGroupParticipantsAction = createAction({
   displayName: 'List Group Participants (By ID)',
   description: 'List the members of a WhatsApp group and their roles, by group ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists the members of a WhatsApp group by group ID, including each member\'s phone number (best-effort) and role (participant, admin, or superadmin). Use before Add/Remove/Promote/Demote Group Participants to confirm current membership. Read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Lists the members of a WhatsApp group by group ID, including each member\'s phone number (best-effort) and role (participant, admin, or superadmin). Use before Add/Remove/Promote/Demote Group Participants to confirm current membership. Read-only and idempotent.', idempotent: true },
   outputSchema: listGroupParticipantsOutputSchema,
   props: {
     session: whatsscaleProps.session,

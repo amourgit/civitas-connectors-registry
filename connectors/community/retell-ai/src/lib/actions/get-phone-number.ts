@@ -12,7 +12,7 @@ export const getPhoneNumber = createAction({
   displayName: 'Get Phone Number',
   description: 'Retrieve full details for an existing phone number in Retell AI.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one Retell phone number (E.164) with its nickname and the inbound/outbound agents bound to it. Use List Phone Numbers to discover numbers. Read-only.',
     idempotent: true,

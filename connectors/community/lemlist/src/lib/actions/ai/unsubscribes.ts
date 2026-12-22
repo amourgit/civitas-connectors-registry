@@ -22,7 +22,7 @@ export const listUnsubscribesAction = createAction({
   displayName: 'List Unsubscribes',
   description: 'Lists unsubscribed emails and domains.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the team-wide unsubscribe (do-not-contact) list: emails and domains with source and date. Limit 1-100 (default 100) and Offset; has_more=true means call again with Offset + Limit. Read-only.',
     idempotent: true,
@@ -52,7 +52,7 @@ export const getUnsubscribeAction = createAction({
   displayName: 'Check Unsubscribe',
   description: 'Checks whether an email or domain is on the unsubscribe list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks whether one email or domain is on the team unsubscribe (do-not-contact) list. Returns unsubscribed=true with the record, or unsubscribed=false. Read-only.',
     idempotent: true,
@@ -83,7 +83,7 @@ export const addUnsubscribeAction = createAction({
   displayName: 'Add Unsubscribe',
   description: 'Adds an email or domain to the unsubscribe list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds an email or a whole domain to the team unsubscribe (do-not-contact) list, so no campaign contacts it any more. Use to honour an opt-out. Idempotent: adding an existing entry keeps it.',
     idempotent: true,
@@ -106,7 +106,7 @@ export const resubscribeEmailAction = createAction({
   displayName: 'Remove from Unsubscribe List',
   description: 'Removes an email or domain from the unsubscribe list. Only when the person opted back in.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes an email or domain from the unsubscribe (do-not-contact) list so campaigns can contact it again. Only call when the person explicitly opted back in: emailing someone who unsubscribed can break anti-spam and privacy law. Returns removed=false when the entry was not on the list, so a retry is safe.',
     idempotent: true,

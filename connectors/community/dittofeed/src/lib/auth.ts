@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { dittofeedClient, WORKSPACE_ID_REQUIRED } from './common/client';
 
@@ -25,10 +25,10 @@ async function validateConnection({ auth }: { auth: { apiKey: string; baseUrl: s
   return { valid: true };
 }
 
-export const dittofeedAuth = PieceAuth.CustomAuth({
+export const dittofeedAuth = ConnectorAuth.CustomAuth({
   description: 'Find the Public Write Key, Admin API Key and Workspace ID in Dittofeed under Settings.',
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'Public Write Key',
       required: true,
       description: 'The Public Write Key from Dittofeed Settings. Paste it with or without the "Basic " prefix.',
@@ -39,7 +39,7 @@ export const dittofeedAuth = PieceAuth.CustomAuth({
       description: 'Dittofeed Cloud: https://app.dittofeed.com. Self-hosted: the URL of your instance, for example http://<host>:3000. The default value only fits a local development setup.',
       defaultValue: 'http://localhost:3200',
     }),
-    adminApiKey: PieceAuth.SecretText({
+    adminApiKey: ConnectorAuth.SecretText({
       displayName: 'Admin API Key',
       required: false,
       description: 'Optional. Needed only for admin actions (segments, subscription groups, deliveries, events, delete user). Create it under Settings → Admin API Key. When set, Workspace ID is required too.',

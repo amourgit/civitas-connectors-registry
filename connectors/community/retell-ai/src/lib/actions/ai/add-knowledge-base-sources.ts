@@ -15,7 +15,7 @@ export const addKnowledgeBaseSourcesAction = createAction({
   displayName: 'Add Knowledge Base Sources',
   description: 'Adds texts, URLs or a file to a knowledge base.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds text snippets, web page URLs and/or one file to an existing Retell knowledge base. Each run adds the sources again as new entries, so do not retry a run that succeeded.',
     idempotent: false,

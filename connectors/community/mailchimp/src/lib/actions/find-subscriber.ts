@@ -12,7 +12,7 @@ export const findSubscriber = createAction({
   displayName: 'Find Subscriber',
   description: 'Look up a subscriber by email address in one audience or in all audiences',
   audience: 'human',
-  aiMetadata: { description: 'Looks up a subscriber by exact email, returning merge fields, interests, and activity data: when an audience (list) is specified it checks that one list, and when left empty it searches every list in the account. Use to find a contact and inspect their profile or status. Requires the email; read-only and idempotent.', idempotent: true },
+  usageHints: { description: 'Looks up a subscriber by exact email, returning merge fields, interests, and activity data: when an audience (list) is specified it checks that one list, and when left empty it searches every list in the account. Use to find a contact and inspect their profile or status. Requires the email; read-only and idempotent.', idempotent: true },
   outputSchema: mailchimpOutputSchemas['findSubscriber'],
   propertyGroups: [
     {

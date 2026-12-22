@@ -10,7 +10,7 @@ export const getDocumentAiAction = createAction({
 	displayName: 'Get Document',
 	description: 'Get one document with its parsed data.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one Airparser document by Document ID: status, file details, extracted text and the parsed JSON (json). If status is not parsed yet, json may be empty; call again later. Set Raw Parser Output to yes for the output before post-processing. Read-only.',
 		idempotent: true,

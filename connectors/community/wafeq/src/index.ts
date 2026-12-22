@@ -1,6 +1,6 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { wafeqAuth, WAFEQ_API_BASE_URL } from './lib/common/auth';
 import { createInvoice } from './lib/actions/create-invoice';
 import { reportInvoiceToTaxAuthority } from './lib/actions/report-invoice-to-tax-authority';
@@ -23,14 +23,13 @@ import { newPaymentReceived } from './lib/triggers/new-payment-received';
 
 export { wafeqAuth } from './lib/common/auth';
 
-export const wafeq = createPiece({
+export const wafeq = createConnector({
   displayName: 'Wafeq',
   description:
     'Cloud accounting software for invoicing, bills, expenses, and tax reporting (ZATCA, UAE FTA).',
   auth: wafeqAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/wafeq.png',
-  categories: [PieceCategory.ACCOUNTING],
+  categories: [ConnectorCategory.ACCOUNTING],
   authors: ['sanket-a11y'],
   actions: [
     createInvoice,

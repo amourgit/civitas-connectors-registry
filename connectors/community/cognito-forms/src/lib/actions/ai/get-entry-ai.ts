@@ -13,7 +13,7 @@ export const getEntryAiAction = createAction({
   displayName: 'Get Entry (by IDs)',
   description: 'Gets an entry from a form ID and an entry ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves one Cognito Forms entry by form ID and entry number or ID, returning its status, dates, links and field values under "fields". Read-only and idempotent. There is no search; you need the entry ID (for example from a trigger).',
     idempotent: true,
   },

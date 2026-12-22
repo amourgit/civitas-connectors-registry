@@ -13,7 +13,7 @@ export const createUserGroupAction = createAction({
 	description: 'Creates a user group in a workspace.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an empty user group (team) in a Clockify workspace and returns it with its ID. Add members with Add User to Group. Needs workspace admin. Not idempotent: names must be unique, so a repeat fails.',
 		idempotent: false,

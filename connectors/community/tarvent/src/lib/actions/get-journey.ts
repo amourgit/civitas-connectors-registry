@@ -11,7 +11,7 @@ export const getJourney = createAction({
   displayName: 'Find Journey',
   description: 'Finds journeys by name, status or tags.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches Tarvent automation journeys whose name contains the given text, that have any of the given comma-separated tags, and/or with run status RUNNING or NOT_RUNNING; empty filters return all journeys. Returns up to 50 per call with hasMore and nextCursor (pass it back as Cursor for more). Use to get a journey ID. Read-only.',
     idempotent: true,

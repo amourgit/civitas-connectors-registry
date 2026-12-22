@@ -15,7 +15,7 @@ export const stripeCreateCoupon = createAction({
   displayName: 'Create Coupon (Agent)',
   description: 'Create a discount coupon.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a discount coupon — either percent_off or amount_off (the latter requires a currency), with a duration of once, repeating (with duration_in_months), or forever. To expose it to customers wrap it in a Promotion Code. Not idempotent: each call creates a new coupon, and supplying a duplicate stable id returns a 409.',
     idempotent: false,

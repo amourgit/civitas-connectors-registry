@@ -10,7 +10,7 @@ export const fraudulentPaymentDetectedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Fraudulent Payment Detected',
   description: 'Triggers when a new fraudulent payment is detected by Greip',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when Greip flags a payment as fraudulent, carrying the customer details, fraud score, and the rules that matched. Delivered via a Greip webhook (fraud_payment event) that must be configured manually in the Greip dashboard.',
   },
   auth: greipAuth,

@@ -1,5 +1,5 @@
 import { httpClient, HttpMethod, AuthenticationType } from '@civitas/connector-common';
-import { BaseContext, InputPropertyMap, PieceAuthProperty } from '@civitas/connector-sdk';
+import { BaseContext, InputPropertyMap, ConnectorAuthProperty } from '@civitas/connector-sdk';
 import { isNil } from '@civitas/connector-sdk';
 
 export const CONNECTUC_BASE_URL = 'https://api.connectuc.io/activepieces';
@@ -10,7 +10,7 @@ interface WebhookResponse {
 }
 
 interface RegisterWebhookParams<
-    PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+    ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
     Props extends InputPropertyMap
 > {
     auth: {
@@ -19,41 +19,30 @@ interface RegisterWebhookParams<
     webhookUrl: string;
     event?: string;
     events?: string[];
-    context: BaseContext<PieceAuth, Props>;
+    context: BaseContext<ConnectorAuth, Props> & { subscriptionId: string };
 }
 
 interface UnregisterWebhookParams<
-    PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+    ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
     Props extends InputPropertyMap
 > {
     auth: {
         access_token: string;
     };
     webhookUrl: string;
-    context: BaseContext<PieceAuth, Props>;
+    context: BaseContext<ConnectorAuth, Props> & { subscriptionId: string };
 }
 
 export async function registerConnectUCWebhook<
-    PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+    ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
     Props extends InputPropertyMap
->(params: RegisterWebhookParams<PieceAuth, Props>): Promise<WebhookResponse> {
+>(params: RegisterWebhookParams<ConnectorAuth, Props>): Promise<WebhookResponse> {
     const { auth, webhookUrl, event, events, context } = params;
 
     try {
-        let projectExternalId;
-        try {
-            projectExternalId = await context.project.externalId();
-        } catch {
-            projectExternalId = undefined;
-        }
-
         const webhookBody: Record<string, unknown> = {
             url: webhookUrl,
-            flowId: context.flows.current.id,
-            flowVersionId: context.flows.current.version.id,
-            stepName: context.step.name,
-            projectId: context.project.id,
-            projectExternalId,
+            subscriptionId: context.subscriptionId,
             data: context.propsValue,
         };
 
@@ -85,9 +74,9 @@ export async function registerConnectUCWebhook<
 }
 
 export async function unregisterConnectUCWebhook<
-    PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined,
+    ConnectorAuth extends ConnectorAuthProperty | ConnectorAuthProperty[] | undefined,
     Props extends InputPropertyMap
->(params: UnregisterWebhookParams<PieceAuth, Props>): Promise<void> {
+>(params: UnregisterWebhookParams<ConnectorAuth, Props>): Promise<void> {
     const { auth, webhookUrl, context } = params;
     const webhookData = await context.store.get<{ webhookId: string }>(CONNECTUC_WEBHOOK_TRIGGER_KEY);
 

@@ -13,7 +13,7 @@ export const raindropDeleteEmptyCollectionsAction = createAction({
   description: 'Deletes every collection that has no bookmarks.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes every collection that holds no bookmarks and returns how many were removed. Repeating it removes nothing more. Use Delete Collection or Delete Collections to remove specific collections.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const verifyEmailAiAction = createAction({
   description: 'Verifies one email address in real time and returns its deliverability result.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Verifies a single email address in real time and returns its result (ok, catch_all, unknown, disposable, invalid), quality and whether it is a free or role address. Spends one credit per call. For many addresses use Upload Emails for Bulk Verification instead.',
     idempotent: true,
   },

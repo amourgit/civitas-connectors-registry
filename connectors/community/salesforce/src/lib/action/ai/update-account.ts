@@ -10,7 +10,7 @@ export const updateAccount = createAction({
 	displayName: 'Update Account',
 	description: 'Update fields on an existing account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing Salesforce Account by id; only the fields you supply are changed, everything else is left as is. Use Create Account for new accounts and Search Accounts to find the id. At least one field is required; custom fields go in Additional Fields (set a value to null there to clear it). Safe to retry with the same values.',
 		idempotent: true,

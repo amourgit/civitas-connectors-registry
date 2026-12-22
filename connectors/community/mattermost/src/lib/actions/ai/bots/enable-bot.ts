@@ -12,7 +12,7 @@ export const enableBotAction = createAction({
   description: 'Re-enables a disabled bot account.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Re-enables a disabled bot account; the reverse of Disable Bot. Takes the bot\'s user ID from Create Bot or List Bots. Needs the manage_bots permission.',
     idempotent: true,

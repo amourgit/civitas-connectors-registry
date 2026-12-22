@@ -14,7 +14,7 @@ export const getPointsAction = createAction({
 	description: 'Gets points by ID.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Get points by id with their payload and, optionally, vectors. Ids that do not exist are left out of the result instead of failing.',
 		idempotent: true,

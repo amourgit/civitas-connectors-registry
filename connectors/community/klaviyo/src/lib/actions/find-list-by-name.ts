@@ -10,7 +10,7 @@ export const findListByName = createAction({
   displayName: 'Find List by Name',
   description: 'Find lists by exact name, optionally with their tags.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Looks up Klaviyo lists by an exact name match and returns the matching lists with their IDs. Use to resolve a list name into a list ID before actions that require one; to browse all lists use List Lists. Matching is on the whole name, not partial. Read-only and idempotent.',
     idempotent: true,
   },

@@ -16,7 +16,7 @@ export const rowsUpdatedTrigger = createTrigger({
   auth: baserowAuth,
   displayName: 'Updated Rows (Batch)',
   description: 'Triggers once with all the rows updated together, as one list.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when one or more existing rows are updated in the selected Baserow table, delivering all changed rows (each with new and previous values) from a single update event together as one batch. Use to process bulk edits at once; for one event per row use Updated Row.',
   },

@@ -12,7 +12,7 @@ export const githubSearchRepositoriesAction = createAction({
   displayName: 'Search Repositories (Agent)',
   description: 'Searches public/accessible repositories with a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches repositories (GET /search/repositories?q=) using GitHub query qualifiers like "language:", "stars:", "user:", "org:". Use to resolve owner/repo from a description. Returns a search result (total_count + items) capped at 1000 matches; pass page/per_page to page through. Read-only and idempotent.',
     idempotent: true,

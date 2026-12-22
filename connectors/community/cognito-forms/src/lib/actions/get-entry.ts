@@ -12,7 +12,7 @@ export const getEntryAction = createAction({
   displayName: 'Get Entry',
   description: 'Gets an entry by its number or ID.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Retrieves one Cognito Forms entry by form and entry ID. Read-only and idempotent.',
     idempotent: true,
   },

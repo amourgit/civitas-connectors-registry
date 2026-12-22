@@ -1,9 +1,9 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { makeRequest } from './client';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-export const cloudinaryAuth = PieceAuth.CustomAuth({
+export const cloudinaryAuth = ConnectorAuth.CustomAuth({
     required: true,
     description: 'Enter your Cloudinary account credentials. Find these in your Cloudinary Console settings under the API keys page.',
     props: {
@@ -12,7 +12,7 @@ export const cloudinaryAuth = PieceAuth.CustomAuth({
             description: 'Your Cloudinary API Key. Found in Console Settings → API Keys page.',
             required: true,
         }),
-        api_secret: PieceAuth.SecretText({
+        api_secret: ConnectorAuth.SecretText({
             displayName: 'API Secret',
             description: 'Your Cloudinary API Secret. Found in Console Settings → API Keys page. Keep this secure and never share publicly.',
             required: true,
@@ -32,7 +32,7 @@ export const cloudinaryAuth = PieceAuth.CustomAuth({
                 };
             }
             await makeRequest({
-                type: AppConnectionType.CUSTOM_AUTH,
+                type: CredentialType.CUSTOM_AUTH,
                 props: auth,
             }, HttpMethod.GET, '/folders');
             return {

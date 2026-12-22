@@ -12,7 +12,7 @@ export const getAgedPayablesReportAction = createAction({
 	description: 'Runs the A/P Aging Summary report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the A/P Aging Summary report: what the company owes each vendor, totalled per aging bucket (current, 1-30, 31-60 days and so on). Pick Get Aged Payable Detail Report for the individual bills. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

@@ -19,7 +19,7 @@ export const discordListBans = createAction({
   displayName: 'List Bans',
   description: 'List the banned users of a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the banned users of a guild by guild ID (GET /guilds/{guild_id}/bans?limit=&before=&after=), returning user IDs and ban reasons. Paginated. Read-only and idempotent. Requires the bot to have Ban Members permission.',
     idempotent: true,

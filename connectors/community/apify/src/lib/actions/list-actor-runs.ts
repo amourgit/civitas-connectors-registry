@@ -22,7 +22,7 @@ export const apifyListActorRuns = createAction({
   description: 'Lists the run history of a single Actor.',
   audience: 'ai',
   outputSchema: listActorRunsActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'List the run history of one Actor by its actor ID, newest first, optionally filtered by status. Use this to recover a lost run ID or review past runs of a specific actor; use List Runs for runs across the whole account, or Get Last Actor Run for just the most recent. Resolve the actor ID with Find Actor or List Actors. Read-only and idempotent.',
     idempotent: true,

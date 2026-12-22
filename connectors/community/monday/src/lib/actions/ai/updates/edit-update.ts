@@ -11,7 +11,7 @@ export const editUpdateAction = createAction({
   displayName: 'Edit Update',
   description: 'Replaces the text of an existing update.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Replace the body of an existing monday.com update or reply with new text. Use to correct a posted comment; to add a new comment use Post Item Update. Only the update\'s author can edit it. Safe to retry with the same body.',
     idempotent: true,

@@ -1,5 +1,5 @@
 import { httpClient, HttpRequest } from '@civitas/connector-common'
-import { AppConnectionType, DEDUPE_KEY_PROPERTY } from '@civitas/connector-sdk'
+import { CredentialType, DEDUPE_KEY_PROPERTY } from '@civitas/connector-sdk'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { newEvent } from '../src/lib/triggers/new-event'
 
@@ -81,7 +81,7 @@ async function respond(request: HttpRequest): Promise<{ status: number, headers:
 
 async function runOnNotification({ store, messageNumber }: { store: ReturnType<typeof makeStore>['store'], messageNumber: string }): Promise<unknown[]> {
     return Reflect.apply(newEvent.run, newEvent, [{
-        auth: { type: AppConnectionType.OAUTH2, access_token: 'token', data: {} },
+        auth: { type: CredentialType.OAUTH2, access_token: 'token', data: {} },
         propsValue: { calendar_id: 'primary', event_types: [], search_filter: undefined, exclude_all_day: false },
         store,
         payload: {

@@ -10,7 +10,7 @@ export const resolveSegmentAi = createAction({
   displayName: 'Resolve Segment',
   description: 'Find a segment or tag ID in an audience from its name.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Turns a segment or tag name into its numeric segment_id within one audience (list_id). Covers saved, static and fuzzy segments and tags (tags are static segments in Mailchimp). Exact name matches win over partial ones. Returns found:false (not an error) when nothing matches and ambiguous:true with candidates when several match. Read-only.',
     idempotent: true,
   },

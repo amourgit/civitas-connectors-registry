@@ -13,7 +13,7 @@ export const mailjetGetCsvImportAction = createAction({
 	description: 'Gets the status of a CSV import job.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads the status and counts of an import job from Create CSV Import. Call again until Status is Completed or Error.',
 		idempotent: true,

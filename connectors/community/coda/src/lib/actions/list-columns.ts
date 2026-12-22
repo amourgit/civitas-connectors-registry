@@ -12,7 +12,7 @@ export const listColumnsAction = createAction({
 	displayName: 'List Columns',
 	description: 'Lists a table\'s columns with their IDs, names and types.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the columns of a Coda table with ID, name, type (text, number, date, checkbox, select, button…), whether it is calculated (read-only) and whether it is the display column. Use before writing rows to learn the column names and which ones accept values. Read-only and idempotent.',
 		idempotent: true,
 	},

@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const chatflyAuth = PieceAuth.SecretText({
+export const chatflyAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Enter your ChatFly API key',
   required: true,

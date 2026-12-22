@@ -13,7 +13,7 @@ export const recordPaymentAction = createAction({
 	displayName: 'Record Payment',
 	description: 'Records a customer payment in QuickBooks, optionally applying it to invoices.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Record a payment received from a customer for a given total amount. Optionally apply the payment to one or more specific invoices by their transaction Id, set the deposit-to account, payment date, and reference number. If no invoices are specified, QuickBooks leaves the amount unapplied. Not idempotent: each call creates a new payment, so guard against duplicates.',
 		idempotent: false,
 	},

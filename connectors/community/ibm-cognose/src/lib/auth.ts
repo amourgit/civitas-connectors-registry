@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { CognosClient } from './common/cognos-client';
 
-export const ibmCognoseAuth = PieceAuth.CustomAuth({
+export const ibmCognoseAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: `
 ## IBM Cognos Analytics Authentication
@@ -26,7 +26,7 @@ Enter your Cognos Analytics credentials:
       description: 'Cognos username',
       required: true
     }),
-    password: PieceAuth.SecretText({
+    password: ConnectorAuth.SecretText({
       displayName: 'Password',
       description: 'Cognos password',
       required: true

@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
 import { addProspectToCampaignAction } from './lib/actions/add-prospect-to-campaign';
 import { createProspectAction } from './lib/actions/create-prospect';
@@ -9,15 +9,14 @@ import { updateProspectAction } from './lib/actions/update-prospect';
 import { klentyAuth } from './lib/auth';
 import { getKlentyBaseUrl } from './lib/common/client';
 
-export const klenty = createPiece({
+export const klenty = createConnector({
   displayName: 'Klenty',
   description:
     'Sales engagement platform for managing prospects and adding them to outreach cadences.',
   auth: klentyAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/klenty.png',
   authors: ['Harmatta', 'sanket-a11y'],
-  categories: [PieceCategory.SALES_AND_CRM, PieceCategory.MARKETING],
+  categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
   actions: [
     createProspectAction,
     updateProspectAction,

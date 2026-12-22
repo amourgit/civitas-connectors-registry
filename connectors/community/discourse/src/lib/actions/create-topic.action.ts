@@ -10,7 +10,7 @@ export const createTopic = createAction({
   classification: 'WRITE',
   description: 'Start a new topic in your forum.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Start a new Discourse topic with a title and body, filed under a category picked from a dropdown. Agents should use Create Topic (AI), which takes the category ID as text and supports an external ID for safe retries. Each call creates a new topic.',
     idempotent: false,

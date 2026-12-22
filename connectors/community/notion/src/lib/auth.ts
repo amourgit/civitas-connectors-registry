@@ -5,10 +5,10 @@ import {
 } from '@civitas/connector-common';
 import {
   OAuth2AuthorizationMethod,
-  PieceAuth,
+  ConnectorAuth,
 } from '@civitas/connector-sdk';
 
-export const notionOAuth2Auth = PieceAuth.OAuth2({
+export const notionOAuth2Auth = ConnectorAuth.OAuth2({
   authUrl: 'https://api.notion.com/v1/oauth/authorize',
   tokenUrl: 'https://api.notion.com/v1/oauth/token',
   scope: [],
@@ -21,14 +21,14 @@ export const notionOAuth2Auth = PieceAuth.OAuth2({
     labelOf(auth.data) || fetchBotLabel(auth.access_token),
 });
 
-const notionCustomAuth = PieceAuth.CustomAuth({
+const notionCustomAuth = ConnectorAuth.CustomAuth({
   displayName: 'Access Token',
   description: `1. Open [My integrations](https://www.notion.so/my-integrations) and create an internal integration.
 2. Copy its Internal Integration Secret and paste it below.
 3. In Notion, open each page or database you want to use and share it with the integration.`,
   required: true,
   props: {
-    accessToken: PieceAuth.SecretText({
+    accessToken: ConnectorAuth.SecretText({
       displayName: 'Internal Integration Secret',
       required: true,
     }),

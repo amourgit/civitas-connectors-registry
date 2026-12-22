@@ -10,7 +10,7 @@ export default createAction({
   displayName: 'List My Pastes',
   description: 'Lists pastes in your account, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists pastes owned by the connected account, newest first, filtered by search text, folder ID and tags. Returns one page {pastes, page, page_limit, count, has_more}; has_more true means request page + 1. Content is cut to 300 characters unless Shorten Content is off. Read-only and idempotent. Needs an API key in the Pastefy connection.',
     idempotent: true,
   },

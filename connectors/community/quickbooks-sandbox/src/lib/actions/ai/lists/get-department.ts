@@ -12,7 +12,7 @@ export const getDepartmentAction = createAction({
 	description: 'Gets one department by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one department (a location in QuickBooks) with its parent, full name and SyncToken. Needs QuickBooks Online Plus or Advanced with location tracking on. Get the id from List Departments or Create Department.',
 		idempotent: true,

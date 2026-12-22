@@ -12,7 +12,7 @@ export const getVendorBalanceDetailReportAction = createAction({
 	description: 'Runs the Vendor Balance Detail report.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Runs the Vendor Balance Detail report: each vendor\'s open bills, payments and credits with a running balance, as of a date. Pick Get Vendor Balance Report for one total per vendor, or Get Aged Payable Detail Report to bucket by days overdue. Returns QuickBooks\' report body: Header, Columns and nested Rows.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const listTagsAction = createAction({
   displayName: 'List Tags',
   description: 'Lists public tags in the account, or the tags of a private or shareable board.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'List monday.com tags (ID, name, color). Without a board ID it returns the account\'s public tags; with a board ID it returns the tags stored on that private or shareable board. Use to resolve tag IDs before writing a tags column; to create a missing tag use Create or Get Tag. Read-only and safe to retry.',
     idempotent: true,

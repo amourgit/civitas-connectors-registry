@@ -10,7 +10,7 @@ export const getFormMessagesAction = createAction({
   displayName: 'Get Form Messages',
   description: 'Gets the button labels, error messages and other texts of a form.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get the custom interface texts of a Typeform form (button labels, error messages, placeholders), keyed like "label.buttonHint.default". Use it to see the keys before Update Form Messages. Read-only.',
     idempotent: true,

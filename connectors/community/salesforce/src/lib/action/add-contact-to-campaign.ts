@@ -11,7 +11,7 @@ export const addContactToCampaign = createAction({
     displayName: 'Add Contact to Campaign',
     description: 'Adds a contact to a campaign with a member status.',
     audience: 'human',
-    aiMetadata: { description: 'Add a Contact to a Campaign by creating a CampaignMember linking the two, with an optional member status. Not idempotent — re-adding the same contact to the same campaign errors on the existing membership.', idempotent: false },
+    usageHints: { description: 'Add a Contact to a Campaign by creating a CampaignMember linking the two, with an optional member status. Not idempotent — re-adding the same contact to the same campaign errors on the existing membership.', idempotent: false },
     outputSchema: sobjectCreateResponseOutputSchema,
     props: {
         campaign_id: salesforcesCommon.campaign,

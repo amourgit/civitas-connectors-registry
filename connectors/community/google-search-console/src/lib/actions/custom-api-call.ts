@@ -40,7 +40,7 @@ export const gscCustomApiCall = createAction({
   audience: 'human',
   classification: 'WRITE',
   outputSchema: gscOutputSchemas.customApiCall,
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Google Search Console API (https://www.googleapis.com/webmasters/v3 or https://searchconsole.googleapis.com) with the connection token, for endpoints the other actions do not cover. Returns the status, headers and body. Can change data depending on the method.',
     idempotent: false,

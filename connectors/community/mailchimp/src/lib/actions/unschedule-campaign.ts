@@ -12,7 +12,7 @@ export const unscheduleCampaign = createAction({
   displayName: 'Unschedule Campaign',
   description: 'Cancel the schedule of a scheduled campaign and return it to draft. Requires a paid Mailchimp plan.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Cancels the scheduled send of a campaign (campaign_id with status schedule) and returns it to draft. Not idempotent: the call fails when the campaign is not scheduled.',
     idempotent: false,
   },

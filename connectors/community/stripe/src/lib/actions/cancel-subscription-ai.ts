@@ -11,7 +11,7 @@ export const stripeCancelSubscriptionAi = createAction({
   description:
     'Cancel a subscription immediately or at the end of the billing period.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Cancels an existing Stripe subscription by its ID, either immediately or scheduled to end at the close of the current billing period (via Cancel at Period End). Use to stop recurring billing. Idempotent: re-running on an already-canceled subscription leaves it canceled.',
     idempotent: true,

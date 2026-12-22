@@ -9,7 +9,7 @@ export default createAction({
   displayName: 'Reorder Playlist',
   description: 'Reorders items in the playlist',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: "Moves a block of items within a playlist: takes Amount items (default 1) starting at the 0-based From Position and inserts them before the 0-based To Position. Use it to rearrange playlist order. Not idempotent: positions shift after each move, so repeating the call reorders items differently.",
     idempotent: false,
   },

@@ -10,7 +10,7 @@ export const contactGroupUpdatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Contact Added Or Removed From A Group',
   description: 'Triggers when a contact is added or removed from a group.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a contact is added to or removed from an audience group, with the direction (added vs. removed) selectable. Retried deliveries with the same event ID are ignored. Represents a change in group membership.',
   },
   type: TriggerStrategy.WEBHOOK,

@@ -1,4 +1,4 @@
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { podioAuth } from './lib/auth';
 import { podioClient } from './lib/common/client';
@@ -19,10 +19,9 @@ import { itemUpdatedTrigger } from './lib/triggers/item-updated';
 import { newOrganizationTrigger } from './lib/triggers/new-organization';
 import { newWorkspaceTrigger } from './lib/triggers/new-workspace';
 
-export const podio = createPiece({
+export const podio = createConnector({
   displayName: "Podio",
   auth: podioAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: "https://cdn.activepieces.com/pieces/podio.png",
   authors: ["sparkybug", "onyedikachi-david"],
   actions: [

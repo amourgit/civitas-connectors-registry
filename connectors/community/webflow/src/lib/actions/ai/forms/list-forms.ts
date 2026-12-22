@@ -13,7 +13,7 @@ export const listFormsAction = createAction({
 	description: 'Lists the forms on a site.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Lists the forms on a site, with each form's id, name, page, fields and form element id. Pages with limit and offset. Get the site id from List Sites.",
 		idempotent: true,

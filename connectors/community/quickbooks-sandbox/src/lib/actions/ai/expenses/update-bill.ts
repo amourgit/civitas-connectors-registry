@@ -13,7 +13,7 @@ export const updateBillAction = createAction({
 	description: 'Changes fields of an existing bill.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one bill (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Bill) with your changes. Get the id from List Bills.',
 		idempotent: true,

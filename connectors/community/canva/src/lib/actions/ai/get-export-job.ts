@@ -10,7 +10,7 @@ export const canvaGetExportJobAi = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: canvaOutputSchemas.job,
-  aiMetadata: {
+  usageHints: {
     description:
       'Checks an export job started by canva_export_design. status is in_progress, success or failed. On success, urls holds the download links (valid 24 hours, one per page). On failure, error_code and error_message say why. Wait a few seconds between checks while in_progress.',
     idempotent: true,

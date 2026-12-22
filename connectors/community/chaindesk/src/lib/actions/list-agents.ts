@@ -17,7 +17,7 @@ export const listAgentsAction = createAction({
   description: 'Lists the agents in your account.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every Chaindesk (Askli) agent in the account with its ID, name and description. Use to find the agent ID needed by Query Agent or List Conversations. Read-only and idempotent.',
     idempotent: true,

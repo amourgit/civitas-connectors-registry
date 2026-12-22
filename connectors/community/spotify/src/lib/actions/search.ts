@@ -41,7 +41,7 @@ export default createAction({
   displayName: 'Search',
   description: 'Searches for tracks, artists, albums, playlists, shows and episodes',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches the Spotify catalog by keyword and returns matching items, scoped to the object types you select (tracks, artists, albums, playlists, shows, episodes). Use it to resolve a name or phrase into Spotify URIs/IDs before playing, queueing or adding to a playlist. Development-mode Spotify apps return at most 10 results per type. Read-only and repeatable; supports limit/offset paging.',
     idempotent: true,
   },

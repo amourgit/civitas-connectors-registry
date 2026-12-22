@@ -14,7 +14,7 @@ export const zohoDeskDeleteProductAttachmentAction = createAction({
 	description: 'Deletes a file attached to a product.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes one file attached to a product.',
 		idempotent: false,
 	},

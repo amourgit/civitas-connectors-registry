@@ -1,4 +1,4 @@
-import { TriggerStrategy, createTrigger, PieceAuth, Property } from '@civitas/connector-sdk';
+import { TriggerStrategy, createTrigger, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { createWebsocketSubscription, deleteWebsocketSubscription } from './helpers';
 import { websocketCommon } from '../common/common';
 
@@ -8,7 +8,7 @@ export const websocketSubscriptionTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Websocket Subscription Event',
   description: 'Triggers on a new Websocket subscription event',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires whenever the subscribed WebSocket server pushes a new message to the connection opened by this trigger. The event represents the raw message payload streamed from the endpoint after the subscription message was sent, enabling real-time reaction to live data feeds such as blockchain, market, or collection event streams.',
   },
   type: TriggerStrategy.WEBHOOK,

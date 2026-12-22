@@ -10,7 +10,7 @@ export const refund = createAction({
   displayName: 'Refund purchase/event',
   description: 'Mark origin as refund',
   audience: 'both',
-  aiMetadata: { description: 'Mark an existing purchase or event origin in Talkable as refunded, identified by its order/event number (origin slug), optionally with a partial refund subtotal and refund date. Use when an order is returned or canceled so referral attribution is reversed. Not idempotent: each call records a refund against the origin.', idempotent: false },
+  usageHints: { description: 'Mark an existing purchase or event origin in Talkable as refunded, identified by its order/event number (origin slug), optionally with a partial refund subtotal and refund date. Use when an order is returned or canceled so referral attribution is reversed. Not idempotent: each call records a refund against the origin.', idempotent: false },
   props: {
     origin_slug: Property.ShortText({
       displayName: 'Order or event number',

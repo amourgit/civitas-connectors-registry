@@ -12,7 +12,7 @@ export const upsertRow = createAction({
   description: 'Inserts a row, or updates it when a row with the same key already exists.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Inserts a row, or when a row with the same Conflict Columns values exists, updates it instead (INSERT ... ON CONFLICT). Conflict Columns must match a primary key or unique index (List Indexes shows them) and be present in Values. Returns the stored row and whether it was inserted. Repeating with the same values leaves the same row, so it is safe to retry.',
     idempotent: true,
   },

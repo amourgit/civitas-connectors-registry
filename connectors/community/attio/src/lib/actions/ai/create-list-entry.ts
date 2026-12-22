@@ -13,7 +13,7 @@ export const attioCreateListEntryAction = createAction({
 	description: 'Adds a record to a list.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Adds a record to a list as a new entry, optionally setting list-specific values. A record can be added to the same list more than once; use Upsert List Entry to avoid duplicates.',
 		idempotent: false,
 	},

@@ -11,7 +11,7 @@ export const downloadFileAction = createAction({
   description: 'Downloads a file uploaded to Mattermost.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Downloads a file uploaded to Mattermost and returns it as a file. Needs read access to the file\'s channel. Use Get File Info for the name, size and type without downloading.',
     idempotent: true,

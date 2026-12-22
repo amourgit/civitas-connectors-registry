@@ -9,7 +9,7 @@ export const newLeadCreatedTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Lead Created',
   description: 'Triggers when a lead is created.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new lead (deal) is created in the Kommo CRM account, emitting the full new lead record. Represents a new sales opportunity entering the CRM, regardless of source.',
   },
   type: TriggerStrategy.WEBHOOK,

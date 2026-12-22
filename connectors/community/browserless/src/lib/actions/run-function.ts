@@ -12,7 +12,7 @@ export const runFunction = createAction({
     displayName: 'Run Puppeteer Function',
     description: 'Run your own Puppeteer code in a browser and return its result.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Runs caller-supplied Puppeteer code (an ES module whose default export receives { page, context }) in a fresh Browserless browser and returns the `data` it returns: JSON or text, or a stored file when `type` is binary (for example application/pdf). Use only when Smart Scrape, Scrape URL, Capture Screenshot or BQL cannot do the job. The code can click, submit forms and change remote state, so it is not safe to retry blindly.',
         idempotent: false,

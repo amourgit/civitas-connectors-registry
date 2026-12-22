@@ -12,7 +12,7 @@ export const redditExpandMoreComments = createAction({
   description: 'Loads comments hidden behind a "load more comments" placeholder.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Loads the comments behind a `more` placeholder returned by List Post Comments: pass the post id and the placeholder\'s `children` ids (up to 100). Returns the loaded comments flat, plus any further `more` placeholders.',
     idempotent: true,

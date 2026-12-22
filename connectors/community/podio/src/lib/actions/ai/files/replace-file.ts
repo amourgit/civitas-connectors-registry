@@ -11,7 +11,7 @@ export const replaceFileAction = createAction({
   description: 'Marks a newly uploaded file as the replacement for an older file.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks a newly uploaded Podio file as the new version of an older file, which it then replaces wherever the old one was attached. Upload the new file first with Upload File; only attachment files can be replaced. The old file id comes from Upload File, Get Files, Get Files On App or Get Files On Space.',
     idempotent: false,

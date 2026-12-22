@@ -9,7 +9,7 @@ export const newRoom = createTrigger({
   classification: 'READ',
   displayName: 'New room',
   description: 'Triggers when a new room is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new Webex room (space) is created in the organization, delivering the room creation event via webhook.',
   },

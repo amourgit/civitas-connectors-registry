@@ -13,7 +13,7 @@ export const kitDeleteCustomField = createAction({
   displayName: 'Delete Custom Field',
   description: 'Permanently delete a custom subscriber field and its values.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes a custom field by ID, erasing its stored value on every subscriber. It cannot be undone, and a repeat call fails once the field is gone.',
     idempotent: false,

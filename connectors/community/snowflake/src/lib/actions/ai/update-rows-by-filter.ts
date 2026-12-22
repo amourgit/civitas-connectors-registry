@@ -22,7 +22,7 @@ export const updateRowsByFilterAction = createAction({
   description:
     'Update every row that matches the filters, up to a safety limit.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the given column values on all rows matching every filter (at least one filter required). Runs in a transaction and rolls back with an error if more than Max Rows would change; check with Count Rows first. Setting the same values again changes nothing, so it is safe to retry.',
     idempotent: true,

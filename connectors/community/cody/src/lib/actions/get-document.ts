@@ -9,7 +9,7 @@ export const getDocumentAction = createAction({
     displayName: 'Get Document',
     description: 'Retrieve a single Cody knowledge-base document by its ID.',
     audience: 'ai',
-    aiMetadata: {
+    usageHints: {
         description:
             "Retrieves the details of a single Cody knowledge-base document by its ID (name, status, content URL, folder). Use this to poll a document's ingestion status after creating it: a freshly created document starts in status pending and a bot cannot answer from it until it is processed. Resolve the document ID via List Documents. Read-only and safe to retry.",
         idempotent: true,

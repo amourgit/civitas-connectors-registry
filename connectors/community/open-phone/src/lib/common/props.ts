@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   Property,
 } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
@@ -267,7 +267,7 @@ export const callDropdown = Property.Dropdown({
 async function listAllContacts({
   auth,
 }: {
-  auth: AppConnectionValueForAuthProperty<typeof openPhoneAuth>;
+  auth: CredentialValueForAuthProperty<typeof openPhoneAuth>;
 }): Promise<OpenPhoneContact[]> {
   const contacts: OpenPhoneContact[] = [];
   let pageToken: string | null = null;

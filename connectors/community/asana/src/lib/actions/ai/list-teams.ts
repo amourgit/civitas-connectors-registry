@@ -10,7 +10,7 @@ export const asanaListTeamsAction = createAction({
   displayName: 'List Teams',
   description: 'List the teams in an Asana organization.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the teams in an organization that the connected user can see. Teams exist only in organizations (company-domain workspaces); a plain workspace returns an error. Use it to find the team gid Create Project needs in an organization. Paginated with next_offset; read-only and safe to retry.',
     idempotent: true,

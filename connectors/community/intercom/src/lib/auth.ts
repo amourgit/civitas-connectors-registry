@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { getIntercomBaseUrl, INTERCOM_API_VERSION, isRecord, verifiedTlsDispatcher } from './common/client';
 
@@ -23,7 +23,7 @@ Please follow the instructions to connect your Intercom account via OAuth2.
 4. Go to the **Basic Information** section and copy the **Client ID** and **Client Secret**.
 `;
 
-export const intercomOAuth2Auth = PieceAuth.OAuth2({
+export const intercomOAuth2Auth = ConnectorAuth.OAuth2({
 	authUrl: 'https://app.{region}.com/oauth',
 	tokenUrl: 'https://api.{region}.io/auth/eagle/token',
 	required: true,
@@ -37,12 +37,12 @@ export const intercomOAuth2Auth = PieceAuth.OAuth2({
 });
 
 
-const intercomCustomAuth = PieceAuth.CustomAuth({
+const intercomCustomAuth = ConnectorAuth.CustomAuth({
 	displayName: 'Access Token',
 	description: `Connect using an Intercom Access Token. You can find your token in **Settings > Integrations > Developer Hub > Your App > Authentication**.\nFor more information, please refer to [Access Token Authentication](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication#how-to-get-your-access-token).`,
 	required: true,
 	props: {
-		accessToken: PieceAuth.SecretText({
+		accessToken: ConnectorAuth.SecretText({
 			displayName: 'Access Token',
 			required: true,
 		}),

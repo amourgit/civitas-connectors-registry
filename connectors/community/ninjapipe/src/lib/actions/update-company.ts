@@ -13,7 +13,7 @@ export const updateCompany = createAction({
   displayName: 'Update Company',
   description: 'Updates a company. Fields left blank keep their value; use Clear Fields to empty them.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Update a NinjaPipe company by ID. Only filled fields change and Clear Fields empties fields; custom fields are merged with the existing ones. Re-running with the same input gives the same result.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const findDatabaseRecord = createAction({
 	displayName: 'Find Database Record',
 	description: 'Finds the first record where a field equals a value.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Finds the first record in a Softr table where one field equals a value. Returns found (true or false) and the record. For several conditions, other operators or many results, use Find Records. Read-only.',
 		idempotent: true,

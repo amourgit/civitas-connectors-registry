@@ -14,7 +14,7 @@ export const zohoDeskListAccountSlasAction = createAction({
 	description: 'Lists the SLAs linked to an account.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the SLA policies linked to one account. The SLA `id` feeds Set Account SLA.',
 		idempotent: true,

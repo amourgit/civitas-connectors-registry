@@ -15,7 +15,7 @@ export const getSiteActivityStatsAction = createAction({
   description: 'Gets activity counts for a SharePoint site per day, week or month.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets activity counts (views, edits, deletes and more, with action and actor counts) on a SharePoint site for each day, week or month in a date range, one page of intervals at a time. Daily counts cover at most 90 days. Use Get Site Analytics for all-time or last-seven-days totals; Find Site, Get Root Site or Get Site by Path return the site ID.',
     idempotent: true,

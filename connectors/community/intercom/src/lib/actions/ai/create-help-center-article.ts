@@ -13,7 +13,7 @@ export const createHelpCenterArticleAction = createAction({
 	displayName: 'Create Help Center Article',
 	description: 'Creates a Help Center article, as a draft unless told to publish.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a Help Center article with a title and optional description, HTML body, author admin ID and parent collection ID. It is saved as a draft unless State is published, which makes it public. Use Search Help Center Articles to check for an existing article first. Each call creates another article, so retries duplicate.',
 		idempotent: false,

@@ -11,7 +11,7 @@ export const createUserAction = createAction({
   description: 'Invite a new user.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a user and emails them an invite (when email is configured), optionally adding them to groups. Needs an admin key; fails if the email already exists.',
     idempotent: false,

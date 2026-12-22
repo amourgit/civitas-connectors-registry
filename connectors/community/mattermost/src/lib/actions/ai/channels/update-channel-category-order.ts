@@ -13,7 +13,7 @@ export const updateChannelCategoryOrderAction = createAction({
   description: 'Reorders a user\'s sidebar categories in a team.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sets the top-to-bottom order of a user\'s sidebar categories in one team; pass "me" for the connected account. The list must contain every category ID from Get Sidebar Category Order, rearranged.',
     idempotent: true,

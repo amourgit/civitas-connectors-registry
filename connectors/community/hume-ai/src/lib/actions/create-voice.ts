@@ -8,7 +8,7 @@ export const createVoice = createAction({
   displayName: 'Create Voice',
   description: 'Save the voice from an earlier speech generation for reuse.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Save a reusable custom voice in your Hume AI account from a prior TTS generation ID, under a chosen name. Use after generating speech you want to persist and reuse in later synthesis calls. Requires a valid generation ID from an earlier Generate Text to Speech result; creates a new voice resource on each call (not idempotent).',
     idempotent: false,
   },

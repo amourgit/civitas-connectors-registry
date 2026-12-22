@@ -11,7 +11,7 @@ export const wooAiCreateProduct = createAction({
   displayName: 'Create Product',
   description: 'Create a product. Only the name is required.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new product in the store catalog; only the name is required and it is published as a simple product unless told otherwise. Check list_products by SKU or name first, because each call creates a separate product. A variable product is created without variations.',
     idempotent: false,

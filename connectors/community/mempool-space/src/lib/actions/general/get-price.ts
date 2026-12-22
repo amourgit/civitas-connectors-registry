@@ -1,14 +1,14 @@
-import { createAction, PieceAuth } from '@civitas/connector-sdk';
+import { createAction, ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { MEMPOOL_API_BASE_URL } from '../../common';
 
 export const getPrice = createAction({
- auth:PieceAuth.None(),
+ auth:ConnectorAuth.None(),
     name: 'get_price',
     displayName: 'Get Price',
     description: 'Returns bitcoin latest price in main currencies',
     audience: 'both',
-    aiMetadata: { description: 'Read the latest spot Bitcoin price across major fiat currencies (USD, EUR, GBP, etc.). Pick this for the current/most-recent price; use Get Historical Price instead when you need the price at a specific past date. Read-only and takes no input.', idempotent: true },
+    usageHints: { description: 'Read the latest spot Bitcoin price across major fiat currencies (USD, EUR, GBP, etc.). Pick this for the current/most-recent price; use Get Historical Price instead when you need the price at a specific past date. Read-only and takes no input.', idempotent: true },
 
     // category: 'General',
     props: {},

@@ -9,7 +9,7 @@ export const clicksendDeleteContactAction = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Deletes a contact from a contact list.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Removes a contact, identified by its contact id, from a specific ClickSend contact list. Choose this to permanently delete a known contact from a list. Effectively idempotent: once removed, repeating the call has no further effect (a missing contact returns a not-found error rather than altering state).',
     idempotent: true,

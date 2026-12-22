@@ -14,7 +14,7 @@ export const upsertPointsAction = createAction({
 	description: 'Inserts points or replaces points with the same ID.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Insert points, or fully replace the vector and payload of points with the same id. The collection must already exist (Create Collection) and vectors must match its sizes and names. Waits until applied. Repeating with the same ids converges on the same state.',
 		idempotent: true,

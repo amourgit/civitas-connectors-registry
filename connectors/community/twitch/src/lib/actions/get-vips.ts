@@ -9,7 +9,7 @@ export const getVips = createAction({
   description: 'List the VIPs of your channel.',
   classification: 'SEARCH',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List the VIPs of the connected account\'s own Twitch channel (broadcaster only). Requires channel:read:vips. Optionally pass up to 100 user_ids to check whether those users are VIPs. Returns vips[] (user_id, user_login, user_name), count and next_cursor.',
     idempotent: true,

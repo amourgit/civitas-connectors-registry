@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, PiecePropValueSchema } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, ConnectorPropValueSchema } from '@civitas/connector-sdk';
 import { teamworkAuth } from '../common/auth';
 import { teamworkRequest } from '../common/client';
 import { HttpMethod } from '@civitas/connector-common';
@@ -8,7 +8,7 @@ export const newTask = createTrigger({
 	classification: 'READ',
 	displayName: 'New Task',
 	description: 'Fires when a task is created.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires when a task is created in Teamwork (TASK.CREATED webhook), optionally filtered to a single project. Each event represents one newly created task.',
 	},
 	auth: teamworkAuth,

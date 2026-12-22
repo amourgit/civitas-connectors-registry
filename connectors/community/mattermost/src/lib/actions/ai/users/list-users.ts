@@ -14,7 +14,7 @@ export const listUsersAction = createAction({
   description: 'Lists users, optionally filtered by team, channel, role or state.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one page of users, optionally only those in or not in a team or channel, without a team, active or deactivated, or with given roles. To match a name or email use Search Users. Not In Team cannot be combined with In Team; Channel Roles and sort "status" need In Channel; Team Roles and sorts "last_activity_at" / "create_at" need In Team.',
     idempotent: true,

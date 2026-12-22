@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { freshsalesAuth } from './lib/auth';
 import { freshsalesClient } from './lib/common/client';
 import { addNote } from './lib/actions/add-note';
@@ -46,12 +46,11 @@ import { newDeal } from './lib/triggers/new-deal';
 import { updatedContact } from './lib/triggers/updated-contact';
 import { updatedDeal } from './lib/triggers/updated-deal';
 
-export const freshsales = createPiece({
+export const freshsales = createConnector({
   displayName: 'Freshsales',
   description: 'Sales CRM software',
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/freshsales.png',
-  categories: [PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.SALES_AND_CRM],
   authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
   auth: freshsalesAuth,
   actions: [

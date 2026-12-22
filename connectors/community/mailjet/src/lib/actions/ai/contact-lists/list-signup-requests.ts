@@ -14,7 +14,7 @@ export const mailjetListSignupRequestsAction = createAction({
 	description: 'Lists double opt-in signup requests.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists subscription-widget signup requests with their confirmation state. Filter by contact list or email. Page with Limit and Offset.',
 		idempotent: true,

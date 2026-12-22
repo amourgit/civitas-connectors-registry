@@ -12,7 +12,7 @@ export const getPostByIdAction = createAction({
   displayName: 'Get Post by ID',
   description: 'Gets one blog post by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns one WordPress blog post by ID, including drafts and private posts the connected user can edit. Get the ID from list_posts or search_site_content; use get_page for pages. Read-only and safe to retry.',
     idempotent: true,

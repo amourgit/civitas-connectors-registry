@@ -13,7 +13,7 @@ export const listContactFieldsAction = createAction({
 	description: 'Lists every contact field, standard and custom.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every contact field in the account, standard and custom, with display name, internal name and field ID. Use the display names as keys in the Additional Fields of Subscribe Contact.',
 		idempotent: true,

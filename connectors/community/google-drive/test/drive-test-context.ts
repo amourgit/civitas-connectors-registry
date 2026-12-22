@@ -1,5 +1,5 @@
 import {
-  AppConnectionType,
+  CredentialType,
   createMockActionContext,
   createMockPollingTriggerContext,
   FilesService,
@@ -13,7 +13,7 @@ import { vi } from 'vitest';
 import { GoogleDriveAuthValue } from '../src/lib/auth';
 
 const connection: GoogleDriveAuthValue = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'ya29.test',
   refresh_token: 'refresh',
   token_type: 'Bearer',
@@ -89,20 +89,20 @@ function triggerContext<Props extends InputPropertyMap>({
   propsValue,
   store,
   files,
-  isRepublish,
+  isResubscribe,
 }: {
   trigger: { props: Props };
   propsValue: StaticPropsValue<Props>;
   store: TriggerStore;
   files?: FilesService;
-  isRepublish?: boolean;
+  isResubscribe?: boolean;
 }) {
   return {
     ...createMockPollingTriggerContext<Props>({ propsValue }),
     auth: connection,
     store,
     files: files ?? drainingFiles,
-    isRepublish,
+    isResubscribe,
   };
 }
 

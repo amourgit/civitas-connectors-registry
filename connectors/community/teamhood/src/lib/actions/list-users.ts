@@ -13,7 +13,7 @@ export const listUsersAction = createAction({
   displayName: 'List Users',
   description: 'List all users in your Teamhood account.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all users in the connected Teamhood account. Use to discover available users or resolve a user ID for assigning an item or filtering a search. Takes no input; read-only and idempotent.',
     idempotent: true,

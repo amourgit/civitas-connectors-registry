@@ -15,7 +15,7 @@ export const stripeGetTaxRate = createAction({
   displayName: 'Get Tax Rate (Agent)',
   description: 'Retrieve a tax rate by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single tax rate by its ID (e.g., txr_...). Use List Tax Rates to discover IDs. Read-only and idempotent.',
     idempotent: true,

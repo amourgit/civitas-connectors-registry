@@ -12,7 +12,7 @@ export const lettaInsertArchivalMemory = createAction({
   classification: 'WRITE',
   audience: 'ai',
   outputSchema: lettaSchemas.insertedPassages,
-  aiMetadata: {
+  usageHints: {
     description:
       'Stores a text passage in a Letta agent\'s archival (long-term) memory, optionally tagged, so the agent can recall it later via search. Returns the stored passages without embedding vectors. Not idempotent: repeating stores a duplicate passage.',
     idempotent: false,

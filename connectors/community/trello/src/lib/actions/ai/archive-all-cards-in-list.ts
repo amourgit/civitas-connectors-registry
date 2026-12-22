@@ -15,7 +15,7 @@ export const archiveAllCardsInList = createAction({
   displayName: 'Archive All Cards In List (Agent)',
   description: 'Archive every card in a Trello list.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Archives every card in a Trello list identified by list_id (recoverable bulk archive). Obtain list_id from List Lists. This is a bulk mutation, so it is not idempotent.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const updateRecordAction = createAction({
   displayName: 'Update Record',
   description: 'Updates the fields of an existing record in a Bika database.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates the fields of one existing Bika.ai record, given its record ID, in a database picked from dropdowns. Only the fields you fill in are changed; empty inputs keep their current value. Repeating the call with the same values leaves the record in the same state.',
     idempotent: true,

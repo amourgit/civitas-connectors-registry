@@ -11,7 +11,7 @@ export const clickupStopTimeEntry = createAction({
   displayName: 'Stop Time Entry',
   description: 'Stop the currently running timer in a ClickUp workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Stop the timer that is currently running for the authenticated user in a workspace, finalizing it into a completed time entry. Pick this to end a timer previously begun with Start Time Entry; call Get Running Time Entry first to confirm a timer is active, since stopping when none is running errors (not idempotent).',
     idempotent: false,

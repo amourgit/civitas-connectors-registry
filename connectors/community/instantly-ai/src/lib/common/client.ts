@@ -1,5 +1,5 @@
 import { HttpMethod, httpClient } from '@civitas/connector-common';
-import { AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { instantlyAiAuth } from '../auth';
 
 export const BASE_URL = 'https://api.instantly.ai/api/v2';
@@ -13,7 +13,7 @@ export async function makeRequest({
 }: {
   endpoint: string;
   method: HttpMethod;
-  apiKey: AppConnectionValueForAuthProperty<typeof instantlyAiAuth>;
+  apiKey: CredentialValueForAuthProperty<typeof instantlyAiAuth>;
   body?: Record<string, unknown>;
   queryParams?: Record<string, string | number | boolean>;
 }) {

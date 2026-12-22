@@ -16,7 +16,7 @@ const getSpyderTopAds = createAction({
   displayName: 'Get Spyder Top Ads',
   description: 'Top-ranked ads of a tracked page compared with an earlier date.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the top-ranked ads of a page on the user\'s Spyder watchlist with their rank now and N days ago (compareDaysAgo, default 7), so you can say which ads climbed or dropped. Takes the numeric Facebook page ID (pageId from List Spyder Brands) and an anchor date (YYYY-MM-DD, default today UTC). Fails with 403 if the page is not tracked in Spyder. Costs 1 credit.',
     idempotent: true,
   },

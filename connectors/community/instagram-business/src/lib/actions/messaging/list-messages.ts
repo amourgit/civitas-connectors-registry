@@ -12,7 +12,7 @@ export const listMessages = createAction({
   displayName: 'List Messages',
   description: 'Read the messages inside one direct message thread.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads the messages inside one Instagram direct message thread, given a conversation id from List Conversations, with sender, recipient, text and timestamp for each. Instagram returns only the most recent messages of a thread rather than its full history. Read-only and idempotent.',
     idempotent: true,

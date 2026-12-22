@@ -1,5 +1,5 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { bannerbearCreateImageAction } from './lib/actions/create-image';
 import { createImageFromJsonAction } from './lib/actions/create-image-from-json';
 import { getImageAction } from './lib/actions/get-image';
@@ -15,13 +15,12 @@ import { newImageCompletedTrigger } from './lib/triggers/new-image-completed';
 import { bannerbearAuth } from './lib/auth';
 import { bannerbearClient } from './lib/common/client';
 
-export const bannerbear = createPiece({
+export const bannerbear = createConnector({
   displayName: 'Bannerbear',
   description: 'Automate image generation',
 
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/bannerbear.png',
-  categories: [PieceCategory.MARKETING],
+  categories: [ConnectorCategory.MARKETING],
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","OdaiAhmed99"],
   auth: bannerbearAuth,
   actions: [

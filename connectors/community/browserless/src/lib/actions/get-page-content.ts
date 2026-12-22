@@ -16,7 +16,7 @@ export const getPageContent = createAction({
         { key: 'wait', display: 'section', label: 'Wait for the page', icon: 'calendar', props: ['waitForSelector', 'navigationTimeout', 'waitForTimeout'] },
     ],
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Loads a URL in a headless browser and returns the final rendered HTML after JavaScript runs, plus the HTTP status the site answered with. Use only when you need the raw HTML of a JavaScript-heavy page; to read or summarise a page prefer Smart Scrape (markdown, much shorter), and use Scrape URL for specific CSS selectors. HTML is cut to Maximum Characters (default 100000) and truncated=true says so. Read-only and safe to retry.',
         idempotent: true,

@@ -12,7 +12,7 @@ export const publishScheduledPostNow = createAction({
   displayName: 'Publish Scheduled Post Now',
   description: 'Publishes a pending scheduled post immediately, by schedule ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one pending scheduled post right now instead of at its scheduled time, by schedule ID (from Schedule Post or List Scheduled Posts). Returns per-platform results with post IDs and URLs. Not idempotent: it performs a real publish that counts against the plan post quota; an unknown or already-published ID fails with SendIt 404.',
     idempotent: false,

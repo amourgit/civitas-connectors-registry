@@ -13,7 +13,7 @@ export const createBucketAiAction = createAction({
   description: 'Creates a bucket in a Planner plan.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new bucket (column) in a Planner plan (Plan ID from List Plans). Each call creates another bucket, even with the same name.',
     idempotent: false,

@@ -14,7 +14,7 @@ export const batchUpsertSubscribersAction = createAction({
   description: 'Creates or updates up to 1,000 subscribers in one request. Drip processes the batch in the background.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates or updates up to 1,000 Drip subscribers in one call; each item is a subscriber object with an email or id plus optional fields such as first_name, tags or custom_fields. Drip processes the batch in the background (changes appear after a delay) and allows only 50 batch calls per hour. Matched on email or id, so repeating the same batch is idempotent.',
     idempotent: true,

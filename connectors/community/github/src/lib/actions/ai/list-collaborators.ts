@@ -12,7 +12,7 @@ export const githubListCollaboratorsAction = createAction({
   displayName: 'List Collaborators (Agent)',
   description: 'Lists the collaborators on a repository.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the collaborators on a repository (GET /repos/{owner}/{repo}/collaborators) with each one's permission level. Use to resolve logins for Request Pull Request Reviewers or Remove Collaborator. Returns all pages. Read-only and idempotent.",
     idempotent: true,

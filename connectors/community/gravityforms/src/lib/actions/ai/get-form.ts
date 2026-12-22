@@ -12,7 +12,7 @@ export const getFormAction = createAction({
   description: 'Gets a form with its fields, notifications and confirmations.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Gets one form by id with its fields, notifications and confirmations. Field ids from here are the keys used by Submit Form (input_<id>), Create Entry and List Entries filters. Form ids come from List Forms.',
     idempotent: true,

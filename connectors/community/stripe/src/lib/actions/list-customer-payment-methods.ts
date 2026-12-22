@@ -16,7 +16,7 @@ export const stripeListCustomerPaymentMethods = createAction({
   displayName: 'List Customer Payment Methods (Agent)',
   description: "List a customer's attached payment methods.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Pages through the PaymentMethods attached to a customer, returning the pm_ IDs you can charge off-session. Use to find a customer's saved card before creating a payment. Read-only and idempotent.",
     idempotent: true,

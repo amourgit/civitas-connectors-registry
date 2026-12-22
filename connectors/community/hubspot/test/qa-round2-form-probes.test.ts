@@ -65,8 +65,8 @@ function memoryStore() {
 type Store = ReturnType<typeof memoryStore>
 const conversions = (events: unknown[]) => events.map((event) => hubspotTestKit.textField({ value: event, key: 'conversionId' }))
 
-const ctx = ({ store, propsValue = { formId: 'F1', allowMultipleFiles: false }, isRepublish }: { store: Store, propsValue?: Record<string, unknown>, isRepublish?: boolean }) =>
-    hubspotTestKit.pollingContext({ store, propsValue, isRepublish })
+const ctx = ({ store, propsValue = { formId: 'F1', allowMultipleFiles: false }, isResubscribe }: { store: Store, propsValue?: Record<string, unknown>, isResubscribe?: boolean }) =>
+    hubspotTestKit.pollingContext({ store, propsValue, isResubscribe })
 
 beforeEach(() => {
     portal.submissions = []

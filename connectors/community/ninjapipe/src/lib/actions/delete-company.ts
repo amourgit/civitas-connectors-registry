@@ -11,7 +11,7 @@ export const deleteCompany = createAction({
   displayName: 'Delete Company',
   description: 'Permanently deletes a company.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Permanently delete one NinjaPipe company by ID (companyId; get it from a list or search step). Cannot be undone. A second call fails with 404 because the company is gone.',
     idempotent: false,
   },

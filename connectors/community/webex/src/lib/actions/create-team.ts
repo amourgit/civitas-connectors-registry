@@ -11,7 +11,7 @@ export const createTeam = createAction({
   description:
     'Create a new Webex team. The authenticated user is automatically added as a member.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Webex team with the given name and an optional description. Use it to set up a team that can group multiple rooms. Each call creates a distinct team, so it is not idempotent.',
     idempotent: false,

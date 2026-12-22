@@ -16,7 +16,7 @@ export const discordFindChannel = createAction({
   description:
     'Look up a channel in a server by its exact name. The bot needs the View Channel permission on the channel to find it.',
   audience: 'human',
-  aiMetadata: { description: 'Looks up a channel in a guild by its exact name and returns its channel ID, given the guild ID. Use to resolve a channel name into the ID required by message, rename, or delete actions. Read-only and idempotent; matching is exact and returns the first match. Channels the bot lacks View Channel permission on are invisible and reported as not found.', idempotent: true },
+  usageHints: { description: 'Looks up a channel in a guild by its exact name and returns its channel ID, given the guild ID. Use to resolve a channel name into the ID required by message, rename, or delete actions. Read-only and idempotent; matching is exact and returns the first match. Channels the bot lacks View Channel permission on are invisible and reported as not found.', idempotent: true },
   displayName: 'Find Channel',
   outputSchema: discordFindChannelHumanActionOutputSchema,
   propertyGroups: [

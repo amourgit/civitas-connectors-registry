@@ -16,7 +16,7 @@ export const callProcedureAction = createAction({
   displayName: 'Call Procedure',
   description: 'Call a stored procedure with positional arguments.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'CALLs a stored procedure by name with positional arguments (objects and arrays are passed as JSON) and returns its return value plus any result rows. Check the signature with List Procedures first. A procedure can change data on every call, so treat retries as repeating its effect.',
     idempotent: false,

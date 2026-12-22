@@ -12,7 +12,7 @@ export const mergePersonsAction = createAction({
 	displayName: 'Merge Persons',
 	description: 'Merges one person into another, removing the first.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Merges one person into another: the person given as Person ID To Merge Away is REMOVED, and their deals, notes and activities move to the person given as Surviving Person ID, whose own field values are not overwritten on conflict. Irreversible - confirm both IDs with Get Person first. Not safe to retry.',
 		idempotent: false,

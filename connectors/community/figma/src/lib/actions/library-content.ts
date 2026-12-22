@@ -12,7 +12,7 @@ export const listFileComponentsAction = createAction({
   displayName: 'List File Components',
   description: 'Lists the published components of a Figma library file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the published components of a Figma library file as {fileKey, items, count}; each has key, name, description, node_id, thumbnail_url and containing_frame. Unpublished components are not returned. Branch URLs use the main file. Needs the library_content:read scope. Read-only and idempotent.',
     idempotent: true,
@@ -33,7 +33,7 @@ export const listFileStylesAction = createAction({
   displayName: 'List File Styles',
   description: 'Lists the published styles (colors, text, effects, grids) of a Figma library file.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the published styles of a Figma library file as {fileKey, items, count}; each has key, name, style_type (FILL, TEXT, EFFECT, GRID), description and node_id. Branch URLs use the main file. Needs the library_content:read scope. Read-only and idempotent.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const zendeskAddOrganizationTags = createAction({
   description: 'Add tags to an organization, keeping existing tags.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds tags to one organization and keeps the tags already on it; re-adding an existing tag changes nothing. Returns the full tag list.',
     idempotent: true,

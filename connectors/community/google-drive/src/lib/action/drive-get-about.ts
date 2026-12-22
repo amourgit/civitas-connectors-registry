@@ -10,7 +10,7 @@ export const driveGetAbout = createAction({
   displayName: 'Get Account & Storage Info',
   description: 'Get the authenticated Drive account, storage quota, and supported formats.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the authenticated user\'s Drive info: account identity, storage quota and usage, and supported import/export formats. Use to check available space before a large upload, confirm which account is connected, or look up valid export MIME types. Read-only.',
     idempotent: true,

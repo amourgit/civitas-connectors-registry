@@ -12,7 +12,7 @@ export const contactUnsubscribedTrigger = createTrigger({
 	classification: 'READ',
 	displayName: 'Contact Unsubscribed',
 	description: 'Triggers when a contact unsubscribes from a list.',
-	aiMetadata: {
+	usageHints: {
 		description: 'Fires once per contact unsubscribe from a list, from an unsubscribe link, the app or the API. Unlike the other ActiveCampaign events, list is an array of { id, name } for the lists left, and active_subscriptions holds the IDs of lists the contact is still on ("0" when none).',
 	},
 	outputSchema: contactUnsubscribedTriggerOutputSchema,

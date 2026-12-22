@@ -12,7 +12,7 @@ export const cancelSubscription = createAction({
   displayName: 'Cancel Subscription',
   description: "Cancel one of a contact's subscriptions, now or at the end of the billing period",
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Cancels a Systeme.io subscription, either immediately or when the current billing period ends (the default and safer choice). Needs the contact id and the subscription id; it first checks that the subscription belongs to that contact and cancels nothing otherwise. With the end-of-period option the subscription stays active until the period ends. Idempotent: a subscription that is already cancelled is reported with already_cancelled=true and not cancelled again; if Systeme.io refuses a repeat end-of-period cancel, the action converges when the subscription is already set to end.",
     idempotent: true,

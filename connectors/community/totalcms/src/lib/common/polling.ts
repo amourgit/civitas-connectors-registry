@@ -15,17 +15,17 @@ export const totalcmsPolling = {
   sample,
 };
 
-async function enable({ auth, store, collection, field, isRepublish }: PollParams & { isRepublish?: boolean }): Promise<void> {
+async function enable({ auth, store, collection, field, isResubscribe }: PollParams & { isResubscribe?: boolean }): Promise<void> {
   await assertTimestampField({ auth, collection, field });
-  if (isRepublish && (await readCheckpoint({ store })) !== null) {
+  if (isResubscribe && (await readCheckpoint({ store })) !== null) {
     return;
   }
   const newest = await collectNewestGroup({ auth, collection, field });
   await store.put(STORE_KEY, checkpointFrom({ objects: newest, field, previous: { ts: 0, ids: [] } }));
 }
 
-async function disable({ store, isRepublish }: { store: Store; isRepublish?: boolean }): Promise<void> {
-  if (isRepublish) {
+async function disable({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }): Promise<void> {
+  if (isResubscribe) {
     return;
   }
   await store.delete(STORE_KEY);

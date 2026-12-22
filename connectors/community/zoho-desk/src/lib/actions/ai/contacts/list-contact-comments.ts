@@ -14,7 +14,7 @@ export const zohoDeskListContactCommentsAction = createAction({
 	description: 'Lists the comments on a contact.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists the comments on one contact (internal notes).',
 		idempotent: true,
 	},

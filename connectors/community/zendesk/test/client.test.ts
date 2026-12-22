@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { AuthenticationType } from '@civitas/connector-common';
 import {
   getZendeskAuthentication,
@@ -10,7 +10,7 @@ import {
 } from '../src/lib/common/client';
 
 const customAuth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: {
     email: 'agent@example.com',
     token: 'my-api-token',
@@ -19,7 +19,7 @@ const customAuth = {
 } as unknown as ZendeskAuthValue;
 
 const oauth2Auth = {
-  type: AppConnectionType.OAUTH2,
+  type: CredentialType.OAUTH2,
   access_token: 'my-access-token',
   props: {
     subdomain: 'activepieceshelp',

@@ -276,15 +276,15 @@ async function nextState({ client, shape, state, page }: { client: Client; shape
     return { ...state, seen: remaining.rows.map((row) => String(row[names.key])), after: lastTie };
 }
 
-async function enable({ client, store, settings, isRepublish }: { client: Client; store: CursorStore; settings: TriggerSettings; isRepublish: boolean }): Promise<void> {
+async function enable({ client, store, settings, isResubscribe }: { client: Client; store: CursorStore; settings: TriggerSettings; isResubscribe: boolean }): Promise<void> {
     const props = fingerprint({ settings });
     const existing = parseState({ raw: await store.get<unknown>(CURSOR_STORE_KEY) });
-    if (isRepublish && existing !== null && existing.props === props) {
+    if (isResubscribe && existing !== null && existing.props === props) {
         return;
     }
     const shape = await resolveShape({ client, settings });
     const legacy = await store.get<unknown>(LEGACY_STORE_KEY);
-    const state = isRepublish && existing === null && legacy !== null
+    const state = isResubscribe && existing === null && legacy !== null
         ? await migrateLegacyState({ client, shape, props, legacy })
         : await baselineState({ client, shape, props });
     await store.put(CURSOR_STORE_KEY, state);

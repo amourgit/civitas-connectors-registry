@@ -1,9 +1,9 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import {
   OAuth2PropertyValue,
-  createPiece,
+  createConnector,
 } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { googleTasksAddNewTaskAction } from './lib/actions/new-task';
 import { googleTasksFindTasksAction } from './lib/actions/find-tasks';
 import { googleTasksCompleteTaskAction } from './lib/actions/complete-task';
@@ -18,10 +18,9 @@ import { googleTasksCommon } from './lib/common';
 import { newTaskTrigger } from './lib/triggers/new-task';
 import { googleTasksAuth } from './lib/auth';
 
-export const googleTasks = createPiece({
-  minimumSupportedRelease: '0.88.2',
+export const googleTasks = createConnector({
   logoUrl: 'https://cdn.activepieces.com/pieces/google-tasks.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     googleTasksAddNewTaskAction,
     googleTasksFindTasksAction,

@@ -13,7 +13,7 @@ export const mailerooUpdateDomainSettings = createAction({
   description: 'Updates a domain\'s tracking settings.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Changes open/click tracking, custom tracking hostname (paid plans only) and the return-path local part of a domain. Only supplied fields change; omitted ones keep their value. Get the domain_id from maileroo_list_domains. Requires an Account Key connection.',
     idempotent: true,
   },

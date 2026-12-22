@@ -10,7 +10,7 @@ export const shopifyAiPublishResource = createAction({
   displayName: 'Publish Product or Collection',
   description: 'Publish a product or collection to one or more sales channels or catalogs.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes one product or collection to the given publications (find them with list_publications), making it visible on those channels, optionally from a future date. A product is only visible to customers when its status is ACTIVE. Publishing to a publication it is already on leaves it published. Needs the write_publications access scope.',
     idempotent: true,

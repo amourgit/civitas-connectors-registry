@@ -26,7 +26,7 @@ export const listMergeRequestDiffsAction = createAction({
   description: 'Lists the changed files of a merge request with their diffs.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the files changed in a GitLab merge request with old/new paths, new/renamed/deleted flags and the unified diff text. Each diff is cut at 20,000 characters (diffTruncated tells you); read the full file with Get File. Returns one page plus nextPage/hasMore.',
     idempotent: true,

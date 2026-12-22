@@ -8,7 +8,7 @@ export const analyzeEmotionsFromUrl = createAction({
   displayName: 'Analyze Emotions from URL',
   description: 'Start emotion analysis on images, audio or video at public URLs.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Start an asynchronous Hume AI Expression Measurement batch job over media (image, video, audio) referenced by URL, returning a job ID; results are fetched later with Get Emotion Results. Use to measure emotional expression in hosted media. Accepts up to 100 URLs or archives, with optional model selection, transcription, callback URL, and email notification. Each call queues a new job, so it is not idempotent.',
     idempotent: false,
   },

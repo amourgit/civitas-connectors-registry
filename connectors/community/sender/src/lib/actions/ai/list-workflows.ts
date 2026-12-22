@@ -13,7 +13,7 @@ export const senderListWorkflowsAction = createAction({
 	description: 'Lists one page of automation workflows.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of automation workflows with their ID, title, status and email stats, optionally filtered by status or an exact title (the title filter matches the full title only, not part of it). Use it to find a workflow ID. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

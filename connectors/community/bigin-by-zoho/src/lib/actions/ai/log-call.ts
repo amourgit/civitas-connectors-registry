@@ -14,7 +14,7 @@ export const biginLogCallAi = createAction({
   description: 'Log a phone call in Bigin.',
   audience: 'ai',
   outputSchema: biginOutputSchemas.aiCreateResult,
-  aiMetadata: {
+  usageHints: {
     description:
       'Logs a completed phone call in Bigin (the start time must be in the past) with start time, duration in minutes and call type, optionally linked to a contact and to a company or deal. Not idempotent: each call creates a new call log entry. Returns the new id and the saved record.',
     idempotent: false,

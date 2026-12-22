@@ -13,7 +13,7 @@ const searchLeads = createAction({
   displayName: 'Search Leads',
   description: 'Find leads by text and/or status.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Searches Close leads, newest first. Text matches all words (or the exact phrase) across lead names, contacts, emails, phones and other text fields. Optionally filter by a stat_ lead status id from List Lead Statuses. Returns up to Limit leads (max 100) with contacts; pass nextCursor back as Cursor within 30 seconds for the next page. Read-only.',
     idempotent: true,
   },

@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { missiveAuth } from './lib/common/auth';
 import { createContact } from './lib/actions/create-contact';
@@ -13,11 +13,10 @@ import { newContact } from './lib/triggers/new-contact';
 import { newContactBook } from './lib/triggers/new-contact-book';
 import { newContactGroup } from './lib/triggers/new-contact-group';
 
-export const missive = createPiece({
+export const missive = createConnector({
     displayName: 'Missive',
-    minimumSupportedRelease: '0.36.1',
     logoUrl: 'https://cdn.activepieces.com/pieces/missive.png',
-    categories: [PieceCategory.COMMUNICATION, PieceCategory.SALES_AND_CRM],
+    categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.SALES_AND_CRM],
     authors: ['owuzo', 'onyedikachi-david'],
     auth: missiveAuth,
     actions: [

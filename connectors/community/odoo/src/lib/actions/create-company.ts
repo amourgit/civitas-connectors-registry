@@ -10,7 +10,7 @@ export default createAction({
     displayName: 'Create or Update Company',
     description: 'Updates the company with this exact name, or creates it.',
     audience: 'human',
-    aiMetadata: { description: 'Upserts a company partner (res.partner with is_company set) in Odoo by name: it searches for a company with the same name, updating it if found or creating one otherwise, setting phone and email. Use to add or refresh a company record. Not idempotent in effect — the first call may create a record and matching is by exact name.', idempotent: false },
+    usageHints: { description: 'Upserts a company partner (res.partner with is_company set) in Odoo by name: it searches for a company with the same name, updating it if found or creating one otherwise, setting phone and email. Use to add or refresh a company record. Not idempotent in effect — the first call may create a record and matching is by exact name.', idempotent: false },
     props: {
         name: Property.ShortText({
             displayName: 'Company Name',

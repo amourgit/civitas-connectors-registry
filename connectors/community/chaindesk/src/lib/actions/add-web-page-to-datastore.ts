@@ -18,7 +18,7 @@ export const addWebPageToDatastoreAction = createAction({
     'Adds a web page or a whole website (sitemap) as a new datasource in a datastore.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a public URL as a new datasource in a specific Chaindesk (Askli) datastore: either a single web page, or a whole website given by its sitemap URL. The vendor fetches and ingests the content asynchronously; check progress with Get Datasource. Not idempotent: each call creates another datasource.',
     idempotent: false,

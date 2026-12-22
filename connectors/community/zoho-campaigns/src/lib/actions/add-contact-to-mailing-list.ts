@@ -14,7 +14,7 @@ export const addContactToMailingListAction = createAction({
   displayName: 'Add Contact to Mailing List',
   description: 'Add contacts to your mailing lists.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one or more contacts (by email address) to a specified mailing list. Use to subscribe known emails in bulk to a list. Idempotent: re-adding emails already on the list leaves the membership unchanged.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const deleteContact = createAction({
   description: 'Permanently deletes a contact from Loops by their email address or user ID.',
   audience: 'both',
   outputSchema: loopsSchemas.successWithMessage,
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes one Loops contact, identified by exactly one of email or userId (fill one, leave the other empty). Cannot be undone. Not idempotent: deleting a contact that no longer exists fails with 404.',
     idempotent: false,

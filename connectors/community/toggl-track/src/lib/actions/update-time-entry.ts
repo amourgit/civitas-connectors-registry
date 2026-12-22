@@ -17,7 +17,7 @@ export const updateTimeEntry = createAction({
   displayName: 'Update Time Entry',
   description: 'Update a single time entry.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates one time entry by ID; omitted fields keep their value, Tags replaces the whole list, Clear Tags removes every tag, and a new stop time wins over duration. Returns the updated entry. Safe to retry.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const deleteChatMessagesAction = createAction({
 	description: 'Deletes the chat messages of a chatflow that match the filters.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Deletes chat messages of one chatflow. Always pass a Chat ID to delete a single conversation: with no filters it deletes every message of the chatflow. Hard Delete also clears the chat memory.',
 		idempotent: false,

@@ -13,7 +13,7 @@ export const getTeamMembersByIdsAction = createAction({
   description: 'Gets the team memberships of several users at once.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the memberships in one team for the given user IDs; users who are not members are left out. For a single user use Get Team Member.',
     idempotent: true,

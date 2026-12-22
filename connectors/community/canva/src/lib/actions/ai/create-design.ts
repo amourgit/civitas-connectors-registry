@@ -13,7 +13,7 @@ export const canvaCreateDesignAi = createAction({
   audience: 'ai',
   classification: 'WRITE',
   outputSchema: canvaOutputSchemas.aiDesign,
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new blank Canva design. Give either presetName (doc, whiteboard, presentation, email) or width and height in pixels (40-8000 each, area at most 25,000,000), and optionally a title and an image assetId to place in it. Returns the design with its ID and edit link. Untouched blank designs are deleted by Canva after 7 days. To turn an existing file into a design use canva_import_design_from_url instead.',
     idempotent: false,

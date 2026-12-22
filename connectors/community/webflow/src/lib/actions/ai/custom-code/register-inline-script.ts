@@ -13,7 +13,7 @@ export const registerInlineScriptAction = createAction({
 	description: 'Registers an inline script, hosted by Webflow, to a site.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Registers JavaScript source code (up to 2000 characters) that Webflow hosts, and returns its id and version. Registering does not apply it: pass the id and version to Upsert Site Custom Code or Upsert Page Custom Code. For a script at an external URL, use Register Hosted Script. Get the site id from List Sites.',
 		idempotent: false,

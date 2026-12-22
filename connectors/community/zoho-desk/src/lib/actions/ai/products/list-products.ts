@@ -14,7 +14,7 @@ export const zohoDeskListProductsAction = createAction({
 	description: 'Lists products.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description: 'Lists products, optionally in one department or view. Page with From and Limit.',
 		idempotent: true,
 	},

@@ -13,7 +13,7 @@ export const zendeskListDeletedTickets = createAction({
   description: 'List soft-deleted tickets that can still be restored.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tickets deleted in the last 30 days, which Restore Ticket can bring back, with who deleted them and when. Requires an admin or an agent with permission to delete tickets. Pass next_cursor back as Cursor while has_more is true.',
     idempotent: true,

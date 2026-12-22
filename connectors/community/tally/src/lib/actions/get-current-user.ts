@@ -12,7 +12,7 @@ export const getCurrentUserAction = createAction({
 	description: 'Get the connected account\'s profile and subscription plan',
 	audience: 'ai',
 	outputSchema: getCurrentUserActionOutputSchema,
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns the connected account\'s profile (name, email) and subscription plan (FREE, PRO, or BUSINESS). Use to check whether the account can call Pro-gated atomics like Create Workspace or the folder actions before attempting them. Read-only, safe to retry.',
 		idempotent: true,

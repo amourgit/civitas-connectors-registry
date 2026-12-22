@@ -12,7 +12,7 @@ export const calcomGetEventType = createAction({
   description: 'Get the full configuration of a single Cal.com event type by id.',
   audience: 'ai',
   outputSchema: eventTypeActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Retrieves full details for one event type by id, including duration, booking window and location settings. Get the id from List Event Types. Does not include the event type\'s bookings.',
     idempotent: true,

@@ -16,7 +16,7 @@ export const discordFindChannelAi = createAction({
   displayName: 'Find Channel',
   description: 'Resolve a channel name to its ID within a guild.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up a channel in a guild by exact name and returns its channel ID (GET /guilds/{guild_id}/channels, client-side match). Use this resolver before any channel-scoped action (Send Message, Rename Channel, Delete Channel). Read-only and idempotent; returns the first exact-name match. Only channels the bot has View Channel permission on are visible; found=false means the channel does not exist or the bot cannot view it (see message).',
     idempotent: true,

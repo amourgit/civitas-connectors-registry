@@ -12,7 +12,7 @@ export const createAssistantAction = createAction({
 	description: 'Creates a new assistant.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates an assistant. CUSTOM assistants live only in Flowise and need just `details` with a `name`. OPENAI and AZURE assistants are also created on OpenAI and need the ID of a Flowise credential that holds the OpenAI API key. Each call creates another assistant.',
 		idempotent: false,

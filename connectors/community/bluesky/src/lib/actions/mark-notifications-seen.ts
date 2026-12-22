@@ -11,7 +11,7 @@ export const markNotificationsSeen = createAction({
   description: 'Mark all notifications up to a time as seen',
   audience: 'both',
   outputSchema: markSeenOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Marks every notification of the connected Bluesky account up to a given time (default now) as seen, which resets the unread count in the Bluesky app. Use after processing List Notifications. Idempotent: repeating it with the same time changes nothing.',
     idempotent: true,

@@ -12,7 +12,7 @@ const updateNote = createAction({
   displayName: 'Update Note',
   description: 'Replace the text of a note in Close.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Replaces the text of one existing Close note activity by noteId (acti_..., from Create Note or List Activities with type Note). Only notes can be edited with this tool. Returns the updated note activity.',
     idempotent: true,
   },

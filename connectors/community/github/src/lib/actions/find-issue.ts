@@ -11,7 +11,7 @@ export const githubFindIssueAction = createAction({
   displayName: 'Find Issue',
   description: 'Finds the first issue whose title matches your text.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches a repository for an issue whose title matches the given text, filtered by state (open, closed, or all), and returns the top match plus whether any was found. Use to locate an issue by title when you do not have its number. Read-only and idempotent.',
     idempotent: true,

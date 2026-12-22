@@ -13,7 +13,7 @@ export const listInvoiceTemplatesAction = createAction({
 	description: 'Lists the PDF templates available for invoices.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the invoice PDF templates of the organization with template_id and name. The template_id is what Set Invoice Template needs.',
 		idempotent: true,

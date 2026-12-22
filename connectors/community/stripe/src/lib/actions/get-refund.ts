@@ -15,7 +15,7 @@ export const stripeGetRefund = createAction({
   displayName: 'Get Refund (Agent)',
   description: 'Retrieve a Stripe refund by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches a single Stripe refund by its refund ID (e.g., re_...) to check its status and amount. Use List Refunds to discover IDs. Read-only and idempotent.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const searchStories = createAction({
   displayName: 'Search Stories',
   description: 'Find top news stories, each grouping articles on one event.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches AskNews for top news narratives and story clusters (grouped multi-article events) rather than individual articles. The query is optional: with no query it returns top trending stories filtered by category/sort, and with a query it filters to matching narratives via keyword, semantic, or hybrid matching. Choose this for the big-picture narrative view over a topic. Read-only and idempotent.',
     idempotent: true,

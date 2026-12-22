@@ -13,7 +13,7 @@ export const emailMultipleEstimatesAction = createAction({
 	description: 'Emails several estimates to their customers in one call.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Sends real emails for several estimates at once, each to its customer's contacts with the default template. Use Email Estimate to choose recipients or text for one estimate. Use List Estimates to find the IDs. Not idempotent: each call sends the emails again.",
 		idempotent: false,

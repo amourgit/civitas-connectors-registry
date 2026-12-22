@@ -9,7 +9,7 @@ export const newVoicemail = createTrigger({
     classification: 'READ',
     displayName: 'New Voicemail',
     description: 'Triggers when a new voicemail is received',
-    aiMetadata: {
+    usageHints: {
         description: 'Fires when a new voicemail is received for the selected ConnectUC domain and users. Represents a deposited voicemail message with its metadata, audio file reference, and optional transcription.',
     },
     props: {

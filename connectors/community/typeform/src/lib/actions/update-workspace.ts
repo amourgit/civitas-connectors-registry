@@ -11,7 +11,7 @@ export const updateWorkspaceAction = createAction({
   displayName: 'Rename Workspace',
   description: 'Renames a workspace.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Rename a Typeform workspace. Its forms and members are unchanged. Returns the updated workspace.',
     idempotent: true,

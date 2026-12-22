@@ -13,7 +13,7 @@ export const cloudinaryCreateTransformation = createAction({
   description: 'Saves a transformation under a reusable name.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a named transformation, so delivery URLs can use t_<name> instead of the full parameter string (e.g. name "thumb" for "c_fill,w_200,h_200/f_auto,q_auto"). Fails if the name exists; use Update Named Transformation to change it.',
     idempotent: false,

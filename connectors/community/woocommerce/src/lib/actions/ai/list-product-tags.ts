@@ -11,7 +11,7 @@ export const wooAiListProductTags = createAction({
   displayName: 'List Product Tags',
   description: 'List product tags, optionally filtered by name or slug.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists product tags with their ids, slugs and product counts. Use it to find a tag id for list_products, create_product or update_product, and before create_product_tag to avoid a duplicate. Paged: if a page returns exactly per_page items, request the next page.',
     idempotent: true,

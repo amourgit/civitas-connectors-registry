@@ -12,7 +12,7 @@ export const getShareAction = createAction({
   description: 'Gets one app market share with its comments and ratings.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio app market share (an app or pack): description, categories, author, children, comments and ratings. The share id comes from Get Top Shares, Get Shares By Category, Get Shares By Author, Get Own Shares or Get Share By Reference.',
     idempotent: true,

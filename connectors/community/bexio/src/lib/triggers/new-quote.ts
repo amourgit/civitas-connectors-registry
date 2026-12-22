@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { DedupeStrategy, Polling, pollingHelper } from '@civitas/connector-common';
 import { bexioAuth } from '../auth';
 import { BexioClient } from '../common/client';
@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import { bexioOutputSchemas } from '../common/output-schemas';
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof bexioAuth>,
+  CredentialValueForAuthProperty<typeof bexioAuth>,
   { status_id?: number }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -80,7 +80,7 @@ export const newQuoteTrigger = createTrigger({
   classification: 'READ',
   displayName: 'New Quotes',
   description: 'Triggers when a quote is created or updated with the chosen status',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a quote (offer) is created or its updated timestamp changes in Bexio, optionally filtered to a chosen quote status. Emits each matching quote with its document number, contact, totals (gross, net, taxes), validity dates, and status. Use to react to new or modified quotes.',
   },
   outputSchema: bexioOutputSchemas.quoteSummaryOutputSchema,

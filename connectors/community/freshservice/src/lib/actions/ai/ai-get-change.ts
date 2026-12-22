@@ -12,7 +12,7 @@ export const aiGetChange = createAction({
   audience: 'ai',
   classification: 'READ',
   outputSchema: freshserviceSchemas.change,
-  aiMetadata: {
+  usageHints: {
     description:
       'Fetches one Freshservice change request by numeric change id, including status, risk, type, planned dates and assignment. Use List Changes to find an id. Read-only and idempotent.',
     idempotent: true,

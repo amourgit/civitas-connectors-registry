@@ -10,7 +10,7 @@ export const shopifyAiDeleteProductVariants = createAction({
   displayName: 'Delete Product Variants',
   description: 'Permanently delete one or more variants of a product.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently deletes variants of one product, together with their inventory items and stock. A product always keeps at least one variant. Cannot be undone; a repeat call fails because the variants are gone. Variant ids come from list_product_variants.',
     idempotent: false,

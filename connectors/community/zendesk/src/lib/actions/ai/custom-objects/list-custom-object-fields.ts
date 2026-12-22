@@ -13,7 +13,7 @@ export const zendeskListCustomObjectFields = createAction({
   description: 'List the fields of a custom object.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the fields of one custom object with their keys, types and options, which Create, Update and Upsert Custom Object Record use in custom_object_fields.',
     idempotent: true,

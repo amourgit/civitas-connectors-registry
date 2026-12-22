@@ -47,7 +47,7 @@ describe('metadata', () => {
       expect(a.outputSchema, a.name).toBeDefined();
       if (a.audience === 'ai') {
         for (const p of Object.values(a.props)) expect(Reflect.get(p, 'type')).not.toBe('DROPDOWN');
-        expect(a.aiMetadata?.description, a.name).toBeTruthy();
+        expect(a.usageHints?.description, a.name).toBeTruthy();
       }
     }
   });

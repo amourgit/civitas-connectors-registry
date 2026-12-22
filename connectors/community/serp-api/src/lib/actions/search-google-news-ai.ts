@@ -11,7 +11,7 @@ export const searchGoogleNewsAi = createAction({
   displayName: 'Google News Search (Agent)',
   description: 'Search Google News for recent articles matching a query.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Search Google News for recent news articles matching a query. Use to get the latest news headlines about a company, brand, person, or topic, monitor press and media mentions, or track breaking news coverage. For general web results pick Search Google instead.',
     idempotent: true,

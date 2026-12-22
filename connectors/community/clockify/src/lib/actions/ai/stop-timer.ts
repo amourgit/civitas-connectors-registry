@@ -13,7 +13,7 @@ export const stopTimerAiAction = createAction({
 	description: "Stops a user's running timer.",
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Stops the running timer of a user (default: the connected user) at End, or now. Fails if no timer is running. Stopping another user needs workspace admin. Returns the stopped entry.',
 		idempotent: false,

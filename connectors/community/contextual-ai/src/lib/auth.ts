@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { ContextualAI } from 'contextual-client';
 
 const markdown = `
@@ -22,11 +22,11 @@ const markdown = `
 - Only change if you have a custom deployment
 `;
 
-export const contextualAiAuth = PieceAuth.CustomAuth({
+export const contextualAiAuth = ConnectorAuth.CustomAuth({
   required: true,
   description: markdown,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API Key',
       description: 'Your Contextual AI API key',
       required: true,

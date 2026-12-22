@@ -14,7 +14,7 @@ export const getPersonAction = createAction({
 	displayName: 'Get Person',
 	description: 'Retrieves a person by their ID.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one person (contact) by numeric ID, including emails, phones, deal/activity counters and custom fields by their names. Use when you already hold the person ID; to locate a person by name, email or phone use Search Persons, and for an exact single-field match use Find Person. Read-only and safe to retry.',
 		idempotent: true,

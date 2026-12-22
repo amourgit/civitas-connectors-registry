@@ -10,7 +10,7 @@ export const resolveMergeFieldAi = createAction({
   displayName: 'Resolve Merge Field',
   description: 'Find the merge tag of a contact field from its label.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Turns a contact field label (e.g. "Phone Number") or merge tag into the merge tag (e.g. PHONE) used as the key in merge_fields_json, within one audience (list_id). Also returns the field type and whether it is required. Returns found:false (not an error) when nothing matches and ambiguous:true with candidates when several match. Read-only.',
     idempotent: true,
   },

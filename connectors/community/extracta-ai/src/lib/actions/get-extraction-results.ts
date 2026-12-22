@@ -13,7 +13,7 @@ export const getExtractionResults = createAction({
   description: 'Fetches the extracted data of a batch. Returns status "waiting" while files are still processing; keep at least 2 seconds between requests.',
   audience: 'both',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Reads the extracted data for a batch of an Extracta.ai extraction (extractionId and batchId from Upload File, Get Extraction or a trigger); pass fileId to narrow to one file. Returns files[] with fileName, status, result (the extracted fields) and url. When processing is not finished the response has status "waiting" and no files: wait a few seconds (at least 2) and call again. Read-only.',
     idempotent: true,
   },

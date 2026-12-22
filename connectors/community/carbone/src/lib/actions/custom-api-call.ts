@@ -22,7 +22,7 @@ export const carboneCustomApiCall = createAction({
   description: 'Make a request to any Carbone API endpoint, e.g. /templates. The API key and carbone-version header are added for you.',
   audience: 'human',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends any request to the Carbone API at https://api.carbone.io with the connection API key, for endpoints the other actions do not cover. Returns the status, headers and body. Can change data or spend render credits depending on the endpoint.',
     idempotent: false,

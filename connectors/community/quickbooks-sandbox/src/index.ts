@@ -1,4 +1,4 @@
-import { createPiece } from "@civitas/connector-sdk";
+import { createConnector } from "@civitas/connector-sdk";
 import { findInvoiceAction } from "./lib/actions/find-invoice";
 import { findCustomerAction } from "./lib/actions/find-customer";
 import { findPaymentAction } from "./lib/actions/find-payment";
@@ -24,10 +24,9 @@ import { quickbooksClient } from "./lib/common/client";
 import { quickbooksAuth } from './lib/auth';
 import { quickbooksSandboxAiActions } from './lib/actions/ai';
 
-export const quickbooksSandbox = createPiece({
+export const quickbooksSandbox = createConnector({
   displayName: "QuickBooks Online (Sandbox)",
   auth: quickbooksAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: "https://cdn.activepieces.com/pieces/quickbooks.png",
   authors: [ 'onyedikachi-david', 'sanket-a11y'],
   actions: [

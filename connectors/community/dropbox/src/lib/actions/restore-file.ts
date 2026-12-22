@@ -10,7 +10,7 @@ export const dropboxRestoreFile = createAction({
   displayName: 'Restore File Revision',
   description: 'Restore a file to a previous revision',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Restores a Dropbox file to a previous revision, obtained from List File Revisions. Use to undo an unwanted change while keeping the history intact. Not idempotent: each call writes a new revision, so repeating it adds further revisions rather than converging.',
     idempotent: false,

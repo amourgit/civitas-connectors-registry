@@ -11,7 +11,7 @@ export const findCustomerAction = createAction({
 	displayName: 'Find Customer',
 	description: 'Search for a customer by display name in QuickBooks.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Look up a single QuickBooks customer by exact display name, returning the first match. Use to resolve a customer name to its full record (including its Id) before referencing it elsewhere; the match is exact, not fuzzy. Read-only and idempotent.',
 		idempotent: true,
 	},

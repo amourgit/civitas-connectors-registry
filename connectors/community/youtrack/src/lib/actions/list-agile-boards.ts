@@ -12,7 +12,7 @@ export const listAgileBoardsAction = createAction({
   displayName: 'List Agile Boards',
   description: 'Lists the agile boards you can see, with their projects and current sprint.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'List agile boards with ID, name, projects, current sprint, whether sprints are enabled, and whether issues are added to sprints manually. Use the board ID for List Sprints, Create Sprint and Add Issue to Sprint. Returns items plus hasMore. Read-only and idempotent.',
     idempotent: true,

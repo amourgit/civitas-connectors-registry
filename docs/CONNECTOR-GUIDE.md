@@ -7,7 +7,7 @@ bun run new:connector mon-service -- --display "Mon Service"
 Arborescence générée (`connectors/custom/mon-service/`) :
 
 ```
-src/index.ts              createPiece : métadonnées, auth, liste des actions/triggers
+src/index.ts              createConnector : métadonnées, auth, liste des actions/triggers
 src/lib/auth.ts           authentification (jamais importée depuis index.ts : évite les cycles)
 src/lib/actions/*.ts      une action par fichier
 src/lib/triggers/*.ts     un trigger par fichier

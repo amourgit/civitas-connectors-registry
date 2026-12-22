@@ -12,7 +12,7 @@ export const updateTimelineAction = createAction({
   description: 'Rename, move or archive a timeline.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a timeline. Archived = Yes hides it and its events (recoverable).',
     idempotent: true,

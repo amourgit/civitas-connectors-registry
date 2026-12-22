@@ -13,7 +13,7 @@ export const attioDeleteObjectAction = createAction({
 	description: 'Permanently deletes a custom object and all of its records.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description: 'Permanently deletes a custom object together with every record, attribute and list that depends on it. Only custom objects can be deleted; system objects such as people and companies are refused. Cannot be undone.',
 		idempotent: false,
 	},

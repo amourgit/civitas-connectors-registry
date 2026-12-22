@@ -12,7 +12,7 @@ export const checkTeamExistsAction = createAction({
   description: 'Checks whether a team handle is already taken.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Tells whether a team with this handle exists, e.g. before Create Team. Use Get Team By Name to read the team itself.',
     idempotent: true,

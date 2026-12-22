@@ -15,7 +15,7 @@ export const shopifyAiGetCheckoutAbandonment = createAction({
   displayName: 'Get Checkout Abandonment',
   description: 'Get the abandonment record of an abandoned checkout.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up the abandonment record for an abandoned checkout id (from list_abandoned_checkouts): recovery email state, whether the customer ordered since and the recovery URL. Returns found=false when Shopify does not track an abandonment for that checkout. Customer fields may be null on stores without protected customer data access. Read-only.',
     idempotent: true,

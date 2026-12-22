@@ -1,4 +1,4 @@
-import { PieceAuth } from "@civitas/connector-sdk";
+import { ConnectorAuth } from "@civitas/connector-sdk";
 import { HttpError, HttpMethod, httpClient } from "@civitas/connector-common";
 
 const markdownDescription = `
@@ -13,11 +13,11 @@ Follow these steps to get your Gamma API Key:
 **Direct Link to API Settings:** [**https://gamma.app/settings/api**](https://gamma.app/settings/api)
 `;
 
-export const gammaAuth = PieceAuth.CustomAuth({
+export const gammaAuth = ConnectorAuth.CustomAuth({
   description: markdownDescription,
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: "API Key",
       description: "Starts with sk-gamma-. Create one under Settings & Members → API Key.",
       required: true,

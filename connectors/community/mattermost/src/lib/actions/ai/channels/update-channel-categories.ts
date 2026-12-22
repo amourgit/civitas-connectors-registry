@@ -13,7 +13,7 @@ export const updateChannelCategoriesAction = createAction({
   description: 'Updates several of a user\'s sidebar categories at once.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Updates several sidebar categories of a user in one team in a single call, e.g. moving a channel from one category to another by giving both new channel lists; pass "me" for the connected account. Keys left out of a category stay as they are. Category IDs come from List Sidebar Categories. For one category use Update Sidebar Category.',
     idempotent: true,

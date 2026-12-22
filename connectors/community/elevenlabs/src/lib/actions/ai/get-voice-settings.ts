@@ -12,7 +12,7 @@ export const getVoiceSettings = createAction({
   description: 'Get the stability, similarity, style and speed settings of a voice',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the current text-to-speech settings of a voice: stability, similarity_boost, style, speed and use_speaker_boost. Use before Edit Voice Settings to see what will change.',
     idempotent: true,
   },

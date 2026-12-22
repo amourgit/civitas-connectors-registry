@@ -13,7 +13,7 @@ export const getDatabaseRecord = createAction({
 	displayName: 'Get Database Record',
 	description: 'Retrieves a single record by its ID.',
 	audience: 'both',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Gets one record from a Softr table by its record ID, with values keyed by column name. To look records up by value, use Find Records. Read-only.',
 		idempotent: true,

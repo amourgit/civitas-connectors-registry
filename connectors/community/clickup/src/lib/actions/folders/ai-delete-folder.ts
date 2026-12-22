@@ -9,7 +9,7 @@ export const clickupDeleteFolder = createAction({
   classification: 'DESTRUCTIVE',
   description: 'Delete a ClickUp folder by its ID',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete a ClickUp folder (and all lists and tasks it contains) by folder ID. This is destructive and cannot be undone, so confirm the ID before calling. Resolve the folder ID with Get Folders for the intended space first — do not reuse a stale or copied ID, as any folder the connection can access will be deleted. Deleting an already-deleted folder fails rather than succeeding, so treat it as non-idempotent.',
     idempotent: false,

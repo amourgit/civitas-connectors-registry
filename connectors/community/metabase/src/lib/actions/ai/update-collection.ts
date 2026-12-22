@@ -13,7 +13,7 @@ export const updateCollectionAction = createAction({
   description: 'Rename, move or archive a collection.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the fields you set on a collection: name, description, parent (to move it) or archive state. Archiving moves it and its contents to the trash (recoverable).',
     idempotent: true,

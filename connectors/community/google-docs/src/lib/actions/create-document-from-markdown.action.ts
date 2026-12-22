@@ -11,7 +11,7 @@ export const createDocumentFromMarkdown = createAction({
   displayName: 'Create Document from Markdown',
   description: 'Create a Google Docs document from Markdown content',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a new Google Docs document and populates it from Markdown text, converting headings (#, ##, ###), bullet lists (-, *, +), and paragraphs into native Google Docs formatting. Use when an agent has Markdown content (the format LLMs produce natively) and wants a formatted document in one call. Inline styling such as bold/italic is inserted as plain text. Not idempotent: each call creates a new document.',
     idempotent: false,

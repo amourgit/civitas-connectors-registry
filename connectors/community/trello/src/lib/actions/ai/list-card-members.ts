@@ -17,7 +17,7 @@ export const listCardMembers = createAction({
   description: 'List the members assigned to a Trello card.',
   audience: 'ai',
   outputSchema: listCardMembersActionOutputSchema,
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the members currently assigned to a Trello card, returning each member id and username. Use it to see who is on a card or to get a member_id for Remove Member From Card. Obtain card_id from Search Cards. Read-only and idempotent.',
     idempotent: true,

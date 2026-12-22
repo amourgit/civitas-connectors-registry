@@ -14,7 +14,7 @@ export const searchInAppAction = createAction({
   description: 'Searches the items, files and tasks of an app.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Searches the items, files and tasks of one Podio app, most recently updated first, up to 20 per call. Use Filter Items to match on field values instead of text. The app id comes from List Apps In Space.',
     idempotent: true,

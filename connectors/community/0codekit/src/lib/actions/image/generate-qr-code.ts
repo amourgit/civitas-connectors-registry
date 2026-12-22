@@ -11,7 +11,7 @@ export const generateQrCodeAction = createAction({
     displayName: 'Generate a QRCode',
     description: 'Create a QR code image (PNG) from text or a link.',
     audience: 'both',
-    aiMetadata: {
+    usageHints: {
         description:
             'Generate a styled QR code PNG image that encodes the given text or URL. Optional settings control size, margin, colors, dot and corner styles, error correction and a logo placed in the middle. Returns a file reference to the PNG that later steps can attach or upload. Creates nothing in any external account and is safe to retry.',
         idempotent: true,

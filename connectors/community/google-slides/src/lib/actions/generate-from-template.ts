@@ -14,7 +14,7 @@ export const generateFromTemplate = createAction({
   displayName: 'Generate from Template',
   description: 'Create a new presentation from a template.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Create a new Google Slides presentation by copying a template presentation, then substituting its placeholder tokens with supplied values. Use this for mail-merge style document generation from a reusable deck; to copy without replacing text use Copy Presentation. The template's placeholder syntax must be selected (curly braces {{}} or square brackets [[]]); placeholders are discovered in slide text, grouped shapes, table cells and speaker notes, and matching is case-sensitive. The Presentation Title value also fills a {{title}} placeholder. A service account needs a Shared Drive folder to write the copy into. Not idempotent: each call copies the template into a brand-new presentation file.",
     idempotent: false,

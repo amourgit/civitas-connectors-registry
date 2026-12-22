@@ -12,7 +12,7 @@ const getLead = createAction({
   displayName: 'Get Lead',
   description: 'Get one lead by its ID.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one Close lead by lead id (lead_...): name, status, website, description, its contacts with emails and phones, opportunity ids, addresses, custom fields and an app link. Read-only.',
     idempotent: true,
   },

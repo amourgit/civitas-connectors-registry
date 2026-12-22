@@ -13,7 +13,7 @@ export const newFolder = createTrigger({
   classification: 'READ',
   displayName: 'New Folder',
   description: 'Triggers when a folder is created',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a new folder is created inside the specified Box parent folder. Each event represents one newly created folder, including its name, ID, parent folder, and creation timestamp.',
   },

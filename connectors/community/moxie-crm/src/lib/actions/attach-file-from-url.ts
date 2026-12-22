@@ -14,7 +14,7 @@ export const moxieAttachFileFromUrlAction = createAction({
   displayName: 'Attach File from URL',
   description: 'Attach a file from a public URL to a client, project, task, opportunity, expense or ticket.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Makes Moxie download a file from a public https URL and attach it to a client, project, task, opportunity, expense or ticket by id. Use to file a document, receipt or design that already lives online; the URL must be reachable by Moxie without credentials. Not idempotent: each call adds another copy of the file.',
     idempotent: false,

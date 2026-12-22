@@ -13,7 +13,7 @@ export const removeCreditNoteFromInvoiceAction = createAction({
 	description: 'Removes credit applied from a credit note to an invoice.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Undoes one credit application, returning the amount to the credit note's balance and reopening it on the invoice; the invoice itself is not deleted. Use List Credit Notes for the credit note ID and List Credit Note Invoices for the credited invoice ID.",
 		idempotent: false,

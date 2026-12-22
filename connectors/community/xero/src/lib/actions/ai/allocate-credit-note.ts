@@ -12,7 +12,7 @@ export const xeroAllocateCreditNoteAi = createAction({
   displayName: 'Allocate Credit Note to Invoice',
   description: 'Applies part or all of a credit note to an invoice or bill.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Applies an amount from an AUTHORISED credit note (CreditNoteID) to an AUTHORISED invoice or bill of the same contact (InvoiceID), reducing what is due. The amount cannot exceed the remaining credit or the amount due. Not idempotent: each call allocates again, and allocations cannot be removed through the API.',
     idempotent: false,

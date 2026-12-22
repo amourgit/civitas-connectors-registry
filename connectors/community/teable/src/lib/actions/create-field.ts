@@ -12,7 +12,7 @@ export const createFieldAction = createAction({
   displayName: 'Create Field',
   description: 'Adds a new field to a table.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a new column to a Teable table with the given name and type, and optional type-specific options such as select choices. Each call adds another column; duplicate names fail.',
     idempotent: false,

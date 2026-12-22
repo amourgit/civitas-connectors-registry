@@ -13,7 +13,7 @@ export const updateTaskBillableRateAction = createAction({
 	description: 'Sets the billable rate of a task.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sets the billable rate of one task, in cents, overriding the project and user rates for time on that task. Needs workspace admin. Returns the updated task.',
 		idempotent: true,

@@ -13,7 +13,7 @@ export const zendeskListBrands = createAction({
   description: 'List the brands in the account.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists brands with their IDs, names and subdomains, for Brand ID on Create Ticket and Update Ticket.',
     idempotent: true,

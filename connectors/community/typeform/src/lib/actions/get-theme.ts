@@ -11,7 +11,7 @@ export const getThemeAction = createAction({
   displayName: 'Get Theme',
   description: 'Gets a theme with its colors, font and layout.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Get one Typeform theme by ID with its name, font, colors, question and screen alignment and font size, background and visibility. Read-only.',
     idempotent: true,

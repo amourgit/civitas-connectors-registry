@@ -12,7 +12,7 @@ export const getVendorCreditAction = createAction({
 	description: 'Gets one vendor credit by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one vendor credit with its lines, remaining balance and SyncToken. Get the id from List Vendor Credits or Create Vendor Credit.',
 		idempotent: true,

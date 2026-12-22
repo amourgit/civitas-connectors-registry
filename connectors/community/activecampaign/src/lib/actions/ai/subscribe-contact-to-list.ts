@@ -12,7 +12,7 @@ export const subscribeContactToListAction = createAction({
 	displayName: 'Subscribe Contact to List',
 	description: 'Subscribes a contact to a list.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Subscribes a contact (by ID or email) to a mailing list. A contact who unsubscribed can only be re-subscribed when the account has the resubscribe permission; otherwise ActiveCampaign rejects it. Safe to repeat.',
 		idempotent: true,

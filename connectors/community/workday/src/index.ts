@@ -1,6 +1,6 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { PieceCategory } from '@civitas/connector-sdk';
-import { createPiece } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 
 import { approveTaskAction } from './lib/actions/approve-task';
 import { callOperationAction } from './lib/actions/call-operation';
@@ -43,13 +43,12 @@ import { scheduledReportFetchBatchTrigger } from './lib/triggers/scheduled-repor
 import { scheduledReportFetchWqlBatchTrigger } from './lib/triggers/scheduled-report-fetch-wql-batch';
 import { updatedSupplierTrigger } from './lib/triggers/updated-supplier';
 
-export const workday = createPiece({
+export const workday = createConnector({
 	displayName: 'Workday',
 	description: 'Cloud-based enterprise platform for human resources, finance, and planning.',
-	minimumSupportedRelease: '0.36.1',
 	logoUrl: 'https://cdn.activepieces.com/pieces/workday.jpg',
 	authors: [],
-	categories: [PieceCategory.HUMAN_RESOURCES],
+	categories: [ConnectorCategory.HUMAN_RESOURCES],
 	auth: workdayAuth,
 	actions: [
 		approveTaskAction,

@@ -16,7 +16,7 @@ export const stripeListRefunds = createAction({
   displayName: 'List Refunds (Agent)',
   description: 'List Stripe refunds.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Pages through refunds, newest first, optionally filtered by PaymentIntent or charge. Use to enumerate refunds for a payment or resolve a refund ID; use Get Refund when you have the re_ ID. Read-only and idempotent.',
     idempotent: true,

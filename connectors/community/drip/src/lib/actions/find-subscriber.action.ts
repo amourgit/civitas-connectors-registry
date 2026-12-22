@@ -12,7 +12,7 @@ export const findSubscriberAction = createAction({
   description: 'Finds one subscriber by email address or Drip subscriber ID.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up one Drip subscriber by email address or subscriber ID and returns their profile, status, tags and custom fields, or found=false when there is no such subscriber. Use before updating, tagging or deleting a contact. Read-only and idempotent.',
     idempotent: true,

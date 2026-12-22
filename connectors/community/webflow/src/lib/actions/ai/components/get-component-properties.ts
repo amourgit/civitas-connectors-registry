@@ -13,7 +13,7 @@ export const getComponentPropertiesAction = createAction({
 	description: 'Gets the properties of a component.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			"Gets a component's properties with each property's id, type, label and default text. Pages with limit and offset. Use Get Component Content for its nodes. Get the site id from List Sites and the component id from List Components.",
 		idempotent: true,

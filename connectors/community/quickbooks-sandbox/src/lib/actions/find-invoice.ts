@@ -11,7 +11,7 @@ export const findInvoiceAction = createAction({
 	displayName: 'Find Invoice',
 	description: 'Search for an invoice by its number in QuickBooks.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description: 'Look up a single QuickBooks invoice by its document number (DocNumber), returning the first match. Use to resolve an invoice reference to its full record before reading or acting on it; the document number is required. Read-only and idempotent.',
 		idempotent: true,
 	},

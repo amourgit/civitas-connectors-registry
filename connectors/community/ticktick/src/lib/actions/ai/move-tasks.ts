@@ -13,7 +13,7 @@ export const moveTasksAction = createAction({
 	description: 'Moves tasks from one project to another.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Moves one or more tasks from a source project to a destination project (ids from ticktick_list_projects, "inbox" for the Inbox). Returns each moved task id with its new etag. Moving to the project a task is already in is harmless.',
 		idempotent: true,

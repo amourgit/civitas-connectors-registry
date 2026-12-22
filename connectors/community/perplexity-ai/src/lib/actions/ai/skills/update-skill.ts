@@ -13,7 +13,7 @@ export const updateSkillAction = createAction({
   description: 'Upload a new zip bundle as a revision of a skill.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       "Uploads a new zip bundle as the next revision of an existing skill; name and description are re-read from its SKILL.md. Expected Revision must be the skill's current revision (from Get Skill), else it fails with 409 instead of overwriting a newer change. Not idempotent: each call adds a revision.",
     idempotent: false,

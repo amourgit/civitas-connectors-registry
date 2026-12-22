@@ -1,12 +1,12 @@
 
-    import { createPiece, PieceAuth } from "@civitas/connector-sdk";
-import { PieceCategory } from '@civitas/connector-sdk';
+    import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { vidnozClient } from "./lib/common/auth";
 import { generateVideoWithAvatar } from "./lib/actions/generate-video-with-avatar";
 import { generateVideoWithTemplate } from "./lib/actions/generate-video-with-template";
 import { newGeneratedVideo } from "./lib/triggers/new-generated-video";
 
-export const vidnozAuth = PieceAuth.SecretText({
+export const vidnozAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: 'Enter your Vidnoz API Key. You can get this from your Vidnoz account under API Credentials.',
   required: true,
@@ -38,13 +38,12 @@ export const vidnozAuth = PieceAuth.SecretText({
   },
 });
 
-export const vidnoz = createPiece({
+export const vidnoz = createConnector({
   displayName: "Vidnoz",
   description: "AI video generation platform",
   auth: vidnozAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: "https://cdn.activepieces.com/pieces/vidnoz.png",
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikaci-david'],
   actions: [generateVideoWithAvatar, generateVideoWithTemplate],
   triggers: [newGeneratedVideo],

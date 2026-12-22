@@ -12,7 +12,7 @@ export const getTeamAction = createAction({
   displayName: 'Get Team',
   description: 'Returns the lemlist team of the connected API key, with its users.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns the lemlist team linked to this connection: team ID, name and its users (userId, name, email, role). Use to find user IDs for tasks, sender filters or Send Inbox Email. Read-only.',
     idempotent: true,
@@ -36,7 +36,7 @@ export const listTeamSendersAction = createAction({
   displayName: 'List Team Senders',
   description: 'Lists team members and the campaigns they send from.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists every lemlist team member (userId) with the campaigns they send from (campaign ID, name, status). Optional campaign state filter. Returns all senders in one call. Read-only.',
     idempotent: true,
@@ -75,7 +75,7 @@ export const getTeamCreditsAction = createAction({
   displayName: 'Get Team Credits',
   description: 'Returns the remaining lemlist credits of the team.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns how many lemlist credits the team has left (total plus subscription, paid, gifted and freemium breakdown). Check before credit-spending actions such as Enrich Lead. Read-only.',
     idempotent: true,

@@ -1,8 +1,8 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { BufferApiError, bufferClient } from './client';
 import { bufferQueries } from './queries';
 
-export const bufferAuth = PieceAuth.SecretText({
+export const bufferAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description: `
 **How to get your Buffer API key:**

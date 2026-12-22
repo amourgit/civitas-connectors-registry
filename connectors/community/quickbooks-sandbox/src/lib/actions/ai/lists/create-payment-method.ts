@@ -13,7 +13,7 @@ export const createPaymentMethodAction = createAction({
 	description: 'Creates a payment method such as a card brand or cash.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a payment method (e.g. Cash, Check, Visa), referenced by PaymentMethodRef on payments and sales receipts. Not idempotent: each call creates a new payment method, and a duplicate name is rejected.',
 		idempotent: false,

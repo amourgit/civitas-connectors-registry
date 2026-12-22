@@ -11,7 +11,7 @@ export const addSubscriptionTagsAiAction = createAction({
 	displayName: 'Add Tags to Subscription',
 	description: 'Adds tags to a subscriber.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Adds one or more tags to a beehiiv subscriber, found by Subscription ID or exact Email (exactly one). Tags that do not exist yet are created (a publication can have at most 100 tags). Tags already on the subscriber are kept, so repeating the call changes nothing.',
 		idempotent: true,

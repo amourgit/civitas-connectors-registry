@@ -12,7 +12,7 @@ export const getPaymentMethodAction = createAction({
 	description: 'Gets one payment method by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one payment method with its name, type and SyncToken. Get the id from List Payment Methods or Create Payment Method.',
 		idempotent: true,

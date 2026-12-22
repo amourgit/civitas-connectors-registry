@@ -13,7 +13,7 @@ export const createAccountAction = createAction({
 	description: 'Creates an account in the chart of accounts.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a chart-of-accounts entry (e.g. a bank, expense or income account). Needs a unique name and an account type or sub-type; for a sub-account pass the parent id from List Accounts. Not idempotent: each call creates a new account, and a duplicate name is rejected.',
 		idempotent: false,

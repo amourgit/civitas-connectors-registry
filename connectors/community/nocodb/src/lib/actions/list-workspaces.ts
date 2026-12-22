@@ -13,7 +13,7 @@ export const listWorkspacesAction = createAction({
 	displayName: 'List Workspaces',
 	description: 'Returns the workspaces visible to the authenticated account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists the Cloud/Enterprise workspaces the account belongs to, used to resolve a workspace ID before listing its bases. On self-hosted Community Edition, workspaces do not exist and this returns an empty list rather than an error. Idempotent read-only query.',
 		idempotent: true,

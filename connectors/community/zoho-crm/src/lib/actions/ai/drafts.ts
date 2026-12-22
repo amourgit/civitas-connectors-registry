@@ -133,7 +133,7 @@ export const createEmailDraftAtomic = createAction({
   displayName: 'Create Email Draft',
   description: 'Saves an email draft on a record without sending it.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Saves an email draft (from, to, cc, bcc, subject, body) in the Emails related list of one Zoho CRM record, without sending it; a person can review and send it from the CRM. The from address must be one the connected user may send from (their own email, see Get Current User). Not idempotent: each call saves another draft.',
     idempotent: false,
@@ -180,7 +180,7 @@ export const listEmailDraftsAtomic = createAction({
   displayName: 'List Email Drafts',
   description: 'Lists the email drafts saved on a record.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists email drafts saved on one Zoho CRM record (at most 10 per page), or returns one draft when draft_id is given. Use to find a draft id before Update Email Draft. Read-only and idempotent.',
     idempotent: true,
@@ -218,7 +218,7 @@ export const updateEmailDraftAtomic = createAction({
   displayName: 'Update Email Draft',
   description: 'Changes an email draft; fields you leave empty keep their value.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes an existing email draft on a Zoho CRM record without sending it; it reads the draft first and keeps every field you do not pass (recipients, subject, body, attachments, schedule). A recipient list you pass replaces that list; Zoho cannot empty a list, so an empty list is refused. Idempotent: the same changes give the same draft.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const listCampaignsAction = createAction({
 	displayName: 'List Campaigns',
 	description: 'List campaigns, optionally filtered by status and type.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List MailerLite campaigns with their IDs, status and stats. MailerLite returns only ready (scheduled) campaigns unless status is set, so set status to draft or sent to see those. Page-paginated. Read-only.',
 		idempotent: true,

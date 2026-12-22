@@ -17,7 +17,7 @@ export const findDocumentAction = createAction({
 	displayName: 'Find Document',
 	description: 'Find a document by name, optionally creating it.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches Google Drive for a Google Docs document whose name contains the given text, optionally scoped to a folder, and returns the first match. Use when an agent has a document name but not its ID and needs to resolve it. Idempotent only when used purely for lookup; enabling "Create a new document if not found" makes it create (and optionally move) a new document on each miss, which is a mutating side effect.',
 		idempotent: false,

@@ -1,7 +1,7 @@
 import {
-  AppConnectionValueForAuthProperty,
-  createPiece,
-  PieceAuth,
+  CredentialValueForAuthProperty,
+  createConnector,
+  ConnectorAuth,
   Property,
 } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
@@ -13,11 +13,11 @@ import { getConversation } from './lib/actions/get-conversation';
 import { uploadFile } from './lib/actions/upload-file';
 import { DUST_BASE_URL } from './lib/common';
 
-export const dustAuth = PieceAuth.CustomAuth({
+export const dustAuth = ConnectorAuth.CustomAuth({
   description: 'Dust authentication requires an API key.',
   required: true,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: ConnectorAuth.SecretText({
       displayName: 'API key',
       required: true,
     }),
@@ -40,14 +40,13 @@ export const dustAuth = PieceAuth.CustomAuth({
   },
 });
 
-export type DustAuthType = AppConnectionValueForAuthProperty<
+export type DustAuthType = CredentialValueForAuthProperty<
   typeof dustAuth
 >['props'];
-export const dust = createPiece({
+export const dust = createConnector({
   displayName: 'Dust',
   description: 'Secure messaging and collaboration',
   auth: dustAuth,
-  minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://cdn.activepieces.com/pieces/dust.png',
   authors: ['AdamSelene', 'abuaboud'],
   actions: [

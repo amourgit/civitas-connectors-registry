@@ -13,7 +13,7 @@ export const getRecordAction = createAction({
   description: 'Gets one record by its id.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns one record by its full "table:id" id. Fails when the record does not exist. Use Find Records to search by field values. Read-only.',
     idempotent: true,
   },

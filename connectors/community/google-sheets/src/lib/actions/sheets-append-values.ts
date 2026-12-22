@@ -10,7 +10,7 @@ export const sheetsAppendValues = createAction({
 	displayName: 'Append Values (Raw)',
 	description: 'Append rows of values after the last row with data in a worksheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Appends rows of values after the last row with data in a worksheet, as a raw 2D array. Use when you have explicit values and don\'t need header-to-column mapping; for header-aware single-row insert use sheets_add_row. Each call adds new rows, so retries duplicate.',
 		idempotent: false,

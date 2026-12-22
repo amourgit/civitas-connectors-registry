@@ -12,7 +12,7 @@ export const onedriveDeleteItem = createAction({
   audience: 'ai',
   outputSchema: onedriveItemActionOutputSchema,
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a file or folder by moving it to the OneDrive recycle bin, where the owner can still restore it; deleting a folder also deletes everything inside it. Confirm the exact item first (get its ID from Search Files and Folders or List Folder Contents); retrying after success fails because the item is gone.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const listSegmentsAction = createAction({
 	displayName: 'List Segments',
 	description: 'Lists the contact segments in the workspace.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists every contact segment with ID, name and person type, optionally with the number of contacts in each. Use to find a segment ID before Search Contacts or List Companies. Read-only.',
 		idempotent: true,

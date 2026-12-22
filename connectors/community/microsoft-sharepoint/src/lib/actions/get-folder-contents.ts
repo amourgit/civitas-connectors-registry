@@ -4,7 +4,7 @@ import {
   OAuth2PropertyValue,
   Property,
   DropdownOption,
-  PiecePropValueSchema,
+  ConnectorPropValueSchema,
 } from '@civitas/connector-sdk';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftSharePointCommon } from '../common';
@@ -20,7 +20,7 @@ export const getFolderContentsAction = createAction({
   displayName: 'Get Folder Contents',
   description: 'Lists the files and subfolders in a folder.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists the immediate files and subfolders of a folder in a SharePoint document library (drive) on a given site, with optional paging, field selection, sorting, and inclusion of custom SharePoint column metadata. Use to enumerate or browse a folder one level deep. Read-only and idempotent; returns one page (default 200 items) with an @odata.nextLink for further pages.',
     idempotent: true,
   },
@@ -50,7 +50,7 @@ export const getFolderContentsAction = createAction({
             options: [],
           };
         }
-        const authValue = auth as PiecePropValueSchema<
+        const authValue = auth as ConnectorPropValueSchema<
           typeof microsoftSharePointAuth
         >;
         const cloud = (authValue as OAuth2PropertyValue).props?.['cloud'] as string | undefined;

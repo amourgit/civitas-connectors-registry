@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, FilesService, ServerContext, Store } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, FilesService, ServerContext, Store } from '@civitas/connector-sdk';
 import { isNil } from '@civitas/connector-utils';
 
 
@@ -18,7 +18,7 @@ interface TimebasedPolling<AuthValue, PropsValue> {
   >;
 }
 
-interface LastItemPolling<AuthValue extends AppConnectionValueForAuthProperty<any>, PropsValue> {
+interface LastItemPolling<AuthValue extends CredentialValueForAuthProperty<any>, PropsValue> {
   strategy: DedupeStrategy.LAST_ITEM;
   items: (params: {
     auth: AuthValue;
@@ -40,12 +40,12 @@ export enum DedupeStrategy {
   LAST_ITEM,
 }
 
-export type Polling<AuthValue extends AppConnectionValueForAuthProperty<any>, PropsValue> =
+export type Polling<AuthValue extends CredentialValueForAuthProperty<any>, PropsValue> =
   | TimebasedPolling<AuthValue, PropsValue>
   | LastItemPolling<AuthValue, PropsValue>;
 
 export const pollingHelper = {
-  async poll<AuthValue extends AppConnectionValueForAuthProperty<any>, PropsValue>(
+  async poll<AuthValue extends CredentialValueForAuthProperty<any>, PropsValue>(
     polling: Polling<AuthValue, PropsValue>,
     {
       store,
@@ -116,26 +116,26 @@ export const pollingHelper = {
       }
     }
   },
-  async onEnable<AuthValue extends AppConnectionValueForAuthProperty<any>, PropsValue>(
+  async onEnable<AuthValue extends CredentialValueForAuthProperty<any>, PropsValue>(
     polling: Polling<AuthValue, PropsValue>,
     {
       store,
       auth,
       propsValue,
       server,
-      isRepublish,
-    }: { store: Store; auth: AuthValue; propsValue: PropsValue; server?: ServerContext; isRepublish?: boolean }
+      isResubscribe,
+    }: { store: Store; auth: AuthValue; propsValue: PropsValue; server?: ServerContext; isResubscribe?: boolean }
   ): Promise<void> {
     switch (polling.strategy) {
       case DedupeStrategy.TIMEBASED: {
-        if (isRepublish && !isNil(await store.get<number>('lastPoll'))) {
+        if (isResubscribe && !isNil(await store.get<number>('lastPoll'))) {
           break;
         }
         await store.put('lastPoll', Date.now());
         break;
       }
       case DedupeStrategy.LAST_ITEM: {
-        if (isRepublish && !isNil(await store.get('lastItem'))) {
+        if (isResubscribe && !isNil(await store.get('lastItem'))) {
           break;
         }
         const items = await polling.items({
@@ -155,7 +155,7 @@ export const pollingHelper = {
       }
     }
   },
-  async onDisable<AuthValue extends AppConnectionValueForAuthProperty<any>, PropsValue>(
+  async onDisable<AuthValue extends CredentialValueForAuthProperty<any>, PropsValue>(
     polling: Polling<AuthValue, PropsValue>,
     params: { store: Store; auth: AuthValue; propsValue: PropsValue }
   ): Promise<void> {
@@ -165,7 +165,7 @@ export const pollingHelper = {
         return;
     }
   },
-  async test<AuthValue extends AppConnectionValueForAuthProperty<any>, PropsValue>(
+  async test<AuthValue extends CredentialValueForAuthProperty<any>, PropsValue>(
     polling: Polling<AuthValue, PropsValue>,
     {
       auth,

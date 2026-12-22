@@ -15,7 +15,7 @@ export const updatePartnership = createAction({
   displayName: 'Mettre à jour le partenariat',
   description: 'Modifie les champs choisis d\'un partenariat.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Update an existing Wedof certification partnership, identified by the certification's certifInfo and the partner's SIRET. You select which fields to change (state, habilitation, compliance, comment, pending activation/revocation/suspension flags, amount, tags, metadata, training zones, skill sets); only those are sent. Idempotent field write, not a create — use create-partnership to establish a new partnership.",
     idempotent: true,

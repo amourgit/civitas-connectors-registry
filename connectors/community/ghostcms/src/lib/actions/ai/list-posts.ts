@@ -12,7 +12,7 @@ export const ghostListPosts = createAction({
   displayName: 'List Posts',
   description: 'List or search posts with an optional filter.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists posts of any status with pagination totals, optionally narrowed by an NQL filter such as status:draft or tag:news. Use it to find a post ID or slug; use Get Post for one post with its full HTML.',
     idempotent: true,

@@ -10,7 +10,7 @@ export const cancelMessageBatchAction = createAction({
   classification: 'WRITE',
   displayName: 'Cancel Message Batch',
   description: 'Cancels an in-progress message batch. Already-completed requests in the batch are not undone.',
-  aiMetadata: {
+  usageHints: {
     description:
       "Cancels a message batch that is still 'in_progress'. The batch moves to 'canceling' and the system finishes any non-interruptible requests already underway before finalizing; check request_counts.canceled via Get Message Batch to see how many were actually stopped. Idempotent: canceling an already-canceling or ended batch has no further effect.",
     idempotent: true,

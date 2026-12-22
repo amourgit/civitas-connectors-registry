@@ -12,7 +12,7 @@ export const bulkCreateFormSubmissions = createAction({
   displayName: 'Bulk Create Form Submissions',
   description: 'Bulk create submissions for a form from a JSON array.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Bulk creates submissions for a form from a JSON array of answer maps (each keyed by question ID). Not idempotent — each call creates new submissions.',
     idempotent: false,

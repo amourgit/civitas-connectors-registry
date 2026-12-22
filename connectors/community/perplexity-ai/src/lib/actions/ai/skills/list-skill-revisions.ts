@@ -13,7 +13,7 @@ export const listSkillRevisionsAction = createAction({
   description: 'List the revisions of a skill.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists a skill's revisions, newest first, with each revision token and creation time. Pass next_page_token back as Page Token for the next page; pass a revision to Get Skill or Get Skill Download URL.",
     idempotent: true,

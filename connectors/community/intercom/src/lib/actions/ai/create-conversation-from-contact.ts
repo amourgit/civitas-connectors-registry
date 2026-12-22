@@ -12,7 +12,7 @@ export const createConversationFromContactAction = createAction({
 	displayName: 'Create Conversation from Contact',
 	description: 'Starts a new conversation with a first message written as the contact.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Starts a new inbox conversation whose first message is authored by the contact (as if they wrote in), by Intercom contact ID. It does not message the contact; use Send Message to Contact for an outbound admin message and Reply to Conversation (by ID) to answer an existing thread. Returns the message with its conversation_id. Each call opens another conversation, so retries duplicate.',
 		idempotent: false,

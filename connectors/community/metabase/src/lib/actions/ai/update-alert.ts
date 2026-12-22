@@ -12,7 +12,7 @@ export const updateAlertAction = createAction({
   description: 'Change or archive a question alert.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes only the settings you set on an alert (active state, condition, send-once, schedule); everything else, including recipients, is kept. Archive with Active = No. Concurrent edits to the same alert can overwrite each other.',
     idempotent: true,

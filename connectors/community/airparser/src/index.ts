@@ -1,4 +1,4 @@
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { extractDataFromDocumentAction } from './lib/actions/extract-data-from-document';
 import { uploadDocumentAction } from './lib/actions/upload-document-for-parsing';
 import { extractDataWaitAction } from './lib/actions/parse-document-sync';
@@ -12,14 +12,13 @@ import { upsertExtractionSchemaAiAction } from './lib/actions/ai/upsert-extracti
 import { documentParsedTrigger } from './lib/triggers/document-parsed';
 import { airparserAuth } from './lib/auth';
 
-export const airparser = createPiece({
+export const airparser = createConnector({
 	displayName: 'Airparser',
 	description: 'Extract structured data from emails, PDFs, or documents with Airparser.',
 	auth: airparserAuth,
-	minimumSupportedRelease: '0.86.4',
 	logoUrl: 'https://cdn.activepieces.com/pieces/airparser.png',
 	authors: ['krushnarout', 'kishanprmr'],
-	categories: [PieceCategory.PRODUCTIVITY],
+	categories: [ConnectorCategory.PRODUCTIVITY],
 	actions: [
 		uploadDocumentAction,
 		extractDataFromDocumentAction,

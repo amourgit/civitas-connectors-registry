@@ -13,7 +13,7 @@ export const listRendersAction = createAction({
 	description: 'Lists past renders, newest first, 30 per page.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists past renders, newest first, up to 30 per page, optionally filtered by template, movie or cache hash. Pass paginationCursorNext from the previous page as the cursor to get the next page, with the same filters. Use Get Render for one render by ID.',
 		idempotent: true,

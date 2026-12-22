@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const calls: { method: string; params: Record<string, unknown> }[] = [];
@@ -18,7 +18,7 @@ vi.mock('@slack/web-api', () => ({
 import { getChannels, onlyBotChannels, slackChannel, slackChannels } from '../src/lib/common/props';
 
 const auth = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { botToken: 'xoxb-test' },
 };
 

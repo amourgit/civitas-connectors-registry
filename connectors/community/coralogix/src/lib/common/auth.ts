@@ -1,18 +1,18 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 
-export const coralogixAuth = PieceAuth.CustomAuth({
+export const coralogixAuth = ConnectorAuth.CustomAuth({
   displayName: 'Coralogix Credentials',
   description:
     'Management API uses api.coralogix.com. Select ingestion region domain and provide both API keys.',
   required: true,
   props: {
-    personalOrTeamApiKey: PieceAuth.SecretText({
+    personalOrTeamApiKey: ConnectorAuth.SecretText({
       displayName: 'Personal/Team API Key',
       description:
         'Used for Coralogix management APIs (for example alert definitions, incidents, dashboards).',
       required: true,
     }),
-    sendYourDataApiKey: PieceAuth.SecretText({
+    sendYourDataApiKey: ConnectorAuth.SecretText({
       displayName: 'Send-Your-Data API Key',
       description:
         'Used for Coralogix ingestion APIs (for example /logs/v1/singles). Find it in Settings → API Keys → Send Your Data.',

@@ -10,7 +10,7 @@ export const clickupGetFolder = createAction({
   classification: 'READ',
   description: 'Get a single ClickUp folder by its ID',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Read-only: fetch the details of one ClickUp folder by folder ID. Use when you already know the folder ID; to discover folder IDs first, use Get Folders. Safe to call repeatedly.',
     idempotent: true,

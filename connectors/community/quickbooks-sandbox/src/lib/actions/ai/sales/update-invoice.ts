@@ -13,7 +13,7 @@ export const updateInvoiceAction = createAction({
 	description: 'Changes fields of an existing invoice.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Changes only the fields you set on one invoice (a sparse update); the latest SyncToken is read first. Setting Lines replaces all existing lines, so pass the full list (from Get Invoice) with your changes. Get the id from List Invoices.',
 		idempotent: true,

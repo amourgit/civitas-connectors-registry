@@ -12,7 +12,7 @@ export const aiUpdateVariantAction = createAction({
   displayName: 'Update Variant',
   description: 'Changes the SKU, prices, stock or codes of one product variant.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Changes one Salla product variant (for example the Red / M option of a T-shirt): SKU, barcode, prices, stock count, weight, MPN, GTIN or low stock threshold; only the fields you fill are sent. Find the variant_id in the skus list that Get Product returns. Use Update Product for product-level fields and Adjust Stock to add or remove units instead of setting an exact count.',
     idempotent: true,

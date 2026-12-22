@@ -12,7 +12,7 @@ export const getForm = createAction({
   displayName: 'Get Form',
   description: "Get a single form's metadata.",
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Returns a form's metadata: title, status, height and URL. Use List Forms to find the form ID.",
     idempotent: true,

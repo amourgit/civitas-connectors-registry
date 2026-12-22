@@ -13,7 +13,7 @@ export const replaceShapesWithImage = createAction({
   displayName: 'Replace Shapes with Image',
   description: 'Replace shapes that contain a given text with an image from a URL.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       "Replace every shape whose text contains the search text (e.g. a {{logo}} placeholder box) with an image from a public URL, fitted to the shape's size, optionally only on chosen slides. Use it for the image part of mail-merge decks after Generate from Template or Copy Presentation; to add an image at fixed coordinates use Insert Image. The URL must be public, PNG/JPEG/GIF, under 50 MB and 25 megapixels. Idempotent: replaced shapes are gone, so a repeat changes nothing.",
     idempotent: true,

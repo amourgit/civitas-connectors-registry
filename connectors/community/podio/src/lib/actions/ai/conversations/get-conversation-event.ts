@@ -13,7 +13,7 @@ export const getConversationEventAction = createAction({
   description: 'Gets one event in a conversation, such as a message or a participant joining.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one event of a Podio conversation, such as a message or a participant being added. The event id comes from Get Conversation Events or Reply To Conversation.',
     idempotent: true,

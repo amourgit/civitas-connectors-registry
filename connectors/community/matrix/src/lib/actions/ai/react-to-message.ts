@@ -12,7 +12,7 @@ export const reactToMessage = createAction({
   displayName: 'React to Message',
   description: 'Add an emoji reaction to a message.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds a reaction (usually one emoji such as 👍) to an event in a room. Needs roomId (!...) and eventId ($...). If this account already reacted with the same key the call succeeds with alreadyReacted true and no new event. Remove a reaction with redact_message on the reaction event ID.',
     idempotent: true,
@@ -24,14 +24,14 @@ export const reactToMessage = createAction({
     key: Property.ShortText({ displayName: 'Reaction', description: 'Usually a single emoji, e.g. 👍', required: true }),
     transactionId: Property.ShortText({ displayName: 'Transaction ID', required: false }),
   },
-  async run({ auth, propsValue, run, step }) {
+  async run({ auth, propsValue, requestId, idempotencyKey }) {
     const roomId = matrixIds.roomId(propsValue.roomId);
     const eventId = matrixIds.eventId(propsValue.eventId);
     const key = matrixClient.requiredText({ value: propsValue.key, label: 'Reaction' });
     return matrixIds.withTransactionId({
       value: propsValue.transactionId,
-      run,
-      step,
+      run: { id: idempotencyKey ?? requestId },
+      step: { name: "matrix" },
       parts: [roomId, eventId, key],
       send: async (txnId) => {
         try {

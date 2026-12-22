@@ -13,7 +13,7 @@ export const listUsersAction = createAction({
   displayName: 'List Members',
   description: 'Lists community members, filtered by text, group, role or admin.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists community members with name, email, role, groups and last login, optionally filtered by name/email text, group ID, role name or admin flag. Use to find a member ID or email before updating, messaging or grouping them. totalMatching counts every match even when the list is cut at the limit. Read-only and idempotent.',
     idempotent: true,
   },

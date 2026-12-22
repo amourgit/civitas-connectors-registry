@@ -11,7 +11,7 @@ export const listSegmentsAction = createAction({
 	displayName: 'List Segments',
 	description: 'List the segments in the account.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'List MailerLite segments (saved subscriber filters created in the dashboard) with their IDs and subscriber totals. Segments cannot be created through the API. Page-paginated: pass page for more. Read-only.',
 		idempotent: true,

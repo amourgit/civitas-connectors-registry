@@ -12,7 +12,7 @@ export const getKbRagIndexOverview = createAction({
   description: 'Get RAG index storage usage',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the total RAG index storage used and available, per embedding model.',
     idempotent: true,
   },

@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@civitas/connector-sdk';
+import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 // Each value is a SPACE-separated scope string (the format the OAuth2 `scope`
@@ -37,7 +37,7 @@ The **Permissions** dropdown picks which of those scopes are requested for this 
 
 Leave **Tenant ID** as \`common\` for the default multi-tenant flow, or set it to your Directory (tenant) ID if your app registration is single-tenant.`;
 
-export const azureAdAuth = PieceAuth.OAuth2({
+export const azureAdAuth = ConnectorAuth.OAuth2({
   description: authDescription,
   // The {tenantId} placeholder is substituted by Activepieces from the prop
   // below, the same mechanism the Microsoft SharePoint piece uses for {cloud}.

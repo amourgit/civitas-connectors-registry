@@ -11,7 +11,7 @@ export const findRecordsAction = createAction({
   displayName: 'Find Records',
   description: 'Finds records in a Bika database, with an optional filter.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists records of a Bika.ai database picked from dropdowns, optionally narrowed by a filter in the Bika filter query language, following pages up to Max Records (default 100, at most 1,000). Returns hasMore and an offset to continue. Read-only.',
     idempotent: true,

@@ -1,7 +1,7 @@
 import { httpClient, HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const validatedMailsAuth = PieceAuth.SecretText({
+export const validatedMailsAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Your ValidatedMails API key. You can find it in your ValidatedMails dashboard.',

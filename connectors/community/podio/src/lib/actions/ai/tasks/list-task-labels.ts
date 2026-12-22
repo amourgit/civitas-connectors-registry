@@ -12,7 +12,7 @@ export const listTaskLabelsAction = createAction({
   description: 'Lists the task labels of the connected user.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists all task labels of the connected user with their ids, names and colors, for use in Create Task, Update Task and Replace Task Labels.',
     idempotent: true,

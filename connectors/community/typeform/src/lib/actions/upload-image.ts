@@ -11,7 +11,7 @@ export const uploadImageAction = createAction({
   displayName: 'Upload Image',
   description: 'Uploads an image to the Typeform account.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Upload an image to the Typeform account from a file or a public URL, to use in forms and themes. Returns the new image with its ID and link. Each call uploads another copy.',
     idempotent: false,

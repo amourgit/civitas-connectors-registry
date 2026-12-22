@@ -12,7 +12,7 @@ export const updateAgentTest = createAction({
   description: 'Change an agent test',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an agent test. The API replaces the whole test, so the action reads the current test and re-sends it with only the supplied fields changed. Re-applying the same values is safe.',
     idempotent: true,
   },

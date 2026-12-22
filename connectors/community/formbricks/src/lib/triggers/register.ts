@@ -12,14 +12,14 @@ export const formBricksRegisterTrigger = ({
   displayName,
   eventType,
   description,
-  aiMetadata,
+  usageHints,
   sampleData,
 }: {
   name: string;
   displayName: string;
   eventType: string;
   description: string;
-  aiMetadata: { description: string };
+  usageHints: { description: string };
   sampleData: unknown;
 }) =>
   createTrigger({
@@ -28,7 +28,7 @@ export const formBricksRegisterTrigger = ({
     classification: 'READ',
     displayName,
     description,
-    aiMetadata,
+    usageHints,
     props: {
       workspaceId: formbricksProps.workspace({
         required: true,

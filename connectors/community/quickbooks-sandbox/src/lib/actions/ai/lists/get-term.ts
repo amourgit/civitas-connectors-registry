@@ -12,7 +12,7 @@ export const getTermAction = createAction({
 	description: 'Gets one term by id.',
 	audience: 'ai',
 	classification: 'READ',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Reads one payment term with its due days, discount and SyncToken. Get the id from List Terms or Create Term.',
 		idempotent: true,

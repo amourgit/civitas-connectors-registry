@@ -1,5 +1,5 @@
-import { createPiece } from '@civitas/connector-sdk';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 import { buttondownAuth } from './lib/common/auth';
 import { createSubscriber } from './lib/actions/create-subscriber';
 import { listSubscribers } from './lib/actions/list-subscribers';
@@ -9,14 +9,13 @@ import { buttondownNewSubscriber } from './lib/triggers/new-subscriber';
 import { buttondownSubscriberConfirmed } from './lib/triggers/subscriber-confirmed';
 import { buttondownEmailSent } from './lib/triggers/email-sent';
 
-export const buttondown = createPiece({
+export const buttondown = createConnector({
   displayName: 'Buttondown',
   description: 'Automate your Buttondown newsletter workflows.',
   auth: buttondownAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/buttondown.png',
   authors: ['jacksbox-cassandra'],
-  categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   actions: [createSubscriber, listSubscribers, sendEmail, customApiCall],
   triggers: [
     buttondownNewSubscriber,

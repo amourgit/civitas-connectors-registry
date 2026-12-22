@@ -13,7 +13,7 @@ export const createChatAction = createAction({
   displayName: 'Create Chat',
   description: 'Starts a text chat session with a chat agent.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a new text chat session with a Retell chat agent and returns its chat_id; then use Send Chat Message for each user turn and End Chat when done. Each run opens another session.',
     idempotent: false,

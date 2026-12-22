@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { HttpError } from '@civitas/connector-common';
-import { AppConnectionType, PropertyType } from '@civitas/connector-sdk';
+import { CredentialType, PropertyType } from '@civitas/connector-sdk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { letmepostAuth } from '../src/lib/common/auth';
 import { LetmepostApiError, letmepostClient } from '../src/lib/common/client';
@@ -33,7 +33,7 @@ vi.mock('@civitas/connector-common', async (importOriginal) => {
 });
 
 const AUTH = {
-  type: AppConnectionType.CUSTOM_AUTH,
+  type: CredentialType.CUSTOM_AUTH,
   props: { base_url: ' https://api.letmepost.dev/ ', api_key: ' lmp_test_key ' },
 };
 const SECRET = 'whsec_test_secret';
@@ -791,7 +791,6 @@ describe('round 3: publish split', () => {
     expect(publishPostAi.audience).toBe('ai');
     expect(publishPostAi.name).toBe('publish_post_ai');
     expect(publishPostAi.outputSchema).toBe(publishPost.outputSchema);
-    expect(letmepost.minimumSupportedRelease).toBe('0.86.4');
     expect(Object.values(publishPostAi.props).some((prop) => prop.type === PropertyType.CHECKBOX)).toBe(false);
     expect(publishPostAi.props.scheduledAt.type).toBe(PropertyType.SHORT_TEXT);
     expect(publishPost.props.scheduledAt.type).toBe(PropertyType.DATE_TIME);

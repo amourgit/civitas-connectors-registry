@@ -11,7 +11,7 @@ export const listBookmarksAction = createAction({
   description: "List the connection user's bookmarks.",
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       "Lists the items the connection's user has bookmarked (questions, dashboards, collections, documents).",
     idempotent: true,

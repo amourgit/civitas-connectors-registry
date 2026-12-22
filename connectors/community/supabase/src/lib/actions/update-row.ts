@@ -10,7 +10,7 @@ export const updateRow = createAction({
     displayName: 'Update Row',
     description: 'Update rows in a table based on filter criteria',
     audience: 'both',
-    aiMetadata: { description: 'Updates existing rows in a Supabase table by applying the same field values to every row matching a filter (equals, in-list, or greater-than on a chosen column). Use to modify records you can identify by a filter; it does not create rows that do not exist. Idempotent: re-running with the same filter and values leaves the matched rows in the same state.', idempotent: true },
+    usageHints: { description: 'Updates existing rows in a Supabase table by applying the same field values to every row matching a filter (equals, in-list, or greater-than on a chosen column). Use to modify records you can identify by a filter; it does not create rows that do not exist. Idempotent: re-running with the same filter and values leaves the matched rows in the same state.', idempotent: true },
     auth: supabaseAuth,
     propertyGroups: [
         {

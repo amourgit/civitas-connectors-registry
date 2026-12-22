@@ -12,7 +12,7 @@ export const zendeskListSlaPolicies = createAction({
   description: 'List the SLA policies.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists SLA policies with their filters and per-priority targets. Requires an admin and the Professional plan or above.',
     idempotent: true,

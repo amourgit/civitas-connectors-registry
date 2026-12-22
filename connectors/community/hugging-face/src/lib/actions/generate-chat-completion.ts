@@ -16,7 +16,7 @@ export const generateChatCompletion = createAction({
   displayName: 'Generate Chat Completion',
   description: 'Generate an assistant reply from a list of chat messages with a model served by Inference Providers.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       "Runs one OpenAI-style chat completion on a Hugging Face model served by Inference Providers and returns the assistant reply, finish reason and token usage. Use it for open-ended generation, reasoning or structured JSON output (set Response Format); prefer text_summarization, language_translation or text_classification for those narrower tasks. Reasoning models such as openai/gpt-oss-20b spend part of max_tokens on hidden reasoning, so an empty content with finish_reason 'length' means max_tokens must be raised to a few hundred or more. Each call spends the account's Inference Providers credits (free monthly allowance, then pay-as-you-go) and sampled output varies between runs, so it is not idempotent.",
     idempotent: false,

@@ -14,7 +14,7 @@ export const emailCreditNoteAction = createAction({
 	description: 'Emails a credit note to the customer.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Sends a real email with the credit note to the given recipients. Use List Credit Notes to find the ID. Not idempotent: every call sends another email.',
 		idempotent: false,

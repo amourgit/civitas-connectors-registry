@@ -12,7 +12,7 @@ export const githubCreatePullRequestAction = createAction({
   displayName: 'Create Pull Request (Agent)',
   description: 'Opens a pull request between two branches.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Opens a pull request (POST /repos/{owner}/{repo}/pulls) from the head branch into the base branch, with a title and optional body. Set draft=true for a draft PR. For cross-fork PRs prefix head with the fork owner ("owner:branch"). Resolve branch names via List Branches. Not idempotent: each call opens a new PR.',
     idempotent: false,

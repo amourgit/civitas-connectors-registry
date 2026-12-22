@@ -12,7 +12,7 @@ export const listImages = createAction({
   description: 'List images uploaded to the Presenton image library.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists uploaded images with their ids and urls. Get the id for presentation_delete_image here.',
     idempotent: true,

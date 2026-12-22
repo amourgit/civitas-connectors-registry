@@ -1,15 +1,14 @@
-import { createPiece } from '@civitas/connector-sdk';
+import { createConnector } from '@civitas/connector-sdk';
 import * as actions from './lib/actions';
 import { assemblyaiAuth } from './lib/auth';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const assemblyai = createPiece({
+export const assemblyai = createConnector({
   displayName: 'AssemblyAI',
   auth: assemblyaiAuth,
-  categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
+  categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     "Transcribe and extract data from audio using AssemblyAI's Speech AI.",
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/assemblyai.png',
   authors: ['AssemblyAI'],
   actions: [

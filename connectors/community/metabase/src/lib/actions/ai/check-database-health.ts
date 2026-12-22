@@ -12,7 +12,7 @@ export const checkDatabaseHealthAction = createAction({
   description: 'Check that Metabase can connect to a database.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       "Tests Metabase's connection to a database and returns its status; an unreachable database returns an error status.",
     idempotent: true,

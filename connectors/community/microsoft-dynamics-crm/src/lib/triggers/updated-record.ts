@@ -11,7 +11,7 @@ export const updatedRecordTrigger = createTrigger({
   classification: 'READ',
   displayName: 'Updated Record',
   description: 'Triggers when a record in the selected table is changed.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires once per change of a record in the chosen Dynamics 365 table (by modifiedon); several changes between two polls fire once with the latest values. Newly created records are skipped unless included.',
   },
@@ -43,7 +43,7 @@ export const updatedRecordTrigger = createTrigger({
       client: makeClient(context.auth),
       store: context.store,
       config: await updatedRecordConfig({ auth: context.auth, entitySet: context.propsValue.entityType, includeNew: context.propsValue.includeNewRecords }),
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   async onDisable(context) {

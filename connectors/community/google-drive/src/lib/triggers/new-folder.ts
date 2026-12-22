@@ -1,5 +1,5 @@
 import {
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
   createTrigger,
 } from '@civitas/connector-sdk';
 import { TriggerStrategy } from '@civitas/connector-sdk';
@@ -22,7 +22,7 @@ export const newFolder = createTrigger({
   displayName: 'New Folder',
   description:
     'Triggers when a new folder is created in Drive or the chosen folder.',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new folder is created in Google Drive, optionally scoped to a specific parent folder, based on the folder\'s creation time (polling). A folder moved into the watched folder from elsewhere fires only if it was created after the last folder the trigger sent. Each event represents one newly created folder and its metadata.',
   },
   props: {
@@ -41,7 +41,7 @@ export const newFolder = createTrigger({
     );
     await drivePoll.onEnable({
       store: context.store,
-      isRepublish: context.isRepublish,
+      isResubscribe: context.isResubscribe,
     });
   },
   onDisable: async (context) => {
@@ -91,7 +91,7 @@ function buildPolling({
   listingDeadline,
 }: {
   listingDeadline: number;
-}): Polling<AppConnectionValueForAuthProperty<typeof googleDriveAuth>, NewFolderProps> {
+}): Polling<CredentialValueForAuthProperty<typeof googleDriveAuth>, NewFolderProps> {
   return {
     strategy: DedupeStrategy.TIMEBASED,
     items: async ({ auth, propsValue, lastFetchEpochMS }) => {

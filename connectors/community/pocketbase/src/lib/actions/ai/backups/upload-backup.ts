@@ -12,7 +12,7 @@ export const uploadBackupAction = createAction({
   description: 'Uploads a backup zip file to the instance.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description: 'Uploads an existing PocketBase backup zip so it appears in List Backups; it does not restore it. The file name must be unique among stored backups. Use Restore Backup afterwards to apply it.',
     idempotent: false,
   },

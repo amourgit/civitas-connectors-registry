@@ -12,7 +12,7 @@ export const updateDocAction = createAction({
 	displayName: 'Rename Doc',
 	description: 'Changes a doc\'s title and/or icon.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description: 'Renames a Coda doc and/or changes its icon, by doc ID or link. Give at least one of Title or Icon Name. Requires the Doc Maker role. Setting the same values again changes nothing, so it is idempotent.',
 		idempotent: true,
 	},

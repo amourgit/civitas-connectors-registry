@@ -13,7 +13,7 @@ export const mauticUpdateCompanyAction = createAction({
 	description: 'Updates fields of a Mautic company.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing company. Fails if the company id does not exist. Only the fields given are changed.',
 		idempotent: true,

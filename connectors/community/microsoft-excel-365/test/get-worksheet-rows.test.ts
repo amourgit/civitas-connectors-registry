@@ -1,4 +1,4 @@
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { describe, expect, it, vi } from 'vitest';
 import { createMockActionContext } from '@civitas/connector-sdk';
 import { getWorksheetRowsAction } from '../src/lib/actions/get-worksheet-rows';
@@ -121,7 +121,7 @@ const RANGE = {
 };
 
 const AUTH = {
-  type: AppConnectionType.OAUTH2 as const,
+  type: CredentialType.OAUTH2 as const,
   access_token: 'token',
   client_id: 'client',
   client_secret: 'secret',

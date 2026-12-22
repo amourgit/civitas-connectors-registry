@@ -48,7 +48,7 @@ export const replyToPost = createAction({
   displayName: 'Reply to a Post',
   description: 'Publish a reply under an existing post on X, Threads or Bluesky',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Publishes a reply right away from one connected X, Threads or Bluesky account under an existing post. X needs the tweet id; Threads needs the post id; Bluesky needs the parent uri and cid (from Publish or Schedule a Post results), plus the thread root uri and cid when replying deeper in a thread. For a new top-level post use Publish or Schedule a Post. Fails when the reply is rejected. Not idempotent unless an Idempotency Key is supplied.',
     idempotent: false,

@@ -1,18 +1,17 @@
-import { createPiece, PieceAuth } from '@civitas/connector-sdk';
+import { createConnector, ConnectorAuth } from '@civitas/connector-sdk';
 import { launchPhantom } from './lib/actions/launch-phantom';
 import { phantombusterAuth } from './lib/common/auth';
 import { newOutput } from './lib/triggers/new-output';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
-import { PieceCategory } from '@civitas/connector-sdk';
+import { ConnectorCategory } from '@civitas/connector-sdk';
 
-export const phantombuster = createPiece({
+export const phantombuster = createConnector({
   displayName: 'PhantomBuster',
   auth: phantombusterAuth,
-  minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://cdn.activepieces.com/pieces/phantombuster.png',
   description: 'Automate your web scraping and web automation tasks',
-  categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
+  categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
   authors: ['sanket-a11y'],
   actions: [
     launchPhantom,

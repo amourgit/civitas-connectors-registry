@@ -13,7 +13,7 @@ export const queryPointsGroupsAction = createAction({
 	description: 'Finds the most similar points, grouped by a payload field.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Like Query Points, but returns the best matches grouped by a payload field (e.g. the top chunks per document), so one group cannot fill all the results.',
 		idempotent: true,

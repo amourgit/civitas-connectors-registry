@@ -13,7 +13,7 @@ export const listHabitCheckinsAction = createAction({
 	description: 'Lists the check-ins of one or more habits within a date range.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists check-ins for the given habitIds (from ticktick_list_habits) between two YYYYMMDD stamps. Read-only.',
 		idempotent: true,

@@ -12,7 +12,7 @@ export const listChannelThreadsAction = createAction({
   displayName: 'List Threads',
   description: 'Lists threads in a posts channel, newest first, one page at a time.',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Lists threads in a posts channel, newest first, with author ID, HTML content, link and comment count (full comments only when Include Comments is on). Use to read recent posts or find a thread ID; pass nextCursor as Starting After for older threads. hasMore can be true on an exactly full last page. Read-only and idempotent.',
     idempotent: true,
   },

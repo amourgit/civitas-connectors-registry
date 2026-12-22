@@ -13,7 +13,7 @@ export const deleteDraftAction = createAction({
   description: 'Deletes a user\'s draft in a channel.',
   audience: 'ai',
   classification: 'DESTRUCTIVE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Deletes a user\'s unsent channel draft for good; pass "me" for the connected account. For a draft reply in a thread use Delete Thread Draft. Needs synced drafts enabled on the server.',
     idempotent: false,

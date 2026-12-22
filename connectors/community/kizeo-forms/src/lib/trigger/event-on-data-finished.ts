@@ -18,7 +18,7 @@ export const eventOnDataFinished = createTrigger({
   classification: 'READ',
   displayName: 'Event On Data Finished',
   description: 'Handle EventOnData save event via webhooks',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a data record is saved (finished) on the chosen Kizeo Forms form. Represents a completed form submission becoming available.',
   },
   props: {

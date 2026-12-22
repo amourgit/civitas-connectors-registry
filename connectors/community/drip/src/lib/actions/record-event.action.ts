@@ -14,7 +14,7 @@ export const recordEventAction = createAction({
   description: 'Records a custom event (such as "Logged in") for a subscriber. Workflows and rules listening for it may run.',
   classification: 'WRITE',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Records a custom event (an action name such as "Viewed pricing" plus optional properties) for a Drip subscriber by email or subscriber ID; an unknown email creates the subscriber. Drip workflows and rules listening for that action may run and send emails. Not idempotent: each call records another event.',
     idempotent: false,

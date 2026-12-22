@@ -1,15 +1,15 @@
 import {
-	AppConnectionValueForAuthProperty,
-	PieceAuth,
+	CredentialValueForAuthProperty,
+	ConnectorAuth,
 	Property,
 } from '@civitas/connector-sdk';
 import { sendJiraRequest } from './lib/common';
 import { HttpError, HttpMethod } from '@civitas/connector-common';
 import * as z from 'zod/mini'
 import { propsValidation } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 
-export const jiraDataCenterAuth = PieceAuth.CustomAuth({
+export const jiraDataCenterAuth = ConnectorAuth.CustomAuth({
 	description: `
 To generate a Personal Access Token (PAT):
 1. Log in to your Jira Data Center instance.
@@ -25,7 +25,7 @@ To generate a Personal Access Token (PAT):
 				'The URL of your Jira Data Center instance (e.g. https://jira.yourcompany.com)',
 			required: true,
 		}),
-		personalAccessToken: PieceAuth.SecretText({
+		personalAccessToken: ConnectorAuth.SecretText({
 			displayName: 'Personal Access Token',
 			description: 'Your Jira Data Center Personal Access Token (PAT)',
 			required: true,
@@ -39,7 +39,7 @@ To generate a Personal Access Token (PAT):
 
 			await sendJiraRequest({
 				auth: {
-					type: AppConnectionType.CUSTOM_AUTH,
+					type: CredentialType.CUSTOM_AUTH,
 					props: auth,
 				},
 				method: HttpMethod.GET,
@@ -58,4 +58,4 @@ To generate a Personal Access Token (PAT):
 	},
 });
 
-export type JiraDataCenterAuth = AppConnectionValueForAuthProperty<typeof jiraDataCenterAuth>;
+export type JiraDataCenterAuth = CredentialValueForAuthProperty<typeof jiraDataCenterAuth>;

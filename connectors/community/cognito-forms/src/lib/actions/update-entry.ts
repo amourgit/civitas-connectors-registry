@@ -12,7 +12,7 @@ export const updateEntryAction = createAction({
   displayName: 'Update Entry',
   description: 'Updates an existing entry. Fields you leave empty keep their current value.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description: 'Updates an existing Cognito Forms entry by entry ID with the fields filled in; empty fields are left unchanged. Idempotent: repeating with the same values leaves the entry in the same state.',
     idempotent: true,
   },

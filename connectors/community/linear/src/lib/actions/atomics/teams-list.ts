@@ -13,7 +13,7 @@ export const linearTeamsListAtomic = createAction({
   displayName: 'List Teams (AI)',
   description: 'List the teams the connected user can access, with IDs and keys.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Linear teams the API key can access, with ID, key (the ENG in ENG-123) and settings such as cycles and triage. This is the first call to resolve a team name or key to the Team ID that most other actions need. Read-only and idempotent.',
     idempotent: true,

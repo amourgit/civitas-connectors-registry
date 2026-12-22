@@ -1,6 +1,6 @@
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 
-export const easyPeasyAiAuth = PieceAuth.SecretText({
+export const easyPeasyAiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Easy Peasy AI API Key. Get it from [Easy Peasy AI Settings](https://easy-peasy.ai/settings) - Navigate to the **API** tab from the top bar',

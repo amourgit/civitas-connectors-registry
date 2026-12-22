@@ -12,7 +12,7 @@ export const listDatabasesAction = createAction({
   description: 'Lists the databases in the connection\'s namespace.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns every database defined in the connection\'s namespace. Needs a namespace-level or root user; database users get a permission error. Read-only.',
     idempotent: true,
   },

@@ -13,7 +13,7 @@ export const mauticUpdatePointTriggerAction = createAction({
 	description: 'Updates fields of a Mautic point trigger.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Updates an existing point trigger. Remove events with Delete Point Trigger Events. Only the fields given are changed.',
 		idempotent: true,

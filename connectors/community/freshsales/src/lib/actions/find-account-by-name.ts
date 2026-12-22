@@ -11,7 +11,7 @@ export const findAccountByName = createAction({
   description: 'Look up accounts by exact name',
   audience: 'both',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Looks up Freshsales accounts whose name exactly matches the given text. Returns found and the list of matching accounts (may be empty). Use it to get an account ID before Create Deal or Create Contact.',
     idempotent: true,

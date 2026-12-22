@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import {
   DedupeStrategy,
@@ -24,7 +24,7 @@ type ConversationItem = {
 };
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof chatlingAuth>,
+  CredentialValueForAuthProperty<typeof chatlingAuth>,
   { chatbotId: string }
 > = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -62,7 +62,7 @@ export const newConversation = createTrigger({
   classification: 'READ',
   displayName: 'New Conversation',
   description: 'Triggers when a new conversation is started by a customer.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a customer starts a new conversation with the selected Chatling chatbot. Each event represents one newly created conversation, including its contact and initial messages. Polls the chatbot\'s conversations on an interval, deduplicating by creation time.',
   },

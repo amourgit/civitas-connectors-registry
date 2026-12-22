@@ -12,7 +12,7 @@ export const submitSitemap = createAction({
   displayName: 'Submit a Sitemap',
   description: 'Submits a sitemap for a site.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Submits or resubmits a sitemap URL for a property picked from a list. Agents use Submit Sitemap (by Site URL). Resubmitting the same URL only refreshes it, so it is safe to retry.',
     idempotent: true,

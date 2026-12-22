@@ -10,7 +10,7 @@ export const deleteTeam = createAction({
   displayName: 'Delete Team',
   description: 'Delete an existing team',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description:
       'Permanently delete an Onfleet team by its ID. Idempotent in effect: once removed the result is the same, though deleting an already-removed team may error. Destructive and irreversible, so confirm the team selection before calling.',
     idempotent: true,

@@ -13,7 +13,7 @@ export const getConversationsOnObjectAction = createAction({
   description: 'Lists your conversations attached to an object such as an item, task or status.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the Podio conversations attached to one object, such as an item, task or status, that the connected user takes part in. The object id comes from Get Item, Get Task or Get Status.',
     idempotent: true,

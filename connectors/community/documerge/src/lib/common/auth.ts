@@ -1,8 +1,8 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { PieceAuth } from '@civitas/connector-sdk';
+import { ConnectorAuth } from '@civitas/connector-sdk';
 import { DocuMergeClient } from './client';
 
-export const documergeAuth = PieceAuth.SecretText({
+export const documergeAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   description:
     'Get your API token from your dashboard by clicking API Tokens in the top right corner of your profile.',

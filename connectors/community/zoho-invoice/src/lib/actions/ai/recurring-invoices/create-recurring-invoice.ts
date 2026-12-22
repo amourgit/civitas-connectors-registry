@@ -14,7 +14,7 @@ export const createRecurringInvoiceAction = createAction({
 	description: 'Creates a recurring invoice profile that generates invoices on a schedule.',
 	audience: 'ai',
 	classification: 'WRITE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Creates a recurring invoice profile for a customer that generates a new invoice every N days, weeks, months or years from the start date. Use List Contacts for the customer ID and List Items for item IDs. Not idempotent: each call creates another profile.',
 		idempotent: false,

@@ -12,7 +12,7 @@ export const getFormAction = createAction({
   description: 'Gets one web form with its settings, domains and fields.',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description:
       'Reads one Podio web form: its status (active or disabled), texts, theme, captcha, allowed domains, fields and whether attachments are allowed. The form id comes from List Forms or Create Form.',
     idempotent: true,

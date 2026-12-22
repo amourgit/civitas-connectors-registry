@@ -14,7 +14,7 @@ export const addChannelMemberAction = createAction({
   description: 'Adds a user to a channel.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Adds one user to a public or private channel; pass "me" to join a public channel as the connected user. The user must already be on the channel\'s team. Adding an existing member keeps the membership as it is.',
     idempotent: true,

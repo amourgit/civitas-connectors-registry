@@ -13,7 +13,7 @@ export const updateCommentAiAction = createAction({
 	displayName: 'Update Comment',
 	description: 'Replaces the text of a comment.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Replace the text of an existing comment on an issue with new markdown text; the comment keeps its author and visibility. Comment IDs come from List Comments, and only the author or a user with edit-all-comments permission may edit. Idempotent: writing the same text again changes nothing.',
 		idempotent: true,

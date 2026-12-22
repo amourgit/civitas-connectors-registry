@@ -10,7 +10,7 @@ export const gmailAiSendEmailAction = createAction({
   displayName: 'Send Email',
   description: 'Send an email through a Gmail account',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Composes and sends a new email from the connected Gmail account to one or more recipients, with optional CC/BCC, attachments, and a plain-text or HTML body. Use this to originate a fresh message; to answer an existing conversation prefer Reply to Thread, and to save an unsent message use Create Draft. Not idempotent: each call sends a separate message.',
     idempotent: false,

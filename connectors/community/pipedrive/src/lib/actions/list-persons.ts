@@ -12,7 +12,7 @@ export const listPersonsAction = createAction({
 	displayName: 'List Persons',
 	description: 'Lists one page of persons, optionally filtered.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Returns one bounded page of persons (contacts) filtered by owner, organization, deal or update time; pass next_cursor back as Cursor for the next page. Use Search Persons to find someone by name, email or phone. Custom fields are keyed by field hash here; use Get Person for named custom fields. Read-only and safe to retry.',
 		idempotent: true,

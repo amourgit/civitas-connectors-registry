@@ -11,7 +11,7 @@ export const deleteTaskAction = createAction({
 	displayName: 'Delete Task',
 	description: 'Deletes a task.',
 	audience: 'human',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a TickTick task identified by its list (project) ID and task ID. Use to remove a task you no longer need; this is destructive and cannot be undone. Idempotent on the end state: re-deleting the same task leaves it gone.',
 		idempotent: true,

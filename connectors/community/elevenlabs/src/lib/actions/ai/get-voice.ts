@@ -12,7 +12,7 @@ export const getVoice = createAction({
   description: 'Get the details of a voice',
   audience: 'ai',
   classification: 'READ',
-  aiMetadata: {
+  usageHints: {
     description: 'Fetches one voice by voice_id, including its name, category, labels, samples, settings and preview URL. Use after List Voices to inspect a voice before using or editing it.',
     idempotent: true,
   },

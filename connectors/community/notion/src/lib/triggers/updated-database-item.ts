@@ -6,7 +6,7 @@ import {
 import {
   createTrigger,
   TriggerStrategy,
-  AppConnectionValueForAuthProperty,
+  CredentialValueForAuthProperty,
 } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import { getNotionToken, NotionAuthValue, notionCommon } from '../common';
@@ -22,7 +22,7 @@ export const updatedDatabaseItem = createTrigger({
   classification: 'READ',
   displayName: 'Updated Database Item',
   description: 'Triggers when an item is updated in a database.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when an existing item in the selected Notion database is edited (any property change), emitting the updated page. Use to react to record changes such as status or field updates in a specific database.',
   },
@@ -132,7 +132,7 @@ export const updatedDatabaseItem = createTrigger({
 });
 
 const polling: Polling<
-  AppConnectionValueForAuthProperty<typeof notionAuth>,
+  CredentialValueForAuthProperty<typeof notionAuth>,
   { database_id: string | undefined }
 > = {
   strategy: DedupeStrategy.LAST_ITEM,

@@ -15,7 +15,7 @@ export const stripeCreateCheckoutSession = createAction({
   displayName: 'Create Checkout Session (Agent)',
   description: 'Create a Stripe-hosted Checkout Session.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Stripe-hosted Checkout Session for one-time payment, subscription, or setup mode, with line items (price IDs + quantities) and success/cancel URLs. Richer than a payment link for one-off flows; for a reusable shareable URL use Create Payment Link. Not idempotent: each call creates a new session.',
     idempotent: false,

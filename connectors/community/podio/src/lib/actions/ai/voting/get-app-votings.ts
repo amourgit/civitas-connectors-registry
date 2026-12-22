@@ -13,7 +13,7 @@ export const getAppVotingsAction = createAction({
   description: 'Lists the votings of an app in display order.',
   audience: 'ai',
   classification: 'SEARCH',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists the votings of a Podio app in display order, each with its kind, question and answers; this is where voting and answer ids come from. The app id comes from List Apps.',
     idempotent: true,

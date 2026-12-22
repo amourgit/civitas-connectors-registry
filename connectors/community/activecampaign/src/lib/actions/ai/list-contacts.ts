@@ -11,7 +11,7 @@ export const listContactsAction = createAction({
 	displayName: 'List Contacts',
 	description: 'Lists or searches contacts.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Searches ActiveCampaign contacts by free text, exact email, tag, list, status or last update, oldest first, one page at a time. Use it to find a contact ID for the other contact actions; use Get Contact for one contact\'s tags, lists and custom field values. Read-only and safe to repeat.',
 		idempotent: true,

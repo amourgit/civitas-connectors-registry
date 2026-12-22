@@ -20,7 +20,7 @@ export const shopifyAiListTenderTransactions = createAction({
   displayName: 'List Tender Transactions',
   description: 'List money actually received or paid out across all orders.',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Lists tender transactions: the money actually received or refunded across the whole store, with amount, payment method, processed date and order. Use it for payout reconciliation or daily takings; use list_order_transactions for one order. Supports search syntax such as "processed_at:>=2026-09-01". Paged: pass end_cursor back as the cursor while has_next_page is true.',
     idempotent: true,

@@ -11,7 +11,7 @@ export const getCurrentUserAction = createAction({
   description: 'Gets the Drip user who owns the API token.',
   classification: 'READ',
   audience: 'both',
-  aiMetadata: {
+  usageHints: {
     description: 'Returns the email, name and time zone of the Drip user who owns the connected API token. Use to confirm which Drip login the connection belongs to. Read-only and idempotent.',
     idempotent: true,
   },

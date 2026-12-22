@@ -13,7 +13,7 @@ export const listRecurringInvoicesAction = createAction({
 	description: 'Lists recurring invoice profiles.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists recurring invoice profiles with recurring_invoice_id, name, customer, frequency, status and next invoice date, one page at a time. Filter by status or search by customer name or reference.',
 		idempotent: true,

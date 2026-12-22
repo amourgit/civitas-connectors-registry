@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, StaticPropsValue, AppConnectionValueForAuthProperty } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, StaticPropsValue, CredentialValueForAuthProperty } from '@civitas/connector-sdk';
 import { quickbaseAuth } from '../auth';
 import { appIdProp, tableIdProp } from '../common/props';
 import { QuickbaseClient } from '../common/client';
@@ -11,7 +11,7 @@ const props = {
   tableId: tableIdProp,
 };
 
-type QuickbaseAuth = AppConnectionValueForAuthProperty<typeof quickbaseAuth>;
+type QuickbaseAuth = CredentialValueForAuthProperty<typeof quickbaseAuth>;
 
 const polling: Polling<QuickbaseAuth, StaticPropsValue<typeof props>> = {
   strategy: DedupeStrategy.TIMEBASED,
@@ -74,7 +74,7 @@ export const newRecord = createTrigger({
   name: 'new_record',
   displayName: 'New Record',
   description: 'Triggers when a new record is created in a Quickbase table',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new record is added to the selected Quickbase table. Detected by polling the table ordered on its created-timestamp field, so the table must have a timestamp field whose name contains "created". Represents a freshly created row, not edits to existing ones.',
   },
   auth: quickbaseAuth,

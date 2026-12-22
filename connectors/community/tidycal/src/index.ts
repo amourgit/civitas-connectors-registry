@@ -1,18 +1,17 @@
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createPiece, PieceCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
 import { TIDYCAL_API_BASE_URL } from './lib/common';
 import { tidycalbookingcancelled } from './lib/trigger/cancelled-booking';
 import { tidycalnewbooking } from './lib/trigger/new-booking';
 import { tidycalnewcontact } from './lib/trigger/new-contacts';
 import { tidyCalAuth } from './lib/auth';
 
-export const tidycal = createPiece({
+export const tidycal = createConnector({
   displayName: 'TidyCal',
   description: 'Streamline your scheduling',
   auth: tidyCalAuth,
-  minimumSupportedRelease: '0.88.2',
   logoUrl: 'https://cdn.activepieces.com/pieces/tidycal.png',
-  categories: [PieceCategory.PRODUCTIVITY],
+  categories: [ConnectorCategory.PRODUCTIVITY],
   authors: ["Salem-Alaa","kishanprmr","MoShizzle","abuaboud"],
   actions: [
     createCustomApiCallAction({

@@ -145,8 +145,8 @@ function change({ count, from }: { count: number; from: number }) {
 	portal.offset += count + 60_000;
 }
 
-const ctx = ({ store, isRepublish }: { store: Store; isRepublish?: boolean }) => ({
-	...hubspotTestKit.pollingContext({ store, propsValue: {}, isRepublish }),
+const ctx = ({ store, isResubscribe }: { store: Store; isResubscribe?: boolean }) => ({
+	...hubspotTestKit.pollingContext({ store, propsValue: {}, isResubscribe }),
 	propsValue: { customObjectType: OBJECT_TYPE, propertyName: { values: WATCHED } },
 });
 
@@ -198,7 +198,7 @@ describe('New Custom Object Property Change across an upgrade with 4,001 pending
 		const store = hubspotTestKit.memoryStore();
 		const early = await startOnOldVersion({ store });
 		expect(early).toHaveLength(10);
-		await trigger.onEnable(ctx({ store, isRepublish: true }));
+		await trigger.onEnable(ctx({ store, isResubscribe: true }));
 		const { fired, requestsPerPoll } = await pollUntilQuiet({ store });
 		expect(portal.unknownPaths).toEqual([]);
 		expect(fired).toHaveLength(4_001);
@@ -210,7 +210,7 @@ describe('New Custom Object Property Change across an upgrade with 4,001 pending
 		const store = hubspotTestKit.memoryStore();
 		const early = await startOnOldVersion({ store });
 		await trigger.onDisable(ctx({ store }));
-		await trigger.onEnable(ctx({ store, isRepublish: true }));
+		await trigger.onEnable(ctx({ store, isResubscribe: true }));
 		const { fired } = await pollUntilQuiet({ store });
 		expect(fired).toHaveLength(4_001);
 		expect(new Set([...early, ...fired]).size).toBe(4_011);

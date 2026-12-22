@@ -14,7 +14,7 @@ export const createAppAction = createAction({
   description: 'Creates a new app in a workspace, optionally with its fields.',
   audience: 'ai',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Creates a Podio app in a workspace and returns its app_id; fields can be passed here or added later with Create App Field. The space id comes from List Organizations or Get Space, an icon from Get Icon Suggestions.',
     idempotent: false,

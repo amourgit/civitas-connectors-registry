@@ -7,7 +7,7 @@ export const newBooking = createTrigger({
   classification: 'READ',
   displayName: 'New Booking',
   description: 'Triggers when a new booking is created in SimplyBook.me',
-  aiMetadata: {
+  usageHints: {
     description: 'Fires when a new booking is created in SimplyBook.me (the platform webhook with notification_type "create"), representing a newly scheduled appointment.',
   },
   type: TriggerStrategy.WEBHOOK,

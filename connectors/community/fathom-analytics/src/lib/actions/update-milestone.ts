@@ -11,7 +11,7 @@ export const updateMilestone = createAction({
   description: 'Change a milestone\'s name and date. Fathom needs both fields on every update.',
   audience: 'both',
   classification: 'WRITE',
-  aiMetadata: {
+  usageHints: {
     description:
       'Update a milestone on a Fathom Analytics site by site ID and milestone ID. Both the name (up to 30 characters) and the date (YYYY-MM-DD) are required and replace the current values; read the milestone first to keep a value. Repeating the call with the same values leaves it unchanged.',
     idempotent: true,

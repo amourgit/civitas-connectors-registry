@@ -11,7 +11,7 @@ export const sheetsFormatCells = createAction({
 	displayName: 'Format Cells',
 	description: 'Apply formatting to a range of rows in a worksheet.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Applies cell formatting (background color, text color, bold, italic, strikethrough) to a range of rows, leaving cell values untouched. Colors are HEX codes. Use to style rows rather than change data. Safe to retry — re-applying the same formatting converges.',
 		idempotent: true,

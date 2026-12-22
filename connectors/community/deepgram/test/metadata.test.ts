@@ -7,14 +7,14 @@ const handWritten = actions.filter(
 );
 
 describe('piece metadata', () => {
-  test('every hand-written action declares audience, aiMetadata and classification', () => {
+  test('every hand-written action declares audience, usageHints and classification', () => {
     for (const action of handWritten) {
       expect(['human', 'ai', 'both'], action.name).toContain(action.audience);
       expect(
-        action.aiMetadata?.description?.length ?? 0,
+        action.usageHints?.description?.length ?? 0,
         action.name
       ).toBeGreaterThan(40);
-      expect(typeof action.aiMetadata?.idempotent, action.name).toBe('boolean');
+      expect(typeof action.usageHints?.idempotent, action.name).toBe('boolean');
       expect(['READ', 'SEARCH', 'WRITE', 'DESTRUCTIVE'], action.name).toContain(
         action.classification
       );
@@ -80,7 +80,7 @@ describe('piece metadata', () => {
     )) {
       for (const name of humanNames) {
         const mention = new RegExp(`\\b${name}\\b(?! \\(Agent\\)| by ID)`);
-        expect(action.aiMetadata?.description ?? '', action.name).not.toMatch(
+        expect(action.usageHints?.description ?? '', action.name).not.toMatch(
           mention
         );
       }

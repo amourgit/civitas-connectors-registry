@@ -21,7 +21,7 @@ export const sendMessageWithBot = createAction({
   description:
     'Post a message and optional files to a channel or thread as the bot.',
   audience: 'human',
-  aiMetadata: { description: 'Posts a new message (optionally with file attachments) to a Discord channel or thread using a bot token. Use when an agent needs to send bot-authored content to a known channel ID. Requires the bot to have access to that channel; each call posts a separate message, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Posts a new message (optionally with file attachments) to a Discord channel or thread using a bot token. Use when an agent needs to send bot-authored content to a known channel ID. Requires the bot to have access to that channel; each call posts a separate message, so it is not idempotent.', idempotent: false },
   outputSchema: discordMessageOutputSchema,
   propertyGroups: [
     {

@@ -1,10 +1,10 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, ConnectorAuth, Property } from '@civitas/connector-sdk';
 import {
   httpClient,
   HttpMethod,
   AuthenticationType,
 } from '@civitas/connector-common';
-import { AppConnectionType } from '@civitas/connector-sdk';
+import { CredentialType } from '@civitas/connector-sdk';
 import { JWT, OAuth2Client } from 'google-auth-library';
 
 export const googleFormsScopes = [
@@ -13,13 +13,13 @@ export const googleFormsScopes = [
   'email',
 ];
 
-export const googleFormsAuth = [PieceAuth.OAuth2({
+export const googleFormsAuth = [ConnectorAuth.OAuth2({
   description: '',
   authUrl: 'https://accounts.google.com/o/oauth2/auth',
   tokenUrl: 'https://oauth2.googleapis.com/token',
   required: true,
   scope: googleFormsScopes,
-}), PieceAuth.CustomAuth({
+}), ConnectorAuth.CustomAuth({
   displayName: 'Service Account (Advanced)',
   description: `Connect with a Google Cloud service account.
 
@@ -44,7 +44,7 @@ export const googleFormsAuth = [PieceAuth.OAuth2({
   validate: async ({ auth }) => {
     try {
       await getAccessToken({
-        type: AppConnectionType.CUSTOM_AUTH,
+        type: CredentialType.CUSTOM_AUTH,
         props: { ...auth },
       });
     } catch (e) {
@@ -59,10 +59,10 @@ export const googleFormsAuth = [PieceAuth.OAuth2({
   },
 })];
 
-export type GoogleFormsAuthValue = AppConnectionValueForAuthProperty<typeof googleFormsAuth>;
+export type GoogleFormsAuthValue = CredentialValueForAuthProperty<typeof googleFormsAuth>;
 
 export async function createGoogleClient(auth: GoogleFormsAuthValue): Promise<OAuth2Client> {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const serviceAccount = JSON.parse(auth.props.serviceAccount);
     return new JWT({
       email: serviceAccount.client_email,
@@ -77,7 +77,7 @@ export async function createGoogleClient(auth: GoogleFormsAuthValue): Promise<OA
 }
 
 export const getAccessToken = async (auth: GoogleFormsAuthValue): Promise<string> => {
-  if (auth.type === AppConnectionType.CUSTOM_AUTH) {
+  if (auth.type === CredentialType.CUSTOM_AUTH) {
     const googleClient = await createGoogleClient(auth);
     const response = await googleClient.getAccessToken();
     if (response.token) {

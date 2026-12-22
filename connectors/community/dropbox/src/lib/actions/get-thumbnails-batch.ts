@@ -10,7 +10,7 @@ export const dropboxGetThumbnailsBatch = createAction({
   displayName: 'Get Thumbnails (Batch)',
   description: 'Get thumbnails for several files at once',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Returns base64-encoded thumbnails for up to 25 Dropbox image files in one call. Use to preview many images at once; use Get File Thumbnail for a single file you want as a downloadable file object. Read-only.',
     idempotent: true,

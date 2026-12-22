@@ -13,7 +13,7 @@ export const registrationFolderSelected = createTrigger({
   classification: 'READ',
   displayName: 'Événement sur le dossier de formation',
   description: 'Se déclenche à chaque événement choisi sur un dossier de formation.',
-  aiMetadata: {
+  usageHints: {
     description:
       'Fires when a chosen lifecycle event occurs on a Wedof training registration folder (dossier de formation). The specific event to listen for is configured via the scope property. Emits the full folder record for the matching event.',
   },
@@ -221,16 +221,7 @@ export const registrationFolderSelected = createTrigger({
   type: TriggerStrategy.WEBHOOK,
 
   async onEnable(context) {
-    const flows = await context.flows.list();
-    const flow = flows.data.find(
-      (flow) => flow.id === context.flows.current.id
-    );
-    const name = `<a href="${context.webhookUrl
-      .split('/')
-      .slice(0, 3)
-      .join('/')}/projects/${context.project.id}/flows/${
-      context.flows.current.id
-    }">${flow?.version.displayName}</a>`;
+    const name = `Subscription ${context.subscriptionId}`;
 
     await wedofCommon.handleWebhookSubscription(
       context.propsValue.scope,

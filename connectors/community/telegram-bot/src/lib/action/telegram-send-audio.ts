@@ -21,7 +21,7 @@ export const telegramSendAudio = createAction({
   description:
     'Send an audio file to a Telegram chat (.MP3/.M4A — shown in the music player).',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Sends an audio file (.MP3/.M4A) that appears in the chat\'s music player (chat_id is a numeric id or @channelusername the bot can reach), supplied as an uploaded file OR a previously uploaded file_id, with optional performer and track title. Provide exactly one of audio or audio_id. Use for music or audio tracks; for a raw file attachment use telegram_send_document. Caption format defaults to plain text. Not idempotent: each call sends a new message.',
     idempotent: false,

@@ -11,7 +11,7 @@ export const deleteAutomationAction = createAction({
 	displayName: 'Delete Automation',
 	description: 'Delete an automation.',
 	audience: 'ai',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently delete a MailerLite automation by ID, including its steps; subscribers currently in it stop receiving its emails. Cannot be undone. Get the ID from list_automations. Not idempotent: a repeat call returns a 404 error.',
 		idempotent: false,

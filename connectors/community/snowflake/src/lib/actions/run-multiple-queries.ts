@@ -17,7 +17,7 @@ export const runMultipleQueries = createAction({
   description:
     'Run several SQL statements in order, optionally as one transaction.',
   audience: 'human',
-  aiMetadata: {
+  usageHints: {
     description:
       'Runs an ordered list of SQL statements in one session, optionally inside one transaction that rolls back on failure. Human-only; agents chain the atomic actions instead. Re-running repeats every change.',
     idempotent: false,

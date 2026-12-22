@@ -10,7 +10,7 @@ export const dropboxStartCopyBatch = createAction({
   displayName: 'Start Copy Batch',
   description: 'Copy many files or folders in one job',
   audience: 'ai',
-  aiMetadata: {
+  usageHints: {
     description:
       'Starts a job copying up to 1000 Dropbox files or folders in one call, leaving the originals in place. Small batches complete immediately; larger ones return an async job id that Get Copy Batch Status polls. Not idempotent: each call copies again, so repeating it duplicates entries.',
     idempotent: false,

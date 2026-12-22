@@ -13,7 +13,7 @@ export const senderListCampaignOpensAction = createAction({
 	description: 'Lists one page of the subscribers who opened of a campaign.',
 	audience: 'ai',
 	classification: 'SEARCH',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Lists one page of the subscribers who opened the campaign, with the time. Page through with Page and Limit using the returned meta.',
 		idempotent: true,

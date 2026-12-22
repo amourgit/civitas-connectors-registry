@@ -13,7 +13,7 @@ export const mauticDeleteCompanyAction = createAction({
 	description: 'Permanently deletes a Mautic company.',
 	audience: 'ai',
 	classification: 'DESTRUCTIVE',
-	aiMetadata: {
+	usageHints: {
 		description:
 			'Permanently deletes a company. Its contacts are kept but unlinked. Cannot be undone.',
 		idempotent: false,

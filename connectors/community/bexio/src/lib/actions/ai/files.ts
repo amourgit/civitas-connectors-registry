@@ -11,7 +11,7 @@ export const bexioListFiles = createAction({
   displayName: 'List Files',
   description: 'List files in the Bexio inbox and file manager in Bexio.',
   audience: 'ai',
-  aiMetadata: { description: 'Lists files in the Bexio inbox and file manager in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
+  usageHints: { description: 'Lists files in the Bexio inbox and file manager in Bexio; pass order_by=id_desc for newest first. Returns one page plus has_more and next_offset; call again with next_offset to continue. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.fileListOutputSchema,
   props: {
     ...bexioAi.listProps({ orderByHint: 'Sort by id, created_at, source_id, uuid, name or size_in_bytes, with optional _asc/_desc.' }),
@@ -29,7 +29,7 @@ export const bexioSearchFiles = createAction({
   displayName: 'Search Files',
   description: 'Search files in Bexio by field criteria.',
   audience: 'ai',
-  aiMetadata: { description: 'Finds files matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
+  usageHints: { description: 'Finds files matching one or two field criteria (operators like, =, >, in, is_null, ...). Use this to resolve an ID by name or number. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.fileListOutputSchema,
   props: {
     ...bexioAi.searchProps({ fieldsHint: 'id, uuid, created_at, name, extension, size_in_bytes, mime_type, user_id, is_archived, source_id' }),
@@ -47,7 +47,7 @@ export const bexioGetFile = createAction({
   displayName: 'Get File',
   description: 'Get a single file (metadata only) by ID.',
   audience: 'ai',
-  aiMetadata: { description: 'Fetches one file (metadata only) by its numeric ID with all fields. Use bexio_download_file for the content. Read-only.', idempotent: true },
+  usageHints: { description: 'Fetches one file (metadata only) by its numeric ID with all fields. Use bexio_download_file for the content. Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.fileOutputSchema,
   props: {
     file_id: bexioAi.idProp({ displayName: 'File ID', description: 'Numeric file ID. Find it with bexio_search_files or bexio_list_files.', required: true }),
@@ -64,7 +64,7 @@ export const bexioDownloadFile = createAction({
   displayName: 'Download File',
   description: 'Download the content of a stored file.',
   audience: 'ai',
-  aiMetadata: { description: 'Downloads a file stored in Bexio and returns it as a file (up to 50 MB). Read-only.', idempotent: true },
+  usageHints: { description: 'Downloads a file stored in Bexio and returns it as a file (up to 50 MB). Read-only.', idempotent: true },
   outputSchema: bexioOutputSchemas.downloadOutputSchema,
   props: {
     file_id: bexioAi.idProp({ displayName: 'File ID', description: 'Numeric file ID. Find it with bexio_search_files or bexio_list_files.', required: true }),
@@ -86,7 +86,7 @@ export const bexioUploadFile = createAction({
   displayName: 'Upload File',
   description: 'Upload a file to the Bexio inbox.',
   audience: 'ai',
-  aiMetadata: { description: 'Uploads a file to the Bexio inbox and returns the stored file record. Each call stores another copy.', idempotent: false },
+  usageHints: { description: 'Uploads a file to the Bexio inbox and returns the stored file record. Each call stores another copy.', idempotent: false },
   outputSchema: bexioOutputSchemas.fileArrayOutputSchema,
   props: {
     file: Property.File({ displayName: 'File', description: 'File to upload.', required: true }),
@@ -103,7 +103,7 @@ export const bexioDeleteFile = createAction({
   displayName: 'Delete File',
   description: 'Delete a file.',
   audience: 'ai',
-  aiMetadata: { description: 'Permanently deletes a stored file. A second call fails.', idempotent: false },
+  usageHints: { description: 'Permanently deletes a stored file. A second call fails.', idempotent: false },
   outputSchema: bexioOutputSchemas.successOutputSchema,
   props: {
     file_id: bexioAi.idProp({ displayName: 'File ID', description: 'Numeric file ID. Find it with bexio_search_files or bexio_list_files.', required: true }),
