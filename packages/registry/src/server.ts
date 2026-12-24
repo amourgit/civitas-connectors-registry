@@ -4,8 +4,11 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { timingSafeEqual } from 'node:crypto'
 import { RegistryError } from './errors'
 import type { ConnectorRuntime } from './runtime'
+import type { Metrics } from './metrics'
 
 export type ServerOptions = {
+  /** Métriques Prometheus exposées sur GET /metrics (réseau interne ; protégé par la clé API si définie). */
+  metrics?: Metrics
   /** Dossier des actifs (logos). Par défaut : `<racine>/assets`. */
   assetsDir?: string
   port?: number
@@ -51,6 +54,14 @@ async function readJson(req: IncomingMessage, limit: number): Promise<Record<str
   }
 }
 
+/** Annule l'exécution si le client ferme la connexion avant la réponse. */
+function abortOnClose(req: IncomingMessage, res: ServerResponse): AbortSignal {
+  const controller = new AbortController()
+  res.on('close', () => { if (!res.writableEnded) controller.abort() })
+  void req
+  return controller.signal
+}
+
 function authorized(req: IncomingMessage, apiKey?: string): boolean {
   if (!apiKey) return true
   const given = String(req.headers['x-api-key'] ?? '')
@@ -82,6 +93,11 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
         if (sendAsset(res, options.assetsDir ?? join(process.cwd(), 'assets'), parts.slice(1).join('/'))) return
         throw new RegistryError('NOT_FOUND', 'Actif introuvable')
       }
+      if (method === 'GET' && url.pathname === '/metrics' && options.metrics) {
+        if (!authorized(req, options.apiKey)) throw new RegistryError('UNAUTHORIZED', 'Clé API invalide ou absente')
+        res.writeHead(200, { 'content-type': options.metrics.contentType })
+        return void res.end(await options.metrics.render())
+      }
       if (method === 'GET' && url.pathname === '/health') return send(res, 200, { status: 'ok', connectors: registry.size })
       if (!authorized(req, options.apiKey)) throw new RegistryError('UNAUTHORIZED', 'Clé API invalide ou absente')
 
@@ -103,8 +119,9 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
         }
         if (method === 'POST') {
           const body = await readJson(req, limit)
-          const common = { connector: name, auth: body['auth'], input: body['input'] as Record<string, unknown> | undefined }
-          if (parts[2] === 'auth' && parts[3] === 'validate') return send(res, 200, await runtime.validateAuth(name, body['auth']))
+          const timeoutHeader = Number(req.headers['x-timeout-ms'])
+          const common = { connector: name, auth: body['auth'], input: body['input'] as Record<string, unknown> | undefined, signal: abortOnClose(req, res), timeoutMs: Number.isFinite(timeoutHeader) && timeoutHeader > 0 ? timeoutHeader : (typeof body['timeoutMs'] === 'number' ? body['timeoutMs'] : undefined) }
+          if (parts[2] === 'auth' && parts[3] === 'validate') return send(res, 200, await runtime.validateAuth(name, body['auth'], 0, { signal: common.signal, timeoutMs: common.timeoutMs }))
           if (parts[2] === 'actions' && parts[4] === 'run') {
             return send(res, 200, await runtime.executeAction({ ...common, action: parts[3] as string, requestId: req.headers['x-request-id'] as string | undefined, idempotencyKey: req.headers['idempotency-key'] as string | undefined }))
           }
@@ -123,7 +140,10 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
       }
       throw new RegistryError('NOT_FOUND', `Route inconnue : ${method} ${url.pathname}`)
     } catch (error) {
-      if (error instanceof RegistryError) return send(res, error.httpStatus, { error: { code: error.code, message: error.message, details: error.details } })
+      if (error instanceof RegistryError) {
+        if (error.code === 'TOO_MANY_REQUESTS') res.setHeader('retry-after', String((error.details as { retryAfterSeconds?: number } | undefined)?.retryAfterSeconds ?? 1))
+        return send(res, error.httpStatus, { error: { code: error.code, message: error.message, details: error.details } })
+      }
       return send(res, 500, { error: { code: 'INTERNAL', message: error instanceof Error ? error.message : String(error) } })
     }
   })

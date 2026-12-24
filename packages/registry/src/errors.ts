@@ -9,6 +9,13 @@ export type RegistryErrorCode =
   | 'EXECUTION_FAILED'
   | 'UNAUTHORIZED'
   | 'NOT_FOUND'
+  | 'TIMEOUT'
+  | 'MEMORY_LIMIT'
+  | 'OUTPUT_TOO_LARGE'
+  | 'INPUT_TOO_LARGE'
+  | 'TOO_MANY_REQUESTS'
+  | 'WORKER_CRASHED'
+  | 'CANCELLED'
 
 const HTTP_STATUS: Record<RegistryErrorCode, number> = {
   CONNECTOR_NOT_FOUND: 404,
@@ -21,6 +28,13 @@ const HTTP_STATUS: Record<RegistryErrorCode, number> = {
   UNAUTHORIZED: 401,
   HOST_CAPABILITY_UNAVAILABLE: 501,
   EXECUTION_FAILED: 502,
+  TIMEOUT: 504,
+  MEMORY_LIMIT: 502,
+  OUTPUT_TOO_LARGE: 502,
+  INPUT_TOO_LARGE: 413,
+  TOO_MANY_REQUESTS: 429,
+  WORKER_CRASHED: 502,
+  CANCELLED: 499,
 }
 
 export class RegistryError extends Error {

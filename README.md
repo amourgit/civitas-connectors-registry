@@ -39,6 +39,7 @@ Toutes les routes, sauf `/health`, exigent l'en-tête `x-api-key` si `REGISTRY_A
 | Route | Rôle |
 |---|---|
 | `GET /health` | état et nombre de connecteurs |
+| `GET /metrics` | métriques Prometheus |
 | `GET /connectors?search=&category=&available=` | catalogue (résumés, capacités requises, disponibilité) |
 | `GET /connectors/:name` | métadonnées complètes : auth, actions, triggers, propriétés, `requires`, `availability` |
 | `POST /connectors/:name/auth/validate` | `{auth}` → `{valid}` |
@@ -79,6 +80,7 @@ Voir [docs/CONNECTOR-GUIDE.md](docs/CONNECTOR-GUIDE.md). Les connecteurs de `cus
 | Variable | Rôle |
 |---|---|
 | `REGISTRY_API_KEY` | clé API (mode développement ; remplacée par Keycloak en P8) |
+| `EXEC_MODE`, `EXEC_*`, `EGRESS_*` | isolation, limites d'exécution et politique réseau : voir [docs/spec/runtime.md](docs/spec/runtime.md) |
 | `REGISTRY_PUBLIC_URL` | URL publique (webhooks, logos servis sur `/assets`) |
 | `CONNECTORS_CLIENT_NAME` | nom sous lequel le registre s'identifie auprès des services tiers (User-Agent, noms de webhooks) ; défaut `connector-registry` |
 | `CONNECTORS_ASSETS_BASE_URL` | base des logos (votre CDN) ; sinon `<REGISTRY_PUBLIC_URL>/assets` |

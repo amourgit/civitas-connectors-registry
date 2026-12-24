@@ -1,0 +1,1 @@
+{ "name": "@civitas/connector-abuse", "version": "0.0.1", "main": "./dist/src/index.js" }

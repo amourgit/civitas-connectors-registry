@@ -97,6 +97,12 @@ export class ConnectorRegistry {
     this.cache.delete(name)
   }
 
+  /** Chemin du module compilé d'un connecteur découvert sur disque (absent pour un connecteur enregistré en mémoire). */
+  entryFor(name: string): string | undefined {
+    const entry = this.entries.get(name)
+    return entry && !this.loaders.has(name) && entry.main && existsSync(entry.main) ? entry.main : undefined
+  }
+
   list(): CatalogEntry[] {
     return [...this.entries.values()].sort((a, b) => a.name.localeCompare(b.name))
   }

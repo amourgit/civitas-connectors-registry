@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config'
 const repoRoot = path.resolve(__dirname, '../..')
 
 export default defineConfig({
-  test: { globals: true, environment: 'node', testTimeout: 30000 },
+  test: { globals: true, environment: 'node', testTimeout: 30000, globalSetup: ['./test/global-setup.ts'] },
   resolve: {
     alias: {
       '@civitas/connector-sdk': path.resolve(repoRoot, 'packages/sdk/src/index.ts'),

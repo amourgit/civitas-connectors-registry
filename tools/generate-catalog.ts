@@ -5,7 +5,7 @@
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { ConnectorRegistry, isPiece } from '../packages/registry/src'
+import { ConnectorRegistry, isConnector } from '../packages/registry/src'
 
 const root = resolve(__dirname, '..')
 const outDir = join(root, 'catalog')
