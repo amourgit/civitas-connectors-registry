@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { kudosityAuth } from '../common/auth';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
@@ -26,7 +26,7 @@ export const linkHit = createTrigger({
         'Content-Type': 'application/json',
       },
       body: {
-        name: 'ActivePieces Link Hit Webhook',
+        name: `${CLIENT_NAME} Link Hit Webhook`,
         filter: {
           event_type: ['LINK_HIT'],
         },

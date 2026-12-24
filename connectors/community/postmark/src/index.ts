@@ -12,8 +12,8 @@ export const postmark = createConnector({
   displayName: 'Postmark',
   description:
     'Transactional email platform for sending email, templates, and retrieving delivery and bounce insights.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/postmark.png',
-  authors: ['Harmatta','Angelebeats'],
+  logoUrl: 'asset:logos/postmark.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   auth: postmarkAuth,
   actions: [

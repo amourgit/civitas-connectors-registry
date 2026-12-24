@@ -60,9 +60,10 @@ export const telegramBotAuth = ConnectorAuth.SecretText({
 });
 
 export const telegramBot = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Telegram Bot',
   description: 'Build chatbots for Telegram',
-  logoUrl: 'https://cdn.activepieces.com/pieces/telegram_bot.png',
+  logoUrl: 'asset:logos/telegram_bot.png',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: telegramBotAuth,
   actions: [
@@ -110,6 +111,6 @@ export const telegramBot = createConnector({
       auth: telegramBotAuth,
     }),
   ],
-  authors: ["abdullahranginwala","tanoggy","alerdenisov","Abdallah-Alwarawreh","kishanprmr","MoShizzle","khaledmashaly","abuaboud",'sanket-a11y'],
+  authors: [],
   triggers: [telegramNewMessage],
 });

@@ -12,12 +12,13 @@ import { newAgentConversationMessageTrigger } from "./lib/triggers/new-agent-con
 import { agentStatusChangedWebhookTrigger } from "./lib/triggers/agent-status-changed-webhook";
 
 export const cursor = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "Cursor",
   description: "AI-powered code editor with cloud agents that can work on your repositories. Launch agents, monitor their status, and automate code-related tasks.",
   auth: cursorAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/cursor.png",
+  logoUrl: "asset:logos/cursor.png",
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [
     launchAgent,
     addFollowupInstruction,

@@ -6,7 +6,7 @@ export const assemblyaiAuth = ConnectorAuth.SecretText({
   displayName: 'API Key',
   required: true,
   description:
-    'You can retrieve your AssemblyAI API key within your AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=activepieces).',
+    'You can retrieve your AssemblyAI API key within your AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=connector-registry).',
   validate: async ({ auth }) => {
     if (!auth)
       return {

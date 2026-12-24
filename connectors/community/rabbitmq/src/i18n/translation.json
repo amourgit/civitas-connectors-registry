@@ -43,7 +43,6 @@
   "The data to send": "The data to send",
   "Ask the broker to write the message to disk so it survives a broker restart (only on durable queues).": "Ask the broker to write the message to disk so it survives a broker restart (only on durable queues).",
   "MIME type set on the message. Defaults to application/json, or text/plain when the data is plain text.": "MIME type set on the message. Defaults to application/json, or text/plain when the data is plain text.",
-  "Optional message headers as a JSON object, for example {\"source\": \"activepieces\"}.": "Optional message headers as a JSON object, for example {\"source\": \"activepieces\"}.",
   "The name of the queue to send the message to. It must already exist.": "The name of the queue to send the message to. It must already exist.",
   "Exact name of an existing queue.": "Exact name of an existing queue.",
   "Message body. A valid JSON string is sent as application/json, anything else as text/plain.": "Message body. A valid JSON string is sent as application/json, anything else as text/plain.",

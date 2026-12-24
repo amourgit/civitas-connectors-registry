@@ -18,12 +18,13 @@ import { zohoCrmCustomApiCall } from './lib/actions/custom-api-call';
 import { zohoCrmAuth } from './lib/auth';
 
 export const zohoCrm = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Zoho CRM',
   description: 'Customer relationship management software',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/zoho-crm.png',
+  logoUrl: 'asset:logos/zoho-crm.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","ikus060"],
+  authors: [],
   auth: zohoCrmAuth,
   actions: [
     readFile,

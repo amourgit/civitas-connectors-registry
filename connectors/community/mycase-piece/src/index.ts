@@ -72,11 +72,12 @@ For detailed API documentation, visit: [https://mycaseapi.stoplight.io/docs/myca
 `;
 
 export const mycasePiece = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'MyCase',
   description: 'Automate legal case management workflows with MyCase. Create and manage cases, clients, companies, events, tasks, time entries, documents, and more. Get notified when cases, events, people, companies, or leads are added or updated.',
   auth: mycaseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mycase-piece.png',
-  authors: ["Fortunamide"],
+  logoUrl: 'asset:logos/mycase-piece.png',
+  authors: [],
   actions: [createCase, createCaseStage, createCompany, createCustomField, createDocument, createEvent, createExpense, createLead, createLocation, createNote, createPerson, createPracticeArea, createReferralSource, createTask, createTimeEntry, createCall, updateCase, updateCompany, updatePerson, makeRequest, findCase, findCall, findCaseStage, findCompany, findLocation, findPeopleGroup, findPerson, findPracticeArea, findReferralSource, findStaff, findOrCreateCase, findOrCreateCaseStage, findOrCreateCompany, findOrCreateLocation, findOrCreatePerson, findOrCreatePracticeArea, findOrCreateReferralSource],
   triggers: [caseAddedOrUpdated, eventAddedOrUpdated, personAddedOrUpdated, companyAddedOrUpdated, leadAddedOrUpdated]
 });

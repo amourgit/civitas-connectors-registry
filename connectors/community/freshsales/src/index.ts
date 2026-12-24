@@ -49,9 +49,9 @@ import { updatedDeal } from './lib/triggers/updated-deal';
 export const freshsales = createConnector({
   displayName: 'Freshsales',
   description: 'Sales CRM software',
-  logoUrl: 'https://cdn.activepieces.com/pieces/freshsales.png',
+  logoUrl: 'asset:logos/freshsales.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
+  authors: [],
   auth: freshsalesAuth,
   actions: [
     freshSalesCreateContact,

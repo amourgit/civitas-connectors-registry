@@ -70,10 +70,11 @@ export const todoistAuth = ConnectorAuth.OAuth2({
 });
 
 export const todoist = createConnector({
+  requires: ['kv'],
 	displayName: 'Todoist',
 	description: 'To-do list and task manager',
-	logoUrl: 'https://cdn.activepieces.com/pieces/todoist.png',
-	authors: ['MyWay', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'sanket-a11y', 'OdaiAhmed99'],
+	logoUrl: 'asset:logos/todoist.png',
+	authors: [],
 	categories: [ConnectorCategory.PRODUCTIVITY],
 	auth: todoistAuth,
 	actions: [

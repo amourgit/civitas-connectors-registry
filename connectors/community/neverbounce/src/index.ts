@@ -9,11 +9,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const neverbounce = createConnector({
   displayName: 'NeverBounce',
   auth: neverbounceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/neverbounce.png',
+  logoUrl: 'asset:logos/neverbounce.png',
   categories: [ConnectorCategory.COMMUNICATION],
   description:
     'NeverBounce is an email verification service that improves deliverability and helps businesses adhere to strict deliverability guidelines.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     verifyEmailAddress,
     createCustomApiCallAction({

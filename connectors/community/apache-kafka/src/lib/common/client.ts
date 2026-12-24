@@ -110,7 +110,7 @@ async function sample({ auth, topic, consumerGroup, count, pollTimeoutSeconds }:
   const liveGroup = kafkaConfig.readConsumerGroup(consumerGroup)
   const limit = kafkaConfig.readMaxMessages(count)
   const timeoutMs = kafkaConfig.readPollTimeoutMs(pollTimeoutSeconds)
-  const groupId = `${liveGroup}-activepieces-test-${randomUUID()}`
+  const groupId = `${liveGroup}-connector-test-${randomUUID()}`
   const kafka = await createKafka(kafkaConfig.build(auth))
   const admin = kafka.admin()
   try {
@@ -135,7 +135,7 @@ async function sample({ auth, topic, consumerGroup, count, pollTimeoutSeconds }:
     return kafkaRecords.newestFirst({ records, count: limit })
   } catch (error) {
     if (kafkaConfig.isGroupAuthorizationError(error)) {
-      throw new Error(`Kafka refused the test consumer group "${groupId}". Testing reads with a temporary group whose name starts with "${liveGroup}-activepieces-test-". Grant this user a PREFIXED group ACL on "${liveGroup}" (Read and Delete), or test by publishing a message and letting the flow run.`)
+      throw new Error(`Kafka refused the test consumer group "${groupId}". Testing reads with a temporary group whose name starts with "${liveGroup}-connector-test-". Grant this user a PREFIXED group ACL on "${liveGroup}" (Read and Delete), or test by publishing a message and letting the flow run.`)
     }
     throw new Error(kafkaConfig.describeError({ error, brokers: auth.brokers, topic: topicName }))
   } finally {

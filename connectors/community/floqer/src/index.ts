@@ -10,10 +10,10 @@ export const floqer = createConnector({
     displayName: 'Floqer',
     description:
         'Run Floqer shortcuts and push rows into workflow sheets.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/floqer.png',
+    logoUrl: 'asset:logos/floqer.png',
     categories: [ConnectorCategory.SALES_AND_CRM],
     auth: floqerAuth,
-    authors: ['OdaiAhmed99'],
+    authors: [],
     actions: [
         runShortcutAction,
         addRowsAction,

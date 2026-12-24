@@ -7,12 +7,13 @@ import { BASE_URL } from './lib/common/client';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const phantombuster = createConnector({
+  requires: ['public-url'],
   displayName: 'PhantomBuster',
   auth: phantombusterAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/phantombuster.png',
+  logoUrl: 'asset:logos/phantombuster.png',
   description: 'Automate your web scraping and web automation tasks',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     launchPhantom,
     createCustomApiCallAction({

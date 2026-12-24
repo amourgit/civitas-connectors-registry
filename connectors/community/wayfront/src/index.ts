@@ -16,8 +16,8 @@ export const wayfront = createConnector({
   displayName: 'Wayfront',
   description: 'Unify your process, automate steps, and help clients find what they need.',
   auth: wayfrontAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/wayfront.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/wayfront.png',
+  authors: [],
   actions: [
     createClientAction,
     updateClientAction,

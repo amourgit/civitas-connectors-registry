@@ -54,12 +54,13 @@ import {
 const CUSTOM_API_BASE = 'https://api.ilovepdf.com/v1';
 
 export const iloveapi = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'iLoveAPI',
   description:
     'Compress, merge, split, convert, OCR, watermark, protect and sign PDFs and images using iLovePDF / iLoveIMG / iLoveSign.',
   auth: iloveapiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/iloveapi.png',
-  authors: ['sanket-a11y', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/iloveapi.png',
+  authors: [],
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     compressPdfAction,

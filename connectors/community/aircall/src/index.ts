@@ -17,11 +17,12 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
 export const aircall = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Aircall',
   auth: aircallAuth,
   categories:[ConnectorCategory.BUSINESS_INTELLIGENCE,ConnectorCategory.COMMUNICATION],
-  logoUrl: 'https://cdn.activepieces.com/pieces/aircall.png',
-  authors: ['Sanket6652'],
+  logoUrl: 'asset:logos/aircall.png',
+  authors: [],
   actions: [
     commentACall,
     createAContact,

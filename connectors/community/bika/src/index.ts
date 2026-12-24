@@ -20,9 +20,9 @@ export const bika = createConnector({
   displayName: 'Bika.ai',
   auth: BikaAuth,
   description: 'Interactive spreadsheets with collaboration',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bika.png',
+  logoUrl: 'asset:logos/bika.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['codegino'],
+  authors: [],
   actions: [
     createRecordAction,
     findRecordsAction,

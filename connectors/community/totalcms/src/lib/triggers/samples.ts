@@ -18,10 +18,10 @@ const image = {
 export const totalcmsSamples = {
   blogPost: {
     collection: 'blog',
-    id: 'hello-from-activepieces',
+    id: 'hello-from-registry',
     draft: false,
     featured: false,
-    title: 'Hello from Activepieces',
+    title: 'Hello from the registry',
     date: '2026-10-07T11:40:26+00:00',
     author: 'Jane Doe',
     summary: '<p>A short summary.</p>',
@@ -37,8 +37,8 @@ export const totalcmsSamples = {
   },
   object: {
     collection: 'blog',
-    id: 'hello-from-activepieces',
-    title: 'Hello from Activepieces',
+    id: 'hello-from-registry',
+    title: 'Hello from the registry',
     draft: false,
     updated: '2026-10-07T12:10:00+00:00',
     created: '2026-10-07T11:40:26+00:00',

@@ -242,10 +242,10 @@ describe('captain-data', () => {
         body: { uid: 'c1' },
       });
       await findCompany.run(
-        makeContext({ propsValue: { domain: 'activepieces.com' } })
+        makeContext({ propsValue: { domain: 'example.com' } })
       );
       expect(spy.mock.calls[0][0].queryParams).toEqual({
-        domain: 'activepieces.com',
+        domain: 'example.com',
       });
     });
   });

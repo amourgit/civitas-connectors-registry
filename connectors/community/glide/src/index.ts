@@ -13,9 +13,9 @@ import { BASE_URL } from './lib/common/client';
 export const glide = createConnector({
   displayName: 'Glide',
   description: "Manage Glide Big Tables and rows with Glide’s API.",
-  logoUrl: 'https://cdn.activepieces.com/pieces/glide.png',
+  logoUrl: 'asset:logos/glide.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['veri5ied'],
+  authors: [],
   auth: glideAuth,
   actions: [
     addRowsAction,

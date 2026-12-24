@@ -48,10 +48,11 @@ import { updatePersonAi } from './lib/actions/ai/update-person-ai';
 import { updateTask } from './lib/actions/ai/update-task';
 
 export const folk = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Folk',
   auth: folkAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/folk.png',
-  authors: ['sparkybug', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/folk.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'Folk is a CRM for building relationships at scale. Manage your contacts, companies, and relationships in one place.',

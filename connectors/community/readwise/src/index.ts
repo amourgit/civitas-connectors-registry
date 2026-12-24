@@ -11,9 +11,9 @@ export const readwise = createConnector({
   displayName: 'Readwise',
   description:
     'Save and retrieve your highlights from Readwise — your reading notes, all in one place.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/readwise.png',
+  logoUrl: 'asset:logos/readwise.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['tosh2308'],
+  authors: [],
   auth: readwiseAuth,
   actions: [
     getHighlights,

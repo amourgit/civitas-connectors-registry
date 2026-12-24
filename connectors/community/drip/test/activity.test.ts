@@ -5,7 +5,7 @@ import { recordOrderAction } from '../src/lib/actions/record-order.action';
 import { run, stubFetch } from './helpers';
 
 const A = '4617837';
-const EMAIL = 'odai+aptest-1@activepieces.com';
+const EMAIL = 'odai+aptest-1@example.com';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -40,7 +40,7 @@ describe('shopper activity', () => {
       action: 'placed',
       orderId: 'aptest-1',
       email: EMAIL,
-      provider: 'activepieces_test',
+      provider: 'connector_test',
       initialStatus: 'unsubscribed',
       grandTotal: '10.5',
       currency: 'usd',
@@ -49,7 +49,7 @@ describe('shopper activity', () => {
     expect(seen[0].url).toBe(`https://api.getdrip.com/v3/${A}/shopper_activity/order`);
     expect(seen[0].body).toEqual({
       email: EMAIL,
-      provider: 'activepieces_test',
+      provider: 'connector_test',
       action: 'placed',
       order_id: 'aptest-1',
       initial_status: 'unsubscribed',

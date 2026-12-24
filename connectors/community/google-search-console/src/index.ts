@@ -19,12 +19,13 @@ import { urlInspection } from './lib/actions/url-inspection';
 import { googleSearchConsoleAuth } from './lib/auth';
 
 export const googleSearchConsolePiece = createConnector({
+  requires: ['files'],
   displayName: 'Google Search Console',
   description: "Monitor your site's Google Search traffic, sitemaps and index status.",
   auth: googleSearchConsoleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-search-console.png',
+  logoUrl: 'asset:logos/google-search-console.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['Gushkool', 'kishanprmr', 'itsishant', 'sanket-a11y'],
+  authors: [],
   triggers: [],
   actions: [
     searchAnalytics,

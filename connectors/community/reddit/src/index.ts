@@ -63,9 +63,9 @@ import { redditUnsubscribeSubreddit } from './lib/actions/ai/unsubscribe-subredd
 export const reddit = createConnector({
   displayName: 'Reddit',
   description: 'Interact with Reddit - fetch and submit posts.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/reddit.png',
+  logoUrl: 'asset:logos/reddit.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['bhaviksingla1403', 'Talaljaber'],
+  authors: [],
   auth: redditAuth,
   actions: [
     retrieveRedditPost,
@@ -138,7 +138,7 @@ export const reddit = createConnector({
       authMapping: async (auth) => {
         return {
           Authorization: `Bearer ${auth.access_token}`,
-          'User-Agent': 'ActivePieces/1.0.0'
+          'User-Agent': 'connector-registry/1.0.0'
         };
       },
     }),

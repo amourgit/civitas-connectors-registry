@@ -14,10 +14,10 @@ import { getCustomerAction } from './lib/actions/get-customer';
 export const gorgias = createConnector({
   displayName: 'Gorgias',
   description: 'Helpdesk platform for ecommerce teams to manage tickets, customers, and support conversations.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/gorgias.png',
+  logoUrl: 'asset:logos/gorgias.png',
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   auth: gorgiasAuth,
-  authors: ['Harmatta'],
+  authors: [],
   actions: [
     createTicketAction,
     getTicketAction,

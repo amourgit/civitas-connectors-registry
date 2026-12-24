@@ -9,10 +9,10 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const octopushSms = createConnector({
   displayName: 'Octopush SMS',
   auth: octopushAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/octopush-sms.png',
+  logoUrl: 'asset:logos/octopush-sms.png',
   description:
     'Send bulk messaging for your promotions, order tracking, appointment reminders, voice messages, one-time passwords (OTP), 2-way chat sms and much more!',
-  authors: ['sanket-a11y'],
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     addContact,

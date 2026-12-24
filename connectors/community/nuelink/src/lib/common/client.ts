@@ -204,7 +204,7 @@ async function validateLegacyToken({ token }: { token: unknown }): Promise<Valid
   return validateToken({
     url: `${LEGACY_BASE_URL}/user`,
     token: value,
-    invalidMessage: 'Nuelink did not accept this automation token. Copy it again from your Nuelink automation, or create a new automation for Activepieces.',
+    invalidMessage: 'Nuelink did not accept this automation token. Copy it again from your Nuelink automation, or create a new automation for the registry.',
     what: 'automation token',
   });
 }
@@ -451,7 +451,7 @@ const MAX_PER_PAGE = 100;
 const MAX_DROPDOWN_PAGES = 10;
 const MAX_DETAIL_LENGTH = 500;
 const API_KEY_HINT = 'API keys expire after 30 days to 1 year. Generate a new key in Nuelink Settings → API and update the connection.';
-const LEGACY_TOKEN_HINT = 'Copy the automation token again from your Nuelink automation, or create a new automation for Activepieces and update the connection.';
+const LEGACY_TOKEN_HINT = 'Copy the automation token again from your Nuelink automation, or create a new automation for the registry and update the connection.';
 const CREATE_TIMEOUT_HINT = 'The post may still have been created. Check Nuelink before running this step again, so the post is not published twice.';
 
 export const NUELINK_LIMITS = {

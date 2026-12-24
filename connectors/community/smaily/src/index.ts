@@ -18,9 +18,9 @@ import { smailyAuth } from './lib/auth';
 export const smaily = createConnector({
   displayName: 'Smaily',
   auth: smailyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/smaily.png',
+  logoUrl: 'asset:logos/smaily.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['kishanprmr'],
+  authors: [],
   actions: [createOrUpdateSubscriberAction, getSubscriberAction,
     createCustomApiCallAction({
       auth:smailyAuth,

@@ -55,8 +55,8 @@ export const pubrio = createConnector({
   description:
     'Enrich company and people data, monitor changes, and get notified with Pubrio.',
   auth: pubrioAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pubrio.png',
-  authors: ['pubrio', 'sanket-a11y'],
+  logoUrl: 'asset:logos/pubrio.png',
+  authors: [],
   actions: [
     searchCompanies,
     lookupCompany,

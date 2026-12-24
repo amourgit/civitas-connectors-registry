@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { TriggerStrategy, createTrigger } from '@civitas/connector-sdk';
+import { TriggerStrategy, createTrigger, CLIENT_NAME } from '@civitas/connector-sdk';
 
 import { simplyprintAuth } from '../auth';
 import { simplyprintClient } from '../common/client';
@@ -47,8 +47,8 @@ export function createWebhookEventTrigger<Payload extends object>(
         method: HttpMethod.POST,
         path: 'webhooks/Create',
         body: {
-          name: `Activepieces: ${opts.displayName}`,
-          description: `Per-flow webhook from Activepieces (${opts.name}). Auto-managed — do not edit.`,
+          name: `${CLIENT_NAME}: ${opts.displayName}`,
+          description: `Per-subscription webhook from the registry (${opts.name}). Auto-managed — do not edit.`,
           url: context.webhookUrl,
           events: [opts.event],
           secret,

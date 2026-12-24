@@ -49,7 +49,7 @@ export const zoom = createConnector({
   displayName: 'Zoom',
   description: 'Video conferencing, web conferencing, webinars, screen sharing',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/zoom.png',
+  logoUrl: 'asset:logos/zoom.png',
   categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     zoomCreateMeeting,
@@ -80,6 +80,6 @@ export const zoom = createConnector({
     }),
   ],
   auth: zoomAuth,
-  authors: ['kanarelo', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'murex971'],
+  authors: [],
   triggers: [],
 });

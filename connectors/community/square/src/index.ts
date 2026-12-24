@@ -45,12 +45,13 @@ import { updateItemVariationPriceByIdAction } from './lib/actions/ai/update-item
 import { updateOrderStateAction } from './lib/actions/update-order-state';
 
 export const square = createConnector({
+  requires: ['kv'],
   displayName: 'Square',
   description: 'Payment solutions for every business',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/square.png',
+  logoUrl: 'asset:logos/square.png',
   categories: [ConnectorCategory.COMMERCE],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
+  authors: [],
   auth: squareAuth,
   events: {
     verify: ({ webhookSecret, payload, appWebhookUrl }) => {

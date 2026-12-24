@@ -131,9 +131,9 @@ import { asanaAuth } from './lib/auth';
 export const asana = createConnector({
   displayName: 'Asana',
   description: "Work management platform designed to help teams organize, track, and manage their work.",
-  logoUrl: 'https://cdn.activepieces.com/pieces/asana.png',
+  logoUrl: 'asset:logos/asana.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["ShayPunter","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   auth: asanaAuth,
   actions: [
     asanaCreateTaskAction,

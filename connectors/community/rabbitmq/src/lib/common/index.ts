@@ -275,7 +275,7 @@ const publishOptionProps = {
   }),
   headers: Property.Json({
     displayName: 'Headers',
-    description: 'Optional message headers as a JSON object, for example {"source": "activepieces"}.',
+    description: 'Optional message headers as a JSON object, for example {"source": "connector-registry"}.',
     required: false,
   }),
 };

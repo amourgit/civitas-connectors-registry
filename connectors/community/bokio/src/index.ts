@@ -16,8 +16,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const bokio = createConnector({
   displayName: 'Bokio',
   auth: bokioAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bokio.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/bokio.png',
+  authors: [],
   categories: [ConnectorCategory.ACCOUNTING],
   description:
     'Bokio is an accounting software platform which offers digital bookkeeping, invoicing, and financial management tools to help simplify accounting processes.',

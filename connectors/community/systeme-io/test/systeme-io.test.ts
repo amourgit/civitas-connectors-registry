@@ -195,10 +195,10 @@ describe('webhook triggers', () => {
       hook: 'onEnable',
       context: { store: memoryStore().store, webhookUrl: 'https://ap.example.com/api/v1/webhooks/other' },
     });
-    expect(request(0).body.name).toBe('Activepieces Webhook - CONTACT_CREATED - abc');
-    expect(request(1).body.name).toBe('Activepieces Webhook - CONTACT_CREATED - abc');
-    expect(request(2).body.name).toBe('Activepieces Webhook - CONTACT_CREATED - abc-test');
-    expect(request(3).body.name).toBe('Activepieces Webhook - CONTACT_CREATED - other');
+    expect(request(0).body.name).toBe('connector-registry Webhook - CONTACT_CREATED - abc');
+    expect(request(1).body.name).toBe('connector-registry Webhook - CONTACT_CREATED - abc');
+    expect(request(2).body.name).toBe('connector-registry Webhook - CONTACT_CREATED - abc-test');
+    expect(request(3).body.name).toBe('connector-registry Webhook - CONTACT_CREATED - other');
   });
 
   it('onEnable replaces a stale webhook that already points at this flow url, then retries', async () => {
@@ -223,9 +223,9 @@ describe('webhook triggers', () => {
     const { store, data } = memoryStore();
     fail({ status: 422, body: { detail: 'name: This value is already used.', violations: [{ propertyPath: 'name', message: 'This value is already used.' }] } });
     ok({ body: { items: [
-      { id: 'wh_legacy', name: 'Activepieces Webhook - CONTACT_CREATED', url: 'https://dead-tunnel.example/v1/webhooks/zzz' },
-      { id: 'wh_other_flow', name: 'Activepieces Webhook - CONTACT_CREATED - zzz', url: 'https://ap.example.com/v1/webhooks/zzz' },
-      { id: 'wh_ours', name: 'Activepieces Webhook - CONTACT_CREATED - abc', url: 'https://dead-tunnel.example/v1/webhooks/abc' },
+      { id: 'wh_legacy', name: 'connector-registry Webhook - CONTACT_CREATED', url: 'https://dead-tunnel.example/v1/webhooks/zzz' },
+      { id: 'wh_other_flow', name: 'connector-registry Webhook - CONTACT_CREATED - zzz', url: 'https://ap.example.com/v1/webhooks/zzz' },
+      { id: 'wh_ours', name: 'connector-registry Webhook - CONTACT_CREATED - abc', url: 'https://dead-tunnel.example/v1/webhooks/abc' },
     ], hasMore: false } });
     fail({ status: 404, body: { detail: 'Not Found' } });
     ok({ body: { id: 'wh_new' }, status: 201 });

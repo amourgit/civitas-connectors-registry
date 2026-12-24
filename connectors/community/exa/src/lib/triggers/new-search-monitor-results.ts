@@ -111,7 +111,7 @@ export const newSearchMonitorResultsTrigger = createTrigger({
   async onEnable(context) {
     if (!context.webhookUrl.startsWith('https://')) {
       throw new Error(
-        `Exa only delivers to a public HTTPS address, and this flow's webhook URL is ${context.webhookUrl}. Make the Activepieces webhook URL reachable over HTTPS from the internet.`,
+        `Exa only delivers to a public HTTPS address, and this flow's webhook URL is ${context.webhookUrl}. Make the the registry webhook URL reachable over HTTPS from the internet.`,
       );
     }
     const apiKey = context.auth.secret_text;

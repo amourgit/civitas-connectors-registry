@@ -14,8 +14,8 @@ export const altTextAi = createConnector({
   displayName: 'AltText.ai',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: altTextAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/alt-text-ai.png',
-  authors: ['kishanprmr'],
+  logoUrl: 'asset:logos/alt-text-ai.png',
+  authors: [],
   actions: [
     generateAltTextAction,
     getImageAction,

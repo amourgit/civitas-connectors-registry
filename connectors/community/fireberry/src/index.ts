@@ -17,8 +17,8 @@ import { fireberryAuth } from './lib/auth';
 export const fireberry = createConnector({
   displayName: 'Fireberry',
   auth: fireberryAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/fireberry.png',
-  authors: ['sparkybug', 'onyedikachi-david', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/fireberry.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     createRecordAction,

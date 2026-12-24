@@ -18,10 +18,10 @@ import { zooAuth } from './lib/auth';
 export const textToCad = createConnector({
   displayName: 'Zoo',
   description: 'Generate and iterate on 3D models from text descriptions using ML endpoints.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/zoo.jpg',
+  logoUrl: 'asset:logos/zoo.jpg',
   auth: zooAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['ahmad-swanblocks'],
+  authors: [],
   actions: [...ML_ACTIONS, ...API_CALLS_ACTIONS, ...API_TOKENS_ACTIONS, ...FILE_ACTIONS, ...META_ACTIONS, ...MODELING_ACTIONS, ...ORGS_ACTIONS, ...PAYMENTS_ACTIONS, ...SERVICE_ACCOUNTS_ACTIONS, ...SHORTLINKS_ACTIONS, ...UNIT_ACTIONS, ...USER_ACTIONS],
   triggers: [],
 });    

@@ -47,8 +47,8 @@ export const timeOps = createConnector({
   displayName: 'TimeOps',
   description: 'Time tracking and project management for teams and freelancers.',
   auth: timeOpsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/time-ops.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/time-ops.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createCustomer,

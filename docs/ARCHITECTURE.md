@@ -12,7 +12,7 @@
 - **Capacités liées à un moteur de workflow** (sous-flux, tables, attentes/reprises, outils d'agent) : le registre n'embarque aucun moteur. Elles sont retirées de ce dépôt (voir `docs/reforme/`).
 - **Sécurité** : clé API en comparaison à temps constant, corps limité à 10 Mo. Les secrets (`auth`) sont passés par requête et jamais stockés par le registre.
 
-## Points de couplage résiduels (assumés)
-- Logos : les connecteurs pointent vers `cdn.activepieces.com/pieces/`. Réécrivez-les avec `CONNECTORS_ASSETS_BASE_URL`.
-- Quelques connecteurs OAuth utilisent `https://cloud.activepieces.com/redirect` comme URL de redirection par défaut : fournissez la vôtre dans la configuration OAuth du connecteur.
-- Le connecteur `activepieces` cible l'API d'une instance Activepieces (c'est un vrai connecteur, conservé).
+## Dépendances externes résiduelles (assumées)
+- Quelques fournisseurs tiers imposent des identifiants qui portent l'ancien nom : `connectuc` (espace de noms d'API défini par ConnectUC, qui porte l'ancien nom du projet d'origine) et `opnform` (identifiant d'intégration défini par OpnForm, qui porte l'ancien nom du projet d'origine). Ce sont des protocoles de tiers, pas du couplage à un moteur ; ils sont listés dans `tools/denylist.allow`.
+- OAuth : l'URL de redirection est celle de votre hôte (`<publicUrl>/oauth/callback`) ; les guides d'authentification des connecteurs y renvoient en termes génériques.
+- Identité envers les tiers : `CLIENT_NAME` (SDK), configurable par `CONNECTORS_CLIENT_NAME`.

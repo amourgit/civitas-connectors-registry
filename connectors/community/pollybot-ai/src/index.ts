@@ -9,12 +9,13 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { newLead } from './lib/triggers/new-lead';
 
 export const pollybotAi = createConnector({
+  requires: ['public-url'],
   displayName: 'PollyBot AI',
   description: 'Automate lead management with PollyBot AI chatbot integration.',
   auth: pollybotAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pollybot-ai.png',
+  logoUrl: 'asset:logos/pollybot-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['Trayshmhirk', 'sanket-a11y'],
+  authors: [],
   actions: [createLead, getLead, updateLead, deleteLead, listLeads],
   triggers: [newLead],
 });

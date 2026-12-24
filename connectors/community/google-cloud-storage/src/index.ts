@@ -18,11 +18,12 @@ import { newObjectCreated } from "./lib/triggers/new-object-created";
 import { objectUpdated } from "./lib/triggers/object-updated";
 
 export const googleCloudStorage = createConnector({
+  requires: ['kv', 'public-url', 'identity:oidc'],
   displayName: "Google Cloud Storage",
   description: "Automate file storage operations with Google Cloud Storage. Upload, download, manage buckets, set permissions, and monitor changes with real-time triggers.",
   auth: googleCloudStorageAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/google-cloud-storage.png",
-  authors: ["sparkybug"],
+  logoUrl: "asset:logos/google-cloud-storage.png",
+  authors: [],
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     createBucket,

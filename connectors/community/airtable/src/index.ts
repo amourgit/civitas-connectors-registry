@@ -41,25 +41,12 @@ import { airtableListRecordCommentsAction } from './lib/actions/list-record-comm
 import { airtableAuth } from './lib/auth';
 
 export const airtable = createConnector({
+  requires: ['kv'],
   displayName: 'Airtable',
   description: 'Low‒code platform to build apps.',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/airtable.png',
-  authors: [
-    'kanarelo',
-    'TaskMagicKyle',
-    'Salem-Alaa',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'Pranith124',
-    'onyedikachi-david',
-    'bst1n',
-    'sanket-a11y',
-    'OdaiAhmed99',
-  ],
+  logoUrl: 'asset:logos/airtable.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: airtableAuth,
   actions: [

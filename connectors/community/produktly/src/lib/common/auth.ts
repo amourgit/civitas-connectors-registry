@@ -7,7 +7,7 @@ export const produktlyAuth = ConnectorAuth.SecretText({
 
 1. Sign in to your [Produktly dashboard](https://produktly.com).
 2. Open **Settings → [API keys](https://produktly.com/app/settings/private-keys)**.
-3. Click **Generate API Key**, give it a name (e.g. "Activepieces") and copy the key.
+3. Click **Generate API Key**, give it a name (e.g. "Example") and copy the key.
 4. Paste the key below.
 
 **Important:** Treat the key like a password — anyone with it can read and write your Produktly data. The same key works for both REST and MCP.`,

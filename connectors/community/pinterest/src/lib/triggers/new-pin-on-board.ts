@@ -165,7 +165,7 @@ export const newPinOnBoard = createTrigger({
     title: 'Summer Recipe',
     description: 'A refreshing summer dish',
     alt_text: 'Plated summer salad',
-    link: 'https://www.activepieces.com/',
+    link: 'https://www.example.com/',
     board_id: '1145392186421331995',
     board_section_id: null,
     board_owner: { username: 'sample_username' },

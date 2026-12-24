@@ -28,7 +28,7 @@ You can find your shop name in the URL. For example, if the URL is \`https://exa
 `;
 
 const devDashboardMarkdown = `
-Use this option for apps created in the Shopify **Dev Dashboard** (all new apps from January 1, 2026). Activepieces exchanges the app's client ID and client secret for an access token and renews it automatically every 24 hours.
+Use this option for apps created in the Shopify **Dev Dashboard** (all new apps from January 1, 2026). The registry exchanges the app's client ID and client secret for an access token and renews it automatically every 24 hours.
 
 **Important:** the app and the store must belong to the **same Shopify organization**, otherwise Shopify rejects the connection.
 

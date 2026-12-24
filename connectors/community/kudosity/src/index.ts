@@ -13,10 +13,11 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const kudosity = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Kudosity',
   auth: kudosityAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/kudosity.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/kudosity.png',
+  authors: [],
   description:
     'Kudosity is a cloud-based SMS platform that enables businesses to send and receive text messages globally.',
   categories: [ConnectorCategory.COMMUNICATION],

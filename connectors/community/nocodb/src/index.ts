@@ -21,8 +21,8 @@ import { nocodbAuth } from './lib/auth';
 export const nocodb = createConnector({
 	displayName: 'NocoDB',
 	auth: nocodbAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/nocodb.png',
-	authors: ['kishanprmr'],
+	logoUrl: 'asset:logos/nocodb.png',
+	authors: [],
 	actions: [
 		createRecordAction,
 		deleteRecordAction,

@@ -14,9 +14,10 @@ import { drupalWebhook } from './lib/triggers/webhook';
 import { drupalAuth } from './lib/auth';
 
 export const drupal = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Drupal',
   auth: drupalAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/drupal.png',
+  logoUrl: 'asset:logos/drupal.png',
   categories: [
     ConnectorCategory.BUSINESS_INTELLIGENCE,
     ConnectorCategory.COMMERCE,
@@ -24,7 +25,7 @@ export const drupal = createConnector({
     ConnectorCategory.FORMS_AND_SURVEYS,
     ConnectorCategory.MARKETING,
   ],
-  authors: ['dbuytaert', 'jurgenhaas'],
+  authors: [],
   actions: [
     drupalCallServiceAction,
     drupalCreateEntityAction,

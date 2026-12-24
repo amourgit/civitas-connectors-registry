@@ -14,10 +14,10 @@ import { newSession } from './lib/triggers/new-session';
 export const umami = createConnector({
   displayName: 'Umami',
   description: 'Privacy-focused, open-source web analytics.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/umami.png',
+  logoUrl: 'asset:logos/umami.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: umamiAuth,
-  authors: ['bst1n'],
+  authors: [],
   actions: [
     getWebsiteStats,
     getWebsiteMetrics,

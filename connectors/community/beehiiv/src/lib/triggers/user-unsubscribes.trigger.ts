@@ -27,7 +27,7 @@ export const userUnsubscribesTrigger = createTrigger({
 			publicationId: context.propsValue.publicationId,
 			webhookUrl: context.webhookUrl,
 			eventTypes: ['subscription.deleted'],
-			description: 'Activepieces trigger: User Unsubscribes',
+			description: 'The registry trigger: User Unsubscribes',
 			store: context.store,
 			storeKey: TRIGGER_KEY,
 		});

@@ -14,9 +14,9 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const omniCo = createConnector({
   displayName: 'Omni',
   auth: omniAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/omni-co.png',
+  logoUrl: 'asset:logos/omni-co.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createADocument,
     createASchedule,

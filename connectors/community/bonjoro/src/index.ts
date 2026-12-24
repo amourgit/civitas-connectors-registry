@@ -8,9 +8,9 @@ export const bonjoro = createConnector({
   displayName: 'Bonjoro',
   description: 'Send personal video messages to delight customers',
   auth: bonjoroAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bonjoro.png',
+  logoUrl: 'asset:logos/bonjoro.png',
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
-  authors: ["joeworkman","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     addGreetAction,
     createCustomApiCallAction({

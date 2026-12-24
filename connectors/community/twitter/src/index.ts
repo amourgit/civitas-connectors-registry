@@ -69,9 +69,9 @@ export const twitterAuth = ConnectorAuth.CustomAuth({
 export const twitter = createConnector({
   displayName: 'Twitter',
   description: 'Post tweets and replies on X, formerly Twitter.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/twitter.png',
+  logoUrl: 'asset:logos/twitter.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ["Abdallah-Alwarawreh","Salem-Alaa","kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: [],
   auth: twitterAuth,
   actions: [createTweet, createReply, xGetAuthenticatedUser],
   triggers: [],

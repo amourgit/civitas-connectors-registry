@@ -11,7 +11,7 @@
     export const twinLabs = createConnector({
       displayName: "Twin Web Agent",
       auth: twinLabsAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/twin-labs.png",
+      logoUrl: "asset:logos/twin-labs.png",
       authors: [],
       actions: [startBrowsingTask],
       triggers: [],

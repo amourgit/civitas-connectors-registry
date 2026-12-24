@@ -13,9 +13,9 @@ export const plunk = createConnector({
   displayName: 'Plunk',
   description:
     'Open-source email platform for transactional emails, marketing campaigns, and contact management.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/plunk.png',
+  logoUrl: 'asset:logos/plunk.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
-  authors: ['fran-mora'],
+  authors: [],
   auth: plunkAuth,
   actions: [
     sendTransactionalEmail,

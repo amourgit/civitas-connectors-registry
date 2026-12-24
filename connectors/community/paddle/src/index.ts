@@ -16,12 +16,13 @@ import { subscriptionPastDue } from './lib/triggers/subscription-past-due';
 import { transactionCompleted } from './lib/triggers/transaction-completed';
 
 const paddle = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Paddle',
   description:
     'Manage customers, subscriptions, and recurring billing with Paddle Billing.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/paddle.png',
+  logoUrl: 'asset:logos/paddle.png',
   categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
-  authors: ['veri5ied'],
+  authors: [],
   auth: paddleAuth,
   actions: [
     listCustomersAction,

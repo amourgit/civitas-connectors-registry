@@ -15,12 +15,13 @@ import { fireWorkflowTriggerAction } from './lib/actions/fire-workflow-trigger';
 export { feedhiveAuth };
 
 export const feedhive = createConnector({
+  requires: ['public-url'],
   displayName: 'FeedHive',
   description: 'Schedule, manage and publish social media content with FeedHive.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/feedhive.png',
+  logoUrl: 'asset:logos/feedhive.png',
   categories: [ConnectorCategory.MARKETING],
   auth: feedhiveAuth,
-  authors: ['bst1n'],
+  authors: [],
   actions: [
     createPostAction,
     updatePostAction,

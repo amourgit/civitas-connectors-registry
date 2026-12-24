@@ -26,7 +26,7 @@ export const contactUnsubscribedTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces Contact Unsubscribed Hook',
+			hookName: 'Example Contact Unsubscribed Hook',
 			events: ['unsubscribe'],
 		});
 	},

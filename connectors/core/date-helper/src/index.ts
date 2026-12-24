@@ -16,15 +16,8 @@ export const utilityDate = createConnector({
   displayName: 'Date Helper',
   auth: ConnectorAuth.None(),
   categories: [ConnectorCategory.CORE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/date-helper.svg',
-  authors: [
-    'joeworkman',
-    'kishanprmr',
-    'MoShizzle',
-    'abuaboud',
-    'abdultheactivepiecer',
-    'onyedikachi-david',
-  ],
+  logoUrl: 'asset:logos/new-core/date-helper.svg',
+  authors: [],
   actions: [
     getCurrentDate,
     formatDateAction,

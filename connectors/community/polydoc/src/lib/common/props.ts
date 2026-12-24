@@ -8,7 +8,7 @@ import type {
   PolyDocSourceType,
 } from './types';
 
-// Activepieces has no n8n-style conditional show/hide for static props and its
+// the registry has no n8n-style conditional show/hide for static props and its
 // DynamicProperties cannot render a multiline (LongText) field, so the source
 // and delivery inputs are flat optional props resolved at run time by the
 // selected Source Type / Delivery mode.

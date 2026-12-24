@@ -9,10 +9,11 @@ import { getARandomPassword } from './lib/actions/get-a-random-password';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const amazonSecretsManager = createConnector({
+  requires: ['identity:oidc'],
   displayName: 'AWS Secrets Manager',
   auth: awsSecretsManagerCombinedAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-secrets-manager.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/amazon-secrets-manager.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [
     createSecret,

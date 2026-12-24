@@ -18,7 +18,7 @@ export const dumplingAuth = ConnectorAuth.SecretText({
 					token: auth,
 				},
 				body: {
-					query: 'Activepieces',
+					query: 'ping',
 				},
 			});
 

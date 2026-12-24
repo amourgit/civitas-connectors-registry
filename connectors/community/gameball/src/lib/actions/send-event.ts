@@ -3,7 +3,6 @@ import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { gameballAuth } from '../..';
 
 export const sendEvent = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
   name: 'sendEvent',
   auth: gameballAuth,
   displayName: 'Send event',

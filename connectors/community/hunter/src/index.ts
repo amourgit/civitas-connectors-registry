@@ -27,12 +27,13 @@ import { addCampaignRecipientsByIdAction } from './lib/actions/ai/add-campaign-r
 import { newLeadTrigger } from './lib/triggers/new-lead';
 
 export const hunter = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Hunter',
   description:
     'Find, verify and manage professional email addresses at scale. Automate email discovery, validation, lead tracking, and campaign outreach with Hunter.io.',
   auth: hunterAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/hunter.png',
-  authors: ['varshith257', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/hunter.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addRecipientsAction,

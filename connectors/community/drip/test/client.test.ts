@@ -20,7 +20,7 @@ describe('request', () => {
     await runStep(dripApi.request({ token: `  ${TOKEN} `, method: HttpMethod.POST, path: '/1/tags', operation: 'x', body: { a: 1 } }));
     expect(seen[0].url).toBe('https://api.getdrip.com/v2/1/tags');
     expect(seen[0].auth).toBe(`Basic ${Buffer.from(TOKEN).toString('base64')}`);
-    expect(seen[0].userAgent).toBe('Activepieces (www.activepieces.com)');
+    expect(seen[0].userAgent).toBe('connector-registry (www.example.com)');
     expect(seen[0].headers.get('content-type')).toContain('application/json');
     expect(seen[0].body).toEqual({ a: 1 });
   });

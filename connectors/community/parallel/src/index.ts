@@ -17,9 +17,9 @@ export const parallel = createConnector({
   description:
     'Web research APIs for AI: search, extract, multi-hop research tasks, entity discovery (FindAll), and web monitoring.',
   auth: parallelAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/parallel.png',
+  logoUrl: 'asset:logos/parallel.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     searchAction,
     extractAction,

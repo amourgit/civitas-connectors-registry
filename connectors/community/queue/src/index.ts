@@ -6,11 +6,12 @@ import { peekQueue } from "./lib/actions/peek-queue";
 import { getQueueSize } from "./lib/actions/get-queue-size";
 
 export const queue = createConnector({
+  requires: ['kv'],
   displayName: "Queue",
   description: "Hold items in a first-in, first-out queue shared across your flows.",
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/queue.svg',
-  authors: ['AbdullahBitar'],
+  logoUrl: 'asset:logos/new-core/queue.svg',
+  authors: [],
   actions: [pushToQueue, pullFromQueue, peekQueue, getQueueSize, clearQueue],
   triggers: [],
 });

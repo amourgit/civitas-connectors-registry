@@ -4,7 +4,6 @@ import { fliqrConfig } from '../common/models';
 import { fliqrAuth } from '../auth';
 
 export const getFliqrAccountFlows = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
   name: 'get_fliqr_account_flows',
   classification: 'SEARCH',
   auth: fliqrAuth,

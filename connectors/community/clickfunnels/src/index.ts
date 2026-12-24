@@ -22,11 +22,12 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const clickfunnels = createConnector({
+  requires: ['public-url'],
   displayName: 'ClickFunnels',
   auth: clickfunnelsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/clickfunnels.png',
+  logoUrl: 'asset:logos/clickfunnels.png',
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
-  authors: ['gs03dev'],
+  authors: [],
   actions: [
     createOpportunity,
     applyTagToContact,

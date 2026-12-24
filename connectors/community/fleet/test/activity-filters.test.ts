@@ -213,8 +213,8 @@ describe('preflight fixes', () => {
   });
 
   it('hides the secret in webhook URLs Fleet records in activity details', () => {
-    const activity = fleetActivity.normaliseActivity({ type: 'edited_activity_automations', details: { webhook_url: 'https://cloud.activepieces.com/api/v1/webhooks/F1?secret=abc123', enabled: true } });
-    expect(activity?.details).toEqual({ webhook_url: 'https://cloud.activepieces.com/api/v1/webhooks/F1?secret=REDACTED', enabled: true });
+    const activity = fleetActivity.normaliseActivity({ type: 'edited_activity_automations', details: { webhook_url: 'https://registry.example.com/api/v1/webhooks/F1?secret=abc123', enabled: true } });
+    expect(activity?.details).toEqual({ webhook_url: 'https://registry.example.com/api/v1/webhooks/F1?secret=REDACTED', enabled: true });
     expect(fleetActivity.normaliseActivity({ type: 'x', details: { note: 'secret= is a word' } })?.details).toEqual({ note: 'secret= is a word' });
     expect(fleetActivity.normaliseActivity({ type: 'x', details: { note: 'webhook (https://h/w?secret=s1) saved', raw: '{"url":"https://h/w?secret=s1","on":true}' } })?.details).toEqual({ note: 'webhook (https://h/w?secret=REDACTED) saved', raw: '{"url":"https://h/w?secret=REDACTED","on":true}' });
     expect(fleetActivity.normaliseActivity({ type: 'x', details: { webhook_url: 'https://siem.example.com/in?secret=ab/cd==!$*&x=1' } })?.details).toEqual({ webhook_url: 'https://siem.example.com/in?secret=REDACTED&x=1' });

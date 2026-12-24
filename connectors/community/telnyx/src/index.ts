@@ -7,13 +7,14 @@ import { makeCallAction } from './lib/actions/make-call';
 import { messageReceivedTrigger } from './lib/triggers/message-received';
 
 export const telnyx = createConnector({
+  requires: ['public-url'],
   displayName: 'Telnyx',
   description:
     'Telecom API platform for SMS messaging, voice calls, and messaging webhooks.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/telnyx.png',
+  logoUrl: 'asset:logos/telnyx.png',
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.DEVELOPER_TOOLS],
   auth: telnyxAuth,
-  authors: ['Harmatta', 'sanket-a11y', 'Talaljaber'],
+  authors: [],
   actions: [
     sendSmsAction,
     makeCallAction,

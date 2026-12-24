@@ -56,13 +56,14 @@ export const googlePubsubAuth = ConnectorAuth.CustomAuth({
 });
 
 export const gcloudPubsub = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'GCloud Pub/Sub',
   description: "Google Cloud's event streaming service",
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/gcloud-pubsub.png',
+  logoUrl: 'asset:logos/gcloud-pubsub.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: googlePubsubAuth,
-  authors: ["DGurskij","kishanprmr","khaledmashaly","abuaboud","Talaljaber"],
+  authors: [],
   actions: [publishToTopic],
   triggers: [newMessageInTopic],
 });

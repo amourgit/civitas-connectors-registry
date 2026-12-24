@@ -8,12 +8,13 @@ import { BASE_URL } from './lib/common';
 import { filloutFormsAuth } from './lib/auth';
 
 export const filloutForms = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Fillout Forms',
 	description: 'Create interactive forms and automate workflows with Fillout',
 	auth: filloutFormsAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/fillout-forms.png',
+	logoUrl: 'asset:logos/fillout-forms.png',
 	categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-	authors: ['Sanket6652', 'onyedikachi-david'],
+	authors: [],
 	actions: [
 		getFormResponses,
 		getSingleResponse,

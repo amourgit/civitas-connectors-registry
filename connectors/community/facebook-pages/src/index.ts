@@ -23,9 +23,9 @@ import { getPostReactionsAction } from './lib/actions/ai/get-post-reactions';
 export const facebookPages = createConnector({
   displayName: 'Facebook Pages',
   description: 'Manage your Facebook pages to grow your business',
-  logoUrl: 'https://cdn.activepieces.com/pieces/facebook.png',
+  logoUrl: 'asset:logos/facebook.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   auth: facebookPagesAuth,
   actions: [
     createPost,

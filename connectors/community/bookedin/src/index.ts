@@ -15,10 +15,10 @@ import { bookedinAuth } from './lib/auth';
 export const bookedin = createConnector({
   displayName: 'Bookedin',
   description: 'AI agents for lead conversion and appointment booking.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bookedin.png',
+  logoUrl: 'asset:logos/bookedin.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
   auth: bookedinAuth,
-  authors: ["drona2938", "onyedikachi-david"],
+  authors: [],
   actions: [
     getLeads,
     createLead,

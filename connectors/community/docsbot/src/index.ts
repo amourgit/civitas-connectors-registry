@@ -14,8 +14,8 @@ export const docsbot = createConnector({
     'DocsBot AI allows you to build AI-powered chatbots that pull answers from your existing documentation and content. This integration enables workflows to ask DocsBot questions and update its training sources dynamically.',
   auth: docsbotAuth,
   categories:[ConnectorCategory.ARTIFICIAL_INTELLIGENCE,ConnectorCategory.PRODUCTIVITY],
-  logoUrl: 'https://cdn.activepieces.com/pieces/docsbot.png',
-  authors: ['LuizDMM'],
+  logoUrl: 'asset:logos/docsbot.png',
+  authors: [],
   actions: [
     askQuestion,
     createSource,

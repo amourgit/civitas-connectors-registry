@@ -34,9 +34,9 @@ export const enrichlayer = createConnector({
   displayName: 'Enrich Layer',
   description:
     'Professional network data enrichment API — company profiles, person data, work emails, and more.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/enrichlayer.png',
+  logoUrl: 'asset:logos/enrichlayer.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['enrichlayer', 'OdaiAhmed99'],
+  authors: [],
   auth: enrichlayerAuth,
   actions: [
     getCompanyProfile,

@@ -58,9 +58,9 @@ export const goodmem = createConnector({
   description:
     'Store documents as memories with vector embeddings and perform similarity-based semantic retrieval using GoodMem',
   auth: goodmemAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/goodmem.png',
+  logoUrl: 'asset:logos/goodmem.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['bashareid', 'sanket-a11y'],
+  authors: [],
   actions: [
     createSpace,
     createMemory,

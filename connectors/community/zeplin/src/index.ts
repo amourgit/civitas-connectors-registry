@@ -13,8 +13,8 @@ import { BASE_URL } from './lib/common/client';
 export const zeplin = createConnector({
   displayName: 'Zeplin',
   auth: ziplinAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/zeplin.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/zeplin.png',
+  authors: [],
   actions: [
     createNote,
     findProject,

@@ -10,9 +10,9 @@ export const mailjet = createConnector({
   displayName: 'Mailjet',
   description: 'Email delivery service for sending transactional and marketing emails',
   auth: mailjetAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mailjet.svg',
+  logoUrl: 'asset:logos/mailjet.svg',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['christian-schab', 'Talaljaber'],
+  authors: [],
   actions: [
     sendEmailAction,
     ...mailjetAiActions,

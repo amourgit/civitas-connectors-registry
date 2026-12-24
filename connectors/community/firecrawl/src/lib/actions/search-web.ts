@@ -131,7 +131,7 @@ export const searchWeb = createAction({
         throw new Error('Invalid Firecrawl API key (401): check the key on your connection.');
       }
       if (status === 402) {
-        throw new Error(`Firecrawl could not run this search (402): ${error?.response?.body?.error ?? 'not enough credits'}. Lower Limit or turn off Include Page Content, or top up at https://www.firecrawl.dev/pricing?utm_source=activepieces&utm_medium=integration.`);
+        throw new Error(`Firecrawl could not run this search (402): ${error?.response?.body?.error ?? 'not enough credits'}. Lower Limit or turn off Include Page Content, or top up at https://www.firecrawl.dev/pricing?utm_source=connector-registry&utm_medium=integration.`);
       }
       if (status === 403) {
         throw new Error(`Firecrawl denied the request (403): ${error?.response?.body?.error ?? 'this API key is not allowed to run this search'}`);

@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { tableauAuth } from '../auth';
 import { createWebhook, deleteWebhook, WebhookData } from '../common';
 
@@ -23,7 +23,7 @@ export const viewDeletedTrigger = createTrigger({
 
   async onEnable(context) {
     const webhookData: WebhookData = {
-      name: `ActivePieces_View_Deleted_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
+      name: `${CLIENT_NAME.replace(/-/g, '_')}_View_Deleted_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
       event: 'ViewDeleted',
       destinationUrl: context.webhookUrl,
     };

@@ -14,7 +14,7 @@ const HOOK = 'https://cloud.example.com/api/v1/webhooks/flow1';
 const SECRET = 'a'.repeat(64);
 const NEW_SUB_KEY = 'drip_new_subscriber_trigger';
 const TAG_KEY = 'drip_tag_applied_to_subscriber_trigger';
-const SUB = { id: 'z1tog', email: 'odai+aptest-1@activepieces.com', tags: ['vip'] };
+const SUB = { id: 'z1tog', email: 'odai+aptest-1@example.com', tags: ['vip'] };
 
 type Hook = { onEnable: (ctx: never) => Promise<unknown>; onDisable: (ctx: never) => Promise<unknown>; run: (ctx: never) => Promise<unknown> };
 

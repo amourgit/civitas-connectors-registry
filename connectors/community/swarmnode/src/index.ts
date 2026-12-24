@@ -9,8 +9,8 @@ import { executeAgentAction } from "./lib/actions/execute-agent";
 export const swarmnode = createConnector({
   displayName: "SwarmNode",
   auth: swarmnodeAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/swarmnode.png",
-  authors: ['kishanprmr'],
+  logoUrl: "asset:logos/swarmnode.png",
+  authors: [],
   actions: [
     executeAgentAction,
     getExecutionAction,

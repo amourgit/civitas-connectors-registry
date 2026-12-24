@@ -8,8 +8,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const clearoutphone = createConnector({
   displayName: 'ClearoutPhone',
   auth: clearoutphoneAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/clearoutphone.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/clearoutphone.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION],
   description:
     'ClearoutPhone is a phone number validation and verification service that helps businesses ensure the accuracy and validity of their phone number data.',

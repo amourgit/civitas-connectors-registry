@@ -8,13 +8,14 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { customerIOAuth } from './lib/auth';
 
 export const customerIo: any = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Customer.io',
   auth: customerIOAuth,
   description:
     'Create personalized journeys across all channels with our customer engagement platform.',
   categories: [ConnectorCategory.MARKETING],
-  logoUrl: 'https://cdn.activepieces.com/pieces/customerio.png',
-  authors: ['hamedsh', 'AbuAboud', 'AdamSelene'],
+  logoUrl: 'asset:logos/customerio.png',
+  authors: [],
   actions: [
     createEvent,
     createCustomApiCallAction({

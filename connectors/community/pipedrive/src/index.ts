@@ -79,10 +79,11 @@ import { mergeOrganizationsAction } from './lib/actions/merge-organizations';
 import { pipedriveAuth } from './lib/auth';
 
 export const pipedrive = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Pipedrive',
 	description: 'Sales CRM and pipeline management software',
 
-	logoUrl: 'https://cdn.activepieces.com/pieces/pipedrive.png',
+	logoUrl: 'asset:logos/pipedrive.png',
 	categories: [ConnectorCategory.SALES_AND_CRM],
 	auth: pipedriveAuth,
 	actions: [
@@ -160,7 +161,7 @@ export const pipedrive = createConnector({
 			}),
 		}),
 	],
-	authors: ['ashrafsamhouri', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'leocottaz', 'Anmol-Gup'],
+	authors: [],
 	triggers: [
 		newPerson,
 		newDeal,

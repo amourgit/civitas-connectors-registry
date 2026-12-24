@@ -7,9 +7,9 @@ export const clicdata = createConnector({
   displayName: "Clicdata",
   auth: clicdataAuth,
   description: "ClicData enables True Performance with an end-to-end data analytics platform: connect, transform, automate, visualize and share data from 300+ sources.",
-  logoUrl: "https://cdn.activepieces.com/pieces/clicdata.png",
+  logoUrl: "asset:logos/clicdata.png",
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [insertRow, refreshTable],
   triggers: [],
 });

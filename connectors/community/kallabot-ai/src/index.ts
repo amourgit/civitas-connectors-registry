@@ -30,10 +30,11 @@ export const kallabotAuth = ConnectorAuth.SecretText({
 });
 
 export const kallabotAi = createConnector({
+  requires: ['public-url'],
   displayName: 'Kallabot',
-  logoUrl: 'https://cdn.activepieces.com/pieces/kallabot-ai.png',
+  logoUrl: 'asset:logos/kallabot-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['abdulrahmanmajid'],
+  authors: [],
   auth: kallabotAuth,
   actions: [
     makeCallAction, 

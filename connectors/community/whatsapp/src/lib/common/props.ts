@@ -81,7 +81,7 @@ const templateCategory = Property.StaticDropdown({
 const templateComponents = Property.Json({
 	displayName: 'Components',
 	description:
-		'Template components array as documented by Meta. Write variables as [[1]] or [[name]] instead of double curly braces, which Activepieces reserves for its own expressions; they are converted before sending. Example: [{"type":"BODY","text":"Hello [[1]]","example":{"body_text":[["Sam"]]}}].',
+		'Template components array as documented by Meta. Write variables as [[1]] or [[name]] instead of double curly braces, which the registry reserves for its own expressions; they are converted before sending. Example: [{"type":"BODY","text":"Hello [[1]]","example":{"body_text":[["Sam"]]}}].',
 	required: true,
 });
 

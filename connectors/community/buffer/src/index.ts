@@ -21,13 +21,14 @@ import { newQueueItem } from './lib/triggers/new-queue-item';
 import { newSentItem } from './lib/triggers/new-sent-item';
 
 export const buffer = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Buffer',
   description:
     'Schedule, publish and analyze social media posts across multiple channels with Buffer.',
   auth: bufferAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/buffer.png',
+  logoUrl: 'asset:logos/buffer.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['sanket-a11y', 'OdaiAhmed99', 'Talaljaber'],
+  authors: [],
   actions: [
     createPost,
     createIdea,

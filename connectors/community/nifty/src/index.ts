@@ -28,12 +28,13 @@ import { niftyAuth } from './lib/auth';
 import { niftyClient } from './lib/common/client';
 
 export const nifty = createConnector({
+  requires: ['kv'],
   displayName: 'Nifty',
   description: 'Project management made simple',
   auth: niftyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/nifty.png',
+  logoUrl: 'asset:logos/nifty.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['kishanprmr', 'MoShizzle', 'abuaboud'],
+  authors: [],
   actions: [
     createTask,
     updateTask,

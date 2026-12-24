@@ -1,7 +1,7 @@
 import { CredentialValueForAuthProperty, DynamicPropsValue, Property } from '@civitas/connector-sdk';
 import { mondayClient } from './client';
 import { MondayColumnType, MondayNotWritableColumnType } from './constants';
-import { convertMondayColumnToActivepiecesProp } from './helper';
+import { convertMondayColumnToConnectorProp } from './helper';
 import { mondayAuth } from '../auth';
 
 export function makeClient(auth: CredentialValueForAuthProperty<typeof mondayAuth>): mondayClient {
@@ -239,7 +239,7 @@ auth: mondayAuth,
                 },
               });
             } else {
-              const prop = convertMondayColumnToActivepiecesProp(column);
+              const prop = convertMondayColumnToConnectorProp(column);
               if (prop != null) fields[column.id] = prop;
             }
           }

@@ -14,8 +14,8 @@ export const klenty = createConnector({
   description:
     'Sales engagement platform for managing prospects and adding them to outreach cadences.',
   auth: klentyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/klenty.png',
-  authors: ['Harmatta', 'sanket-a11y'],
+  logoUrl: 'asset:logos/klenty.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
   actions: [
     createProspectAction,

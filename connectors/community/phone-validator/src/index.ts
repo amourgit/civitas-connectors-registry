@@ -8,9 +8,9 @@ export const phoneValidator = createConnector({
   displayName: "Phone Validator",
   description: "Validate phone numbers and retrieve line type, carrier, and location information",
   auth: phoneValidatorAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/phone-validator.png",
+  logoUrl: "asset:logos/phone-validator.png",
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [validatePhone],
   triggers: [],
 });

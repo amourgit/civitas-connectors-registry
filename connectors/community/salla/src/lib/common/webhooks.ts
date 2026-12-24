@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import crypto from 'crypto';
 import { SallaAuth, sallaApi } from './client';
@@ -16,7 +17,7 @@ async function register({
   const token = crypto.randomBytes(32).toString('hex');
   const trimmedRule = typeof rule === 'string' ? rule.trim() : '';
   const body: Record<string, unknown> = {
-    name: `Activepieces ${event}`,
+    name: `${CLIENT_NAME} ${event}`,
     event,
     url,
     version: 2,
@@ -213,7 +214,7 @@ async function listWebhookEvents({ auth }: { auth: SallaAuth }): Promise<SallaWe
   return events;
 }
 
-const WEBHOOK_TOKEN_HEADER = 'X-Activepieces-Webhook-Token';
+const WEBHOOK_TOKEN_HEADER = 'X-Connector-Webhook-Token';
 
 export const sallaWebhooks = {
   register,

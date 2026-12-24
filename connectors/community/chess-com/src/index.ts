@@ -7,9 +7,9 @@ export const chesscom = createConnector({
   displayName: 'Chess.com',
   description: 'Access Chess.com player data',
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/chess-com.png',
+  logoUrl: 'asset:logos/chess-com.png',
   categories: [],
-  authors: ['FionnHughes'],
+  authors: [],
   actions: [getPlayerProfile, getPlayerStats, getDailyPuzzle],
   triggers: [],
 });

@@ -92,7 +92,7 @@
   "true returns shorter markdown that uses fewer tokens. Default false.": "true returns shorter markdown that uses fewer tokens. Default false.",
   "Any of chart_understanding (read data out of charts), extract_links (keep links), extract_bookmarks (list PDF bookmarks). Leave empty for none. Not allowed with mode lite.": "Any of chart_understanding (read data out of charts), extract_links (keep links), extract_bookmarks (list PDF bookmarks). Leave empty for none. Not allowed with mode lite.",
   "true processes the document again even if Datalab already has a result for the same file and options, and bills it again. Default false.": "true processes the document again even if Datalab already has a result for the same file and options, and bills it again. Default false.",
-  "true also saves the result as a .md, .html or .json file and returns its link in file. Default false. A result over 4 MB is always saved as a file and returned only in file, even when this is false. A saved file is limited to 10 MB on Activepieces Cloud.": "true also saves the result as a .md, .html or .json file and returns its link in file. Default false. A result over 4 MB is always saved as a file and returned only in file, even when this is false. A saved file is limited to 10 MB on Activepieces Cloud.",
+  "true also saves the result as a .md, .html or .json file and returns its link in file. Default false. A result over 4 MB is always saved as a file and returned only in file, even when this is false. A saved file is limited to 10 MB on the registry Cloud.": "true also saves the result as a .md, .html or .json file and returns its link in file. Default false. A result over 4 MB is always saved as a file and returned only in file, even when this is false. A saved file is limited to 10 MB on the registry Cloud.",
   "Use JSON Schema for nested objects or lists such as line items.": "Use JSON Schema for nested objects or lists such as line items.",
   "Faster modes cost less. Slower modes check each value.": "Faster modes cost less. Slower modes check each value.",
   "How precise the source of each value is. Not used in Turbo mode.": "How precise the source of each value is. Not used in Turbo mode.",
@@ -264,7 +264,7 @@
   "Pages Datalab could not read, counted from 0.": "Pages Datalab could not read, counted from 0.",
   "The PDF bookmarks, when Extract Bookmarks is on.": "The PDF bookmarks, when Extract Bookmarks is on.",
   "Pictures saved from the document when Include Images is on. The Markdown and HTML refer to them by file name.": "Pictures saved from the document when Include Images is on. The Markdown and HTML refer to them by file name.",
-  "The file stored in Activepieces. Pass it to any step that takes a file.": "The file stored in Activepieces. Pass it to any step that takes a file.",
+  "The file stored in the registry. Pass it to any step that takes a file.": "The file stored in the registry. Pass it to any step that takes a file.",
   "The result saved as a file, when Also Save as File is on or the result is over 4 MB.": "The result saved as a file, when Also Save as File is on or the result is over 4 MB.",
   "The extracted values, shaped like your fields or JSON Schema: one key per field, with nested objects and lists as you defined them. A value Datalab could not find is null.": "The extracted values, shaped like your fields or JSON Schema: one key per field, with nested objects and lists as you defined them. A value Datalab could not find is null.",
   "Where each value was found, keyed by field path such as invoice_number, vendor.name or line_items[0].amount. Block detail gives block IDs such as /page/0/Text/3 (pages counted from 0); phrase detail gives the matched text, page and position. Empty in Turbo mode.": "Where each value was found, keyed by field path such as invoice_number, vendor.name or line_items[0].amount. Block detail gives block IDs such as /page/0/Text/3 (pages counted from 0); phrase detail gives the matched text, page and position. Empty in Turbo mode.",
@@ -290,7 +290,7 @@
   "Named sections that Datalab could not find in the document. Empty with automatic detection.": "Named sections that Datalab could not find in the document. Empty with automatic detection.",
   "Pages, counted from 0, that belong to none of the named sections.": "Pages, counted from 0, that belong to none of the named sections.",
   "The whole document as Markdown. Only set when Detail Level is Pages with content or Block level.": "The whole document as Markdown. Only set when Detail Level is Pages with content or Block level.",
-  "The filled form, stored in Activepieces. Pass it to any step that takes a file. A saved file is limited to 10 MB on Activepieces Cloud.": "The filled form, stored in Activepieces. Pass it to any step that takes a file. A saved file is limited to 10 MB on Activepieces Cloud.",
+  "The filled form, stored in the registry. Pass it to any step that takes a file. A saved file is limited to 10 MB on the registry Cloud.": "The filled form, stored in the registry. Pass it to any step that takes a file. A saved file is limited to 10 MB on the registry Cloud.",
   "pdf for a PDF form, png for an image form.": "pdf for a PDF form, png for an image form.",
   "Names of the fields Datalab filled.": "Names of the fields Datalab filled.",
   "Names Datalab could not match to a field on the form. Nothing was written for them; this is not an error.": "Names Datalab could not match to a field on the form. Nothing was written for them; this is not an error.",
@@ -306,8 +306,8 @@
   "Page number, counted from 0.": "Page number, counted from 0.",
   "The page text. Only set when Include Page Text is on.": "The page text. Only set when Include Page Text is on.",
   "Why Datalab could not read this page. Empty when the page was read.": "Why Datalab could not read this page. Empty when the page was read.",
-  "The Word (.docx) file, stored in Activepieces. Pass it to any step that takes a file. A saved file is limited to 10 MB on Activepieces Cloud.": "The Word (.docx) file, stored in Activepieces. Pass it to any step that takes a file. A saved file is limited to 10 MB on Activepieces Cloud.",
+  "The Word (.docx) file, stored in the registry. Pass it to any step that takes a file. A saved file is limited to 10 MB on the registry Cloud.": "The Word (.docx) file, stored in the registry. Pass it to any step that takes a file. A saved file is limited to 10 MB on the registry Cloud.",
   "Always docx.": "Always docx.",
   "The format of the result: markdown, html, json or chunks for Convert Document, pdf or png for Fill Form, docx for Create Document.": "The format of the result: markdown, html, json or chunks for Convert Document, pdf or png for Fill Form, docx for Create Document.",
-  "The result file stored in Activepieces, for Fill Form and Create Document. Pass it to any step that takes a file.": "The result file stored in Activepieces, for Fill Form and Create Document. Pass it to any step that takes a file."
+  "The result file stored in the registry, for Fill Form and Create Document. Pass it to any step that takes a file.": "The result file stored in the registry, for Fill Form and Create Document. Pass it to any step that takes a file."
 }

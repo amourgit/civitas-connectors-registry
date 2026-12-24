@@ -218,10 +218,10 @@ describe('reads', () => {
     const fake = installFakeBluesky({ routes: { 'app.bsky.feed.searchPosts': () => json({ posts: [postView({ rkey: '3s' })], cursor: 'next' }) } });
     const result = await runAction({
       action: searchPosts,
-      propsValue: { query: 'activepieces', sort: 'top', author: '@other.bsky.social', tags: ['#ai'], since: '2026-10-01T00:00:00Z', limit: 10 },
+      propsValue: { query: 'connectors', sort: 'top', author: '@other.bsky.social', tags: ['#ai'], since: '2026-10-01T00:00:00Z', limit: 10 },
     });
     const query = fake.callsTo('app.bsky.feed.searchPosts')[0].query;
-    expect(query.get('q')).toBe('activepieces');
+    expect(query.get('q')).toBe('connectors');
     expect(query.get('sort')).toBe('top');
     expect(query.get('author')).toBe(OTHER_HANDLE);
     expect(query.getAll('tag')).toEqual(['ai']);

@@ -6,11 +6,12 @@ import { awsLambdaCombinedAuth } from './lib/auth';
 import { newFunctionCreated } from './lib/triggers/new-function-created';
 
 export const amazonLambda = createConnector({
+  requires: ['kv', 'identity:oidc'],
   displayName: 'AWS Lambda',
   description: 'Invoke functions and watch for new ones',
   auth: awsLambdaCombinedAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-lambda.png',
-  authors: ['eliseukadesh67'],
+  logoUrl: 'asset:logos/amazon-lambda.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [invokeFunction, getFunctionConfiguration, customApiCall],
   triggers: [newFunctionCreated],

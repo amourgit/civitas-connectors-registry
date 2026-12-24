@@ -59,7 +59,7 @@ export const ticketPriorityChanged = createTrigger({
     return;
   },
 
-  // onDisable is not needed as Activepieces does not manage the webhook lifecycle.
+  // onDisable is not needed as the registry does not manage the webhook lifecycle.
   async onDisable(context) {
     return;
   },

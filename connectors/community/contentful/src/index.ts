@@ -13,9 +13,9 @@ export const contentful = createConnector({
   description: 'Content infrastructure for digital teams',
 
   auth: ContentfulAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/contentful.png',
+  logoUrl: 'asset:logos/contentful.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["cyrilselasi","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     ContentfulSearchRecordsAction,
     ContentfulGetRecordAction,

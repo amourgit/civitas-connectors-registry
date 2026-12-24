@@ -48,8 +48,8 @@ import { postTransaction } from './lib/actions/transactions/post-transaction';
 export const mempoolSpace = createConnector({
   displayName: 'Mempool',
   description: 'The mempool.space website invented the concept of visualizing a Bitcoin node\'s mempool as projected blocks.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mempool-space.png',
-  authors: ['reemayoush'],
+  logoUrl: 'asset:logos/mempool-space.png',
+  authors: [],
   auth: ConnectorAuth.None(),
   actions: [
     // General Actions

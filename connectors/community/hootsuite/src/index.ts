@@ -10,12 +10,13 @@ import { newPublishedPostTrigger } from './lib/triggers/new-published-post';
 import { hootsuiteAuth } from './lib/auth';
 
 export const hootsuite = createConnector({
+  requires: ['kv'],
   displayName: 'Hootsuite',
   description: 'Social media management — schedule posts and manage multiple networks from one dashboard.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/hootsuite.png',
+  logoUrl: 'asset:logos/hootsuite.png',
   categories: [ConnectorCategory.MARKETING],
   auth: hootsuiteAuth,
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     createMessageAction,
     getMessageAction,

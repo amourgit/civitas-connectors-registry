@@ -21,8 +21,8 @@ const captainData = createConnector({
   description:
     'Find, search and enrich people and companies from LinkedIn and Sales Navigator data.',
   auth: captainDataAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/captain-data.png',
-  authors: ['AdamSelene'],
+  logoUrl: 'asset:logos/captain-data.png',
+  authors: [],
   actions: [
     findPerson,
     searchPeople,

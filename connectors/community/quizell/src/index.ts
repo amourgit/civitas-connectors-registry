@@ -39,10 +39,10 @@ Need help? See [Quizell API Docs](https://docs.quizell.com).`,
 export const quizell = createConnector({
   displayName: 'Quizell',
   description: 'Quiz-based product recommendation and lead capture platform.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/quizell.png',
+  logoUrl: 'asset:logos/quizell.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMERCE],
   auth: quizellAuth,
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createCustomer,
     updateCustomer,

@@ -39,14 +39,14 @@ import { mailerooUpdateInboundRoute } from './lib/actions/ai/update-inbound-rout
 export const maileroo = createConnector({
   displayName: 'Maileroo',
   auth: mailerooAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/maileroo.png',
+  logoUrl: 'asset:logos/maileroo.png',
   categories: [
     ConnectorCategory.MARKETING,
     ConnectorCategory.BUSINESS_INTELLIGENCE,
     ConnectorCategory.COMMUNICATION,
   ],
   description: 'Email Delivery Service with Real-Time Analytics and Reporting',
-  authors: ['codegino', 'Talaljaber'],
+  authors: [],
   actions: [
     sendEmail,
     sendFromTemplate,

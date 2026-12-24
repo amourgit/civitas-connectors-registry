@@ -6,8 +6,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const barcodeLookup = createConnector({
   displayName: 'Barcode Lookup',
   auth: barcodeLookupAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/barcode-lookup.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/barcode-lookup.png',
+  authors: [],
   categories: [ConnectorCategory.COMMERCE],
   description: 'Lookup product information by barcode number',
   actions: [searchByBarcode],

@@ -14,12 +14,13 @@ import { newDocumentProcessed } from './lib/triggers/new-document-processed';
 import { extractionFailed } from './lib/triggers/extraction-failed';
 
 export const extractaAi = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Extracta.ai',
   description: 'An AI document extraction & content analysis platform that transforms unstructured files (PDFs, images, URLs, etc.) into structured data.',
   auth: extractaAiAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/extracta-ai.png',
-  authors: ['fortunamide', 'onyedikachi-david', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/extracta-ai.png',
+  authors: [],
   actions: [
     extractFileData,
     uploadFile,

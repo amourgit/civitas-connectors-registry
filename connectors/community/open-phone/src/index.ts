@@ -11,10 +11,11 @@ import { incomingMessageReceived } from './lib/triggers/incoming-message-receive
 import { openPhoneAuth } from './lib/auth';
 
 export const openPhone = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'OpenPhone',
   auth: openPhoneAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/open-phone.png',
-  authors: ['Ani-4x', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/open-phone.png',
+  authors: [],
   actions: [sendMessage, createContact, updateContact, getCallSummary],
   triggers: [
     callRecordingCompleted,

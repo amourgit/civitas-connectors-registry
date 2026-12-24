@@ -28,12 +28,13 @@ import { newRow } from './lib/triggers/new-row';
 import { supabaseAuth } from './lib/auth';
 
 export const supabase = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Supabase',
   description: 'The open-source Firebase alternative',
   auth: supabaseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/supabase.png',
+  logoUrl: 'asset:logos/supabase.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ["kishanprmr","MoShizzle","abuaboud","fortunamide"],
+  authors: [],
   actions: [
     uploadFile,
     createRow,

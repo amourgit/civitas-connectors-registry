@@ -45,7 +45,7 @@ function stubOkta({ existingHooks, verifyFails = false }: { existingHooks: unkno
 function hookContext({ store, eventTypes }: { store: ReturnType<typeof memoryStore>; eventTypes: string[] }) {
   return {
     auth: { props: { domain: 'dev-1.okta.com', apiToken: 'token' } },
-    propsValue: { eventTypes, hookName: 'Activepieces Webhook' },
+    propsValue: { eventTypes, hookName: 'connector-registry Webhook' },
     webhookUrl: WEBHOOK_URL,
     store,
   };
@@ -71,7 +71,7 @@ describe('new_event trigger', () => {
   test('a reused hook gets the current event types and is removed on disable', async () => {
     const store = memoryStore();
     const calls = stubOkta({
-      existingHooks: [{ id: 'hook-old', name: 'Activepieces Webhook', channel: { config: { uri: WEBHOOK_URL } } }],
+      existingHooks: [{ id: 'hook-old', name: 'connector-registry Webhook', channel: { config: { uri: WEBHOOK_URL } } }],
     });
 
     await newEventTrigger.onEnable(hookContext({ store, eventTypes: ['group.lifecycle.create'] }));

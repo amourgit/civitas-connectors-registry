@@ -11,8 +11,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const whatConverts = createConnector({
   displayName: 'WhatConverts',
   auth: whatConvertsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/what-converts.png',
-  authors: ['Prabhukiran161', 'sanket-a11y'],
+  logoUrl: 'asset:logos/what-converts.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
   actions: [
     createLeadAction,

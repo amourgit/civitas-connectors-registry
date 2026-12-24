@@ -63,12 +63,13 @@ import {
 } from './lib/triggers';
 
 export const tarvent = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Tarvent',
   description: 'Tarvent is an email marketing, automation, and email API platform that allows you to send campaigns, manage contacts, automate your marketing, and more.',
   auth: tarventAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/tarvent.png',
+  logoUrl: 'asset:logos/tarvent.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.FORMS_AND_SURVEYS],
-  authors: ['derekjdev', '206mph', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createContact,
     updateContact,

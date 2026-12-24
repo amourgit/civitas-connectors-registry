@@ -31,12 +31,13 @@ import { TALLY_API_BASE } from './lib/common/client';
 import { newSubmissionTrigger } from './lib/triggers/new-submission';
 
 export const tally = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Tally',
 	description: 'Receive form submissions from Tally forms',
 	auth: tallyAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/tally.png',
+	logoUrl: 'asset:logos/tally.png',
 	categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-	authors: ['kishanprmr', 'abuaboud', 'bst1n'],
+	authors: [],
 	actions: [
 		listFormsAction,
 		createFormAction,

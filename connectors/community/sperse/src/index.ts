@@ -55,13 +55,14 @@ export const sperseAuth = ConnectorAuth.CustomAuth({
 });
 
 export const sperse = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Sperse',
   description:
     'Sperse CRM enables secure payment processing and affiliate marketing for online businesses',
   auth: sperseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sperse.png',
+  logoUrl: 'asset:logos/sperse.png',
   categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
-  authors: ['Trayshmhirk'],
+  authors: [],
   actions: [
     addOrUpdateContact,
     addOrUpdateContactExtended,

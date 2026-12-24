@@ -24,7 +24,7 @@ export const capsuleCrmAuth = ConnectorAuth.OAuth2({
   description: `
 To connect Capsule CRM:
 1. Open https://developer.capsulecrm.com/clients/new and sign in with GitHub.
-2. Register a new application and add https://cloud.activepieces.com/redirect (or your own instance's redirect URL) as the redirect URI.
+2. Register a new application and add your registry's OAuth redirect URL as the redirect URI.
 3. Copy the Client ID and Client Secret into this connection.
 4. Sign in to Capsule CRM when prompted and approve access. Webhook triggers need a Capsule user with the Administrator role.`,
   authUrl: 'https://api.capsulecrm.com/oauth/authorise',

@@ -33,7 +33,7 @@ async function main() {
   const errors: Record<string, string> = existsSync(join(outDir, 'errors.json')) ? JSON.parse(readFileSync(join(outDir, 'errors.json'), 'utf8')) : {}
   for (const e of entries) {
     try {
-      writeFileSync(join(perDir, `${e.name}.json`), JSON.stringify(await registry.describeLive(e.name)))
+      writeFileSync(join(perDir, `${e.name}.json`), JSON.stringify(await registry.describeLive(e.name, { resolveAssets: false })))
       delete errors[e.name]
     } catch (err) {
       errors[e.name] = err instanceof Error ? err.message.slice(0, 300) : String(err)

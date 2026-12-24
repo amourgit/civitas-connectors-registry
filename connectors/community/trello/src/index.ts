@@ -140,10 +140,11 @@ export const trelloAuth = ConnectorAuth.BasicAuth({
 });
 
 export const trello = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Trello',
   description: 'Project management tool for teams',
-  logoUrl: 'https://cdn.activepieces.com/pieces/trello.png',
-  authors: ["Salem-Alaa", "kishanprmr", "MoShizzle", "khaledmashaly", "abuaboud", "AshotZaqoyan", "OdaiAhmed99"],
+  logoUrl: 'asset:logos/trello.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: trelloAuth,
   actions: [createCard, getCard, updateCard, deleteCard, getCardAttachments, addCardAttachment, getCardAttachment, deleteCardAttachment,

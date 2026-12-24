@@ -19,10 +19,11 @@ import { newUnsubscriberFromGroupTrigger } from './lib/triggers/new-unsubscriber
 import { updateSubscriberAction } from './lib/actions/update-subscriber';
 
 export const sender = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Sender',
   auth: senderAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sender.png',
-  authors: ['Ani-4x', 'sanket-a11y', 'Talaljaber'],
+  logoUrl: 'asset:logos/sender.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   actions: [
     addUpdateSubscriberAction,

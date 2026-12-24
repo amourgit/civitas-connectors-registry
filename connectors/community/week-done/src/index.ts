@@ -20,9 +20,9 @@ export const weekdone = createConnector({
   displayName: 'Weekdone',
   description:
     'Goal-setting and progress tracking software that helps teams align their objectives and key results (OKRs).',
-  logoUrl: 'https://cdn.activepieces.com/pieces/week-done.png',
+  logoUrl: 'asset:logos/week-done.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['onyedikachi-david'],
+  authors: [],
   auth: weekdoneAuth,
   actions: [
     searchItemsAction,

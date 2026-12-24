@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { isNil } from '@civitas/connector-sdk';
+import { isNil, CLIENT_NAME } from '@civitas/connector-sdk';
 import { smartleadRequest, SmartleadApiError } from './client';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -459,7 +459,7 @@ async function createCampaignWebhook({
     apiKey,
     body: {
       id: null,
-      name: `Activepieces ${Date.now()}`,
+      name: `${CLIENT_NAME} ${Date.now()}`,
       webhook_url: webhookUrl,
       event_types: eventTypes,
     },

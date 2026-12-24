@@ -68,8 +68,8 @@ function fakeTiming(): DatalabTiming {
 }
 
 function fakeFiles() {
-  const write = vi.fn<FilesService['write']>(async ({ fileName }) => `https://cloud.activepieces.com/api/v1/files/${fileName}`);
-  const upload = vi.fn<FilesService['upload']>(async () => ({ id: 'f1', url: 'https://cloud.activepieces.com/api/v1/files/f1' }));
+  const write = vi.fn<FilesService['write']>(async ({ fileName }) => `https://registry.example.com/files/${fileName}`);
+  const upload = vi.fn<FilesService['upload']>(async () => ({ id: 'f1', url: 'https://registry.example.com/files/f1' }));
   const files: FilesService = { write, upload };
   return { files, write };
 }
@@ -95,7 +95,7 @@ describe('createDocumentOperation.run', () => {
       completed: true,
       status: 'complete',
       request_id: 'E3oAWw23yxUAVpU9AuQQMA',
-      file: 'https://cloud.activepieces.com/api/v1/files/contract.docx',
+      file: 'https://registry.example.com/files/contract.docx',
       file_name: 'contract.docx',
       size: DOCX_BYTES.length,
       page_count: 1,

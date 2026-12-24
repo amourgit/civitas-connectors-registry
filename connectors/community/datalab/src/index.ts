@@ -16,12 +16,13 @@ import { datalabAuth } from './lib/auth';
 import { datalabClient } from './lib/common/client';
 
 export const datalab = createConnector({
+  requires: ['files'],
   displayName: 'Datalab',
   description: 'Convert documents to Markdown, extract structured data, split files and fill forms.',
   auth: datalabAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/datalab.png',
+  logoUrl: 'asset:logos/datalab.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['ibrahim-abuznaid'],
+  authors: [],
   actions: [
     convertDocumentAction,
     aiConvertDocumentAction,

@@ -12,9 +12,9 @@ export const recurly = createConnector({
   displayName: 'Recurly',
   description:
     'Manage subscriptions, billing accounts, and recurring revenue with Recurly.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/recurly.png',
+  logoUrl: 'asset:logos/recurly.png',
   categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
-  authors: ['veri5ied'],
+  authors: [],
   auth: recurlyAuth,
   actions: [
     createAccountAction,

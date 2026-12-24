@@ -16,8 +16,8 @@ import { amazonSesAuth } from './lib/auth';
 export const amazonSes = createConnector({
   displayName: 'Amazon SES',
   auth: amazonSesAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-ses.png',
-  authors: ["fortunamide"],
+  logoUrl: 'asset:logos/amazon-ses.png',
+  authors: [],
   actions: [
     sendEmail,
     createEmailTemplate,

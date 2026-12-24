@@ -11,12 +11,13 @@ import { newTaskCreated } from "./lib/triggers/new-task-created";
 import { taskStopped } from "./lib/triggers/task-stopped";
 
 export const manus = createConnector({
+  requires: ['public-url'],
   displayName: "Manus",
   description: "AI-powered automation and task execution platform",
   auth: manusAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/manus.png",
+  logoUrl: "asset:logos/manus.png",
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [
     createTask,
     getTask,

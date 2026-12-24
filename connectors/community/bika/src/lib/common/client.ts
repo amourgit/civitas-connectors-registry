@@ -313,7 +313,7 @@ async function uploadAttachment({
 }
 
 function multipartBody(file: { filename: string; data: Buffer }): { body: Buffer; contentType: string } {
-  const boundary = `----ActivepiecesBika${randomBytes(12).toString('hex')}`;
+  const boundary = `----ConnectorBika${randomBytes(12).toString('hex')}`;
   const safeName = file.filename.replace(/["\r\n\\]/g, '_');
   const head = Buffer.from(
     `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${safeName}"\r\nContent-Type: ${mimeType(file.filename)}\r\n\r\n`,

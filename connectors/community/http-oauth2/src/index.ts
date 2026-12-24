@@ -30,10 +30,8 @@ export const httpOauth2Auth = ConnectorAuth.OAuth2({
 export const httpOauth2ClientCredentials = createConnector({
   displayName: "HTTP (OAuth2)",
   auth: httpOauth2Auth,
-  logoUrl: "https://cdn.activepieces.com/pieces/new-core/http.svg",
-  authors: [
-    'mhshiba'
-  ],
+  logoUrl: "asset:logos/new-core/http.svg",
+  authors: [],
   actions: [
     httpOauth2RequestAction,
   ],

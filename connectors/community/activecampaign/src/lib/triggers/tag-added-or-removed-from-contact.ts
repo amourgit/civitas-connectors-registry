@@ -26,7 +26,7 @@ export const newtagAddedOrRemovedFromContactTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces Contact Tag Hook',
+			hookName: 'Example Contact Tag Hook',
 			events: ['contact_tag_added', 'contact_tag_removed'],
 		});
 	},

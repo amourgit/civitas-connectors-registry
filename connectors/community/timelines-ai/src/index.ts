@@ -20,10 +20,11 @@ import { newUploadedFile } from './lib/triggers/new-uploaded-file';
 import { newWhatsappAccount } from './lib/triggers/new-whatsapp-account';
 
 export const timelinesAi = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'TimelinesAI',
   auth: timelinesAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/timelines-ai.png',
-  authors: ['LuizDMM', 'sanket-a11y'],
+  logoUrl: 'asset:logos/timelines-ai.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   actions: [
     sendMessageToExistingChat,

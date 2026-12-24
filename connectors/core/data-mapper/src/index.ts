@@ -6,10 +6,10 @@ export const dataMapper = createConnector({
   displayName: 'Data Mapper',
   description: 'Reshape data from earlier steps into a new object.',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/data-mapper.svg',
+  logoUrl: 'asset:logos/new-core/data-mapper.svg',
   auth: ConnectorAuth.None(),
   categories: [ConnectorCategory.CORE],
-  authors: ["kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: [],
   actions: [advancedMapping],
   triggers: [],
 });

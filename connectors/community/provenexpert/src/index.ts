@@ -13,10 +13,10 @@ export const provenexpert = createConnector({
   displayName: 'ProvenExpert',
   description:
     'Collect customer reviews, send survey invitations, and pull rating data from ProvenExpert.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/provenexpert.png',
+  logoUrl: 'asset:logos/provenexpert.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.FORMS_AND_SURVEYS],
   auth: provenExpertAuth,
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     getRatingSummaryAction,
     createSurveyInvitationUrlAction,

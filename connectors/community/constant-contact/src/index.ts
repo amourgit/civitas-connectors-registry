@@ -14,11 +14,12 @@ import { newContactTrigger } from './lib/triggers/new-contact';
 import { updatedContactTrigger } from './lib/triggers/updated-contact';
 
 export const constantContact = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Constant Contact',
   description: 'Email marketing for small businesses',
-  logoUrl: 'https://cdn.activepieces.com/pieces/constant-contact.png',
+  logoUrl: 'asset:logos/constant-contact.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99', 'Talaljaber'],
+  authors: [],
   auth: constantContactAuth,
   actions: [
     createOrUpdateContact,

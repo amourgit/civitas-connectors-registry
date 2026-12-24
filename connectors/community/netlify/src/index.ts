@@ -19,11 +19,12 @@ import { newDeploySucceeded } from './lib/triggers/new-deploy-succeeded';
 import { newFormSubmission } from './lib/triggers/new-form-submission';
 
 export const netlify = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Netlify',
   auth: netlifyAuth,
   description: 'Netlify is a platform for building and deploying websites and apps.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/netlify.png',
-  authors: ['sparkybug'],
+  logoUrl: 'asset:logos/netlify.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [
     listSites,

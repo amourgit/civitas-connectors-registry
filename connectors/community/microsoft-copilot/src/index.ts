@@ -9,10 +9,11 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { getGraphBaseUrl, getMicrosoftCloudFromAuth } from './lib/common/microsoft-cloud';
 
 export const microsoft365Copilot = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Microsoft 365 Copilot',
   auth: microsoft365CopilotAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-copilot.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/microsoft-copilot.png',
+  authors: [],
   actions: [
     chatWithCopilot,
     searchCopilot,

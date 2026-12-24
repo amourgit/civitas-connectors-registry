@@ -51,12 +51,13 @@ import { taskAssignedTrigger } from './lib/triggers/task-assigned';
 import { taskDueTrigger } from './lib/triggers/task-due';
 
 export const taskade = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Taskade',
 	auth: taskadeAuth,
 	categories: [ConnectorCategory.PRODUCTIVITY],
 	description: 'Collaboration platform for remote teams to organize projects, tasks and AI agents.',
-	logoUrl: 'https://cdn.activepieces.com/pieces/taskade.png',
-	authors: ['kishanprmr', 'Talaljaber'],
+	logoUrl: 'asset:logos/taskade.png',
+	authors: [],
 	actions: [
 		createTaskAction,
 		completeTaskAction,

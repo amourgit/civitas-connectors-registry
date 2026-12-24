@@ -17,11 +17,12 @@ import { figmaClient } from './lib/common/client';
 import { fileDeletedTrigger, fileUpdatedTrigger, libraryPublishedTrigger, newCommentTrigger, newFileVersionTrigger } from './lib/triggers/figma-triggers';
 
 export const figma = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Figma',
   description: 'Collaborative interface design tool',
-  logoUrl: 'https://cdn.activepieces.com/pieces/figma.png',
+  logoUrl: 'asset:logos/figma.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
+  authors: [],
   auth: figmaAuth,
   actions: [
     getFileAction,

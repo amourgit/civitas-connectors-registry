@@ -14,12 +14,13 @@ import { newFormResponseTrigger } from './lib/triggers/new-form-response';
 export { deftformAuth };
 
 export const deftform = createConnector({
+  requires: ['public-url'],
     displayName: 'Deftform',
     description: 'Build powerful forms and automate your workflow with Deftform.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/deftform.png',
+    logoUrl: 'asset:logos/deftform.png',
     categories: [ConnectorCategory.FORMS_AND_SURVEYS],
     auth: deftformAuth,
-    authors: ['cumonvip1'],
+    authors: [],
     actions: [
         getWorkspaceDetails,
         getAllForms,

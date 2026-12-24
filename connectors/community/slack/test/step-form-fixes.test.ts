@@ -31,7 +31,7 @@ function actionContext(propsValue: Record<string, unknown>) {
   return {
     auth,
     propsValue,
-    server: { publicUrl: 'https://cloud.activepieces.com/api/' },
+    server: { publicUrl: 'https://registry.example.com/' },
     project: { id: 'proj_1' },
     flows: { current: { id: 'flow_1' } },
   };

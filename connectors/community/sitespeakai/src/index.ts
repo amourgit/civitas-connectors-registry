@@ -11,9 +11,9 @@ export const sitespeakai = createConnector({
   displayName: "SiteSpeakAI",
   description: "Integrate with Sitespeakai to leverage AI-powered chatbots and enhance user interactions on your website.",
   auth: SiteSpeakAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/sitespeakai.png",
+  logoUrl: "asset:logos/sitespeakai.png",
   categories:[ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["Niket2035"],
+  authors: [],
   actions: [sendQuery, createFinetune, deleteFinetune],
   triggers: [newLead],
 });

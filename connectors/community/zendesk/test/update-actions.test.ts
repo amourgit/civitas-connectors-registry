@@ -25,7 +25,7 @@ const customAuth: ZendeskAuthValue = {
   props: {
     email: 'agent@example.com',
     token: 'my-api-token',
-    subdomain: 'activepieceshelp',
+    subdomain: 'examplehelp',
   },
 };
 

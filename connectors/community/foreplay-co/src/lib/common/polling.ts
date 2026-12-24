@@ -19,7 +19,7 @@ function idOf(raw: unknown): string | null {
 function legacyPollingIntervalProp() {
   return Property.Number({
     displayName: 'Polling Interval (minutes)',
-    description: 'No longer used; Activepieces sets the polling schedule.',
+    description: 'No longer used; the registry sets the polling schedule.',
     required: false,
     defaultValue: 5,
   });

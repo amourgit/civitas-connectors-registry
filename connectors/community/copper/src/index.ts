@@ -38,10 +38,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const copper = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Copper',
   auth: CopperAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/copper.png',
-  authors: ['gs03-dev'],
+  logoUrl: 'asset:logos/copper.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.PRODUCTIVITY],
   actions: [
     createPerson,

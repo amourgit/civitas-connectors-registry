@@ -12,12 +12,13 @@ import { formsListResponses } from './lib/actions/forms-list-responses';
 export { googleFormsAuth, getAccessToken, GoogleFormsAuthValue } from './lib/common/common';
 
 export const googleForms = createConnector({
+  requires: ['kv'],
   displayName: 'Google Forms',
   description: 'Receive form responses from Google Forms',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-forms.png',
+  logoUrl: 'asset:logos/google-forms.png',
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","Startouf","OdaiAhmed99"],
+  authors: [],
   auth: googleFormsAuth,
   actions: [
     formsGetForm,

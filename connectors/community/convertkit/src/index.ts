@@ -108,13 +108,14 @@ import {
 } from './lib/triggers';
 
 export const convertkit = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'ConvertKit',
   description: 'Email marketing for creators',
 
   auth: convertkitAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/convertkit.png',
+  logoUrl: 'asset:logos/convertkit.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["Gunther-Schulz","kishanprmr","abuaboud"],
+  authors: [],
   actions: [
     getSubscriberById,
     getSubscriberByEmail,

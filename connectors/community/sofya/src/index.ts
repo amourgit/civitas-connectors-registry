@@ -12,9 +12,9 @@ export const sofya = createConnector({
   displayName: 'Sofya',
   description:
     'Web tools for AI agents: search the web, fetch pages as clean markdown, extract structured data with AI, and run deep multi-source research.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/sofya.png',
+  logoUrl: 'asset:logos/sofya.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['yusufgurdogan'],
+  authors: [],
   auth: sofyaAuth,
   actions: [
     searchAction,

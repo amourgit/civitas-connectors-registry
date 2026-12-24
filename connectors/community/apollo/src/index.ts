@@ -13,8 +13,8 @@ export const apollo = createConnector({
   auth: apolloAuth,
   description:
     'AI sales platform for prospecting, lead gen, and deal automation. Close more deals, faster, with smart data.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/apollo.png',
-  authors: ['abuaboud', 'sanket-a11y'],
+  logoUrl: 'asset:logos/apollo.png',
+  authors: [],
   actions: [
     matchPerson,
     enrichCompany,

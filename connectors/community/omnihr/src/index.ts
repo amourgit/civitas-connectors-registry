@@ -13,8 +13,8 @@ export const omnihr = createConnector({
   description:
     'Smart, all-in-one HR platform for managing employees, time tracking, and HR workflows',
   auth: omnihrAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/omnihr.png',
-  authors: ['arinmak', 'danielpoonwj'],
+  logoUrl: 'asset:logos/omnihr.png',
+  authors: [],
   categories: [ConnectorCategory.HUMAN_RESOURCES],
   actions: [
     getEmployeeSystemId,

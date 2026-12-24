@@ -7,13 +7,14 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { youcanbookmeAuth } from './lib/common/auth';
 
 export const youcanbookme = createConnector({
+  requires: ['public-url'],
   displayName: 'YouCanBookMe',
   auth: youcanbookmeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/youcanbookme.png',
+  logoUrl: 'asset:logos/youcanbookme.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'YouCanBookMe is an online scheduling tool that helps you manage appointments and bookings efficiently.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createprofile,
     retrieveBookingById,

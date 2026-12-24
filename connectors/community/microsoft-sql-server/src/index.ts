@@ -14,9 +14,9 @@ export const mssql = createConnector({
   displayName: 'Microsoft SQL Server',
   description:
     "Microsoft's relational database engine, on-premise or as Azure SQL",
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-sql-server.png',
+  logoUrl: 'asset:logos/microsoft-sql-server.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['OdaiAhmed99'],
+  authors: [],
   auth: mssqlAuth,
   actions: [
     findRowsAction,

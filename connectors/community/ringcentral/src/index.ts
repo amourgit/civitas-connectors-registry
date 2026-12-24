@@ -16,12 +16,13 @@ import { newVoicemail } from './lib/triggers/new-voicemail';
 import { newTeamMessage } from './lib/triggers/new-team-message';
 
 export const ringcentral = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'RingCentral',
   description:
     'Cloud business communications: send SMS, place calls, manage messages, and post to Team Messaging.',
   auth: ringcentralAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/ringcentral.png',
-  authors: ['alexandronic'],
+  logoUrl: 'asset:logos/ringcentral.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     sendSms,

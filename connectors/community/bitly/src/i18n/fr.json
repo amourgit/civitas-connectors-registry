@@ -164,7 +164,7 @@
   "Title Contains": "Le titre contient",
   "Tag Contains": "L'étiquette contient",
   "Include Archived Bitlinks": "Inclure les Bitlinks archivés",
-  "Not used. Activepieces sets how often Bitly is checked.": "Non utilisé. Activepieces définit la fréquence de vérification de Bitly.",
+  "Not used. The caller sets how often Bitly is checked.": "Non utilisé. le registre définit la fréquence de vérification de Bitly.",
   "Match text in the title.": "Faire correspondre le texte dans le titre.",
   "Match text in a tag.": "Faire correspondre le texte dans une étiquette.",
   "Also watch Bitlinks that are archived.": "Surveille également les Bitlinks archivés.",

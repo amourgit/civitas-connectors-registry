@@ -19,16 +19,9 @@ export const apitable = createConnector({
   displayName: 'AITable',
   auth: APITableAuth,
   description: `Interactive spreadsheets with collaboration`,
-  logoUrl: 'https://cdn.activepieces.com/pieces/apitable.png',
+  logoUrl: 'asset:logos/apitable.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: [
-    'alerdenisov',
-    'Abdallah-Alwarawreh',
-    'kishanprmr',
-    'MoShizzle',
-    'abuaboud',
-    'OdaiAhmed99',
-  ],
+  authors: [],
   actions: [
     createRecordAction,
     updateRecordAction,

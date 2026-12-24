@@ -187,7 +187,7 @@ export const convertFileProps = () => ({
   }),
   store_file: Property.Checkbox({
     displayName: 'Store File',
-    description: 'Download and store the converted file in Activepieces',
+    description: 'Download and store the converted file in file storage',
     required: false,
     defaultValue: true,
   }),

@@ -10,11 +10,11 @@ import { quadernoAuth } from './lib/common/auth';
 export const quaderno = createConnector({
   displayName: 'Quaderno',
   auth: quadernoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/quaderno.png',
+  logoUrl: 'asset:logos/quaderno.png',
   categories: [ConnectorCategory.COMMERCE],
   description:
     'Quaderno is a tax software that handles sales tax, VAT, and GST for your online business. Automatically calculates tax, sends receipts and invoices, and provides instant multi-channel tax reports for your sales around the world.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createContact,
     findContact,

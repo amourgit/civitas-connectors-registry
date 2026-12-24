@@ -1,4 +1,4 @@
-import { MarkdownVariant, tryCatch } from '@civitas/connector-sdk';
+import { MarkdownVariant, tryCatch, CLIENT_NAME } from '@civitas/connector-sdk';
 import { DynamicPropsValue, Property } from '@civitas/connector-sdk';
 import { BaserowAuthValue, baserowAuth, baserowAuthHelpers } from '../auth';
 import { makeClient } from './index';
@@ -66,7 +66,7 @@ export function createWebhookTriggerHooks({
         tableId: context.propsValue.table_id,
         url: context.webhookUrl,
         events,
-        name: `Activepieces – ${storeKey}`,
+        name: `${CLIENT_NAME} – ${storeKey}`,
       });
       await context.store.put(storeKey, { webhookId: webhook.id });
     },

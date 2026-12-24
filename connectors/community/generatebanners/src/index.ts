@@ -7,9 +7,9 @@ export const generatebanners = createConnector({
   displayName: 'GenerateBanners',
   description: 'Create banners and social media images from templates.',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/generatebanners.png',
+  logoUrl: 'asset:logos/generatebanners.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ["tpatel","kishanprmr","khaledmashaly","abuaboud"],
+  authors: [],
   auth: generatebannersAuth,
   actions: [renderTemplate],
   triggers: [],

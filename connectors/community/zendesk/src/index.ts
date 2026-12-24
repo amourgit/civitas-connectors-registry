@@ -131,11 +131,12 @@ import { zendeskUpdateUserIdentity } from './lib/actions/ai/users/update-user-id
 import { zendeskUpdateUser } from './lib/actions/ai/users/update-user';
 
 export const zendesk = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Zendesk',
   description: 'Customer service software and support ticket system',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/zendesk.png',
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","aryel780","onyedikachi-david","murex971","Talaljaber"],
+  logoUrl: 'asset:logos/zendesk.png',
+  authors: [],
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   auth: zendeskAuth,
   actions: [

@@ -10,9 +10,9 @@ export const googleDocumentAi = createConnector({
 	description:
 		'Extract text, entities, form fields and tables from documents with Google Document AI processors.',
 	auth: googleDocumentAiAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/google-document-ai.png',
+	logoUrl: 'asset:logos/google-document-ai.png',
 	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.CONTENT_AND_FILES],
-	authors: ['fabio-kozlowski'],
+	authors: [],
 	actions: [
 		processDocumentAction,
 		createCustomApiCallAction({

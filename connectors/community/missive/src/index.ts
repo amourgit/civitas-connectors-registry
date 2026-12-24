@@ -14,10 +14,11 @@ import { newContactBook } from './lib/triggers/new-contact-book';
 import { newContactGroup } from './lib/triggers/new-contact-group';
 
 export const missive = createConnector({
+  requires: ['public-url'],
     displayName: 'Missive',
-    logoUrl: 'https://cdn.activepieces.com/pieces/missive.png',
+    logoUrl: 'asset:logos/missive.png',
     categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.SALES_AND_CRM],
-    authors: ['owuzo', 'onyedikachi-david'],
+    authors: [],
     auth: missiveAuth,
     actions: [
         createContact,

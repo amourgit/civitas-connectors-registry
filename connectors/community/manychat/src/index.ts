@@ -20,8 +20,8 @@ export const manychat = createConnector({
 	description: 'Automations for Instagram, WhatsApp, TikTok, and Messenger marketing.',
 	categories: [ConnectorCategory.MARKETING],
 	auth: manychatAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/manychat.png',
-	authors: ['neo773', 'kishanprmr', 'OdaiAhmed99'],
+	logoUrl: 'asset:logos/manychat.png',
+	authors: [],
 	actions: [
 		addTagToUserAction,
 		createSubscriberAction,

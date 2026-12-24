@@ -40,7 +40,7 @@ function sourceProps() {
     }),
     template_data: Property.Json({
       displayName: 'Template Data',
-      description: 'Values for Rendex {{placeholders}} in the HTML or Markdown, like {"name": "Ada"} (up to 256 KB). Not allowed with URL. Activepieces replaces {{...}} that you type in a field with its own data before Rendex sees it, so placeholders typed here never reach Rendex. Template Data only works when the HTML or Markdown with {{placeholders}} is mapped in from an earlier step (mapped values are passed as-is); otherwise insert the values directly with the data selector.',
+      description: 'Values for Rendex {{placeholders}} in the HTML or Markdown, like {"name": "Ada"} (up to 256 KB). Not allowed with URL. The registry replaces {{...}} that you type in a field with its own data before Rendex sees it, so placeholders typed here never reach Rendex. Template Data only works when the HTML or Markdown with {{placeholders}} is mapped in from an earlier step (mapped values are passed as-is); otherwise insert the values directly with the data selector.',
       required: false,
     }),
   };

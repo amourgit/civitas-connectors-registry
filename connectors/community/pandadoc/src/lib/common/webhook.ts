@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'crypto';
 import { HttpMethod } from '@civitas/connector-common';
-import { DEDUPE_KEY_PROPERTY } from '@civitas/connector-sdk';
+import { DEDUPE_KEY_PROPERTY, CLIENT_NAME } from '@civitas/connector-sdk';
 import { encodeId, isPandaDocStatus, isRecord, pandadocRequest } from './client';
 import { pandadocApi } from './api';
 import { pandadocNormalize, WebhookDocumentEvent } from './normalize';
@@ -35,7 +35,7 @@ async function subscribe({
     method: HttpMethod.POST,
     path: '/webhook-subscriptions',
     body: {
-      name: `Activepieces: ${name}`,
+      name: `${CLIENT_NAME}: ${name}`,
       url: webhookUrl,
       active: true,
       triggers: events,

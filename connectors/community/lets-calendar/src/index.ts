@@ -8,10 +8,10 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const letsCalendar = createConnector({
   displayName: `Let's Calendar`,
   auth: letsCalendarAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/lets-calendar.png',
+  logoUrl: 'asset:logos/lets-calendar.png',
   description: `Let's Calendar is a powerful calendar management tool that helps you organize your schedule, set reminders, and share events with ease.`,
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     addContactToCampaign,
     createCustomApiCallAction({

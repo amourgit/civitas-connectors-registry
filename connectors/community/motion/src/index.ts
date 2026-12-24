@@ -17,10 +17,10 @@ import { motionAuth } from './lib/auth';
 
 export const motion = createConnector({
   displayName: 'Motion',
-  logoUrl: 'https://cdn.activepieces.com/pieces/motion.png',
+  logoUrl: 'asset:logos/motion.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: motionAuth,
-  authors: ['Sanket6652', 'kishanprmr'],
+  authors: [],
   actions: [
     createTask,
     updateTask,

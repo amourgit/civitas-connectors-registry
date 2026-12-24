@@ -7,8 +7,8 @@ import { mixpanelAuth } from './lib/auth';
 export const mixpanel = createConnector({
   displayName: 'Mixpanel',
   description: 'Simple and powerful product analytics that helps everyone make better decisions',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mixpanel.png',
-  authors: ["yann120","kishanprmr","MoShizzle","abuaboud"],
+  logoUrl: 'asset:logos/mixpanel.png',
+  authors: [],
   auth: mixpanelAuth,
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   actions: [

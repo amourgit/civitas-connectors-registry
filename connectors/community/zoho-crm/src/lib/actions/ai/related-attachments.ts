@@ -230,7 +230,7 @@ export const downloadAttachmentAtomic = createAction({
   audience: 'ai',
   usageHints: {
     description:
-      'Downloads one file attachment of a Zoho CRM record by attachment id (from List Attachments) and returns it as a stored file. Link attachments cannot be downloaded. The file size limit of this Activepieces deployment applies. Read-only and idempotent.',
+      'Downloads one file attachment of a Zoho CRM record by attachment id (from List Attachments) and returns it as a stored file. Link attachments cannot be downloaded. The file size limit of this the registry deployment applies. Read-only and idempotent.',
     idempotent: true,
   },
   props: {

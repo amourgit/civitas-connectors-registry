@@ -39,7 +39,7 @@ Leave **Tenant ID** as \`common\` for the default multi-tenant flow, or set it t
 
 export const azureAdAuth = ConnectorAuth.OAuth2({
   description: authDescription,
-  // The {tenantId} placeholder is substituted by Activepieces from the prop
+  // The {tenantId} placeholder is substituted by the registry from the prop
   // below, the same mechanism the Microsoft SharePoint piece uses for {cloud}.
   authUrl: 'https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/authorize',
   tokenUrl: 'https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/token',

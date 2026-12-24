@@ -39,8 +39,8 @@
       displayName: "Aminos",
       auth: aminosAuth,
       categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-      logoUrl: "https://cdn.activepieces.com/pieces/aminos.png",
-      authors: ["buttonsbond"],
+      logoUrl: "asset:logos/aminos.png",
+      authors: [],
       actions: [createUser],
       triggers: [],
     });

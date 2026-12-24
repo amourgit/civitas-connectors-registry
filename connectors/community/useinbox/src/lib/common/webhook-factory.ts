@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { useinboxAuth } from './auth';
 import { useinboxClient } from './client';
@@ -63,7 +63,7 @@ export function createNotifyWebhookTrigger({
         path: '/webhooks',
         body: {
           url: context.webhookUrl,
-          description: `Activepieces ${displayName}`,
+          description: `${CLIENT_NAME} ${displayName}`,
           events: [event.id],
         },
       });

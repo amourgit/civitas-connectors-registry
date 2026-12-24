@@ -26,7 +26,7 @@ export const newDealAddedOrUpdatedTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces New Deal Hook',
+			hookName: 'Example New Deal Hook',
 			events: ['deal_add', 'deal_update'],
 		});
 	},

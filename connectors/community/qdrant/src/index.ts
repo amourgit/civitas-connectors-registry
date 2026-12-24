@@ -16,8 +16,8 @@ export const qdrant = createConnector({
   displayName: 'Qdrant',
   description: 'Make any action on your qdrant vector database',
   auth: qdrantAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/qdrant.png',
-  authors: ["ArmanGiau3","kishanprmr","abuaboud"],
+  logoUrl: 'asset:logos/qdrant.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [
     addPointsToCollection,

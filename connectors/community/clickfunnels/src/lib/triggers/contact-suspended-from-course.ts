@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { clickfunnelsAuth } from '../common/constants';
 import { teamsDropdown, workspacesDropdown } from '../common/props';
 import { clickfunnelsApiService } from '../common/requests';
@@ -33,7 +33,7 @@ export const contactSuspendedFromCourse = createTrigger({
         {
           webhooks_outgoing_endpoint: {
             url: webhookUrl,
-            name: `ActivePieces ${MODULE_NAME} Webhook - ${Date.now()}`,
+            name: `${CLIENT_NAME} ${MODULE_NAME} Webhook - ${Date.now()}`,
             event_type_ids: ['courses/enrollment.suspended'],
           },
         }

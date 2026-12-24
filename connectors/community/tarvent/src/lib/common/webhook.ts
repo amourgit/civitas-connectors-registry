@@ -1,4 +1,4 @@
-import { DEDUPE_KEY_PROPERTY } from '@civitas/connector-sdk';
+import { DEDUPE_KEY_PROPERTY, CLIENT_NAME } from '@civitas/connector-sdk';
 import { tarventClient, TarventWebhookEvent } from './client';
 import { TarventCredentials } from './transport';
 
@@ -143,7 +143,7 @@ function handlers({ type, storeKey }: { type: TarventWebhookType; storeKey: stri
       const params: WebhookParams = context.propsValue ?? {};
       const created = await tarventClient.createWebhook({
         auth: context.auth.props,
-        name: `ActivePieces-${Date.now()}`,
+        name: `${CLIENT_NAME}-${Date.now()}`,
         callBackUrl: context.webhookUrl,
         events: webhookEvents({ type, params }),
         filter: webhookFilter({ type, params }),

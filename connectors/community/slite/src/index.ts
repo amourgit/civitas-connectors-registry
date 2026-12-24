@@ -17,9 +17,9 @@ export const slite = createConnector({
   description:
     'Slite is a modern knowledge base. Create, search, update, and ask questions about your team docs.',
   auth: sliteAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/slite.png',
+  logoUrl: 'asset:logos/slite.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     sliteAskQuestionAction,
     sliteCreateDocAction,

@@ -54,10 +54,10 @@ export { youtrackAuth };
 export const youtrack = createConnector({
   displayName: 'YouTrack',
   description: 'JetBrains project management and issue tracking for agile teams.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/youtrack.png',
+  logoUrl: 'asset:logos/youtrack.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: youtrackAuth,
-  authors: ['cumonvip1', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createIssueAction,
     getIssueAction,

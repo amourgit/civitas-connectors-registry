@@ -37,11 +37,12 @@ import { bexioAuth } from './lib/auth';
 import { bexioAiActions } from './lib/actions/ai';
 
 export const bexio = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Bexio',
   description: 'Swiss business software for accounting, invoicing, and project management',
   auth: bexioAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bexio.png',
-  authors: ["onyedikachi-david", "OdaiAhmed99"],
+  logoUrl: 'asset:logos/bexio.png',
+  authors: [],
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   actions: [
     createManualEntryAction,

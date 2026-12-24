@@ -5,8 +5,7 @@ import {
 	CredentialValueForAuthProperty,
 	Store,
 	TriggerStrategy,
-	tryCatch,
-} from '@civitas/connector-sdk';
+	tryCatch, CLIENT_NAME } from '@civitas/connector-sdk';
 import { Client } from '@microsoft/microsoft-graph-client';
 import { microsoftTeamsProps } from '../common/props';
 import { microsoftTeamsClient } from '../common/client';
@@ -68,7 +67,7 @@ export const newChannelMessageTrigger = createTrigger({
 			user: {
 				'@odata.type': '#microsoft.graph.teamworkUserIdentity',
 				id: '90b3720d-f459-42c1-a02e-a1ecb068',
-				displayName: 'Activepieces',
+				displayName: CLIENT_NAME,
 				userIdentityType: 'aadUser',
 				tenantId: '9b37335a-d996-4a8d-9ae4-a3a04c94',
 			},

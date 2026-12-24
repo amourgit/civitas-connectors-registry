@@ -81,8 +81,8 @@ export const cloudinary = createConnector({
   auth: cloudinaryAuth,
   description: "Cloudinary is a cloud-based image and video management platform that allows you to upload, store, manage, and deliver your media assets. It provides a range of features for image and video optimization, transformation, and delivery.",
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  logoUrl: "https://cdn.activepieces.com/pieces/cloudinary.png",
-  authors: ['Sanket6652','onyedikachi-david'],
+  logoUrl: "asset:logos/cloudinary.png",
+  authors: [],
   actions: [
     uploadResource,
     deleteResource,

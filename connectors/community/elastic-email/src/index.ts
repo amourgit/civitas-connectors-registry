@@ -20,8 +20,8 @@ export const elasticEmail = createConnector({
   description:
     'Email delivery and marketing platform for sending emails, managing contacts, campaigns, and segments.',
   auth: elasticEmailAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/elastic-email.png',
-  authors: ['Harmatta'],
+  logoUrl: 'asset:logos/elastic-email.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   actions: [
     addContactAction,

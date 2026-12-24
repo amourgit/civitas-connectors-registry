@@ -60,11 +60,12 @@ To obtain your API key:
 });
 
 export const woodpecker = createConnector({
+  requires: ['public-url'],
   displayName: 'Woodpecker',
   description: 'Cold email automation tool for sales teams to send personalized outreach campaigns',
   auth: woodpeckerAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/woodpecker.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/woodpecker.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addProspectToCampaign,

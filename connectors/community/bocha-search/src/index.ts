@@ -9,9 +9,9 @@ export const bocha = createConnector({
   displayName: 'Bocha',
   description:
     'Web search API for AI agents, providing real-time web pages, images, and news.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bocha-search.png',
+  logoUrl: 'asset:logos/bocha-search.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['BochaLab'],
+  authors: [],
   auth: bochaAuth,
   actions: [
     webSearchAction,

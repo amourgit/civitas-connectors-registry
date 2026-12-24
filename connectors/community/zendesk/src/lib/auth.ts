@@ -25,7 +25,7 @@ export const zendeskCustomAuth = ConnectorAuth.CustomAuth({
       required: true,
     }),
     subdomain: Property.ShortText({
-      displayName: 'Organization (e.g activepieceshelp)',
+      displayName: 'Organization (e.g examplehelp)',
       description: 'The subdomain of your Zendesk instance',
       required: true,
     }),
@@ -46,7 +46,7 @@ export const zendeskOAuth2Auth = ConnectorAuth.OAuth2({
   description: oauth2Markdown,
   props: {
     subdomain: Property.ShortText({
-      displayName: 'Organization (e.g activepieceshelp)',
+      displayName: 'Organization (e.g examplehelp)',
       description: 'The organization name can be found in the URL (e.g https://ORGANIZATION_NAME.zendesk.com).',
       required: true,
     }),

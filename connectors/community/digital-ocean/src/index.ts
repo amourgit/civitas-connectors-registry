@@ -18,10 +18,10 @@ import {
 export const digitalOcean = createConnector({
   displayName: 'DigitalOcean',
   auth: digitalOceanAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/digital-ocean.png',
+  logoUrl: 'asset:logos/digital-ocean.png',
   description: 'Cloud infrastructure provider for developers.',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     listDomains,
     createDomain,

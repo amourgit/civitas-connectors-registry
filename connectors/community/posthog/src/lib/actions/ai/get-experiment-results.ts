@@ -91,7 +91,7 @@ export const getExperimentResults = createAction({
             auth: auth.props,
             method: HttpMethod.POST,
             path: posthogClient.projectPath({ auth: auth.props, segments: ['query'] }),
-            body: { query: { kind: 'ExperimentQuery', experiment_id: Number(experimentId), metric }, name: 'activepieces' },
+            body: { query: { kind: 'ExperimentQuery', experiment_id: Number(experimentId), metric }, name: 'example' },
           }),
         );
         metrics.push({ ...summary, error: null, control: variant(body['baseline']), variants: arrayOf(body['variant_results']).map(variant) });

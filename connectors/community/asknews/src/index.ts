@@ -14,10 +14,11 @@ import { alertForQuery } from './lib/triggers/alert-for-query';
 const ASKNEWS_BASE_URL = 'https://api.asknews.app/v1';
 
 export const asknews = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'AskNews',
   auth: asknewsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/asknews.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/asknews.png',
+  authors: [],
   categories: [ConnectorCategory.COMMERCE],
   description: 'Search, summarize and track real-time and historical news.',
   actions: [

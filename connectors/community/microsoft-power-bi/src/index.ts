@@ -16,12 +16,13 @@ import { importFileAction } from './lib/actions/import-file';
 import { microsoftPowerBiAuth } from './lib/auth';
 
 export const microsoftPowerBi = createConnector({
+  requires: ['files'],
   displayName: 'Microsoft Power BI',
   description: 'Create and manage Power BI datasets and reports, and push data to them',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-power-bi.png',
+  logoUrl: 'asset:logos/microsoft-power-bi.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: microsoftPowerBiAuth,
-  authors: ['calladodan','kishanprmr'],
+  authors: [],
   actions: [
     createDatasetAction,
     pushRowsToDatasetTableAction,

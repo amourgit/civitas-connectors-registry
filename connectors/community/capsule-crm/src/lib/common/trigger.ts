@@ -1,8 +1,7 @@
 import {
   createTrigger,
   OutputSchema,
-  TriggerStrategy,
-} from '@civitas/connector-sdk';
+  TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { capsuleCrmAuth } from './auth';
 import { capsuleCrmClient } from './client';
 
@@ -42,7 +41,7 @@ export const capsuleCrmCreateTrigger = ({
         params: {
           targetUrl: context.webhookUrl,
           event: event,
-          description: `Activepieces - ${displayName}`,
+          description: `${CLIENT_NAME} - ${displayName}`,
         },
       });
       try {

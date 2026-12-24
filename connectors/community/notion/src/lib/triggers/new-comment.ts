@@ -6,8 +6,7 @@ import {
 import {
   createTrigger,
   TriggerStrategy,
-  CredentialValueForAuthProperty,
-} from '@civitas/connector-sdk';
+  CredentialValueForAuthProperty, CLIENT_NAME } from '@civitas/connector-sdk';
 import dayjs from 'dayjs';
 import { getNotionToken, NotionAuthValue, notionCommon } from '../common';
 import { Client } from '@notionhq/client';
@@ -63,7 +62,7 @@ export const newComment = createTrigger({
     ],
     display_name: {
       type: 'integration',
-      resolved_name: 'Activepieces',
+      resolved_name: CLIENT_NAME,
     },
   },
   type: TriggerStrategy.POLLING,

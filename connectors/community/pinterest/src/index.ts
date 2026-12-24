@@ -40,11 +40,12 @@ import { newFollower } from './lib/triggers/new-follower';
 import { newPinOnBoard } from './lib/triggers/new-pin-on-board';
 
 export const pinterest = createConnector({
+  requires: ['kv'],
   displayName: 'Pinterest',
   auth: pinterestAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pinterest.png',
+  logoUrl: 'asset:logos/pinterest.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['Sanket6652', 'Talaljaber', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createPin,
     createBoard,

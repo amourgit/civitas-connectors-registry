@@ -16,11 +16,12 @@ import { newFolder } from './lib/triggers/new-folder';
 import { newSubtask } from './lib/triggers/new-subtask';
 
 export const wrike = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "Wrike",
   auth: wrikeAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/wrike.png",
+  logoUrl: "asset:logos/wrike.png",
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['owuzo','sanket-a11y'],
+  authors: [],
   actions: [
     createTask,
     updateTask,

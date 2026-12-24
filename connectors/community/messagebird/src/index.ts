@@ -9,9 +9,9 @@ export const messagebird = createConnector({
   displayName: 'MessageBird',
   description: 'Unified CRM for Marketing, Service & Payments',
   auth: birdAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/messagebird.png',
+  logoUrl: 'asset:logos/messagebird.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
-  authors: ['kishanprmr', 'geekyme','prasanna2000-max'],
+  authors: [],
   actions: [
     sendSMSAction,
     listMessages,

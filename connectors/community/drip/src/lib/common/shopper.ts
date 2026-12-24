@@ -13,7 +13,7 @@ export const shopperProps = {
     description: 'Store platform in lower snake_case. Provider + ID identify the record.',
     placeholder: 'shopify',
     required: true,
-    defaultValue: 'activepieces',
+    defaultValue: 'example',
   }),
   initialStatus: Property.StaticDropdown({
     displayName: 'New Person Status',

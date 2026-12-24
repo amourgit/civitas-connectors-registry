@@ -1,8 +1,7 @@
 import {
   createTrigger,
   Property,
-  TriggerStrategy,
-} from '@civitas/connector-sdk';
+  TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import {
   HttpMethod,
   httpClient,
@@ -133,7 +132,7 @@ export const newUser = createTrigger({
         authentication: getZendeskAuthentication(authentication),
         body: {
           webhook: {
-            name: `Activepieces New User Webhook - ${Date.now()}`,
+            name: `${CLIENT_NAME} New User Webhook - ${Date.now()}`,
             endpoint: context.webhookUrl,
             http_method: 'POST',
             request_format: 'json',

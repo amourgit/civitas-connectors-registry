@@ -132,9 +132,9 @@ export const mastodon = createConnector({
   displayName: 'Mastodon',
   description: 'Open-source decentralized social network',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/mastodon.png',
+  logoUrl: 'asset:logos/mastodon.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ["denieler","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   auth: mastodonAuth,
   actions: [
     postStatus,

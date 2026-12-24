@@ -25,12 +25,13 @@ import { disputeUpdatedTrigger } from "./lib/triggers/dispute-updated";
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const pinchPayments = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "Pinch Payments",
   description: "Australian payment processing platform for direct debits, credit cards, and recurring payments. Create payers, process payments, manage subscriptions, and handle payment sources with comprehensive webhook support.",
   auth: pinchPaymentsAuth,
   categories: [ConnectorCategory.PAYMENT_PROCESSING],
-  logoUrl: "https://cdn.activepieces.com/pieces/pinch-payments.jpg",
-  authors: ['onyedikachi-david', 'dkarzon'],
+  logoUrl: "asset:logos/pinch-payments.jpg",
+  authors: [],
   actions: [
     createOrUpdatePayerAction,
     createRealtimePaymentAction,

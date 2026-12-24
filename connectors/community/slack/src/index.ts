@@ -96,9 +96,10 @@ import { unarchiveChannelAction } from './lib/actions/unarchive-channel.action';
 export { slackAuth, slackOAuth2Auth } from './lib/auth';
 
 export const slack = createConnector({
+  requires: ['files', 'public-url'],
   displayName: 'Slack',
   description: 'Channel-based messaging platform',
-  logoUrl: 'https://cdn.activepieces.com/pieces/slack.png',
+  logoUrl: 'asset:logos/slack.png',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: slackAuth,
   events: {
@@ -188,16 +189,7 @@ export const slack = createConnector({
       return signature === computedSignature;
     },
   },
-  authors: [
-    'rita-gorokhod',
-    'AdamSelene',
-    'Abdallah-Alwarawreh',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-  ],
+  authors: [],
   actions: [
     addRectionToMessageAction,
     slackSendDirectMessageAction,

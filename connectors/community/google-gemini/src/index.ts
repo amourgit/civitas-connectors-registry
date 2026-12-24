@@ -14,12 +14,13 @@ import { generateContentWithFileSearchAction } from './lib/actions/generate-cont
 import { googleGeminiAuth } from './lib/auth';
 
 export const googleGemini = createConnector({
+  requires: ['files'],
   displayName: 'Google Gemini',
   auth: googleGeminiAuth,
   description: 'Generate text, images, video and speech with Google Gemini.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-gemini.png',
+  logoUrl: 'asset:logos/google-gemini.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["pfernandez98","kishanprmr","MoShizzle","AbdulTheActivePiecer","abuaboud"],
+  authors: [],
   actions: [
     generateContentAction,
     generateContentWithFileSearchAction,

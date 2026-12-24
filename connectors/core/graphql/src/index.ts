@@ -6,9 +6,9 @@ import { ConnectorCategory } from "@civitas/connector-sdk";
     export const graphql = createConnector({
       displayName: "GraphQL",
       auth: ConnectorAuth.None(),
-      logoUrl: "https://cdn.activepieces.com/pieces/graphql.svg",
+      logoUrl: "asset:logos/graphql.svg",
       categories:[ConnectorCategory.CORE],
-      authors: ['mahmuthamet'],
+      authors: [],
       actions: [query],
       triggers: [],
     });

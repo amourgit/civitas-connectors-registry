@@ -53,8 +53,8 @@ export const paymentsApiV3Payments = createConnector({
   description: `Connect with TrueLayer to leverage secure open banking services. This integration allows seamless interaction with TrueLayer's API to manage various financial processes.`,
   auth: trueLayerCommon.auth,
   categories: [ConnectorCategory.PAYMENT_PROCESSING],
-  logoUrl: 'https://cdn.activepieces.com/pieces/truelayer.png',
-  authors: ['ahmad-swanblocks'],
+  logoUrl: 'asset:logos/truelayer.png',
+  authors: [],
   actions: [
     createPayout,
     getPayout,

@@ -17,8 +17,8 @@ export const cashfreeTriggers = createConnector({
   description: 'Cashfree Payments integration for processing payments, refunds, and managing payment links and cashgrams.',
   auth: cashfreePaymentsAuth,
   logoUrl:
-    'https://cdn.activepieces.com/pieces/cashfree-payments.png',
-  authors: ['kartikvyas', 'sanket-a11y'],
+    'asset:logos/cashfree-payments.png',
+  authors: [],
   actions: [
     createOrder,
     createPaymentLink,

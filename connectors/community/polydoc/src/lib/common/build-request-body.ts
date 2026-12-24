@@ -3,7 +3,7 @@ import type { JsonObject, PolyDocOperation, PolyDocParams, PolyDocRequest } from
 
 /**
  * Pure assembly of the PolyDoc request body from resolved action params. No I/O
- * and no Activepieces references, so it is unit-testable in isolation and stays
+ * and no the registry references, so it is unit-testable in isolation and stays
  * the single source of truth for the request shape across all actions.
  */
 

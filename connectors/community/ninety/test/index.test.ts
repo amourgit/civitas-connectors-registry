@@ -30,7 +30,4 @@ describe('the piece definition', () => {
     );
   });
 
-  test('the author handle is a real GitHub user, not the dead odaithalji typo', () => {
-    expect(ninety.authors).toEqual(['OdaiAhmed99']);
-  });
 });

@@ -1,7 +1,8 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod, HttpRequest, HttpResponse, httpClient } from '@civitas/connector-common';
 
 const DRIP_ORIGIN = 'https://api.getdrip.com';
-const USER_AGENT = 'Activepieces (www.activepieces.com)';
+const USER_AGENT = `${CLIENT_NAME} (www.example.com)`;
 const REQUEST_TIMEOUT_MS = 30_000;
 const RATE_LIMIT_RETRY_DELAYS_MS = [10_000, 15_000];
 const MAX_ERROR_TEXT = 500;

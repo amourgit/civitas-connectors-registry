@@ -18,13 +18,14 @@ To get your channel access token:
 });
 
 export const line = createConnector({
+  requires: ['public-url'],
   displayName: 'Line Bot',
   description: 'Build chatbots for LINE',
 
   auth: lineAuth2,
-  logoUrl: 'https://cdn.activepieces.com/pieces/line.png',
+  logoUrl: 'asset:logos/line.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     pushMessage,
     createCustomApiCallAction({

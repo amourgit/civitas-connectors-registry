@@ -20,13 +20,14 @@ import { postScheduled } from './lib/triggers/post-scheduled';
 import { postFailed } from './lib/triggers/post-failed';
 
 export const sendIt = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'SendIt',
   description:
     'Multi-platform social media publishing. Schedule and publish content to LinkedIn, Instagram, Threads, TikTok, X, and 30+ more platforms.',
   auth: sendItAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/send-it.png',
+  logoUrl: 'asset:logos/send-it.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['infiniteappsai', 'sanket-a11y', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     publishPost,
     schedulePost,

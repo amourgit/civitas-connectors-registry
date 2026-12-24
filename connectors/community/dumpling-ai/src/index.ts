@@ -17,8 +17,8 @@ export const dumplingAi = createConnector({
 	displayName: 'Dumpling AI',
 	description: 'Transform unstructured website content into clean, AI-ready data',
 	auth: dumplingAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/dumpling-ai.png',
-	authors: ['neo773'],
+	logoUrl: 'asset:logos/dumpling-ai.png',
+	authors: [],
 	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
 	actions: [
 		webSearch,

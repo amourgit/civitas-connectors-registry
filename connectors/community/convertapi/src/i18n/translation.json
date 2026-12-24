@@ -94,7 +94,7 @@
   "Conversion Cost": "Conversion Cost",
   "PDF Parts": "PDF Parts",
   "Converted Files": "Converted Files",
-  "The converted file, stored in Activepieces. Pass this to any step that takes a file input.": "The converted file, stored in Activepieces. Pass this to any step that takes a file input.",
+  "The converted file, stored in the registry. Pass this to any step that takes a file input.": "The converted file, stored in the registry. Pass this to any step that takes a file input.",
   "Name of the output file, including its extension.": "Name of the output file, including its extension.",
   "Extension of the output file without the dot, such as pdf or jpg. Empty when ConvertAPI does not report one.": "Extension of the output file without the dot, such as pdf or jpg. Empty when ConvertAPI does not report one.",
   "Size of the output file in bytes.": "Size of the output file in bytes.",

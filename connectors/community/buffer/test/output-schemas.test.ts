@@ -106,10 +106,10 @@ const SELECTION_POST = {
   metadata: {
     __typename: 'BlueskyPostMetadata',
     linkAttachment: {
-      url: 'https://www.activepieces.com',
+      url: 'https://www.example.com',
       title: 'Unify your team\'s AI',
       text: 'Chat, agents, flows, tables, and 770+ apps in one workspace, so your whole team works with AI in the tools they already use. Open source at the core.',
-      thumbnail: 'https://www.activepieces.com/og-default.jpg',
+      thumbnail: 'https://www.example.com/og-default.jpg',
     },
   },
 };

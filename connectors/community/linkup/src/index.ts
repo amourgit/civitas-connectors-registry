@@ -8,9 +8,9 @@ export const linkup = createConnector({
   displayName: 'Linkup',
   description: 'Linkup is a web search engine for AI apps. Connect your AI application to the internet and get grounding data to enrich your AI\'s output.',
   auth: linkupAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/linkup.png',
+  logoUrl: 'asset:logos/linkup.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [search, fetch],
   triggers: [],
 });

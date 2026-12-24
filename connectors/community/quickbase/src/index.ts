@@ -14,9 +14,9 @@ import { quickbaseAuth } from './lib/auth';
 export const quickbase = createConnector({
   displayName: 'Quickbase',
   auth: quickbaseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/quickbase.png',
+  logoUrl: 'asset:logos/quickbase.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['sparkybug','sanket-a11y'],
+  authors: [],
   actions: [
     createRecord,
     updateRecord,

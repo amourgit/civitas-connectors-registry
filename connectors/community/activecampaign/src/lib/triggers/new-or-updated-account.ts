@@ -26,7 +26,7 @@ export const newOrUpdatedAccountTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces New Account Hook',
+			hookName: 'Example New Account Hook',
 			events: ['account_add', 'account_update'],
 		});
 	},

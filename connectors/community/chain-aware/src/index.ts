@@ -13,8 +13,8 @@ export const chainAware = createConnector({
   displayName: 'ChainAware.AI',
   description: 'Detect risky wallet behavior',
   auth: chainAwareAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/chain-aware.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/chain-aware.png',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     auditWalletAddress,

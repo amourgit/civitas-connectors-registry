@@ -1,8 +1,7 @@
 import { buildAuthHeaders, McpAuthConfig, McpAuthType, McpProtocol } from './mcp-auth';
 import {
   CredentialType,
-  CredentialValueForAuthProperty,
-} from '@civitas/connector-sdk';
+  CredentialValueForAuthProperty, CLIENT_NAME } from '@civitas/connector-sdk';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
@@ -20,7 +19,7 @@ async function connect(auth: McpClientAuthValue): Promise<Client> {
       ? new SSEClientTransport(url, { requestInit: { headers } })
       : new StreamableHTTPClientTransport(url, { requestInit: { headers } });
 
-  const client = new Client({ name: 'activepieces-mcp-client', version: '1.0.0' });
+  const client = new Client({ name: `${CLIENT_NAME}-mcp-client`, version: '1.0.0' });
   await client.connect(transport);
   return client;
 }

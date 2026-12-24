@@ -23,12 +23,13 @@ import { textToImage } from './lib/actions/text-to-image';
 import { upscaleImage } from './lib/actions/upscale-image';
 
 export const stabilityAi = createConnector({
+  requires: ['files'],
   displayName: 'Stability AI',
   description:
     'Generate, edit, upscale and restyle images with Stability AI models such as Stable Image Ultra, Core and Stable Diffusion 3.5.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/stability-ai.png',
+  logoUrl: 'asset:logos/stability-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['Willianwg', 'camilou', 'kishanprmr', 'MoShizzle', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
+  authors: [],
   auth: stabilityAiAuth,
   actions: [
     generateImage,

@@ -14,11 +14,12 @@ import { appointmentCanceledTrigger, appointmentScheduledTrigger } from './lib/t
 import { acuitySchedulingAuth } from './lib/auth';
 
 export const acuityScheduling = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Acuity Scheduling',
-	logoUrl: 'https://cdn.activepieces.com/pieces/acuity-scheduling.png',
+	logoUrl: 'asset:logos/acuity-scheduling.png',
 	auth: acuitySchedulingAuth,
 	categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.SALES_AND_CRM],
-	authors: ['onyedikachi-david', 'kishanprmr'],
+	authors: [],
 	actions: [
 		addBlockedTimeAction,
 		createAppointmentAction,

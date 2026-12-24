@@ -16,10 +16,10 @@ export const descript = createConnector({
   displayName: 'Descript',
   description:
     'AI-powered video and podcast editor. Import media, run AI edits with Underlord, and publish.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/descript.png',
+  logoUrl: 'asset:logos/descript.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   auth: descriptAuth,
-  authors: ['hugh-codes', 'onyedikachi-david'],
+  authors: [],
   actions: [
     descriptImportMediaAction,
     descriptAgentEditAction,

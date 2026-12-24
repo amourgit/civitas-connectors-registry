@@ -6,11 +6,12 @@ import { mattermostAuth } from './lib/auth';
 import { mattermostClient } from './lib/common/client';
 
 export const mattermost = createConnector({
+  requires: ['files'],
   displayName: 'Mattermost',
   description: 'Open-source, self-hosted Slack alternative',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mattermost.png',
+  logoUrl: 'asset:logos/mattermost.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
+  authors: [],
   auth: mattermostAuth,
   actions: [
     sendMessageAction,

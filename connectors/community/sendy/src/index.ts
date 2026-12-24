@@ -16,9 +16,9 @@ export const sendy = createConnector({
   displayName: 'Sendy',
   description: 'Self-hosted email marketing software',
   auth: sendyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sendy.png',
+  logoUrl: 'asset:logos/sendy.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["joeworkman","kishanprmr","abuaboud","Talaljaber"],
+  authors: [],
   actions: [
     countAction,
     createCampaignAction,

@@ -5,7 +5,7 @@ import { FIRECRAWL_API_BASE_URL } from './common/common';
 const markdownDescription = `
 Follow these steps to obtain your Firecrawl API Key:
 
-1. Sign in or create an account at [Firecrawl](https://www.firecrawl.dev/app/api-keys?utm_source=activepieces&utm_medium=integration).
+1. Sign in or create an account at [Firecrawl](https://www.firecrawl.dev/app/api-keys?utm_source=connector-registry&utm_medium=integration).
 2. Copy your API key from the API Keys page.
 `;
 

@@ -1,5 +1,5 @@
 import { HttpError, httpClient, HttpMethod } from '@civitas/connector-common';
-import { tryCatch } from '@civitas/connector-sdk';
+import { tryCatch, CLIENT_NAME } from '@civitas/connector-sdk';
 import { getAppOnlyToken } from './graph';
 import { microsoftCloud } from './microsoft-cloud';
 
@@ -80,7 +80,7 @@ const createChannelConversation = async ({
 		headers: { Authorization: `Bearer ${botToken}` },
 		body: {
 			isGroup: true,
-			bot: { id: `28:${botAppId}`, name: 'Activepieces' },
+			bot: { id: `28:${botAppId}`, name: CLIENT_NAME },
 			channelData: {
 				channel: { id: channelId },
 				tenant: { id: tenantId },
@@ -102,7 +102,7 @@ function describeConversationError(error: Error): string {
 		return 'Microsoft rejected the bot token. Check that the Microsoft Teams channel is enabled on the Azure Bot resource.';
 	}
 	if (status === 403 || status === 404) {
-		return "Activepieces Bot is not installed in this team. Upload the bot's Teams app package and add it to this team, then try again.";
+		return "The registry bot is not installed in this team. Upload the bot's Teams app package and add it to this team, then try again.";
 	}
 	return describeFailure({ error, fallback: 'Failed to send the Teams channel message' });
 }

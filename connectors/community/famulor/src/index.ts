@@ -69,11 +69,12 @@ export const famulorAuth =  ConnectorAuth.SecretText({
   })
 
 export const famulor = createConnector({
+  requires: ['public-url'],
   displayName: "Famulor AI - Voice Agent",
   auth:famulorAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/famulor.png",
+  logoUrl: "asset:logos/famulor.png",
   description: "AI-powered calling and SMS platform. Automate outbound campaigns, manage leads, and get real-time call analytics.",
-  authors: ['bekservice', 'onyedikachi-david'],
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addLead,

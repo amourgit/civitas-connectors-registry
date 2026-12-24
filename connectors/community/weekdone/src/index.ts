@@ -13,9 +13,9 @@ export const weekdone = createConnector({
   displayName: 'Weekdone',
   description: 'OKR & weekly status reporting tool for teams.',
   auth: weekdoneAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/weekdone.png',
+  logoUrl: 'asset:logos/weekdone.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     createItemAction,
     updateItemAction,

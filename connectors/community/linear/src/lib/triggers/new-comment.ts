@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { linearAuth } from '../..';
 import { linearWebhook } from '../common/webhook';
 import { commentWebhookOutputSchema } from '../output-schemas';
@@ -27,7 +27,7 @@ export const linearNewComment = createTrigger({
       store: context.store,
       storeKey: '_new_comment_trigger',
       input: {
-        label: 'ActivePieces New Comment',
+        label: `${CLIENT_NAME} New Comment`,
         url: context.webhookUrl,
         resourceTypes: ['Comment'],
         allPublicTeams: true,

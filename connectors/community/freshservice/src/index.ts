@@ -105,11 +105,12 @@ For the domain, enter your subdomain. For example, if your URL is **mycompany.fr
 });
 
 export const freshservice = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Freshservice',
   description: 'IT service management software for ticketing, asset management, and IT operations.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/freshservice.png',
+  logoUrl: 'asset:logos/freshservice.png',
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
-  authors: ['AhmadTash', 'OdaiAhmed99'],
+  authors: [],
   auth: freshserviceAuth,
   actions: [
     createTicket,

@@ -10,9 +10,10 @@ export const logsnagAuth = ConnectorAuth.SecretText({
 });
 
 export const logsnag = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'LogSnag',
   auth: logsnagAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/logsnag.png',
+  logoUrl: 'asset:logos/logsnag.png',
   authors: [],
   actions: [
     createEvent,

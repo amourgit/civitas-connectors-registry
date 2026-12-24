@@ -16,12 +16,13 @@ import { listContactGroups, listProducts, searchContacts } from './lib/actions/a
 import { CHARGEKEEP_BASE_URLS, chargekeepClient } from './lib/common/client';
 
 export const chargekeep = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'ChargeKeep',
   description: 'Easy-to-use recurring and one-time payments software for Stripe & PayPal',
   auth: chargekeepAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/chargekeep.png',
+  logoUrl: 'asset:logos/chargekeep.png',
   categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
-  authors: ['Trayshmhirk', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     addOrUpdateContact,
     addOrUpdateContactExtended,

@@ -4,11 +4,12 @@ import { instaChartsGenerateChartImageAction } from "./lib/actions/generate-char
 import { instaChartsAuth } from './lib/auth';
 
 export const instaCharts = createConnector({
+  requires: ['files'],
   displayName: "InstaCharts",
   description: "Chart creation and visualization platform",
-  logoUrl: "https://cdn.activepieces.com/pieces/insta-charts.png",
+  logoUrl: "asset:logos/insta-charts.png",
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.PRODUCTIVITY],
-  authors: ['onyedikachi-david'],
+  authors: [],
   auth: instaChartsAuth,
   actions: [
     instaChartsGenerateChartImageAction,

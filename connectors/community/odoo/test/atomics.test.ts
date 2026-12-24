@@ -502,7 +502,7 @@ describe('find and download guards', () => {
       return [{ id: 5, name: 'big.pdf', mimetype: 'application/pdf', file_size: 30 * 1024 * 1024, type: 'binary', url: false }];
     } });
     await expect(odooDownloadAttachment.run(actionCtx({ propsValue: { attachment_id: 5 } }))).rejects.toThrow(
-      'Attachment 5 (big.pdf) is 30.0 MB, larger than the 25 MB file limit of this Activepieces instance. It was not downloaded.',
+      'Attachment 5 (big.pdf) is 30.0 MB, larger than the 25 MB file limit of this registry. It was not downloaded.',
     );
     expect(reads).toEqual([['name', 'mimetype', 'file_size', 'type', 'url']]);
   });

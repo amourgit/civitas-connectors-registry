@@ -17,10 +17,10 @@ import { newCommentTrigger } from './lib/triggers/new-comment';
 export const frill = createConnector({
   displayName: 'Frill',
   description: 'Collect feedback, manage ideas, and publish announcements with Frill.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/frill.png',
+  logoUrl: 'asset:logos/frill.png',
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
   auth: frillAuth,
-  authors: ['simonmann2', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createIdea,
     updateIdea,

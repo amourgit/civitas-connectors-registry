@@ -10,8 +10,8 @@ export const mailchain = createConnector({
   auth: mailchainCommon.auth,
   categories: [],
   logoUrl:
-    'https://cdn.activepieces.com/pieces/mailchain.png',
-  authors: ['ahmad-swanblocks'],
+    'asset:logos/mailchain.png',
+  authors: [],
   actions: [getAuthenticatedUser, sendEmail],
   triggers: [],
 });

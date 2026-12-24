@@ -11,8 +11,8 @@ export const gameballAuth = ConnectorAuth.SecretText({
 export const gameball = createConnector({
   displayName: "Gameball",
   auth: gameballAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/gameball.png",
-  authors: ["Raamyy"],
+  logoUrl: "asset:logos/gameball.png",
+  authors: [],
   actions: [sendEvent],
   triggers: [],
 });

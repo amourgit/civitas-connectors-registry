@@ -50,12 +50,13 @@ import { deleteLabel } from './lib/actions/ai/delete-label';
 import { newSubmission } from './lib/triggers/new-submission';
 
 export const jotform = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Jotform',
   description: 'Create online forms and surveys',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/jotform.svg',
+  logoUrl: 'asset:logos/jotform.svg',
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud", "PFernandez98", "Talaljaber"],
+  authors: [],
   auth: jotformAuth,
   actions: [
     getUserDetails,

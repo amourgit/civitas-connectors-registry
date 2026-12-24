@@ -16,9 +16,9 @@ export const quickbooksDesktopConductor = createConnector({
   description:
     'Sync invoices, bills, customers, vendors and payments with QuickBooks Desktop through the Conductor API bridge.',
   auth: quickbooksDesktopConductorAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/quickbooks.png',
+  logoUrl: 'asset:logos/quickbooks.png',
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ['OdaiAhmed99'],
+  authors: [],
   actions: [
     upsertCustomerAction,
     upsertVendorAction,

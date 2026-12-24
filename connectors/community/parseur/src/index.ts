@@ -15,12 +15,13 @@ import { newMailboxTrigger } from './lib/triggers/new-mailbox';
 import { newTableFieldProcessedTrigger } from './lib/triggers/new-table-field-processed';
 
 export const parseur = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Parseur',
   description:
     'Parseur is a document/email parsing tool that extracts structured data from emails, attachments, PDFs, invoices, forms, etc. It supports dynamic templates and table fields, and delivers parsed output to integrations (e.g. via webhook or API). This integration enables reactive workflows based on new processed documents, failed processing, mailbox changes, and more.',
   auth: parseurAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/parseur.png',
-  authors: ['LuizDMM'],
+  logoUrl: 'asset:logos/parseur.png',
+  authors: [],
   actions: [
     getParsedDocumentByIdAction,
     createDocumentAction,

@@ -6,7 +6,7 @@ import type {
   FileAndStageBindStatement,
   SnowflakeError,
 } from 'snowflake-sdk';
-import { CredentialType } from '@civitas/connector-sdk';
+import { CredentialType, CLIENT_NAME } from '@civitas/connector-sdk';
 import { loadSnowflakeSdk } from './sdk';
 import { normalizePrivateKey } from './private-key';
 
@@ -230,7 +230,7 @@ function emptyToUndefined(value: string | undefined): string | undefined {
   return trimmed === '' ? undefined : trimmed;
 }
 
-export const DEFAULT_APPLICATION_NAME = 'ActivePieces';
+export const DEFAULT_APPLICATION_NAME = CLIENT_NAME;
 export const MAX_STATEMENT_TIMEOUT_SECONDS = 540;
 
 const ACCOUNT_IDENTIFIER_HINT =
@@ -246,7 +246,7 @@ const CONNECTION_ERROR_HINTS: Record<string, string> = {
   '390303':
     'The Snowflake OAuth access token is invalid. Reconnect the OAuth connection.',
   '390422':
-    'Snowflake blocked this login because of a network policy on the account or user. Allow Activepieces IP addresses in the network policy.',
+    'Snowflake blocked this login because of a network policy on the account or user. Allow the registry IP addresses in the network policy.',
   '250001':
     'Could not connect to Snowflake. Check the Account Identifier (for example orgname-accountname) in your connection.',
   '401001': ACCOUNT_IDENTIFIER_HINT,

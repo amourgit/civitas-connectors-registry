@@ -38,10 +38,10 @@ export const granola = createConnector({
   displayName: 'Granola',
   description:
     'AI-powered meeting notes — automatically captures and summarizes your meetings.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/granola.png',
+  logoUrl: 'asset:logos/granola.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: granolaAuth,
-  authors: ['bst1n'],
+  authors: [],
   actions: [
     listNotesAction,
     getNoteAction,

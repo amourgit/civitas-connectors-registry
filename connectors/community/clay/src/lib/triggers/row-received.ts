@@ -42,8 +42,8 @@ Clay cannot register a webhook for you, so paste this URL into Clay yourself:
         }),
     },
     sampleData: {
-        Domain: 'activepieces.com',
-        Company: 'Activepieces',
+        Domain: 'example.com',
+        Company: 'Example Inc',
     },
 
     async onEnable() {

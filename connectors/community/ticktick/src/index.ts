@@ -58,10 +58,11 @@ import { ticktickAuth } from './lib/auth';
 import { TICKTICK_API_BASE_URL } from './lib/common/constants';
 
 export const ticktick = createConnector({
+  requires: ['kv'],
 	displayName: 'TickTick',
-	logoUrl: 'https://cdn.activepieces.com/pieces/ticktick.png',
+	logoUrl: 'asset:logos/ticktick.png',
 	auth: ticktickAuth,
-	authors: ['onyedikachi-david', 'kishanprmr', 'Talaljaber'],
+	authors: [],
 	actions: [
 		createTaskAction,
     updateTaskAction,

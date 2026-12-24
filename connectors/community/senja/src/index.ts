@@ -46,12 +46,13 @@ export const senjaAuth = ConnectorAuth.SecretText({
 });
 
 export const senja = createConnector({
+  requires: ['public-url'],
   displayName: 'Senja',
   description: 'Collect, manage, and share testimonials with Senja.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/senja.png',
+  logoUrl: 'asset:logos/senja.png',
   categories: [ConnectorCategory.MARKETING],
   auth: senjaAuth,
-  authors: ['bst1n', 'onyedikachi-david'],
+  authors: [],
   actions: [
     listTestimonialsAction,
     getTestimonialAction,

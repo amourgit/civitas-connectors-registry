@@ -52,11 +52,12 @@ import { mistralRequest, MISTRAL_API_BASE_URL } from "./lib/common/request";
 import { createCustomApiCallAction } from "@civitas/connector-common";
 
 export const mistralAi = createConnector({
+  requires: ['files'],
   displayName: "Mistral AI",
   description: "Mistral AI provides state-of-the-art open-weight and hosted language models for text generation, embeddings, and reasoning tasks.",
   auth: mistralAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/mistral-ai.png",
-  authors: ["sparkybug"],
+  logoUrl: "asset:logos/mistral-ai.png",
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     createChatCompletion,

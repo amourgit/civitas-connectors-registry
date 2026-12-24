@@ -13,8 +13,8 @@ export const chainalysisApi = createConnector({
   description: "Chainalysis Screening API allows you to check if a blockchain address is sanctioned.",
   auth: chainalysisApiAuth,
   categories: [],
-  logoUrl: "https://cdn.activepieces.com/pieces/chainalysis-api.jpg",
-  authors: ['ahmad-swanblocks'],
+  logoUrl: "asset:logos/chainalysis-api.jpg",
+  authors: [],
   actions: [checkAddressSanction],
   triggers: [],
 });

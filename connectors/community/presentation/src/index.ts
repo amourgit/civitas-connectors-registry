@@ -26,12 +26,12 @@ export const presentation = createConnector({
   description:
     'Generate AI-powered presentations using Presenton (https://presenton.ai). Supports templates, themes, images, synchronous and asynchronous generation, status polling, and export to PPTX/PDF.',
   auth: presentonAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/presenton.png',
+  logoUrl: 'asset:logos/presenton.png',
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
     ConnectorCategory.CONTENT_AND_FILES,
   ],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     generatePresentations,
     createIntegrationToken,

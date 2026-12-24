@@ -84,13 +84,14 @@ import { postScheduled } from './lib/triggers/post-scheduled';
 export { ghostAuth };
 
 export const ghostcms = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'GhostCMS',
   description: 'Publishing platform for professional bloggers',
 
   auth: ghostAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/ghostcms.png',
+  logoUrl: 'asset:logos/ghostcms.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createMember,
     updateMember,

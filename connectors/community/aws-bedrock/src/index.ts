@@ -9,13 +9,14 @@ import { generateEmbeddings } from './lib/actions/generate-embeddings';
 import { awsBedrockCombinedAuth } from './lib/auth';
 
 export const awsBedrock = createConnector({
+  requires: ['files', 'identity:oidc'],
   displayName: 'AWS Bedrock (Deprecated)',
   description: 'Build generative AI applications with foundation models',
   auth: awsBedrockCombinedAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-bedrock.png',
+  logoUrl: 'asset:logos/amazon-bedrock.png',
   deprecated: true,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [sendPrompt, generateContentFromImage, generateImage, generateEmbeddings],
   triggers: [],
 });

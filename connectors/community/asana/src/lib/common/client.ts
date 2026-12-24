@@ -56,7 +56,7 @@ function describeFailure({
     case 400:
       return `Asana rejected ${operation} as invalid.${vendorSuffix}`;
     case 401:
-      return `Asana rejected the connection while running ${operation}: the access token is invalid or has expired. Reconnect the Asana account in Activepieces.${vendorSuffix}`;
+      return `Asana rejected the connection while running ${operation}: the access token is invalid or has expired. Reconnect the Asana account.${vendorSuffix}`;
     case 402:
       return `This Asana feature needs a paid plan: ${operation} is above the current premium level of the workspace (Starter, Advanced or Enterprise is required).${vendorSuffix}`;
     case 403:

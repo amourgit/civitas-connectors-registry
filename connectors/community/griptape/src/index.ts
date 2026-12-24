@@ -15,12 +15,12 @@ import { structureRunSucceeds } from './lib/triggers/structure-run-succeeds';
 export const griptape = createConnector({
   displayName: 'Griptape Cloud',
   auth: griptapeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/griptape.png',
+  logoUrl: 'asset:logos/griptape.png',
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
     ConnectorCategory.DEVELOPER_TOOLS,
   ],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createAssistantRun,
     createStructureRun,

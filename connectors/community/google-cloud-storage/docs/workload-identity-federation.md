@@ -2,16 +2,16 @@
 
 Connect the Google Cloud Storage piece to your Google Cloud project **without storing a client secret or a service account key**.
 
-Activepieces acts as an **OIDC identity provider**. Your Google Cloud project trusts it through **Workload Identity Federation**: at run time the piece gets a short-lived Activepieces token, exchanges it at the Google Security Token Service (STS) and, optionally, impersonates a service account. Nothing long-lived is saved in the connection.
+The registry acts as an **OIDC identity provider**. Your Google Cloud project trusts it through **Workload Identity Federation**: at run time the piece gets a short-lived the registry token, exchanges it at the Google Security Token Service (STS) and, optionally, impersonates a service account. Nothing long-lived is saved in the connection.
 
 ## Values you need
 
-The connection dialog (**Workload Identity Federation (OIDC)**) shows the two values that are specific to your Activepieces instance:
+The connection dialog (**Workload Identity Federation (OIDC)**) shows the two values that are specific to your the registry instance:
 
 | Placeholder | What it is | Example |
 |---|---|---|
-| `<ISSUER_URL>` | Public URL of your Activepieces instance, used as the OIDC issuer | `https://automations.example.com` |
-| `<SUBJECT>` | Identity of your Activepieces project: `platform:<PLATFORM_ID>:project:<PROJECT_ID>` | `platform:abc123:project:def456` |
+| `<ISSUER_URL>` | Public URL of your the registry instance, used as the OIDC issuer | `https://automations.example.com` |
+| `<SUBJECT>` | Identity of your the registry project: `platform:<PLATFORM_ID>:project:<PROJECT_ID>` | `platform:abc123:project:def456` |
 
 From Google Cloud you need:
 
@@ -33,20 +33,20 @@ Add `pubsub.googleapis.com` if you use the **New Object Created** or **Object Up
 ## 2. Create the workload identity pool and the OIDC provider
 
 ```bash
-gcloud iam workload-identity-pools create activepieces \
-  --project=<GCP_PROJECT_ID> --location=global --display-name="Activepieces"
+gcloud iam workload-identity-pools create the registry \
+  --project=<GCP_PROJECT_ID> --location=global --display-name="the registry"
 
-gcloud iam workload-identity-pools providers create-oidc activepieces \
+gcloud iam workload-identity-pools providers create-oidc the registry \
   --project=<GCP_PROJECT_ID> \
   --location=global \
-  --workload-identity-pool=activepieces \
+  --workload-identity-pool=registry \
   --issuer-uri="<ISSUER_URL>" \
   --attribute-mapping="google.subject=assertion.sub" \
   --attribute-condition="assertion.sub == '<SUBJECT>'"
 ```
 
 - `--issuer-uri` must match `<ISSUER_URL>` **exactly** (HTTPS, no trailing slash).
-- **Keep the attribute condition.** It restricts the provider to your Activepieces project; without it, any project on the same Activepieces instance could use your provider.
+- **Keep the attribute condition.** It restricts the provider to your the registry project; without it, any project on the same the registry instance could use your provider.
 - No `--allowed-audiences` is needed: the piece uses the provider resource name as the audience, which Google accepts by default.
 
 ## 3. Grant access
@@ -54,19 +54,19 @@ gcloud iam workload-identity-pools providers create-oidc activepieces \
 ### Option A (recommended): impersonate a service account
 
 ```bash
-gcloud iam service-accounts create activepieces-gcs --project=<GCP_PROJECT_ID>
+gcloud iam service-accounts create connector-registry-gcs --project=<GCP_PROJECT_ID>
 
 gcloud iam service-accounts add-iam-policy-binding \
-  activepieces-gcs@<GCP_PROJECT_ID>.iam.gserviceaccount.com \
+  connector-registry-gcs@<GCP_PROJECT_ID>.iam.gserviceaccount.com \
   --role=roles/iam.workloadIdentityUser \
-  --member="principal://iam.googleapis.com/projects/<GCP_PROJECT_NUMBER>/locations/global/workloadIdentityPools/activepieces/subject/<SUBJECT>"
+  --member="principal://iam.googleapis.com/projects/<GCP_PROJECT_NUMBER>/locations/global/workloadIdentityPools/registry/subject/<SUBJECT>"
 ```
 
 Then grant the service account the roles it needs (see [Required roles](#required-roles)) and fill **Service Account Email** in the connection.
 
 ### Option B: grant roles directly to the federated principal
 
-Grant the roles to `principal://iam.googleapis.com/projects/<GCP_PROJECT_NUMBER>/locations/global/workloadIdentityPools/activepieces/subject/<SUBJECT>` and leave **Service Account Email** empty.
+Grant the roles to `principal://iam.googleapis.com/projects/<GCP_PROJECT_NUMBER>/locations/global/workloadIdentityPools/registry/subject/<SUBJECT>` and leave **Service Account Email** empty.
 
 ## Required roles
 
@@ -92,14 +92,14 @@ ACL actions only work on buckets **without uniform bucket-level access**.
 
 ## 4. Create the connection
 
-In Activepieces, add a **Google Cloud Storage** connection, choose **Workload Identity Federation (OIDC)** and fill in:
+In the registry, add a **Google Cloud Storage** connection, choose **Workload Identity Federation (OIDC)** and fill in:
 
 | Field | Value |
 |---|---|
 | Project Number | `<GCP_PROJECT_NUMBER>` |
-| Workload Identity Pool ID | `activepieces` |
-| Workload Identity Provider ID | `activepieces` |
-| Service Account Email | `activepieces-gcs@<GCP_PROJECT_ID>.iam.gserviceaccount.com` (Option A) or empty (Option B) |
+| Workload Identity Pool ID | `the registry` |
+| Workload Identity Provider ID | `the registry` |
+| Service Account Email | `connector-registry-gcs@<GCP_PROJECT_ID>.iam.gserviceaccount.com` (Option A) or empty (Option B) |
 
 Saving the connection performs a real token exchange, so a successful save confirms the federation setup.
 

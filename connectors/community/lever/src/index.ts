@@ -30,8 +30,8 @@ export const lever = createConnector({
   description:
     'Lever is a modern, collaborative recruiting platform that powers a more human approach to hiring.',
   categories: [ConnectorCategory.HUMAN_RESOURCES],
-  logoUrl: 'https://cdn.activepieces.com/pieces/lever.png',
-  authors: ['AdamSelene'],
+  logoUrl: 'asset:logos/lever.png',
+  authors: [],
   actions: [
     getOpportunity,
     updateOpportunityStage,

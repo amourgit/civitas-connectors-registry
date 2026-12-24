@@ -30,12 +30,13 @@ import { findOrCreateProduct } from './lib/actions/find-or-create-product';
 import { findOrCreateCustomersAddress } from './lib/actions/find-or-create-customers-address';
 
 export const bigcommerce = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'BigCommerce',
   description:
     'BigCommerce is a leading e-commerce platform that enables businesses to create and manage online stores.',
   auth: bigcommerceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bigcommerce.png',
-  authors: ['gs03-dev', 'sanket-a11y', 'Angelebeats'],
+  logoUrl: 'asset:logos/bigcommerce.png',
+  authors: [],
   actions: [
     createCustomer,
     createAProduct,

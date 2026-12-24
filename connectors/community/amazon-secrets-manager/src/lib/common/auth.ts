@@ -8,7 +8,7 @@ import { getTemporaryCredentials } from './client';
 const secretsOidcDescription = `
 Connect your AWS account using an IAM Role via OIDC — no permanent keys required.
 
-Activepieces acts as an OIDC identity provider. AWS trusts this provider and issues temporary credentials via \`AssumeRoleWithWebIdentity\`.
+The host acts as an OIDC identity provider. AWS trusts this provider and issues temporary credentials via \`AssumeRoleWithWebIdentity\`.
 
 **Setup steps:**
 1. In AWS IAM → Identity Providers → Create Provider:

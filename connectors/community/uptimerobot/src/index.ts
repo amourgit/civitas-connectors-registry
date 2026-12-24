@@ -10,10 +10,10 @@ import { pauseResumeMonitorAction } from './lib/actions/pause-resume-monitor';
 export const uptimeRobot = createConnector({
   displayName: 'UptimeRobot',
   description: 'Monitor your websites, APIs, and servers. Get alerted when things go down.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/uptimerobot.png',
+  logoUrl: 'asset:logos/uptimerobot.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: uptimeRobotAuth,
-  authors: ['majewskibartosz'],
+  authors: [],
   actions: [
     getMonitorsAction,
     createMonitorAction,

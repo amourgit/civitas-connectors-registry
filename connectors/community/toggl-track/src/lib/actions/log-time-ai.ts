@@ -1,4 +1,4 @@
-import { createAction, Property } from '@civitas/connector-sdk';
+import { createAction, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { togglTrackAuth } from '../auth';
 import { togglAgent } from '../common/agent';
 import { togglApi } from '../common/client';
@@ -84,7 +84,7 @@ export const logTimeAi = createAction({
         description,
         start,
         duration: seconds,
-        created_with: 'Activepieces',
+        created_with: CLIENT_NAME,
         ...(projectId ? { project_id: projectId } : {}),
       },
     });

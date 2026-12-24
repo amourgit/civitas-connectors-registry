@@ -56,9 +56,9 @@ import { simplirouteAuth } from './lib/auth';
 export const simpliroute = createConnector({
   displayName: 'SimpliRoute',
   description: 'Connect with SimpliRoute, the last-mile delivery optimization platform. Manage clients, vehicles, visits, routes, and optimize your delivery operations.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/simpliroute.png',
+  logoUrl: 'asset:logos/simpliroute.png',
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['rfjaimes-simpli'],
+  authors: [],
   auth: simplirouteAuth,
   actions: [
     get_me,

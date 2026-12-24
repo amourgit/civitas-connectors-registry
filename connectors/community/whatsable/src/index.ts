@@ -16,8 +16,8 @@ export const whatsable = createConnector({
   displayName: 'Whatsable',
   description: 'Send WhatsApp messages from your WhatsAble account',
   auth: whatsableAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/whatsable.png',
-  authors: ["abuaboud"],
+  logoUrl: 'asset:logos/whatsable.png',
+  authors: [],
   actions: [sendMessage],
   triggers: [],
 });

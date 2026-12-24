@@ -10,15 +10,16 @@ import { meetgeekaiAuth } from './lib/common/auth';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const meetgeekAi = createConnector({
+  requires: ['public-url'],
   displayName: 'Meetgeek',
   auth: meetgeekaiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/meetgeek-ai.png',
+  logoUrl: 'asset:logos/meetgeek-ai.png',
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
     ConnectorCategory.COMMUNICATION,
   ],
   description: 'AI-powered meeting assistant that automates note-taking, summarization, and insights generation for your meetings.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     getHighlights,
     getMeetingDetails,

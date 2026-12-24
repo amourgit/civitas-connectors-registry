@@ -2,8 +2,7 @@ import { productboardAuth } from '../common/auth';
 import { HttpMethod } from '@civitas/connector-common';
 import {
     TriggerStrategy,
-    createTrigger,
-} from '@civitas/connector-sdk';
+    createTrigger, CLIENT_NAME } from '@civitas/connector-sdk';
 import { productboardCommon } from '../common/client';
 
 export const newFeature = createTrigger({
@@ -33,7 +32,7 @@ export const newFeature = createTrigger({
             resourceUri: '/webhooks',
             body: {
                 data: {
-                    name: 'Activepieces - New Feature',
+                    name: `${CLIENT_NAME} - New Feature`,
                     events: [
                         {
                             eventType: 'feature.created',

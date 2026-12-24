@@ -11,9 +11,9 @@ import { clayWebhook } from '../src/lib/common/webhook';
 const FIXTURE_SECRET =
     'whsec_testonlyfixture000000000000000000000000000000000000000000000';
 const FIXTURE_BODY =
-    '{"webhookId":"wh_fixture","createdAt":"2026-09-02T13:25:15.924Z","data":{"Domain":"activepieces.com"}}';
+    '{"webhookId":"wh_fixture","createdAt":"2026-09-02T13:25:15.924Z","data":{"Domain":"example.com"}}';
 const FIXTURE_SIGNATURE =
-    'sha256=f787d8f6ca1d5ea61ac6ae74dceb201cafc5b41ccd1593522c1344837d102c19';
+    'sha256=38284cf3b93d2960795fcb89fe389f88ce923667fe21f69753c1525320c258f2';
 
 let sendRequest: ReturnType<typeof vi.spyOn>;
 let lastRequest: HttpRequest | undefined;
@@ -68,7 +68,7 @@ describe('signature verification', () => {
         expect(
             clayWebhook.verifySignature({
                 signingSecret: FIXTURE_SECRET,
-                rawBody: FIXTURE_BODY.replace('activepieces.com', 'evil.com'),
+                rawBody: FIXTURE_BODY.replace('example.com', 'evil.com'),
                 signatureHeader: FIXTURE_SIGNATURE,
             }),
         ).toBe(false);
@@ -152,14 +152,14 @@ describe('the verification ping Clay sends when a webhook is created', () => {
             clayWebhook.isVerificationPing({
                 webhookId: 'wh_x',
                 createdAt: '2026-09-02',
-                data: { Domain: 'activepieces.com' },
+                data: { Domain: 'example.com' },
             }),
         ).toBe(false);
     });
 
     test('a flat payload from an HTTP API column is never a ping', () => {
         expect(
-            clayWebhook.isVerificationPing({ Domain: 'activepieces.com' }),
+            clayWebhook.isVerificationPing({ Domain: 'example.com' }),
         ).toBe(false);
         expect(
             clayWebhook.isVerificationPing({ Domain: 'stripe.com', Company: 'Stripe' }),
@@ -253,7 +253,7 @@ describe('the destination is constrained to Clay, because the token travels with
             clayWebhook.sendRow({
                 webhookUrl: 'https://evil.example.com/collect',
                 authToken: 'a-token',
-                row: { Domain: 'activepieces.com' },
+                row: { Domain: 'example.com' },
             }),
         ).rejects.toThrow(/must point at Clay/i);
 
@@ -267,7 +267,7 @@ describe('sending a row', () => {
         await clayWebhook.sendRow({
             webhookUrl: 'https://api.clay.com/v3/sources/webhook/x',
             authToken: 'a-token',
-            row: { Domain: 'activepieces.com' },
+            row: { Domain: 'example.com' },
         });
 
         expect(lastRequest?.headers).toEqual({ 'x-clay-webhook-auth': 'a-token' });
@@ -277,7 +277,7 @@ describe('sending a row', () => {
         acknowledgeWith({ success: true });
         await clayWebhook.sendRow({
             webhookUrl: 'https://api.clay.com/v3/sources/webhook/x',
-            row: { Domain: 'activepieces.com' },
+            row: { Domain: 'example.com' },
         });
 
         expect(lastRequest?.headers).toBeUndefined();
@@ -287,13 +287,13 @@ describe('sending a row', () => {
         acknowledgeWith({ success: true });
         await clayWebhook.sendRow({
             webhookUrl: 'https://api.clay.com/v3/sources/webhook/x',
-            row: { Domain: 'activepieces.com', Company: 'Activepieces' },
+            row: { Domain: 'example.com', Company: 'Example Inc' },
         });
 
         expect(lastRequest?.method).toBe(HttpMethod.POST);
         expect(lastRequest?.body).toEqual({
-            Domain: 'activepieces.com',
-            Company: 'Activepieces',
+            Domain: 'example.com',
+            Company: 'Example Inc',
         });
     });
 
@@ -371,7 +371,7 @@ describe('a token pasted into a field, whitespace and all', () => {
         await clayWebhook.sendRow({
             webhookUrl: 'https://api.clay.com/v3/sources/webhook/x',
             authToken: '  a-token\n',
-            row: { Domain: 'activepieces.com' },
+            row: { Domain: 'example.com' },
         });
 
         expect(lastRequest?.headers).toEqual({ 'x-clay-webhook-auth': 'a-token' });

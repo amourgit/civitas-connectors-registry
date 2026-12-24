@@ -1,6 +1,6 @@
 # CIVITAS Connectors Registry
 
-Registre de connecteurs **autonome** : un SDK, **764 connecteurs** (14 633 actions, 1 660 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Extrait de la couche « pieces » d'[Activepieces](https://github.com/activepieces/activepieces) (MIT), sans le moteur de workflow, le serveur, ni l'interface.
+Registre de connecteurs **autonome** : un SDK, **764 connecteurs** (14 633 actions, 1 660 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Dérivé de la couche « connecteurs » d'un projet open source sous licence MIT (voir [NOTICE.md](NOTICE.md)), sans moteur de workflow, serveur ni interface.
 
 ## Structure
 
@@ -74,13 +74,25 @@ bun install --ignore-scripts && bun run sync:paths
 
 Voir [docs/CONNECTOR-GUIDE.md](docs/CONNECTOR-GUIDE.md). Les connecteurs de `custom/` sont chargés automatiquement.
 
+## Configuration
+
+| Variable | Rôle |
+|---|---|
+| `REGISTRY_API_KEY` | clé API (mode développement ; remplacée par Keycloak en P8) |
+| `REGISTRY_PUBLIC_URL` | URL publique (webhooks, logos servis sur `/assets`) |
+| `CONNECTORS_CLIENT_NAME` | nom sous lequel le registre s'identifie auprès des services tiers (User-Agent, noms de webhooks) ; défaut `connector-registry` |
+| `CONNECTORS_ASSETS_BASE_URL` | base des logos (votre CDN) ; sinon `<REGISTRY_PUBLIC_URL>/assets` |
+| `CONNECTORS_ASSETS_DIR` | dossier des logos (défaut `assets/`) ; icône par défaut si un fichier manque |
+
+Logos : `LOGO_SOURCE=<url> bun run fetch:logos` télécharge les images référencées (`asset:logos/...`) vers `assets/logos/`.
+
 ## Qualité
 
-`bun run lint`, `bun run typecheck` (strict sur les 764), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`).
+`bun run lint`, `bun run typecheck` (strict sur les 764), `bun run test` (paquets), `bun run test:connectors`, `bun run catalog` (régénère `catalog/` et `docs/CONNECTORS.md`), `bun run check:brand` (porte de marque).
 
 ## Réforme en cours
 
-Le dépôt est en cours de réforme vers une autonomie totale (plus aucune logique Activepieces) : voir [docs/reforme/00-REFORME.md](docs/reforme/00-REFORME.md) et le [plan par phases](docs/reforme/01-PLAN-PHASES.md).
+Le dépôt est en cours de réforme vers une autonomie totale (registre neutre, sans moteur de workflow) : voir [docs/reforme/00-REFORME.md](docs/reforme/00-REFORME.md) et le [plan par phases](docs/reforme/01-PLAN-PHASES.md).
 
 ## Licence
 

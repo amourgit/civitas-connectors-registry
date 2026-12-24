@@ -271,7 +271,7 @@ function describeNonHttpError({ error, timeoutMs }: { error: unknown; timeoutMs:
   if (error.message !== 'fetch failed' && code === undefined) {
     return error.message;
   }
-  return `Could not reach the Fleet server (${code ?? error.message}). Check the server URL and that it is reachable from Activepieces.`;
+  return `Could not reach the Fleet server (${code ?? error.message}). Check the server URL and that it is reachable from the registry.`;
 }
 
 function readErrorMessage(body: unknown): string {

@@ -10,7 +10,7 @@ export const localaiAuth = ConnectorAuth.CustomAuth({
     base_url: Property.ShortText({
       displayName: 'Server URL',
       description:
-        'The address of your LocalAI server, for example http://localhost:8080/v1. It must be reachable from Activepieces.',
+        'The address of your LocalAI server, for example http://localhost:8080/v1. It must be reachable from the registry.',
       required: true,
     }),
     access_token: Property.ShortText({
@@ -52,7 +52,7 @@ export const localaiAuth = ConnectorAuth.CustomAuth({
         valid: false,
         error: status
           ? `LocalAI answered ${status} at ${baseUrl}/models. Check the Server URL (it usually ends in /v1).`
-          : `Could not reach LocalAI at ${baseUrl}. Check the Server URL and that the server is running and reachable from Activepieces.`,
+          : `Could not reach LocalAI at ${baseUrl}. Check the Server URL and that the server is running and reachable from the registry.`,
       };
     }
   },

@@ -66,7 +66,7 @@ export function makeContext({ props, extra = {}, websiteUrl = SITE }: { props: R
     auth,
     propsValue: { auth, ...props },
     store: makeStore(),
-    webhookUrl: 'https://cloud.activepieces.com/api/v1/webhooks/flow123',
+    webhookUrl: 'https://registry.example.com/webhooks/flow123',
     ...extra,
   };
 }

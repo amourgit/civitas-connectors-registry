@@ -14,10 +14,11 @@ import { pdfcrowdCustomApiCall } from './lib/actions/custom-api-call';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const pdfcrowd = createConnector({
+  requires: ['files'],
   displayName: 'Pdfcrowd',
   auth: pdfcrowdAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pdfcrowd.png',
-  authors: ['pdfcrowd', 'sanket-a11y'],
+  logoUrl: 'asset:logos/pdfcrowd.png',
+  authors: [],
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   description:
     'Convert web pages and HTML to PDF with advanced formatting options',

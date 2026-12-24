@@ -14,8 +14,8 @@ export const zohoBookings = createConnector({
   description:
     'Zoho Bookings is an appointment scheduling software for managing bookings, services, and customer appointments.',
   auth: zohoBookingsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/zoho-bookings.png',
-  authors: ['fortunamide', 'sanket-a11y'],
+  logoUrl: 'asset:logos/zoho-bookings.png',
+  authors: [],
   actions: [
     bookAppointmentAction,
     rescheduleAppointmentAction,

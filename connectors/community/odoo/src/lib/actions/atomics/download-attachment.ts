@@ -49,7 +49,7 @@ export const odooDownloadAttachment = createAction({
     const maxMb = maxFileSizeMb();
     if (base.file_size !== null && base.file_size > maxMb * BYTES_PER_MB) {
       throw new Error(
-        `Attachment ${id} (${name}) is ${(base.file_size / BYTES_PER_MB).toFixed(1)} MB, larger than the ${maxMb} MB file limit of this Activepieces instance. It was not downloaded.`,
+        `Attachment ${id} (${name}) is ${(base.file_size / BYTES_PER_MB).toFixed(1)} MB, larger than the ${maxMb} MB file limit of this registry. It was not downloaded.`,
       );
     }
     const [content] = await client.call<Record<string, unknown>[]>({

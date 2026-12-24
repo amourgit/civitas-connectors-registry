@@ -18,10 +18,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { mollieAuth } from './lib/auth';
 
 export const mollie = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Mollie',
   auth: mollieAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mollie.png',
-  authors: ['onyedikachi-david', 'Ani-4x'],
+  logoUrl: 'asset:logos/mollie.png',
+  authors: [],
   description:
     'Automate Mollie payments, orders, refunds, customers, and invoices. Triggers on payment events and statuses.',
   categories: [ConnectorCategory.PAYMENT_PROCESSING],

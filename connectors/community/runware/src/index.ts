@@ -11,8 +11,8 @@ export const runware = createConnector({
   description:'Runware.AI is a high-performance, cost-effective AI media generation API specializing in images and videos. Through this integration, workflows can automatically generate visuals via text or image prompts and interact with Runware’s full-featured API.',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: runwareAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/runware.png',
-  authors: ['LuizDMM', 'sanket-a11y', 'Talaljaber'],
+  logoUrl: 'asset:logos/runware.png',
+  authors: [],
   actions: [ 
     generateImagesFromText,
     generateImagesFromExistingImage,

@@ -19,13 +19,14 @@ import { invitationAccepted } from './lib/triggers/invitation-accepted';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const linkupapi = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'LinkupAPI',
   description:
     'LinkupAPI lets agents send messages, manage conversations, and automate outreach across every channel, for sales and recruitment.',
   auth: linkupAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/linkupapi.png',
+  logoUrl: 'asset:logos/linkupapi.png',
   categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
-  authors: ['titouanprx', 'sanket-a11y'],
+  authors: [],
   actions: [
     listAccounts,
     getAccount,

@@ -4,7 +4,7 @@ import { OAuth2PropertyValue, ConnectorAuth } from '@civitas/connector-sdk';
 import { BASE_URL } from './common/base-url';
 
 const description = `
-Click **Connect** below to authorize Activepieces to access your SimplyPrint account. The connection refreshes automatically. Revoke any time from **SimplyPrint → Panel → Settings → Connected apps**.
+Click **Connect** below to authorize the registry to access your SimplyPrint account. The connection refreshes automatically. Revoke any time from **SimplyPrint → Panel → Settings → Connected apps**.
 `;
 
 export const simplyprintAuth = ConnectorAuth.OAuth2({

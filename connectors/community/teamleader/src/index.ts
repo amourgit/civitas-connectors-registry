@@ -22,10 +22,11 @@ import { dealAccepted } from './lib/triggers/deal-accepted';
 import { newInvoice } from './lib/triggers/new-invoice';
 
 export const teamleader = createConnector({
+  requires: ['public-url'],
     displayName: 'Teamleader',
-    logoUrl: 'https://cdn.activepieces.com/pieces/teamleader.png',
+    logoUrl: 'asset:logos/teamleader.png',
     categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.BUSINESS_INTELLIGENCE],
-    authors: ['owuzo','onyedikachi-david'],
+    authors: [],
     auth: teamleaderAuth,
     actions: [
         createContact,

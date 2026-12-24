@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { linearAuth } from '../..';
 import { linearWebhook } from '../common/webhook';
 import { issueWebhookOutputSchema } from '../output-schemas';
@@ -26,7 +26,7 @@ export const linearNewIssue = createTrigger({
       store: context.store,
       storeKey: '_new_issue_trigger',
       input: {
-        label: 'ActivePieces New Issue',
+        label: `${CLIENT_NAME} New Issue`,
         url: context.webhookUrl,
         teamId: context.propsValue['team_id'],
         resourceTypes: ['Issue'],

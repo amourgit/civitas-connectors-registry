@@ -66,25 +66,12 @@ import { driveGetAbout } from './lib/action/drive-get-about';
 export { googleDriveAuth, getAccessToken, GoogleDriveAuthValue, createGoogleClient } from './lib/auth';
 
 export const googleDrive = createConnector({
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-drive.png',
+  requires: ['kv', 'files'],
+  logoUrl: 'asset:logos/google-drive.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   displayName: 'Google Drive',
   description: 'Cloud storage and file backup',
-  authors: [
-    'BastienMe',
-    'ArmanGiau3',
-    'Vitalini',
-    'pfernandez98',
-    'kanarelo',
-    'Salem-Alaa',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'geekyme',
-    'OdaiAhmed99'
-  ],
+  authors: [],
   triggers: [newFile, newFolder, newOrUpdatedFile],
   actions: [
     googleDriveCreateNewFolder,

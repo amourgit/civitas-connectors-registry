@@ -27,10 +27,10 @@ export { produktlyAuth } from './lib/common/auth';
 export const produktly = createConnector({
   displayName: 'Produktly',
   description: 'Onboarding, in-app announcements, feedback collection and NPS for SaaS products.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/produktly.png',
+  logoUrl: 'asset:logos/produktly.png',
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.MARKETING],
   auth: produktlyAuth,
-  authors: ['cumonvip1'],
+  authors: [],
   actions: [
     listChangelogs,
     listChangelogPosts,

@@ -8,12 +8,13 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { sevenAuth } from './lib/auth';
 
 export const seven = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'seven',
   description: 'Business Messaging Gateway',
   auth: sevenAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/seven.jpg',
+  logoUrl: 'asset:logos/seven.jpg',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['seven-io'],
+  authors: [],
   actions: [sendSmsAction, sendVoiceCallAction, lookup, sendRcsAction],
   triggers: [smsInbound],
 });

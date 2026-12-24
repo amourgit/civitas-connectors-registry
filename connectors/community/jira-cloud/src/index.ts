@@ -90,13 +90,14 @@ import { updateCommentAiAction } from './lib/actions/ai/update-comment';
 import { uploadAttachmentAiAction } from './lib/actions/ai/upload-attachment';
 
 export const jiraCloud = createConnector({
+  requires: ['kv', 'files'],
 	displayName: 'Jira Cloud',
 	description: 'Issue tracking and project management',
 
 	auth: jiraCloudAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
+	logoUrl: 'asset:logos/jira.png',
 	categories: [ConnectorCategory.PRODUCTIVITY],
-	authors: ['kishanprmr', 'MoShizzle', 'abuaboud', 'prasanna2000-max', 'sanket-a11y'],
+	authors: [],
 	actions: [
 		createIssueAction,
 		updateIssueAction,

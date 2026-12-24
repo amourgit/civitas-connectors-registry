@@ -16,12 +16,13 @@ import { canceledSubscription } from "./lib/triggers/canceled-subscription";
 import { userUpdated } from "./lib/triggers/user-updated"; 
 
 export const uscreen = createConnector({
+  requires: ['public-url'],
     displayName: "Uscreen",
      description: "All-in-one video monetization platform for creating, hosting, and selling online courses, memberships, and video content.",
     auth: uscreenAuth,
-    logoUrl: "https://cdn.activepieces.com/pieces/uscreen.png",
+    logoUrl: "asset:logos/uscreen.png",
     categories: [ConnectorCategory.COMMERCE, ConnectorCategory.MARKETING],
-    authors: ['srimalleswari205','sanket-a11y'], 
+    authors: [], 
     actions: [
         createUser,
         assignUserAccess, 

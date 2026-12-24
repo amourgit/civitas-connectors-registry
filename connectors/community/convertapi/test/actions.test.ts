@@ -325,7 +325,7 @@ describe('Merge PDF Files', () => {
         expect(param({ request: conversionRequest(), name: 'Password' })).toBeUndefined();
     });
 
-    it('downloads the result URL and writes it as an Activepieces file', async () => {
+    it('downloads the result URL and writes it as an the registry file', async () => {
         mockApi({ conversion: { body: { ConversionCost: 2, Files: [resultFile({ name: 'merged.pdf', id: 'res1' })] } } });
         const files = makeFiles();
 

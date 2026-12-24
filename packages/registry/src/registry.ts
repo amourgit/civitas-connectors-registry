@@ -20,15 +20,12 @@ export type ConnectorModule = Record<string, unknown>
 type Loader = () => Connector<any> | Promise<Connector<any>> // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export type RegistryOptions = {
-  /** Remplace le préfixe des logos (ex: servir les images depuis votre propre CDN). */
+  /** Base des URLs d'actifs (`asset:...`) : votre CDN ou `<url publique>/assets`. Par défaut `/assets` (servi par l'API). */
   assetsBaseUrl?: string
-  /** Préfixe d'origine des logos dans les connecteurs. */
-  originalAssetsBaseUrl?: string
   /** Dossier du catalogue statique (index.json + connectors/<nom>.json). Détecté automatiquement à la racine du dépôt. */
   catalogDir?: string
 }
 
-const ORIGINAL_ASSETS = 'https://cdn.activepieces.com/pieces/'
 
 export function isConnector(value: unknown): value is Connector<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
   return !!value && typeof value === 'object' && typeof (value as Connector).metadata === 'function' && typeof (value as Connector).actions === 'function'
@@ -147,10 +144,11 @@ export class ConnectorRegistry {
     return { connector, trigger: found }
   }
 
+  /** Résout une référence d'actif (`asset:logos/x.png`) en URL ; les URLs absolues sont laissées telles quelles. */
   private logo(url: string): string {
-    const to = this.options.assetsBaseUrl
-    const from = this.options.originalAssetsBaseUrl ?? ORIGINAL_ASSETS
-    return to && url.startsWith(from) ? to.replace(/\/?$/, '/') + url.slice(from.length) : url
+    if (!url.startsWith('asset:')) return url
+    const base = (this.options.assetsBaseUrl ?? '/assets').replace(/\/$/, '')
+    return `${base}/${url.slice('asset:'.length)}`
   }
 
   /** Métadonnées sérialisables (JSON) d'un connecteur : auth, actions, triggers et leurs propriétés. */
@@ -166,7 +164,7 @@ export class ConnectorRegistry {
   }
 
   /** Charge réellement le connecteur et calcule ses métadonnées (ignore le catalogue statique). */
-  async describeLive(name: string) {
+  async describeLive(name: string, options: { resolveAssets?: boolean } = {}) {
     const entry = this.entries.get(name)
     if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
     const connector = await this.load(name)
@@ -186,7 +184,7 @@ export class ConnectorRegistry {
       group: entry.group,
       displayName: meta.displayName,
       description: meta.description,
-      logoUrl: this.logo(meta.logoUrl),
+      logoUrl: options.resolveAssets === false ? meta.logoUrl : this.logo(meta.logoUrl),
       categories: meta.categories,
       authors: meta.authors,
       deprecated: meta.deprecated ?? false,

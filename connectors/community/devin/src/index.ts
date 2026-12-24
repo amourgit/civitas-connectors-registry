@@ -14,10 +14,10 @@ export const devinAuth = ConnectorAuth.SecretText({
 export const devin = createConnector({
   displayName: 'Devin AI',
   description: 'AI-powered engineering assistant for automating development tasks, code generation, and technical conversations.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/devin.png',
+  logoUrl: 'asset:logos/devin.png',
   auth: devinAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['ahmad-swanblocks'],
+  authors: [],
   actions: [
     createSession,
     getSessionDetails,

@@ -16,8 +16,8 @@ export const smoove = createConnector({
   auth: smooveAuth,
   description: "Smoove is a platform for creating and managing your email list and sending emails to your subscribers.",
   categories: [ConnectorCategory.MARKETING],
-  logoUrl: "https://cdn.activepieces.com/pieces/smoove.png",
-  authors: ['Sanket6652', 'onyedikachi-david'],
+  logoUrl: "asset:logos/smoove.png",
+  authors: [],
   actions: [addOrUpdateSubscriber, createAList, findSubscriber, unsubscribe],
   triggers: [newListCreated, newSubscriber, newFormCreated, newLeadSubmitted],
 });

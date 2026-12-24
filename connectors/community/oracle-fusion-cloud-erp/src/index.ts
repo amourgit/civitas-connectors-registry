@@ -53,8 +53,8 @@ import { oracleFusionCloudErpAuth } from './lib/auth';
 export const oracleFusionCloudErp = createConnector({
     displayName: 'Oracle Fusion Cloud ERP',
     description: 'Enterprise resource planning suite covering financials, procurement, project accounting, supply chain, and more.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/oracle-fusion-cloud-erp.png',
-    authors: ['owuzo', 'onyedikachi-david'],
+    logoUrl: 'asset:logos/oracle-fusion-cloud-erp.png',
+    authors: [],
     categories: [ConnectorCategory.ACCOUNTING],
     auth: oracleFusionCloudErpAuth,
     actions: [

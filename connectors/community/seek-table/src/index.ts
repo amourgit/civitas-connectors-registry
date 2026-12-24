@@ -12,8 +12,8 @@ export const seekTable = createConnector({
   displayName: "SeekTable",
   description: "Generate and automate reports from SeekTable.",
   auth: seekTableAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/seek-table.png",
-  authors: ['onyedikachi-david'],
+  logoUrl: "asset:logos/seek-table.png",
+  authors: [],
   actions: [uploadCsvAction, shareReportEmailAction],
   triggers: [newCsvCubeTrigger, newReportTrigger],
 });

@@ -16,10 +16,11 @@ import { beehiivCustomApiCallAction } from './lib/actions/custom-api-call.action
 import { beehiivAiActions } from './lib/actions/ai';
 
 export const beehiiv = createConnector({
+  requires: ['kv', 'files', 'public-url'],
 	displayName: 'Beehiiv',
 	auth: beehiivAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/beehiiv.png',
-	authors: ['onyedikachi-david', 'kishanprmr', 'tosh2308', 'OdaiAhmed99'],
+	logoUrl: 'asset:logos/beehiiv.png',
+	authors: [],
 	categories: [ConnectorCategory.MARKETING],
 	actions: [
 		createSubscriptionAction,

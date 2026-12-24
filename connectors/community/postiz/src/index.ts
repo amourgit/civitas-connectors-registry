@@ -16,10 +16,10 @@ export const postiz = createConnector({
   displayName: 'Postiz',
   description:
     'Open-source social media scheduling tool supporting 30+ platforms',
-  logoUrl: 'https://cdn.activepieces.com/pieces/postiz.png',
+  logoUrl: 'asset:logos/postiz.png',
   categories: [ConnectorCategory.MARKETING],
   auth: postizAuth,
-  authors: ['bst1n', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createPost,
     listPosts,

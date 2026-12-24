@@ -1,6 +1,5 @@
 {
   "Connection": "Connexion",
-  "\nTo connect Capsule CRM:\n1. Open https://developer.capsulecrm.com/clients/new and sign in with GitHub.\n2. Register a new application and add https://cloud.activepieces.com/redirect (or your own instance's redirect URL) as the redirect URI.\n3. Copy the Client ID and Client Secret into this connection.\n4. Sign in to Capsule CRM when prompted and approve access. Webhook triggers need a Capsule user with the Administrator role.": "\nPour connecter Capsule CRM :\n1. Ouvrez https://developer.capsulecrm.com/clients/new et connectez-vous avec GitHub.\n2. Enregistrez une nouvelle application et ajoutez https://cloud.activepieces.com/redirect (ou l'URL de redirection de votre propre instance) comme URI de redirection.\n3. Copiez le Client ID et le Client Secret dans cette connexion.\n4. Connectez-vous à Capsule CRM lorsque vous y êtes invité, puis approuvez l'accès. Les déclencheurs Webhook nécessitent un utilisateur Capsule ayant le rôle Administrateur.",
   "Create Contact": "Créer un contact",
   "Update Contact": "Mettre à jour le contact",
   "Create Opportunity": "Créer une Affaire",

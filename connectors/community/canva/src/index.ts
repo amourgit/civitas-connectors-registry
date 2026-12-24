@@ -35,9 +35,9 @@ export const canva = createConnector({
   displayName: 'Canva',
   description: "Create, export and organize Canva designs and assets",
   auth: canvaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/canva.png',
+  logoUrl: 'asset:logos/canva.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['onyedikachi-david', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createDesign,
     getDesign,

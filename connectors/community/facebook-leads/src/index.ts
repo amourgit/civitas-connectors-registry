@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 
 import { createCustomApiCallAction } from '@civitas/connector-common';
-import { createConnector, ConnectorCategory } from '@civitas/connector-sdk';
+import { createConnector, ConnectorCategory, CLIENT_NAME } from '@civitas/connector-sdk';
 
 import { facebookLeadsAiActions } from './lib/actions/ai';
 import { facebookLeadsAuth } from './lib/auth';
@@ -11,8 +11,8 @@ import { newLeadTrigger } from './lib/triggers/new-lead';
 export const facebookLeads = createConnector({
 	displayName: 'Facebook Leads',
 	description: 'Capture leads from Facebook',
-	logoUrl: 'https://cdn.activepieces.com/pieces/facebook.png',
-	authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'AbdulTheActivePiecer'],
+	logoUrl: 'asset:logos/facebook.png',
+	authors: [],
 	categories: [ConnectorCategory.MARKETING],
 	auth: facebookLeadsAuth,
 	actions: [
@@ -34,7 +34,7 @@ export const facebookLeads = createConnector({
 		parseAndReply: (context) => {
 			const payload = context.payload;
 			const payloadBody = payload.body as PayloadBody;
-			if (payload.queryParams['hub.verify_token'] == 'activepieces') {
+			if (payload.queryParams['hub.verify_token'] == CLIENT_NAME) {
 				return {
 					reply: {
 						body: payload.queryParams['hub.challenge'],

@@ -17,8 +17,8 @@ export const canny = createConnector({
   description:
     'Product feedback management platform. Collect, organize, and prioritize feature requests from your users.',
   auth: cannyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/canny.png',
-  authors: ['Harmatta', 'sanket-a11y'],
+  logoUrl: 'asset:logos/canny.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createPostAction,

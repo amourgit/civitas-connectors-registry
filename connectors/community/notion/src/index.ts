@@ -49,18 +49,9 @@ import { notionRestoreDatabaseItem } from './lib/actions/notion-restore-database
 export const notion = createConnector({
   displayName: 'Notion',
   description: 'The all-in-one workspace',
-  logoUrl: 'https://cdn.activepieces.com/pieces/notion.png',
+  logoUrl: 'asset:logos/notion.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: [
-    'ShayPunter',
-    'kishanprmr',
-    'MoShizzle',
-    'khaledmashaly',
-    'abuaboud',
-    'AdamSelene',
-    'ezhil56x',
-    'onyedikachi-david',
-  ],
+  authors: [],
   auth: notionAuth,
   actions: [
     listDatabases,

@@ -24,9 +24,9 @@ export const ninety = createConnector({
   description:
     'Run the EOS operating system in Ninety: to-dos, issues, rocks, milestones and the scorecard',
   auth: ninetyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/ninety.png',
+  logoUrl: 'asset:logos/ninety.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['OdaiAhmed99'],
+  authors: [],
   actions: [
     createTodo,
     updateTodo,

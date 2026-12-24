@@ -6,7 +6,10 @@ import { createRegistryServer } from './server'
 
 const [command = 'help', ...rest] = process.argv.slice(2)
 const root = resolve(process.env['CONNECTORS_ROOT'] ?? process.cwd())
-const registry = ConnectorRegistry.fromRepositoryRoot(root, { assetsBaseUrl: process.env['CONNECTORS_ASSETS_BASE_URL'] })
+const publicUrl = process.env['REGISTRY_PUBLIC_URL']
+const registry = ConnectorRegistry.fromRepositoryRoot(root, {
+  assetsBaseUrl: process.env['CONNECTORS_ASSETS_BASE_URL'] ?? (publicUrl ? `${publicUrl.replace(/\/$/, '')}/assets` : undefined),
+})
 
 async function main(): Promise<void> {
   if (command === 'list') {
@@ -16,7 +19,7 @@ async function main(): Promise<void> {
     console.log(JSON.stringify(await registry.describe(rest[0]), null, 2))
   } else if (command === 'serve') {
     const port = Number(process.env['PORT'] ?? 4100)
-    const server = createRegistryServer(new ConnectorRuntime(registry), { port, apiKey: process.env['REGISTRY_API_KEY'] })
+    const server = createRegistryServer(new ConnectorRuntime(registry), { port, apiKey: process.env['REGISTRY_API_KEY'], assetsDir: process.env['CONNECTORS_ASSETS_DIR'] ?? resolve(root, 'assets') })
     server.listen(port, process.env['HOST'] ?? '0.0.0.0', () => console.error(`connector-registry : ${registry.size} connecteurs sur :${port}`))
     for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => server.close(() => process.exit(0)))
   } else {

@@ -13,8 +13,8 @@ import { BASE_URL } from "./lib/common/client";
 export const bumpups = createConnector({
   displayName: 'Bumpups',
   auth: BumpupsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bumpups.png',
-  authors: ['Niket2035','sanket-a11y'],
+  logoUrl: 'asset:logos/bumpups.png',
+  authors: [],
   actions: [
     generateCreatorDescription,
     generateCreatorHashtags,

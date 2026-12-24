@@ -77,10 +77,11 @@ import { newActivity } from './lib/triggers/new-activity';
 import { unsubscribedRecipient } from './lib/triggers/unsubscribed-recipient';
 
 export const lemlist = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Lemlist',
   auth: lemlistAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/lemlist.png',
-  authors: ['gs03-dev'],
+  logoUrl: 'asset:logos/lemlist.png',
+  authors: [],
   actions: [
     markLeadFromOneCampaignAsInterested,
     markLeadFromOneCampaignAsNotInterested,

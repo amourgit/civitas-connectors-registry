@@ -41,13 +41,13 @@ Connect straight to your cluster or Serverless workgroup with a database user.
 2. Open your cluster (or **Serverless** → your workgroup) and copy the **Endpoint**. It looks like \`my-workgroup.123456789012.us-east-1.redshift-serverless.amazonaws.com:5439/dev\`: the part before \`:\` is the **Host**, the number is the **Port** and the part after \`/\` is the **Database**.
 3. Use the admin user, or a database user created with \`CREATE USER\`.
 
-The cluster must accept connections from Activepieces: turn on **Publicly accessible** and allow port 5439 in its security group. For a private cluster, use the IAM Role connection instead.
+The cluster must accept connections from the registry: turn on **Publicly accessible** and allow port 5439 in its security group. For a private cluster, use the IAM Role connection instead.
 `;
 
 const iamDescription = `
 Connect through the Redshift Data API with an IAM role. No password or open port is needed, so this works for private clusters.
 
-Activepieces acts as an OIDC identity provider. AWS trusts it and issues temporary credentials with \`AssumeRoleWithWebIdentity\`.
+The host acts as an OIDC identity provider. AWS trusts it and issues temporary credentials with \`AssumeRoleWithWebIdentity\`.
 
 **Setup steps:**
 1. In AWS IAM → Identity providers → Create provider:

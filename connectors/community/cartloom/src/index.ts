@@ -14,9 +14,9 @@ export const cartloom = createConnector({
   displayName: 'Cartloom',
   description: 'Sell products beautifully',
   auth: cartloomAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/cartloom.png',
+  logoUrl: 'asset:logos/cartloom.png',
   categories: [ConnectorCategory.COMMERCE],
-  authors: ["joeworkman","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     getProductsAction,
     getOrderAction,

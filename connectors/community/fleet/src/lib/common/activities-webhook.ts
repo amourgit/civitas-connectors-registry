@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { FleetApiError, FleetCredentials, fleetClient } from './client';
 
@@ -104,7 +105,7 @@ function describeTakenUrl({ current, enabled, webhookUrl }: { current: string; e
   const flowId = parsed === null ? '' : (parsed.pathname.split('/webhooks/')[1]?.split('/')[0] ?? '');
   if (parsed !== null && own !== null && parsed.host.toLowerCase() === own.host.toLowerCase() && flowId.length > 0) {
     const how = enabled ? 'already uses' : 'is saved, turned off, as';
-    return `Activepieces flow ${flowId} ${how} the Fleet activities webhook, and Fleet allows only one. Clear the URL in Fleet (or turn that flow off if it still uses this trigger), or use the New Activity trigger.`;
+    return `Subscription ${flowId} ${how} the Fleet activities webhook, and Fleet allows only one. Clear the URL in Fleet (or turn that flow off if it still uses this trigger), or use the New Activity trigger.`;
   }
   const where = parsed === null ? 'an address that is not a valid URL' : parsed.host;
   const state = enabled ? 'already sends activities to' : 'has a turned-off activities webhook set to';

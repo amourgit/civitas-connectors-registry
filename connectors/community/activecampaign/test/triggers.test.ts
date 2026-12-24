@@ -72,7 +72,7 @@ describe('trigger outputSchemas scored both ways against the live captures (samp
     expect(triggers['activecampaign_new_deal_task'].sampleData).toMatchObject({ type: 'deal_task_add', task: { id: '7', type_title: 'Call' } });
     const samples = JSON.stringify(Object.values(triggers).map((trigger) => trigger.sampleData));
     expect(samples).not.toMatch(/@(?!example\.com)[a-z0-9.-]+\.[a-z]+/i);
-    expect(samples).not.toContain('activepieces95886');
+    expect(samples).not.toContain('example95886');
     for (const name of ['activecampaign_new_deal_added_or_updated', 'activecampaign_new_deal_note', 'activecampaign_new_deal_task', 'activecampaign_deal_task_completed']) {
       expect(triggers[name].sampleData).toMatchObject({ deal: { owner_firstname: 'Alex', owner_lastname: 'Owner', pipeline_title: 'Sales Pipeline' } });
     }
@@ -100,7 +100,7 @@ describe('onEnable', () => {
     const store = memoryStore();
     await updatedContactTrigger.onEnable(ctx({ store }));
     expect(seen[0].body).toEqual({
-      webhook: { name: 'Activepieces Updated Contact Hook', url: 'https://ap.example.com/hook', events: ['update'], sources: ['public', 'admin', 'api', 'system'] },
+      webhook: { name: 'Example Updated Contact Hook', url: 'https://ap.example.com/hook', events: ['update'], sources: ['public', 'admin', 'api', 'system'] },
     });
     expect(store.data.get('activecampaign_updated_contact')).toMatchObject({ webhook: { id: '17' } });
   });
@@ -108,7 +108,7 @@ describe('onEnable', () => {
   test('link-click hook carries its own name', async () => {
     const seen = route({ 'POST /api/3/webhooks': { status: 201, body: { webhook: { id: '18' } } } });
     await campaignLinkClickedTrigger.onEnable(ctx({ store: memoryStore() }));
-    expect(seen[0].body).toMatchObject({ webhook: { name: 'Activepieces Campaign Link Click Hook', events: ['click'] } });
+    expect(seen[0].body).toMatchObject({ webhook: { name: 'Example Campaign Link Click Hook', events: ['click'] } });
   });
 
   test('a failed store write deletes the hook it created and rethrows', async () => {

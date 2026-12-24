@@ -27,12 +27,13 @@ import { systemeAiActions } from "./lib/actions/ai";
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const systemeIo = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "Systeme.io",
   auth: systemeIoAuth,
   categories: [ConnectorCategory.MARKETING],
   description: "Systeme.io is a CRM platform that allows you to manage your contacts, sales, and marketing campaigns.",
-  logoUrl: "https://cdn.activepieces.com/pieces/systeme-io.png",
-  authors: ['ezhil56x', 'onyedikachi-david'],
+  logoUrl: "asset:logos/systeme-io.png",
+  authors: [],
   actions: [
     createContact,
     addTagToContact,

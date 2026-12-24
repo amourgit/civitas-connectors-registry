@@ -10,8 +10,8 @@ export const oneclickimpact = createConnector({
   displayName: '1ClickImpact',
   auth: oneclickimpactAuth,
   description: 'Make a positive environmental impact with every transaction.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/oneclickimpact.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/oneclickimpact.png',
+  authors: [],
   actions: [
     captureCarbon,
     cleanOcean,

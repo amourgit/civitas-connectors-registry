@@ -49,20 +49,14 @@ import { excelCommon } from './lib/common/common';
 import { excelAuth } from './lib/auth';
 
 export const microsoftExcel = createConnector({
+  requires: ['kv'],
 	displayName: 'Microsoft Excel 365',
 	description: 'Spreadsheet software by Microsoft',
 
 	auth: excelAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-excel-365.png',
+	logoUrl: 'asset:logos/microsoft-excel-365.png',
 	categories: [ConnectorCategory.PRODUCTIVITY],
-	authors: [
-		'BastienMe',
-		'kishanprmr',
-		'MoShizzle',
-		'abuaboud',
-		'Pranith124',
-		'onyedikachi-david',
-	],
+	authors: [],
 	actions: [
 		appendRowAction,
 		appendMultipleRowsAction,

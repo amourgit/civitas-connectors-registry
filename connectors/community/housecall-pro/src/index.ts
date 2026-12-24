@@ -59,9 +59,9 @@ export const housecallPro = createConnector({
   displayName: "Housecall Pro",
   description: "Manage your home service business with Housecall Pro CRM integration",
   auth: housecallProAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/housecall-pro.png",
+  logoUrl: "asset:logos/housecall-pro.png",
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ["Activepieces"],
+  authors: [],
   actions: [
     // Customer actions
     createCustomer,

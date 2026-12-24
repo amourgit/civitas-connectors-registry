@@ -102,11 +102,12 @@ import { githubTriggerWorkflowDispatchAction } from './lib/actions/trigger-workf
 import { githubAuth } from './lib/auth';
 
 export const github = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'GitHub',
   description:
     'Developer platform that allows developers to create, store, manage and share their code',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/github.png',
+  logoUrl: 'asset:logos/github.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: githubAuth,
   actions: [
@@ -213,15 +214,6 @@ export const github = createConnector({
       }),
     }),
   ],
-  authors: [
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'tintinthedev',
-    'murex971',
-    'sanket-a11y',
-  ],
+  authors: [],
   triggers: githubTriggers,
 });

@@ -8,7 +8,7 @@ export const nuelinkAuth = ConnectorAuth.SecretText({
 
 To get an automation token:
 1. Sign in to Nuelink and open **Automations**.
-2. Create a new automation for **Activepieces** and pick the collection the posts should go to.
+2. Create a new automation for the **registry** and pick the collection the posts should go to.
 3. Copy the token Nuelink shows and paste it here.`,
   validate: async ({ auth }) => nuelinkClient.validateLegacyToken({ token: auth }),
 });

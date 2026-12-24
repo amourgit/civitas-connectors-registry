@@ -3,8 +3,7 @@ import {
   MarkdownVariant,
   Property,
   TriggerStrategy,
-  createTrigger,
-} from '@civitas/connector-sdk';
+  createTrigger, CLIENT_NAME } from '@civitas/connector-sdk';
 import { customerIOAuth } from '../auth';
 import { customerIOCommon } from '../common';
 
@@ -117,7 +116,7 @@ export const newReportingEvent = createTrigger({
   props: {
     webhook_info: Property.MarkDown({
       value:
-        'Activepieces creates the reporting webhook in Customer.io for you, and deletes it when the flow is turned off.',
+        'The registry creates the reporting webhook in Customer.io for you, and deletes it when the flow is turned off.',
       variant: MarkdownVariant.INFO,
     }),
     events: Property.StaticMultiSelectDropdown({
@@ -182,7 +181,7 @@ export const newReportingEvent = createTrigger({
       body: {
         endpoint: context.webhookUrl,
         events: context.propsValue.events,
-        name: flowIdentifier ? `Activepieces (${flowIdentifier})` : 'Activepieces',
+        name: flowIdentifier ? `${CLIENT_NAME} (${flowIdentifier})` : CLIENT_NAME,
         disabled: false,
       },
     });

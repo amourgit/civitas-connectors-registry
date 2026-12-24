@@ -11,8 +11,8 @@ export const fliqrAi = createConnector({
   description:
     'Omnichannel AI chatbot enhancing customer interactions across WhatsApp, Facebook, Instagram, Telegram, and 6 other platforms.',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/fliqr-ai.png',
-  authors: ["drona2938"],
+  logoUrl: 'asset:logos/fliqr-ai.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION,ConnectorCategory.CUSTOMER_SUPPORT,ConnectorCategory.MARKETING],
   auth: fliqrAuth,
   actions: [ getFliqrAccountDetails, 

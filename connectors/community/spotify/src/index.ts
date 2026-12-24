@@ -5,20 +5,13 @@ import { spotifyCommon } from './lib/common';
 import triggers from './lib/triggers';
 
 export const spotify = createConnector({
+  requires: ['files'],
   displayName: 'Spotify',
   description: 'Music for everyone',
   auth: spotifyCommon.authentication,
-  logoUrl: 'https://cdn.activepieces.com/pieces/spotify.png',
+  logoUrl: 'asset:logos/spotify.png',
   categories: [],
-  authors: [
-    'JanHolger',
-    'kishanprmr',
-    'MoShizzle',
-    'abuaboud',
-    'jerboa88',
-    'Jarva',
-    'OdaiAhmed99',
-  ],
+  authors: [],
   actions: [
     ...actions,
     spotifyCustomApiCall,

@@ -164,7 +164,7 @@
   "Title Contains": "Title Contains",
   "Tag Contains": "Tag Contains",
   "Include Archived Bitlinks": "Include Archived Bitlinks",
-  "Not used. Activepieces sets how often Bitly is checked.": "Not used. Activepieces sets how often Bitly is checked.",
+  "Not used. The caller sets how often Bitly is checked.": "Not used. The caller sets how often Bitly is checked.",
   "Match text in the title.": "Match text in the title.",
   "Match text in a tag.": "Match text in a tag.",
   "Also watch Bitlinks that are archived.": "Also watch Bitlinks that are archived.",

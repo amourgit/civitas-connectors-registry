@@ -27,8 +27,8 @@ export const wealthboxAuth = ConnectorAuth.SecretText({
     export const wealthbox = createConnector({
       displayName: "Wealthbox",
       auth: wealthboxAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/wealthbox.png",
-      authors: ["fortunamide", "onyedikachi-david"],
+      logoUrl: "asset:logos/wealthbox.png",
+      authors: [],
       actions: [
         createContact,
         createNote,

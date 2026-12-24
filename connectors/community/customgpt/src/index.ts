@@ -14,8 +14,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const customgpt = createConnector({
   displayName: 'CustomGPT',
   auth: customgptAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/customgpt.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/customgpt.png',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     'CustomGPT allows you to create and deploy custom AI chatbots tailored to your specific needs.',

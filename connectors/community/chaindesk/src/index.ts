@@ -20,8 +20,8 @@ export const chaindesk = createConnector({
   auth: chaindeskAuth,
   description: 'Build AI agents and knowledge bases on Chaindesk (now Askli).',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/chaindesk.png',
-  authors: ['kishanprmr', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/chaindesk.png',
+  authors: [],
   actions: [
     queryAgentAction,
     queryDatastoretAction,

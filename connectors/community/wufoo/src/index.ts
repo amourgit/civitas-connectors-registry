@@ -14,10 +14,11 @@ import { CredentialType } from '@civitas/connector-sdk';
 import { wufooAuth } from './lib/auth';
 
 export const wufoo = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Wufoo',
   auth: wufooAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/wufoo.png',
-  authors: ['krushnarout','onyedikachi-david'],
+  logoUrl: 'asset:logos/wufoo.png',
+  authors: [],
   actions: [
     createFormEntryAction,
     findFormAction,

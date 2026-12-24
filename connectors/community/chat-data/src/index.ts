@@ -11,8 +11,8 @@ export const chatData = createConnector({
   displayName: 'Chat Data',
   description: 'Build AI-chatbots with support for live chat escalation, knowledge bases, or custom backend endpoints.',
   auth:chatDataAuth ,
-  logoUrl: 'https://cdn.activepieces.com/pieces/chat-data.png',
-  authors: ['sparkybug', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/chat-data.png',
+  authors: [],
   actions: [
     createChatbot,
     deleteChatbot,

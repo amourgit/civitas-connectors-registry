@@ -18,13 +18,14 @@ import { carboneCustomApiCall } from './lib/actions/custom-api-call';
 import { carboneAuth } from './lib/auth';
 
 export const carbone = createConnector({
+  requires: ['files'],
   displayName: 'Carbone',
   description:
     'Generate documents (PDF, DOCX, XLSX, ODS, and more) from templates and JSON data using the Carbone report generator.',
   auth: carboneAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/carbone.png',
+  logoUrl: 'asset:logos/carbone.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['Harmatta', 'onyedikachi-david'],
+  authors: [],
   actions: [
     renderDocumentAction,
     renderInlineTemplateAction,

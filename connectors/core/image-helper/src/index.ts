@@ -9,12 +9,13 @@ import { compressImage } from './lib/actions/compress-image.actions';
 import { convertImageFormat } from './lib/actions/convert-image.action';
 
 export const imageHelper = createConnector({
+  requires: ['files'],
   displayName: 'Image Helper',
   description: 'Crop, resize, rotate, compress and convert images.',
 
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/image-helper.svg',
-  authors: ["AbdullahBitar","kishanprmr","abuaboud"],
+  logoUrl: 'asset:logos/new-core/image-helper.svg',
+  authors: [],
   categories: [ConnectorCategory.CORE],
   actions: [imageToBase64, getMetaData, cropImage, rotateImage, resizeImage, compressImage, convertImageFormat],
   triggers: [],

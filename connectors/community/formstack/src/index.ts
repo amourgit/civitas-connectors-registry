@@ -17,8 +17,8 @@ import { BASE_URL } from './lib/common/client';
 export const formstack = createConnector({
   displayName: 'Formstack',
   auth: formStackAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/formstack.png',
-  authors: ['Sanket6652', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/formstack.png',
+  authors: [],
   actions: [
     createSubmission,
     findFormByNameOrId,

@@ -15,13 +15,14 @@ import { conversationClosed } from './lib/triggers/conversation-closed';
 import { conversationStarted } from './lib/triggers/conversation-started';
 
 export const oncehub = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Oncehub',
   auth: oncehubAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/oncehub.png',
+  logoUrl: 'asset:logos/oncehub.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'Build meaningful on-brand scheduling experiences with OnceHubs online appointment booking software',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     findContact,
     createContact,

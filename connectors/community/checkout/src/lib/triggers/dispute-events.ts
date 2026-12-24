@@ -116,7 +116,7 @@ export const disputeEventsTrigger = createTrigger({
           'Content-Type': 'application/json',
         },
         body: {
-          name: 'Activepieces Dispute Events Workflow',
+          name: 'Example Dispute Events Workflow',
           active: true,
           conditions: [
             {

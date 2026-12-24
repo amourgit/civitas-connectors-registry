@@ -39,10 +39,11 @@ import { getAccessToken, googleSlidesAuth, GoogleSlidesAuthValue } from './lib/a
 export { googleSlidesAuth, getAccessToken, GoogleSlidesAuthValue } from './lib/auth';
 
 export const googleSlide = createConnector({
+  requires: ['files'],
   displayName: 'Google Slides',
   auth: googleSlidesAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-slides.png',
-  authors: ['Kevinyu-alan', 'OdaiAhmed99', 'Talaljaber'],
+  logoUrl: 'asset:logos/google-slides.png',
+  authors: [],
   actions: [
     getPresentation,
     refreshSheetsCharts,

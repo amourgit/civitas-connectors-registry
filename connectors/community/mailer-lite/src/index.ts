@@ -54,12 +54,13 @@ import { mailerLiteAuth } from './lib/auth';
 export { mailerLiteAuth };
 
 export const mailerLite = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'MailerLite',
   description: 'Email marketing software',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/mailer-lite.png',
+  logoUrl: 'asset:logos/mailer-lite.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["Willianwg","kanarelo","kishanprmr","khaledmashaly","abuaboud"],
+  authors: [],
   auth: mailerLiteAuth,
   actions: [
     addSubscriberToGroupAction,

@@ -13,10 +13,11 @@ import { uploadImages } from './lib/actions/upload-images';
 import { alaiAuth } from './lib/common/auth';
 
 export const alai = createConnector({
+  requires: ['files'],
   displayName: 'Alai',
   auth: alaiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/alai.png',
-  authors: ['getalai', 'sanket-a11y', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/alai.png',
+  authors: [],
   description: 'AI-powered presentation generation API. Create, export, and manage professional presentations from text.',
   categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [

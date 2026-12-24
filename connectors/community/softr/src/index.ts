@@ -38,9 +38,9 @@ import { newDatabaseRecord } from './lib/triggers/new-database-record';
 export const softr = createConnector({
 	displayName: 'Softr',
 	auth: SoftrAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/softr.png',
+	logoUrl: 'asset:logos/softr.png',
 	categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
-	authors: ['Sanket6652', 'Talaljaber'],
+	authors: [],
 	actions: [
 		createAppUser,
 		createDatabaseRecord,

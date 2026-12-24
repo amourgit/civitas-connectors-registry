@@ -22,9 +22,9 @@ function fakeFiles(): FilesService & { written: Array<{ fileName: string; data: 
     written,
     write: async ({ fileName, data }) => {
       written.push({ fileName, data: Buffer.isBuffer(data) ? data : Buffer.alloc(0) });
-      return `https://cloud.activepieces.com/api/v1/files/${fileName}`;
+      return `https://registry.example.com/files/${fileName}`;
     },
-    upload: async ({ fileName }) => ({ id: fileName, url: `https://cloud.activepieces.com/api/v1/files/${fileName}` }),
+    upload: async ({ fileName }) => ({ id: fileName, url: `https://registry.example.com/files/${fileName}` }),
   };
 }
 
@@ -334,7 +334,7 @@ describe('shape', () => {
     const output = await convertOperation.shape({ result: imageResult, files, options: { outputFormat: 'markdown' } });
     expect(output.images).toEqual([
       {
-        file: 'https://cloud.activepieces.com/api/v1/files/b230b8f21d8e82d55c0d311c8c32ef73_img.jpg',
+        file: 'https://registry.example.com/files/b230b8f21d8e82d55c0d311c8c32ef73_img.jpg',
         file_name: 'b230b8f21d8e82d55c0d311c8c32ef73_img.jpg',
         size: Buffer.from('fake-jpeg-bytes').length,
       },
@@ -350,13 +350,13 @@ describe('shape', () => {
     const output = await convertOperation.shape({ result, files, options: { outputFormat: 'json' } });
     expect(files.written.map((entry) => entry.fileName)).toEqual(['img_1.jpg']);
     expect(JSON.stringify(output)).not.toContain(imageBase64);
-    expect(JSON.stringify(output.content)).toContain('"img_1.jpg":"https://cloud.activepieces.com/api/v1/files/img_1.jpg"');
+    expect(JSON.stringify(output.content)).toContain('"img_1.jpg":"https://registry.example.com/files/img_1.jpg"');
   });
 
   it('also saves the content as a file with the right extension when asked', async () => {
     const files = fakeFiles();
     const markdown = await convertOperation.shape({ result: markdownResult, files, options: { outputFormat: 'markdown', saveAsFile: true, fileName: 'invoice.pdf' } });
-    expect(markdown).toMatchObject({ file: 'https://cloud.activepieces.com/api/v1/files/invoice.md', file_name: 'invoice.md', size: Buffer.byteLength(markdownResult.markdown) });
+    expect(markdown).toMatchObject({ file: 'https://registry.example.com/files/invoice.md', file_name: 'invoice.md', size: Buffer.byteLength(markdownResult.markdown) });
     expect(markdown.content).toBe(markdownResult.markdown);
     const json = await convertOperation.shape({ result: multiFormatResult, files, options: { outputFormat: 'chunks', saveAsFile: true } });
     expect(json.file_name).toBe('converted-document.json');

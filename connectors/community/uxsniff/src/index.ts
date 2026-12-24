@@ -38,9 +38,9 @@ export const uxsniff = createConnector({
   description:
     'AI-powered UX analytics: session recordings, heatmaps, feedback widgets, and surveys for your website.',
   auth: uxsniffAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/uxsniff.png',
+  logoUrl: 'asset:logos/uxsniff.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.MARKETING],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => 'https://api.uxsniff.com/v1',

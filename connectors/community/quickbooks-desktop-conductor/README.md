@@ -7,7 +7,7 @@ talks to QuickBooks Desktop via its QuickBooks Web Connector (QBWC).
 
 Because of that bridge, every sync depends on **the QuickBooks Desktop machine being on, QuickBooks
 running with the right company file open (or configured to open without it — see below), and the
-Web Connector reachable.** This piece cannot see or change that from the Activepieces side — if the
+Web Connector reachable.** This piece cannot see or change that from the the registry side — if the
 tenant's machine is off, syncs simply don't happen until it's back.
 
 ## Building
@@ -34,7 +34,7 @@ Run `turbo run build --filter=@civitas/connector-quickbooks-desktop-conductor` t
    QuickBooks Desktop version). **Do not** choose the option that re-prompts every time, or one that
    only grants access while QuickBooks is actively in use.
    - **Why this matters so much**: picking the wrong option doesn't produce an error anywhere —
-     Conductor and Activepieces have no way to detect it from the outside. It just means QuickBooks
+     Conductor and the registry have no way to detect it from the outside. It just means QuickBooks
      Desktop silently declines every sync until a human is physically at that machine, with
      QuickBooks open, to click "yes" on a prompt nobody told them to expect. In practice this
      surfaces as "nothing has synced in days" with no error in sight, which is expensive to
@@ -46,8 +46,8 @@ Run `turbo run build --filter=@civitas/connector-quickbooks-desktop-conductor` t
 5. Once Conductor's dashboard shows the End-User as **Connected**, go to **Settings → API Keys** in
    Conductor and copy the **Secret Key**, and copy this End-User's **End-User ID**
    (starts with `end_usr_`) from the End-Users page.
-6. In Activepieces, create a new connection for this piece and paste in the **Secret Key** and
-   **End-User ID** from steps 1 and 5. Activepieces validates the connection by calling Conductor's
+6. In the registry, create a new connection for this piece and paste in the **Secret Key** and
+   **End-User ID** from steps 1 and 5. The registry validates the connection by calling Conductor's
    health-check endpoint immediately — a failure here means Conductor itself is unreachable or the
    key is wrong, not the QuickBooks Desktop machine specifically.
 

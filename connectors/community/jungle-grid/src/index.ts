@@ -17,12 +17,12 @@ export const jungleGrid = createConnector({
   description:
     'Submit async compute jobs, monitor status and logs, and retrieve artifacts from Jungle Grid.',
   auth: jungleGridAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/jungle-grid.png',
+  logoUrl: 'asset:logos/jungle-grid.png',
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
     ConnectorCategory.DEVELOPER_TOOLS,
   ],
-  authors: ['junglegrid','dejaguarkyng'],
+  authors: [],
   actions: [
     estimateJob,
     submitJob,

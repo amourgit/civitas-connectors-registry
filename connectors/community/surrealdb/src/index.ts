@@ -7,11 +7,12 @@ import { surrealdbClient } from './lib/common/client';
 import { newRowTrigger } from './lib/triggers/new-row';
 
 export const surrealdb = createConnector({
+  requires: ['files'],
   displayName: 'SurrealDB',
   description: "Multi Model Database",
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  logoUrl: 'https://cdn.activepieces.com/pieces/surrealdb.jpg',
-  authors: ['maarteNNNN'],
+  logoUrl: 'asset:logos/surrealdb.jpg',
+  authors: [],
   auth: surrealdbAuth,
   actions: [
     runQueryAction,

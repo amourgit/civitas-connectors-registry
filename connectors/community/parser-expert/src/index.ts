@@ -7,10 +7,10 @@ import { getExtractedData } from "./lib/actions/get-extracted-data";
 export const parserExpert = createConnector({
   displayName: "Parser Expert",
   auth: parserExpertAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/parser-expert.png",
+  logoUrl: "asset:logos/parser-expert.png",
   description: "Parse documents and extract data from PDFs, DOCX files, images, and webpages using Parser Expert's powerful API.",
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [
     uploadDocument,
     getExtractedData,

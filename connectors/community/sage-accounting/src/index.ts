@@ -42,10 +42,10 @@ import { newSalesQuoteTrigger } from './lib/triggers/new-sales-quote';
 export const sageAccounting = createConnector({
   displayName: 'Sage Accounting',
   description: 'Cloud accounting for small businesses — manage contacts, sales invoices, purchase invoices, and payments.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/sage-accounting.png',
+  logoUrl: 'asset:logos/sage-accounting.png',
   categories: [ConnectorCategory.ACCOUNTING],
   auth: sageAccountingAuth,
-  authors: ['kishanprmr'],
+  authors: [],
   actions: [
     createCustomerAction,
     createVendorAction,

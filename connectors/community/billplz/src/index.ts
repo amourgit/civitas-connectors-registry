@@ -9,8 +9,8 @@ import { getCollectionsTrigger } from "./lib/triggers/get-collections.trigger";
       displayName: "Billplz",
       description: "Create and manage bills and collections with Billplz API",
       auth: billplzAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/billplz.png",
-      authors: ['onyedikachi-david'],
+      logoUrl: "asset:logos/billplz.png",
+      authors: [],
       actions: [createBill, getBill],
       triggers: [getCollectionsTrigger],
     });

@@ -22,14 +22,15 @@ import { newChatTrigger } from './lib/triggers/new-chat';
 import { newChatMessageTrigger } from './lib/triggers/new-chat-message';
 
 export const microsoftTeams = createConnector({
+  requires: ['kv'],
   displayName: 'Microsoft Teams',
   auth: microsoftTeamsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-teams.png',
+  logoUrl: 'asset:logos/microsoft-teams.png',
   categories: [
     ConnectorCategory.BUSINESS_INTELLIGENCE,
     ConnectorCategory.COMMUNICATION,
   ],
-  authors: ['kishanprmr'],
+  authors: [],
   actions: [
     createChannelAction,
     sendChannelMessageAction,

@@ -74,7 +74,7 @@ function entityFields<R extends boolean>({
 					required: false,
 				};
 				if (!type) return {};
-				const f = mapMauticToActivepiecesProperty({ type, fieldMetadata, properties });
+				const f = mapMauticToConnectorProperty({ type, fieldMetadata, properties });
 				if (f) {
 					fields[alias] = f;
 				}
@@ -84,7 +84,7 @@ function entityFields<R extends boolean>({
 	});
 }
 
-function mapMauticToActivepiecesProperty({
+function mapMauticToConnectorProperty({
 	type,
 	fieldMetadata,
 	properties,

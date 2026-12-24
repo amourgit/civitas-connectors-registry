@@ -12,9 +12,9 @@ export const chatbase = createConnector({
 	displayName: 'Chatbase',
 	description: 'Build and manage AI chatbots with custom sources.',
 	auth: chatbaseAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/chatbase.png',
+	logoUrl: 'asset:logos/chatbase.png',
 	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-	authors: ['krushnarout'],
+	authors: [],
 	actions: [
 		createChatbotAction,
 		sendPromptToChatbotAction,

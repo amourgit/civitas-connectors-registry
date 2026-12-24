@@ -45,10 +45,10 @@ export const netsuiteAuth = ConnectorAuth.CustomAuth({
 
 export const netsuite = createConnector({
   displayName: 'NetSuite',
-  logoUrl: 'https://cdn.activepieces.com/pieces/netsuite.png',
+  logoUrl: 'asset:logos/netsuite.png',
   categories: [ConnectorCategory.ACCOUNTING],
   auth: netsuiteAuth,
-  authors: ['geekyme', 'danielpoonwj'],
+  authors: [],
   actions: [
     getVendor,
     getCustomer,

@@ -10,10 +10,11 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const moonclerk = createConnector({
+  requires: ['public-url'],
   displayName: 'Moonclerk',
   auth: moonclerkAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/moonclerk.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/moonclerk.png',
+  authors: [],
   description: 'MoonClerk is an easy-to-use payment form builder for Stripe.',
   categories: [ConnectorCategory.COMMERCE],
   actions: [

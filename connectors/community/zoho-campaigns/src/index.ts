@@ -22,8 +22,8 @@ export const zohoCampaigns = createConnector({
   description:
     'Zoho Campaigns is an email marketing platform for managing mailing lists, sending campaigns, tracking engagement, and automating subscriber workflows.',
   auth: zohoCampaignsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/zoho-campaigns.png',
-  authors: ['LuizDMM', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/zoho-campaigns.png',
+  authors: [],
   actions: [
     createCampaignAction,
     cloneCampaignAction,

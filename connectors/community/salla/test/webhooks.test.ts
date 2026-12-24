@@ -23,9 +23,9 @@ describe('isAuthentic', () => {
   });
 
   it('reads the header case-insensitively, from arrays, and trims it', () => {
-    expect(sallaWebhooks.isAuthentic({ stored, headers: { 'x-activepieces-webhook-token': stored.token } })).toBe(true);
-    expect(sallaWebhooks.isAuthentic({ stored, headers: { 'X-ACTIVEPIECES-WEBHOOK-TOKEN': [stored.token, 'other'] } })).toBe(true);
-    expect(sallaWebhooks.isAuthentic({ stored, headers: { 'x-activepieces-webhook-token': ` ${stored.token} ` } })).toBe(true);
+    expect(sallaWebhooks.isAuthentic({ stored, headers: { 'x-connector-webhook-token': stored.token } })).toBe(true);
+    expect(sallaWebhooks.isAuthentic({ stored, headers: { 'X-CONNECTOR-WEBHOOK-TOKEN': [stored.token, 'other'] } })).toBe(true);
+    expect(sallaWebhooks.isAuthentic({ stored, headers: { 'x-connector-webhook-token': ` ${stored.token} ` } })).toBe(true);
   });
 
   it('rejects a wrong token of the same length', () => {

@@ -13,13 +13,14 @@ import { microsoftOneNoteClient } from './lib/common/client';
 import { newNoteInSectionTrigger } from './lib/triggers/new-note-in-section';
 
 export const microsoftOnenote = createConnector({
+  requires: ['files'],
   displayName: 'Microsoft OneNote',
   description:
     'Microsoft OneNote is a note-taking app that allows you to create, edit, and share notes with others.',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: microsoftOneNoteAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-onenote.png',
-  authors: ['fortunamide', 'onyedikachi-david', 'Talaljaber'],
+  logoUrl: 'asset:logos/microsoft-onenote.png',
+  authors: [],
   actions: [
     createNotebookAction,
     createSectionAction,

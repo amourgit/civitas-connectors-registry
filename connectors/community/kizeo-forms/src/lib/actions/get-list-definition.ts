@@ -21,7 +21,7 @@ export const getListDefinition = createAction({
       method: HttpMethod.GET,
       url:
         endpoint +
-        `public/v4/lists/${listId}/definition?used-with-activepieces=`,
+        `public/v4/lists/${listId}/definition?`,
       headers: {
         'Content-Type': 'application/json',
         Authorization: context.auth.secret_text,

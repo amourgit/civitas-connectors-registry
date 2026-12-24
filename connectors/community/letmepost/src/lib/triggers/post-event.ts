@@ -2,8 +2,7 @@ import {
   createTrigger,
   DEDUPE_KEY_PROPERTY,
   TriggerStrategy,
-  Property,
-} from '@civitas/connector-sdk';
+  Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { letmepostAuth } from '../common/auth';
@@ -131,7 +130,7 @@ export const postEvent = createTrigger({
       body: {
         url: context.webhookUrl,
         events: context.propsValue.events ?? [],
-        description: 'Activepieces',
+        description: CLIENT_NAME,
       },
       redactBody: true,
       operation: 'register the webhook endpoint',
@@ -139,7 +138,7 @@ export const postEvent = createTrigger({
     const endpointId = letmepostClient.optionalText(response?.id);
     const signingSecret = letmepostClient.optionalText(response?.signingSecret);
     if (endpointId === undefined) {
-      throw new Error('letmepost registered the webhook but returned no endpoint id. Remove the Activepieces endpoint in the letmepost dashboard and try again.');
+      throw new Error('letmepost registered the webhook but returned no endpoint id. Remove the registry endpoint in the letmepost dashboard and try again.');
     }
 
     try {

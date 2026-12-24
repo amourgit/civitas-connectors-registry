@@ -14,8 +14,8 @@ export const microsoft365People = createConnector({
   displayName: 'Microsoft 365 People',
   description: 'Manage contacts in Microsoft 365 People',
   auth: microsoft365PeopleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-365-people.png',
-  authors: ['LuizDMM'],
+  logoUrl: 'asset:logos/microsoft-365-people.png',
+  authors: [],
   actions: [
     createContact,
     deleteContact,

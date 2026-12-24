@@ -8,13 +8,14 @@ import { photoroomAuth } from './lib/auth';
 import { PHOTOROOM_IMAGE_API_BASE_URL } from './lib/common/client';
 
 export const photoroom = createConnector({
+  requires: ['files'],
   displayName: 'Photoroom',
   description:
     'AI photo editing: remove backgrounds, generate AI backgrounds, create images from prompts and retouch product photos',
   auth: photoroomAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/photoroom.png',
+  logoUrl: 'asset:logos/photoroom.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['AdamSelene', 'Charles-Go'],
+  authors: [],
   actions: [
     removeBackground,
     editImage,

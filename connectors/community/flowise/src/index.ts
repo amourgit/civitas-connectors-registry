@@ -8,10 +8,10 @@ import { makePredictionAction } from './lib/actions/make-prediction';
 export const flowise = createConnector({
   displayName: 'Flowise',
   description: 'No-Code AI workflow builder',
-  logoUrl: 'https://cdn.activepieces.com/pieces/flowise.png',
+  logoUrl: 'asset:logos/flowise.png',
   auth: flowiseAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['aasimsani', 'kishanprmr', 'MoShizzle', 'abuaboud'],
+  authors: [],
   actions: [
     makePredictionAction,
     ...flowiseAiActions,

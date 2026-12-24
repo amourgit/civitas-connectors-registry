@@ -14,12 +14,13 @@ import { googleAdsUtils } from './lib/common/utils';
 import { newRecord } from './lib/triggers/new-record';
 
 export const googleAds = createConnector({
+  requires: ['kv'],
   displayName: 'Google Ads',
   description: 'Manage campaigns, ad groups, ads, keywords, audiences and performance reports in Google Ads.',
   auth: googleAdsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-ads.png',
+  logoUrl: 'asset:logos/google-ads.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['fabio-kozlowski'],
+  authors: [],
   actions: [
     createRecord,
     updateRecord,

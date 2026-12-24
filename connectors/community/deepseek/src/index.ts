@@ -6,8 +6,8 @@ export const deepseek = createConnector({
   displayName: "DeepSeek",
   auth: deepseekAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: "https://cdn.activepieces.com/pieces/deepseek.png",
-  authors: ["PFernandez98"],
+  logoUrl: "asset:logos/deepseek.png",
+  authors: [],
   actions: [askDeepseek],
   triggers: [],
 });

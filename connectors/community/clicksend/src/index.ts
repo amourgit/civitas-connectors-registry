@@ -44,10 +44,11 @@ export const clicksendAuth = ConnectorAuth.BasicAuth({
 });
 
 export const clicksend = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'ClickSend SMS',
   description:
     'Cloud-based messaging platform for sending SMS, MMS, voice, email, and more.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/clicksend.png',
+  logoUrl: 'asset:logos/clicksend.png',
   auth: clicksendAuth,
   categories: [ConnectorCategory.COMMUNICATION],
   actions: [
@@ -78,6 +79,6 @@ export const clicksend = createConnector({
       }),
     }),
   ],
-  authors: ['sparkybug'],
+  authors: [],
   triggers: [clicksendNewIncomingSms],
 });

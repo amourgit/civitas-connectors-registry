@@ -12,8 +12,8 @@ export const acumbamail = createConnector({
   displayName: 'Acumbamail',
   description: 'Easily send email and SMS campaigns and boost your business',
   auth: acumbamailAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/acumbamail.png',
-  authors: ["kishanprmr","abuaboud"],
+  logoUrl: 'asset:logos/acumbamail.png',
+  authors: [],
   actions: [
     addUpdateSubscriberAction,
     createSubscriberListAction,

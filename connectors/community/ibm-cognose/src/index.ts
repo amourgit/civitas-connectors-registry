@@ -25,9 +25,9 @@ export const ibmCognose = createConnector({
   description:
     'Business intelligence and performance management suite for data analysis and reporting',
   auth: ibmCognoseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/ibm-cognose.png',
+  logoUrl: 'asset:logos/ibm-cognose.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['fortunamide', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createDataSourceAction,
     getDataSourceAction,

@@ -36,12 +36,13 @@ import { newObjectTrigger } from './lib/triggers/new-object';
 import { updatedObjectTrigger } from './lib/triggers/updated-object';
 
 export const totalcms = createConnector({
+  requires: ['kv'],
   displayName: 'Total CMS',
   description: 'Flat-file content management system for websites, with collections, blogs, images and files.',
   auth: cmsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/totalcms.png',
+  logoUrl: 'asset:logos/totalcms.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['joeworkman', 'kishanprmr', 'MoShizzle', 'abuaboud', 'Talaljaber'],
+  authors: [],
   actions: [
     listCollectionsAction,
     getCollectionSchemaAction,

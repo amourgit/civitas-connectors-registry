@@ -13,8 +13,8 @@ export const mongodb = createConnector({
   displayName: 'MongoDB',
   auth: mongodbAuth,
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  logoUrl: 'https://cdn.activepieces.com/pieces/mongodb.png',
-  authors: ['denieler'],
+  logoUrl: 'asset:logos/mongodb.png',
+  authors: [],
   actions: [
     findDocumentsAction,
     insertDocumentsAction,

@@ -22,11 +22,12 @@ import { profileAddedToListOrSegmentTrigger } from './lib/triggers/profile-added
 import { newEventTrigger } from './lib/triggers/new-event';
 
 export const klaviyo = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Klaviyo',
   auth: klaviyoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/klaviyo.png',
+  logoUrl: 'asset:logos/klaviyo.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['Sanket6652', 'Talaljaber'],
+  authors: [],
   actions: [
     createProfile,
     updateProfile,

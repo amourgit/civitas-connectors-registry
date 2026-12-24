@@ -20,7 +20,7 @@ export const placid = createConnector({
 	displayName: 'Placid',
 	description:
 		'Creative automation engine that generates dynamic images, PDFs, and videos from templates and data.',
-	logoUrl: 'https://cdn.activepieces.com/pieces/placid.png',
+	logoUrl: 'asset:logos/placid.png',
 	categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.MARKETING],
 	auth: placidAuth,
 	actions: [
@@ -40,5 +40,5 @@ export const placid = createConnector({
 		}),
 	],
 	triggers: [],
-	authors: ['MAVRICK-1'],
+	authors: [],
 });

@@ -10,8 +10,8 @@ export const visibleAuth = ConnectorAuth.SecretText({
 export const visible = createConnector({
   displayName: 'Visible',
   auth: visibleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/visible.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/visible.png',
+  authors: [],
   actions: visibleActions,
   triggers: [],
 });

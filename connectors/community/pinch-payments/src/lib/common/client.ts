@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { getPinchPaymentsToken, PinchPaymentsAuthCredentials } from './auth';
 
@@ -24,7 +25,7 @@ export async function pinchPaymentsClient(
     headers: {
       'Authorization': `Bearer ${tokenResponse.access_token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'activepieces'
+      'User-Agent': CLIENT_NAME
     },
     body,
   });

@@ -19,9 +19,9 @@ import { ApitemplateAuthConfig, ApitemplateRegion, getRegionalBaseUrl } from './
 export const apitemplateIo = createConnector({
   displayName: 'APITemplate.io',
   auth: ApitemplateAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/apitemplate-io.png',
+  logoUrl: 'asset:logos/apitemplate-io.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
-  authors: ['Sanket6652'],
+  authors: [],
   actions: [
     createImage,
     createPdfFromHtml,

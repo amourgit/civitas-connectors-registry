@@ -10,12 +10,13 @@ import { newPost } from './lib/trigger/new-post';
 import { beamerAuth } from './lib/auth';
 
 export const beamer = createConnector({
+  requires: ['public-url'],
   displayName: 'Beamer',
   description: 'Engage users with targeted announcements',
-  logoUrl: 'https://cdn.activepieces.com/pieces/beamer.png',
+  logoUrl: 'asset:logos/beamer.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: beamerAuth,
-  authors: ["i-nithin","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createBeamerPost,
     createNewFeatureRequest,

@@ -8,11 +8,12 @@ import { newLeadConversation } from './lib/triggers/new-lead-conversation';
 import { conversationUpdated } from './lib/triggers/conversation-updated';
 
 export const denserAi = createConnector({
+  requires: ['kv'],
   displayName: 'Denser.ai',
   auth: denserAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/denser-ai.png',
+  logoUrl: 'asset:logos/denser-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [processInputText, askChatbot, listConversations],
   triggers: [newConversation, newLeadConversation, conversationUpdated],
 });

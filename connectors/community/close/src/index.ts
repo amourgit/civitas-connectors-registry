@@ -52,11 +52,12 @@ import { updateTask } from './lib/actions/ai/update-task';
 import { closeAuth } from './lib/auth';
 
 export const close = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Close',
   description: 'Sales automation and CRM integration for Close',
   auth: closeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/close.png',
-  authors: ['Ani-4x', 'kishanprmr', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/close.png',
+  authors: [],
   actions: [
     createLead,
     createContact,

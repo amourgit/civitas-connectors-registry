@@ -12,8 +12,8 @@ import { BASE_URL } from './lib/common/client';
 export const murfApi = createConnector({
   displayName: "Murf AI",
   auth: murfAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/murf-api.png',
-  authors: ['Niket2035'],
+  logoUrl: 'asset:logos/murf-api.png',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     listVoices,

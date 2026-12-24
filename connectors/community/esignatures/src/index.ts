@@ -7,8 +7,8 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const esignatures = createConnector({
   displayName: 'eSignatures',
   auth: esignaturesAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/esignatures.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/esignatures.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     createContract,

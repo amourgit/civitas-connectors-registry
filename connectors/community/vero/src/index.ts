@@ -21,13 +21,14 @@ import { unsubscribeUser } from './lib/triggers/unsubscribe-user';
 import { resubscribeUserTrigger } from './lib/triggers/resubscribe-user';
 
 export const vero = createConnector({
+  requires: ['public-url'],
   displayName: 'Vero',
   auth: veroAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/vero.png',
+  logoUrl: 'asset:logos/vero.png',
   description:
     'Vero is an event-based messaging platform. Increase conversions and customer satisfaction by sending more targeted emails.',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     aliasAUser,
     createOrUpdateUser,

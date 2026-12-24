@@ -18,9 +18,9 @@ export const algolia = createConnector({
   displayName: 'Algolia',
   description:
     'Search and manage your Algolia indices — search, get, add, update, browse, and delete records.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/algolia.png',
+  logoUrl: 'asset:logos/algolia.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['veri5ied', 'OdaiAhmed99'],
+  authors: [],
   auth: algoliaAuth,
   actions: [
     saveRecordsAction,

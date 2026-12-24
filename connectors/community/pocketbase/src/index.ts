@@ -11,12 +11,13 @@ import { pocketbaseAiActions } from './lib/actions/ai';
 import { pocketbaseClient } from './lib/common/client';
 
 export const pocketbase = createConnector({
+  requires: ['files'],
   displayName: 'Pocketbase',
   description: 'Interact with your PocketBase instance using superuser credentials.',
   auth: pocketbaseAuth,
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  logoUrl: 'https://cdn.activepieces.com/pieces/pocketbase.png',
-  authors: ['anasaijaz'],
+  logoUrl: 'asset:logos/pocketbase.png',
+  authors: [],
   actions: [
     getFullListAction,
     getListAction,

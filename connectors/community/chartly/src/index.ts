@@ -9,8 +9,8 @@ export const chartly = createConnector({
   description: "Instant chart images. Zero servers. Transform any Chart.js configuration into cached PNG or SVG images via a simple REST API.",
   auth: chartlyAuth,
   categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.CONTENT_AND_FILES],
-  logoUrl: "https://cdn.activepieces.com/pieces/chartly.png",
-  authors: ['onyedikachi-david'],
+  logoUrl: "asset:logos/chartly.png",
+  authors: [],
   actions: [createChartAction, getChartAction],
   triggers: [],
 });

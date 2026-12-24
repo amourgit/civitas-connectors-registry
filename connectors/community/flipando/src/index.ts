@@ -10,11 +10,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const flipando = createConnector({
   displayName: 'Flipando AI',
   auth: flipandoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/flipando.png',
+  logoUrl: 'asset:logos/flipando.png',
   description:
     'Autonomous AI Agents Revolutionizing Compliance with Smart, Adaptive Workflows.',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     getAllApps,
     runApp,

@@ -88,9 +88,9 @@ export const kimai = createConnector({
   description: 'Open-source time tracking software',
 
   auth: kimaiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/kimai.png',
+  logoUrl: 'asset:logos/kimai.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["facferreira","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     kimaiCreateTimesheetAction,
     createCustomApiCallAction({

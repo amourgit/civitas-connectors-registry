@@ -13,9 +13,9 @@ export const datadog = createConnector({
   displayName: 'Datadog',
   description: 'Cloud monitoring and analytics platform',
   auth: datadogAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/datadog.png',
+  logoUrl: 'asset:logos/datadog.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['chaimaa-kadaoui'],
+  authors: [],
   actions: [
     sendMultipleLogs,
     sendOneLog,

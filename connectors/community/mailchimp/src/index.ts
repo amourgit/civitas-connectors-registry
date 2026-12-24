@@ -90,10 +90,11 @@ export const mailchimpAuth = ConnectorAuth.OAuth2({
 });
 
 export const mailchimp = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Mailchimp',
   description: 'All-in-One integrated marketing platform for managing audiences, sending campaigns, tracking engagement, and automating lifecycle communications.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mailchimp.png',
-  authors: ["abdullahranginwala","TaskMagicKyle","kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud", "sparkybug", "onyedikachi-david"],
+  logoUrl: 'asset:logos/mailchimp.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   auth: mailchimpAuth,
   actions: [

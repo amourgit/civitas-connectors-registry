@@ -8,12 +8,12 @@ import { BASE_URL } from './lib/common/constants';
 export const chatnode = createConnector({
   displayName: 'ChatNode',
   auth: chatnodeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/chatnode.png',
+  logoUrl: 'asset:logos/chatnode.png',
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
     ConnectorCategory.PRODUCTIVITY,
   ],
-  authors: ['kishanprmr'],
+  authors: [],
   actions: [
     askChatbotAction,
     createCustomApiCallAction({

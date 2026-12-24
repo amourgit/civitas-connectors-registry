@@ -14,11 +14,12 @@ import { uploadMediaAction } from './lib/actions/upload-media.action';
 import { newEventTrigger } from './lib/triggers/new-event.trigger';
 
 export const typefully = createConnector({
+  requires: ['public-url'],
 	displayName: 'Typefully',
 	description: 'Write, schedule, and publish social media content.',
 	auth: typefullyAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/typefully.png',
-	authors: ['bst1n', 'sanket-a11y'],
+	logoUrl: 'asset:logos/typefully.png',
+	authors: [],
 	categories: [ConnectorCategory.MARKETING],
 	actions: [
 		createDraftAction,

@@ -21,8 +21,8 @@ import { supadataConfig } from './lib/config';
 export const supadata = createConnector({
   displayName: 'Supadata',
   auth: supadataAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/supadata.svg',
-  authors: ['rafalzawadzki'],
+  logoUrl: 'asset:logos/supadata.svg',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.CONTENT_AND_FILES],
   description: 'YouTube Transcripts',
   actions: [

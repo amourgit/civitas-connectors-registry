@@ -13,12 +13,13 @@ import { newTimeOffRequest } from './lib/triggers/new-OOO-request';
 import { assembledAuth } from './lib/common/auth';
 
 export const assembled = createConnector({
+  requires: ['kv'],
   displayName: 'Assembled',
   description: 'Workforce management platform for scheduling and forecasting',
   auth: assembledAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/assembled.png',
+  logoUrl: 'asset:logos/assembled.png',
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.HUMAN_RESOURCES],
-  authors: ['meenulekha-premakumar'],
+  authors: [],
   actions: [
     customApiCall,
     customGraphql,

@@ -26,8 +26,8 @@ export const serpApi = createConnector({
   displayName: 'SerpApi',
   description: 'Get search results from Google, Google News, YouTube and Google Trends.',
   auth: serpApiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/serp-api.png',
-  authors: ['AnkitSharmaOnGithub'],
+  logoUrl: 'asset:logos/serp-api.png',
+  authors: [],
   actions: [
     googleSearch,
     googleNewsSearch,

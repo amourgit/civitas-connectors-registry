@@ -6,11 +6,12 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { kommoAuth } from './lib/auth';
 
 export const kommo = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Kommo',
   auth: kommoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/kommo.png',
+  logoUrl: 'asset:logos/kommo.png',
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.SALES_AND_CRM],
-  authors: ['krushnarout', 'kishanprmr'],
+  authors: [],
   actions: [findLeadAction, updateContactAction, createLeadAction, updateLeadAction, createContactAction, findContactAction, findCompanyAction,
     createCustomApiCallAction({
       auth: kommoAuth,

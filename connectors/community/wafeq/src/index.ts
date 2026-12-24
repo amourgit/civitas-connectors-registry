@@ -24,13 +24,14 @@ import { newPaymentReceived } from './lib/triggers/new-payment-received';
 export { wafeqAuth } from './lib/common/auth';
 
 export const wafeq = createConnector({
+  requires: ['files'],
   displayName: 'Wafeq',
   description:
     'Cloud accounting software for invoicing, bills, expenses, and tax reporting (ZATCA, UAE FTA).',
   auth: wafeqAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/wafeq.png',
+  logoUrl: 'asset:logos/wafeq.png',
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createInvoice,
     reportInvoiceToTaxAuthority,

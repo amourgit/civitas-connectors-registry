@@ -40,12 +40,13 @@ import { newRecord } from './lib/triggers/new-record';
 import { updatedRecord } from './lib/triggers/updated-record';
 
 export const smartsuite = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'SmartSuite',
 	description: 'Collaborative work management platform combining databases with spreadsheets.',
-	logoUrl: 'https://cdn.activepieces.com/pieces/smartsuite.png',
+	logoUrl: 'asset:logos/smartsuite.png',
 	categories: [ConnectorCategory.PRODUCTIVITY],
 	auth: smartsuiteAuth,
-	authors: ['Kunal-Darekar', 'kishanprmr'],
+	authors: [],
 	actions: [
 		createRecord,
 		updateRecord,

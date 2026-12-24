@@ -32,9 +32,9 @@ export const freshdesk = createConnector({
   displayName: 'Freshdesk',
   description: 'Customer support software',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/freshdesk.png',
+  logoUrl: 'asset:logos/freshdesk.png',
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
-  authors: ["buttonsbond","kishanprmr","MoShizzle","AbdulTheActivePiecer","abuaboud"],
+  authors: [],
   auth: freshdeskAuth,
   actions: [
     getTickets,

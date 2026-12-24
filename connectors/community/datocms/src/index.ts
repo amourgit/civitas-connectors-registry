@@ -34,8 +34,8 @@ export const datocms = createConnector({
   displayName: 'Dato CMS',
   description: 'Dato is a modern headless CMS',
   auth: datoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/datocms.png',
-  authors: ['AdamSelene'],
+  logoUrl: 'asset:logos/datocms.png',
+  authors: [],
   actions: [
     createCustomApiCallAction({
       auth: datoAuth,

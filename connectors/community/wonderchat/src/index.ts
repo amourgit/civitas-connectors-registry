@@ -23,11 +23,11 @@ export const wonderchat = createConnector({
   description:
     'Wonderchat is a no-code chatbot platform that lets you deploy AI-powered chatbots for websites quickly.',
   auth: wonderchatAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/wonderchat.png',
+  logoUrl: 'asset:logos/wonderchat.png',
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
   ],
-  authors: ['devroy10', 'sanket-a11y'],
+  authors: [],
   actions: [askQuestion, addPage, addTag, removeTag],
   triggers: [newUserMessage],
 });

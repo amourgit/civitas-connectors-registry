@@ -105,20 +105,13 @@ import { listWorkspacesAction } from './lib/actions/ai/workspaces/list-workspace
 import { updateWorkspaceAction } from './lib/actions/ai/workspaces/update-workspace';
 
 export const monday = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'monday.com',
   description: 'Work operating system for businesses',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/monday.png',
+  logoUrl: 'asset:logos/monday.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: [
-    'kanarelo',
-    'haseebrehmanpc',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-  ],
+  authors: [],
   auth: mondayAuth,
   actions: [
     createColumnAction,

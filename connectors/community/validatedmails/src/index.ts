@@ -7,11 +7,11 @@ import { validatedMailsAuth } from './lib/common/auth';
 export const validatedmails = createConnector({
   displayName: 'ValidatedMails',
   auth: validatedMailsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/validatedmails.png',
+  logoUrl: 'asset:logos/validatedmails.png',
   categories: [ConnectorCategory.COMMUNICATION],
   description:
     'ValidatedMails validates email addresses in real time and returns status, score, and domain-level deliverability signals.',
-  authors: ['fatiht8a'],
+  authors: [],
   actions: [
     validateEmail,
     createCustomApiCallAction({

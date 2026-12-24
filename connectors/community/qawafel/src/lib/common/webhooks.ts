@@ -44,7 +44,7 @@ export function createQawafelEventTrigger({
         body: {
           url: context.webhookUrl,
           event,
-          description: 'Activepieces webhook subscription',
+          description: 'The registry webhook subscription',
         },
       });
       await context.store.put<QawafelWebhookStoredHandle>(webhookKey, {

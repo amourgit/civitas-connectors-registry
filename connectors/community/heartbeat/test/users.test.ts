@@ -14,7 +14,7 @@ import { IDS, replies, run, stubFetch } from './helpers';
 
 const user = {
 	id: IDS.user,
-	email: 'odai+aptest-1@activepieces.com',
+	email: 'odai+aptest-1@example.com',
 	name: 'AP-TEST One',
 	role: 'User',
 	isAdmin: false,

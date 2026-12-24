@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { HttpMethod } from '@civitas/connector-common';
-import { Store } from '@civitas/connector-sdk';
+import { Store, CLIENT_NAME } from '@civitas/connector-sdk';
 import { folkClient, FolkAuthValue } from './client';
 
 function verifySignature({
@@ -94,7 +94,7 @@ function handlers({ eventType, label }: { eventType: string; label: string }) {
         auth: context.auth,
         method: HttpMethod.POST,
         path: '/v1/webhooks',
-        body: { name: `Activepieces ${label}`, targetUrl: context.webhookUrl, subscribedEvents },
+        body: { name: `${CLIENT_NAME} ${label}`, targetUrl: context.webhookUrl, subscribedEvents },
       });
       const webhookId = typeof created.id === 'string' ? created.id : undefined;
       const signingSecret = typeof created.signingSecret === 'string' ? created.signingSecret : undefined;

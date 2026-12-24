@@ -29,12 +29,13 @@ import { templateStatusUpdated } from './lib/triggers/template-status-updated';
 import { whatsappAuth } from './lib/auth';
 
 export const whatsapp = createConnector({
+  requires: ['files', 'public-url'],
 	displayName: 'WhatsApp Business',
 	description: 'Send text, media and template messages from your WhatsApp Business number.',
 	auth: whatsappAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/whatsapp.png',
+	logoUrl: 'asset:logos/whatsapp.png',
 	categories: [ConnectorCategory.COMMUNICATION],
-	authors: ['LevwTech', 'kishanprmr'],
+	authors: [],
 	actions: [
 		sendMessage,
 		sendMedia,

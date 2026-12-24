@@ -15,11 +15,12 @@ import { contactUpdatedTrigger } from './lib/triggers/contact-updated';
 import { newContactTrigger } from './lib/triggers/new-contact';
 
 export const mautic = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Mautic',
   description: 'Open-source marketing automation software',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/mautic.png',
-  authors: ["bibhuty-did-this","kanarelo","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  logoUrl: 'asset:logos/mautic.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   auth: mauticAuth,
   actions: [

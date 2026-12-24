@@ -4,13 +4,14 @@ import { assemblyaiAuth } from './lib/auth';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const assemblyai = createConnector({
+  requires: ['files'],
   displayName: 'AssemblyAI',
   auth: assemblyaiAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     "Transcribe and extract data from audio using AssemblyAI's Speech AI.",
-  logoUrl: 'https://cdn.activepieces.com/pieces/assemblyai.png',
-  authors: ['AssemblyAI'],
+  logoUrl: 'asset:logos/assemblyai.png',
+  authors: [],
   actions: [
     actions.uploadFile,
     actions.transcribe,

@@ -1,8 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  Property,
-} from '@civitas/connector-sdk';
+  Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import {
   azureDevOpsAuth,
   azureDevOpsCommon,
@@ -15,7 +14,7 @@ import {
 
 const TRIGGER_STORE_KEY = 'azure_devops_workitem_subscription_ids';
 const TRIGGER_TOKEN_STORE_KEY = 'azure_devops_workitem_webhook_token';
-const BASIC_AUTH_USERNAME = 'activepieces';
+const BASIC_AUTH_USERNAME = CLIENT_NAME;
 
 const sampleWebhookOutput: FlatWorkItem = {
   id: 123,

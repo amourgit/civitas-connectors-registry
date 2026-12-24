@@ -5,11 +5,12 @@ import { zohoBooksAuth } from './lib/auth';
 import { zohoBooksClient } from './lib/common/client';
 
 export const zohoBooks = createConnector({
+  requires: ['files'],
   displayName: "Zoho Books",
   description: 'Comprehensive online accounting software for small businesses.',
-  logoUrl: "https://cdn.activepieces.com/pieces/zoho-books.png",
+  logoUrl: "asset:logos/zoho-books.png",
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ["ikus060"],
+  authors: [],
   auth: zohoBooksAuth,
   actions: [
     ...zohoBooksAiActions,

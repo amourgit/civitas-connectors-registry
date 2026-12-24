@@ -44,12 +44,13 @@ Choose **either** Username/Password **or** Personal Access Token:
 `;
 
 export const tableau = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: "Tableau",
   description: "Business intelligence and analytics platform for data visualization",
   auth: tableauAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/tableau.png",
+  logoUrl: "asset:logos/tableau.png",
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [downloadView, runExtractRefreshTask, refreshWorkbook, findView, findWorkbook],
   triggers: [
     workbookEventTrigger,

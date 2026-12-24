@@ -26,7 +26,7 @@ export const updatedContactTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces Updated Contact Hook',
+			hookName: 'Example Updated Contact Hook',
 			events: ['update'],
 		});
 	},

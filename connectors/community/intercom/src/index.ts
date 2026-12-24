@@ -83,21 +83,13 @@ import { createHelpCenterArticleAction } from './lib/actions/ai/create-help-cent
 import { intercomCustomApiCall } from './lib/actions/custom-api-call';
 
 export const intercom = createConnector({
+  requires: ['files'],
 	displayName: 'Intercom',
 	description: 'Customer messaging platform for sales, marketing, and support',
-	logoUrl: 'https://cdn.activepieces.com/pieces/intercom.png',
+	logoUrl: 'asset:logos/intercom.png',
 	categories: [ConnectorCategory.CUSTOMER_SUPPORT],
 	auth: intercomAuth,
-	authors: [
-		'kishanprmr',
-		'MoShizzle',
-		'AbdulTheActivePiecer',
-		'khaledmashaly',
-		'abuaboud',
-		'AdamSelene',
-		'HeleneGaspar',
-		'Talaljaber',
-	],
+	authors: [],
 	actions: [
 		addNoteToUserAction,
 		addNoteToConversationAction,

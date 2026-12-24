@@ -7,8 +7,8 @@ import { returningAiAuth } from './lib/auth';
 export const returningAi = createConnector({
   displayName: 'Returning AI',
   auth: returningAiAuth,
-  logoUrl: `https://cdn.activepieces.com/pieces/returning-ai.png`,
-  authors: ['mg-wunna'],
+  logoUrl: `asset:logos/returning-ai.png`,
+  authors: [],
   actions: [sendMessage, replyMessage, reactMessage],
   triggers: [],
 });

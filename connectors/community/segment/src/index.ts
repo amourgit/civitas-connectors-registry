@@ -12,8 +12,8 @@ export const segmentAuth = ConnectorAuth.SecretText({
 export const segment = createConnector({
   displayName: "Segment",
   auth: segmentAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/segment.png",
-  authors: ['abuaboud'],
+  logoUrl: "asset:logos/segment.png",
+  authors: [],
   actions: [identifyUser],
   triggers: [],
 });

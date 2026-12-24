@@ -2,7 +2,7 @@ import { ConnectorAuth, Property } from '@civitas/connector-sdk';
 import { conductorClient } from './common/client';
 
 const authDescription = `
-This piece connects to QuickBooks Desktop through [Conductor](https://conductor.is) — Activepieces
+This piece connects to QuickBooks Desktop through [Conductor](https://conductor.is) — the registry
 cannot talk to QuickBooks Desktop directly, since it has no cloud API of its own.
 
 1. In your Conductor dashboard, go to **Settings → API Keys** and copy your **Secret Key**.

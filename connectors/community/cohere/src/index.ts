@@ -8,8 +8,8 @@ export const cohere = createConnector({
   description: 'Generate text using Cohere AI language models',
   auth: cohereAuth,
   logoUrl:
-    'https://cdn.activepieces.com/pieces/cohere.png',
-  authors: ['AhmadTash'],
+    'asset:logos/cohere.png',
+  authors: [],
   actions: [generateText,
     createCustomApiCallAction({
       auth: cohereAuth,

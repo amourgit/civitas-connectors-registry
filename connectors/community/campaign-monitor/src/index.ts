@@ -30,11 +30,12 @@ import { newClientTrigger } from './lib/triggers/new-client';
 import { campaignMonitorAuth } from './lib/auth';
 
 export const campaignMonitor = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Campaign Monitor',
   description:
     'Email marketing platform for delivering exceptional email campaigns.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/campaign-monitor.png',
-  authors: ['AnkitSharmaOnGithub', 'kishanprmr', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/campaign-monitor.png',
+  authors: [],
   auth: campaignMonitorAuth,
   actions: [
     addSubscriberToListAction,

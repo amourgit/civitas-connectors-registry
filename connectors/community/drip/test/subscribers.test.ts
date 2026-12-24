@@ -10,7 +10,7 @@ import { unsubscribeSubscriberAction } from '../src/lib/actions/unsubscribe-subs
 import { run, stubFetch } from './helpers';
 
 const A = '4617837';
-const SUB = { id: 'z1tog', email: 'odai+aptest-1@activepieces.com', status: 'active', tags: ['Customer'] };
+const SUB = { id: 'z1tog', email: 'odai+aptest-1@example.com', status: 'active', tags: ['Customer'] };
 const NOT_FOUND = { status: 404, body: { errors: [{ code: 'not_found_error', message: 'The resource you requested was not found' }] } };
 
 beforeEach(() => {
@@ -27,7 +27,7 @@ describe('find_subscriber', () => {
     const seen = stubFetch(() => ({ body: { subscribers: [SUB] } }));
     await expect(run(findSubscriberAction)({ accountId: A, subscriber: SUB.email })).resolves.toEqual({ found: true, subscriber: SUB });
     expect(seen[0].method).toBe('GET');
-    expect(seen[0].url).toBe(`https://api.getdrip.com/v2/${A}/subscribers/odai%2Baptest-1%40activepieces.com`);
+    expect(seen[0].url).toBe(`https://api.getdrip.com/v2/${A}/subscribers/odai%2Baptest-1%40example.com`);
   });
   test('404 is found=false; other errors fail', async () => {
     stubFetch(() => NOT_FOUND);
@@ -74,7 +74,7 @@ describe('create_or_update_subscriber', () => {
       subscriber: SUB.email,
       firstName: 'Odai',
       lastName: '',
-      newEmail: 'odai+aptest-2@activepieces.com',
+      newEmail: 'odai+aptest-2@example.com',
       lifetimeValue: 2500,
       customFields: { plan: 'pro' },
       tags: ['a'],
@@ -87,7 +87,7 @@ describe('create_or_update_subscriber', () => {
         {
           email: SUB.email,
           first_name: 'Odai',
-          new_email: 'odai+aptest-2@activepieces.com',
+          new_email: 'odai+aptest-2@example.com',
           lifetime_value: 2500,
           custom_fields: { plan: 'pro' },
           tags: ['a'],
@@ -139,14 +139,14 @@ describe('unsubscribe / remove from email series / subscriptions', () => {
   test('list subscriber campaigns pages', async () => {
     const seen = stubFetch(() => ({ body: { campaign_subscriptions: [{ id: '1', campaign_id: '9' }], meta: { total_pages: 1, total_count: 1 } } }));
     await expect(run(listSubscriberCampaignsAction)({ accountId: A, subscriber: SUB.email })).resolves.toEqual({ items: [{ id: '1', campaign_id: '9' }], page: 1, totalPages: 1, totalCount: 1, hasMore: false });
-    expect(seen[0].path).toBe(`/${A}/subscribers/odai%2Baptest-1%40activepieces.com/campaign_subscriptions`);
+    expect(seen[0].path).toBe(`/${A}/subscribers/odai%2Baptest-1%40example.com/campaign_subscriptions`);
   });
 });
 
 describe('batch_upsert_subscribers', () => {
   test('wraps the array in one batch', async () => {
     const seen = stubFetch(() => ({ status: 201, body: {} }));
-    const subscribers = [{ email: 'odai+aptest-3@activepieces.com' }, { id: 'z1tog', tags: ['x'] }];
+    const subscribers = [{ email: 'odai+aptest-3@example.com' }, { id: 'z1tog', tags: ['x'] }];
     await expect(run(batchUpsertSubscribersAction)({ accountId: A, subscribers })).resolves.toEqual({ submitted: 2, accepted: true });
     expect(seen[0].path).toBe(`/${A}/subscribers/batches`);
     expect(seen[0].body).toEqual({ batches: [{ subscribers }] });

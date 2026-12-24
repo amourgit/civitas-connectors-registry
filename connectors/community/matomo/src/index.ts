@@ -9,9 +9,9 @@ export const matomo = createConnector({
   description: 'Open source alternative to Google Analytics',
 
   auth: matomoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/matomo.png',
+  logoUrl: 'asset:logos/matomo.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ["joeworkman","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     addAnnotationAction,
     createCustomApiCallAction({

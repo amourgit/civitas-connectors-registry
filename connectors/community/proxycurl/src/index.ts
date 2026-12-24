@@ -26,9 +26,9 @@ export const proxycurl = createConnector({
   displayName: 'Proxycurl',
   description: 'Enrich LinkedIn people and company profiles with Proxycurl.',
   auth: proxycurlAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/proxycurl.png',
+  logoUrl: 'asset:logos/proxycurl.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['Harmatta'],
+  authors: [],
   actions: [
     getPersonProfileAction,
     getCompanyProfileAction,

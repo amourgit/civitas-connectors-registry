@@ -13,8 +13,8 @@ export const magicalApi = createConnector({
   displayName: 'Magical API',
   description: 'Automate resume parsing, review, scoring, and LinkedIn profile/company data retrieval with Magical API.',
   auth: magicalApiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/magical-api.png',
-  authors: ['Pranith124', 'sanket-a11y'],
+  logoUrl: 'asset:logos/magical-api.png',
+  authors: [],
   categories: [
     ConnectorCategory.HUMAN_RESOURCES,
     ConnectorCategory.SALES_AND_CRM,

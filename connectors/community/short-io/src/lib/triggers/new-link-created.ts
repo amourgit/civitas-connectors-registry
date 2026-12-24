@@ -203,7 +203,7 @@ export const newLinkCreatedTrigger = createTrigger({
     },
     pollingInterval: Property.StaticDropdown({
       displayName: 'Polling Interval',
-      description: 'Not used. Activepieces sets how often this trigger checks.',
+      description: 'Not used. The caller sets how often this trigger checks.',
       required: false,
       advanced: true,
       defaultValue: '5',

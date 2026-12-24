@@ -28,7 +28,7 @@ export const newLead = createTrigger({
         'Content-Type': 'application/json',
       },
       body: {
-        name: 'ActivePieces New Lead Webhook',
+        name: 'the registry New Lead Webhook',
         url: context.webhookUrl,
         events: ['leads'],
       },

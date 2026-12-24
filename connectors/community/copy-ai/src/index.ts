@@ -17,10 +17,11 @@ To use Copy AI, you need to get an API key:
 `;
 
 export const copyAi = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Copy.ai',
 	description: 'AI-powered content generation and copywriting platform',
-	logoUrl: 'https://cdn.activepieces.com/pieces/copy-ai.png',
-	authors: ['AnkitSharmaOnGithub'],
+	logoUrl: 'asset:logos/copy-ai.png',
+	authors: [],
 	auth: copyAiAuth,
 	actions: [runWorkflowAction, getWorkflowRunStatusAction, getWorkflowRunOutputsAction],
 	triggers: [workflowRunCompletedTrigger],

@@ -23,8 +23,8 @@ export const hashiCorpVault = createConnector({
   displayName: 'HashiCorp Vault',
   description: 'Securely manage secrets and sensitive data with HashiCorp Vault',
   auth: hashiCorpVaultAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/hashi-corp-vault.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/hashi-corp-vault.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   actions: [
     readSecret,

@@ -10,10 +10,11 @@ import { updatedRecord } from './lib/triggers/updated-record';
 import { deletedRecord } from './lib/triggers/deleted-record';
 
 export const insightly = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Insightly',
   auth: insightlyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/insightly.png',
-  authors: ['fortunamide', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/insightly.png',
+  authors: [],
   actions: [createRecord, updateRecord, getRecord, deleteRecord, findRecords],
   triggers: [newRecord, updatedRecord, deletedRecord]
 });

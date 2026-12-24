@@ -11,12 +11,13 @@ import { awsBedrockCombinedAuth } from './lib/auth';
 import { amazonBedrockAiActions } from './lib/actions/ai';
 
 export const awsBedrock = createConnector({
+  requires: ['files', 'identity:oidc'],
   displayName: 'AWS Bedrock',
   description: 'Build generative AI applications with foundation models',
   auth: awsBedrockCombinedAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-bedrock.png',
+  logoUrl: 'asset:logos/amazon-bedrock.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [sendPrompt, generateContentFromImage, generateImage, generateEmbeddings, ...amazonBedrockAiActions, customApiCall],
   triggers: [],
 });

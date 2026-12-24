@@ -64,12 +64,13 @@ import { userAddedToGroupTrigger } from './lib/triggers/user-added-to-group';
 import { discourseAuth } from './lib/auth';
 
 export const discourse = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Discourse',
   description: 'Modern open source forum software',
   auth: discourseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/discourse.png',
+  logoUrl: 'asset:logos/discourse.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['pfernandez98', 'kishanprmr', 'MoShizzle', 'abuaboud'],
+  authors: [],
   actions: [
     createPost,
     createTopic,

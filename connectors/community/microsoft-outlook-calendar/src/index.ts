@@ -12,9 +12,9 @@ export const microsoftOutlookCalendar = createConnector({
   displayName: 'Microsoft Outlook Calendar',
   description: 'Calendar software by Microsoft',
   auth: outlookCalendarAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-outlook.png',
+  logoUrl: 'asset:logos/microsoft-outlook.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['antonyvigouret', 'Talaljaber'],
+  authors: [],
   actions: [
     createEventAction,
     deleteEventAction,

@@ -5,11 +5,12 @@ import { sendSignrequest } from './lib/actions/send-signrequest';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const signrequest = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Signrequest',
   auth: signrequestAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/signrequest.png',
+  logoUrl: 'asset:logos/signrequest.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     sendSignrequest,
     createCustomApiCallAction({

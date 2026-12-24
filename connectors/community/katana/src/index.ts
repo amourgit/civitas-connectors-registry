@@ -10,11 +10,11 @@ import { findCustomer } from './lib/actions/find-customer';
 export const katana = createConnector({
   displayName: 'Katana',
   auth: katanaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/katana.png',
+  logoUrl: 'asset:logos/katana.png',
   description:
     'Katana is a cloud-based manufacturing ERP software for inventory, production, and order management.',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [
     createCustomer,
     createSalesOrder,

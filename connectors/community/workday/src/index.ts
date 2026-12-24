@@ -46,7 +46,7 @@ import { updatedSupplierTrigger } from './lib/triggers/updated-supplier';
 export const workday = createConnector({
 	displayName: 'Workday',
 	description: 'Cloud-based enterprise platform for human resources, finance, and planning.',
-	logoUrl: 'https://cdn.activepieces.com/pieces/workday.jpg',
+	logoUrl: 'asset:logos/workday.jpg',
 	authors: [],
 	categories: [ConnectorCategory.HUMAN_RESOURCES],
 	auth: workdayAuth,

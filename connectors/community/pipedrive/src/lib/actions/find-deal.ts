@@ -1,4 +1,4 @@
-import { createAction } from '@civitas/connector-sdk';
+import { createAction, CLIENT_NAME } from '@civitas/connector-sdk';
 import { pipedriveAuth } from '../auth';
 import {
 	pipedriveApiCall,
@@ -43,7 +43,7 @@ export const findDealAction = createAction({
 			method: HttpMethod.POST,
 			resourceUri: '/v1/filters',
 			body: {
-				name: `Activepieces Find Deal Filter`,
+				name: `${CLIENT_NAME} Find Deal Filter`,
 				type: 'deals',
 				conditions: {
 					glue: 'and',

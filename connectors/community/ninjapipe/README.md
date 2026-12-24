@@ -1,6 +1,6 @@
-# NinjaPipe Activepieces Piece
+# NinjaPipe the registry Piece
 
-Activepieces piece for the NinjaPipe CRM.
+The registry piece for the NinjaPipe CRM.
 
 ## Piece contents
 

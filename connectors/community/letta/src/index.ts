@@ -40,9 +40,9 @@ export const letta = createConnector({
   displayName: "Letta",
   description: "Letta is the platform for building stateful agents: open AI with advanced memory that can learn and self-improve over time.",
   auth: lettaAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/letta.png",
+  logoUrl: "asset:logos/letta.png",
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["onyedikachi-david", "OdaiAhmed99"],
+  authors: [],
   actions: [
     createAgentFromTemplate,
     createIdentity,

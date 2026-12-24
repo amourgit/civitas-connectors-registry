@@ -11,9 +11,9 @@ import { peekshotAuth } from './lib/auth';
 export const peekshot = createConnector({
   displayName: 'PeekShot',
   auth: peekshotAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/peekshot.png',
+  logoUrl: 'asset:logos/peekshot.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['balwant1707'],
+  authors: [],
   actions: [
     captureScreenshot,
     createCustomApiCallAction({

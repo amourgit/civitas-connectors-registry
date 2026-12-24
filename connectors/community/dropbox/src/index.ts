@@ -46,7 +46,8 @@ import { dropboxDeleteEntry } from './lib/actions/delete-entry';
 import { dropboxNewFolder } from './lib/triggers/new-folder';
 
 export const dropbox = createConnector({
-  logoUrl: 'https://cdn.activepieces.com/pieces/dropbox.png',
+  requires: ['kv', 'files'],
+  logoUrl: 'asset:logos/dropbox.png',
   actions: [
     dropboxSearch,
     dropboxCreateNewTextFile,
@@ -104,13 +105,7 @@ export const dropbox = createConnector({
   ],
   displayName: 'Dropbox',
   description: 'Cloud storage and file synchronization',
-  authors: [
-    'BastienMe',
-    'kishanprmr',
-    'MoShizzle',
-    'khaledmashaly',
-    'abuaboud',
-  ],
+  authors: [],
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   triggers: [dropboxNewFolder],
   auth: dropboxAuth,

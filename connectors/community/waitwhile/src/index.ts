@@ -10,13 +10,14 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const waitwhile = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'WaitWhile',
   auth: waitwhileAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/waitwhile.png',
+  logoUrl: 'asset:logos/waitwhile.png',
   description:
     'WaitWhile is an appointment scheduling and queue management platform.',
   categories: [ConnectorCategory.COMMERCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createACustomer,
     createOrUpdateAVisit,

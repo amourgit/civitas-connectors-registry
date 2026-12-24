@@ -23,9 +23,9 @@ import { invoiceNinjaClient } from './lib/common/client';
 export const invoiceninja = createConnector({
   displayName: 'Invoice Ninja',
   description: 'Free open-source invoicing tool',
-  logoUrl: 'https://cdn.activepieces.com/pieces/invoiceninja.png',
+  logoUrl: 'asset:logos/invoiceninja.png',
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ['buttonsbond', 'kishanprmr', 'MoShizzle', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud'],
+  authors: [],
   auth: invoiceninjaAuth,
   actions: [
     createTask,

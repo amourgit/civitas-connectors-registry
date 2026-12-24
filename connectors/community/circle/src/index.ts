@@ -13,10 +13,10 @@ import { BASE_URL } from './lib/common';
 
 export const circle = createConnector({
 	displayName: 'Circle',
-	logoUrl: 'https://cdn.activepieces.com/pieces/circle.png',
+	logoUrl: 'asset:logos/circle.png',
 	description: 'Circle.so is a platform for creating and managing communities.',
 	auth: circleAuth,
-	authors: ['onyedikachi-david', 'kishanprmr'],
+	authors: [],
 	actions: [
 		createPost,
 		createComment,

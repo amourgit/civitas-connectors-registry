@@ -17,13 +17,14 @@ import { newApplicationActivityEvent } from './lib/triggers/new-application-acti
 import { newUserEvent } from './lib/triggers/new-user-event';
 
 export const googleWorkspace = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Google Workspace',
   description:
     'Manage Google Workspace users, groups, organizational units and devices, and react to Admin audit events.',
   auth: googleWorkspaceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-workspace.png',
+  logoUrl: 'asset:logos/google-workspace.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['fabio-kozlowski'],
+  authors: [],
   actions: [
     addRecord,
     updateRecord,

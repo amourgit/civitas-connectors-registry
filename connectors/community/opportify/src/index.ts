@@ -6,7 +6,7 @@ import { analyzeIpAddressAction } from './lib/actions/analyze-ip-address';
 export const opportify = createConnector({
   displayName: 'Opportify',
   auth: opportifyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/opportify.png',
+  logoUrl: 'asset:logos/opportify.png',
   authors: [],
   actions: [analyzeEmailAction, analyzeIpAddressAction],
   triggers: [],

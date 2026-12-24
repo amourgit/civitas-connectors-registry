@@ -12,8 +12,8 @@ import { taskUpdatedTrigger } from './lib/triggers/task-updated';
 export const fragment = createConnector({
   displayName: 'Fragment',
   auth: fragmentAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/fragment.png',
-  authors: ["meenulekha-premakumar"],
+  logoUrl: 'asset:logos/fragment.png',
+  authors: [],
   actions: [
     createTask,
     updateTask,

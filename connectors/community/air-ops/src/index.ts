@@ -33,9 +33,9 @@ export const airOps = createConnector({
   displayName: 'AirOps',
   description: 'Build and deploy AI-powered workflows and agents.',
   auth: airOpsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/air-ops.png',
+  logoUrl: 'asset:logos/air-ops.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     runWorkflow,
     runWorkflowAsync,

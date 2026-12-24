@@ -7,12 +7,13 @@ import { convertApiAuth } from './lib/auth';
 import { CONVERTAPI_BASE_URL } from './lib/common/client';
 
 export const convertapi = createConnector({
+  requires: ['files'],
     displayName: 'ConvertAPI',
     description: 'Convert, merge and split documents, images and PDFs with 300+ file converters.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/convertapi.png',
+    logoUrl: 'asset:logos/convertapi.png',
     categories: [ConnectorCategory.CONTENT_AND_FILES],
     auth: convertApiAuth,
-    authors: ['OdaiAhmed99'],
+    authors: [],
     actions: [
         mergePdfAction,
         splitPdfAction,

@@ -7,11 +7,11 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const mailercheck = createConnector({
   displayName: 'Mailercheck',
   auth: mailercheckAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mailercheck.png',
+  logoUrl: 'asset:logos/mailercheck.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'MailerCheck is an easy-to-use email and campaign analysis tool. Anyone using an email service provider can keep their email lists clean and their campaigns deliverable.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     verifyAnEmailAddress,
     createCustomApiCallAction({

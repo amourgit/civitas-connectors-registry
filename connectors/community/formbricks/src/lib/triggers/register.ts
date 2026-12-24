@@ -1,5 +1,5 @@
 import { HttpMethod } from '@civitas/connector-common';
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { formBricksAuth } from '../common/auth';
 import { encodeId, formbricksData, formbricksRequest, isFormbricksStatus, isRecord } from '../common/client';
 import { formbricksApi } from '../common/api';
@@ -51,7 +51,7 @@ export const formBricksRegisterTrigger = ({
         method: HttpMethod.POST,
         path: '/api/v1/webhooks',
         body: {
-          name: `Activepieces: ${displayName}`,
+          name: `${CLIENT_NAME}: ${displayName}`,
           workspaceId,
           url: context.webhookUrl,
           triggers: [eventType],

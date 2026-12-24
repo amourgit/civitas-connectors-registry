@@ -9,8 +9,8 @@ export const hastewire = createConnector({
   displayName: "Hastewire",
   auth: hastewireAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: "https://cdn.activepieces.com/pieces/hastewire.png",
-  authors: ['kishanprmr'],
+  logoUrl: "asset:logos/hastewire.png",
+  authors: [],
   actions: [detectTextAction,humanizeTextAction],
   triggers: [],
 });

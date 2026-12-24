@@ -12,8 +12,8 @@ import { socialkitCommon } from './lib/common';
 export const socialkit = createConnector({
   displayName: "Socialkit",
   auth: socialkitAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/socialkit.png",
-  authors: ['david-oluwaseun420', 'Talaljaber'],
+  logoUrl: "asset:logos/socialkit.png",
+  authors: [],
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     getYoutubeDetails,

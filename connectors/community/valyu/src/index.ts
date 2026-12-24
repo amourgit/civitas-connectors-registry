@@ -14,9 +14,9 @@ export const valyu = createConnector({
   displayName: 'Valyu',
   description: 'Search the web, research papers, and proprietary datasets with intelligent query processing.',
   auth: valyuAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/valyu.png',
+  logoUrl: 'asset:logos/valyu.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     searchAction,
     extractContentAction,

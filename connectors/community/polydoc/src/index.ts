@@ -7,13 +7,14 @@ import { polydocAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const polydoc = createConnector({
+  requires: ['files', 'public-url'],
   displayName: 'PolyDoc',
   description:
     'Convert HTML or a URL to PDF, capture screenshots, and generate EU e-invoices (Factur-X / ZUGFeRD).',
   auth: polydocAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/polydoc.png',
+  logoUrl: 'asset:logos/polydoc.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
-  authors: ['polydoc-tech', 'sanket-a11y'],
+  authors: [],
   actions: [
     convertToPdf,
     captureScreenshot,

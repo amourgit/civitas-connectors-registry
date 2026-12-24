@@ -12,8 +12,8 @@ export const strale = createConnector({
   description:
     'Trust layer for AI agents. 271 quality-scored API capabilities: company verification across 27 countries, sanctions screening, IBAN/VAT validation, web intelligence, and more. Every result includes a quality score and audit trail.',
   auth: straleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/strale.png',
-  authors: ['petterlindstrom79', 'sanket-a11y'],
+  logoUrl: 'asset:logos/strale.png',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     searchCapabilities,

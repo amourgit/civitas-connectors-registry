@@ -26,7 +26,7 @@ export const newContactTaskTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces New Contact Task Hook',
+			hookName: 'Example New Contact Task Hook',
 			events: ['contact_task_add'],
 		});
 	},

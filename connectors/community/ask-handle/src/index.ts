@@ -9,10 +9,11 @@ import { newLeadTrigger } from "./lib/triggers/new-lead";
 import { newRoomTrigger } from "./lib/triggers/new-room";
 
 export const askHandle = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "AskHandle",
   auth: askHandleAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/ask-handle.png",
-  authors: ["onyedikachi-david"],
+  logoUrl: "asset:logos/ask-handle.png",
+  authors: [],
   actions: [
     createMessage,
     createLead,

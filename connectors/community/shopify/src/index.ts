@@ -301,10 +301,11 @@ import { updatedProduct } from './lib/triggers/updated-product';
 export { shopifyAuth };
 
 export const shopify = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Shopify',
   description: 'Ecommerce platform for online stores',
-  logoUrl: 'https://cdn.activepieces.com/pieces/shopify.png',
-  authors: ["kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud","ikus060"],
+  logoUrl: 'asset:logos/shopify.png',
+  authors: [],
   categories: [ConnectorCategory.COMMERCE],
   auth: shopifyAuth,
   actions: [

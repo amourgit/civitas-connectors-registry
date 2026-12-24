@@ -9,12 +9,13 @@ import { unzipFile } from './lib/actions/unzip-file';
 import { getFileName } from './lib/actions/get-file-name';
 
 export const filesHelper = createConnector({
+  requires: ['files'],
   displayName: 'Files Helper',
   description: 'Read, create, convert, check, zip and unzip files in your flow.',
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/file-helper.svg',
+  logoUrl: 'asset:logos/new-core/file-helper.svg',
   categories: [ConnectorCategory.CORE],
-  authors: ['kishanprmr', 'MoShizzle', 'abuaboud', 'Seb-C', 'danielpoonwj'],
+  authors: [],
   actions: [
     readFileAction,
     createFile,

@@ -49,10 +49,11 @@ import { dripAuth } from './lib/auth';
 import { dripApi } from './lib/common/client';
 
 export const drip = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Drip',
   description: 'Email and SMS marketing automation for e-commerce',
-  logoUrl: 'https://cdn.activepieces.com/pieces/drip.png',
-  authors: ['kishanprmr', 'MoShizzle', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud'],
+  logoUrl: 'asset:logos/drip.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   auth: dripAuth,
   actions: [

@@ -1,6 +1,6 @@
 # @civitas/connector-vercel
 
-Bounded MVP Vercel piece for Activepieces community pieces.
+Bounded MVP Vercel piece for the registry community pieces.
 
 ## Included actions
 

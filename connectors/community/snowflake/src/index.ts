@@ -52,18 +52,14 @@ import { newRowTrigger } from './lib/triggers/new-row';
 import { newOrUpdatedRowTrigger } from './lib/triggers/new-or-updated-row';
 
 export const snowflake = createConnector({
+  requires: ['kv'],
   displayName: 'Snowflake',
   description: 'Data warehouse built for the cloud',
 
   auth: snowflakeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/snowflake.png',
+  logoUrl: 'asset:logos/snowflake.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: [
-    'AdamSelene',
-    'abuaboud',
-    'valentin-mourtialon',
-    'onyedikachi-david',
-  ],
+  authors: [],
   actions: [
     runQuery,
     runMultipleQueries,

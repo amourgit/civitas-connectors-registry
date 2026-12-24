@@ -6,12 +6,13 @@ import { kissflowAuth, KissflowAuth } from './auth';
 import { downloadAttachmentFromFormField } from './lib/actions/download-attachment-from-form-field';
 
 export const kissflow = createConnector({
+  requires: ['files'],
   displayName: 'Kissflow',
   description: 'Low-code no-code platform',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: kissflowAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/kissflow.png',
-  authors: ['danielpoonwj'],
+  logoUrl: 'asset:logos/kissflow.png',
+  authors: [],
   actions: [
     downloadAttachmentFromFormField,
     createCustomApiCallAction({

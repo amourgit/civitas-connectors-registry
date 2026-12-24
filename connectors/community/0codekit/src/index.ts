@@ -78,13 +78,14 @@ import { zeroCodeKitAuth } from './lib/auth';
 import { ZEROCODEKIT_BASE_URL, zeroCodeKitApi } from './lib/common/client';
 
 export const zeroCodeKit = createConnector({
+  requires: ['files'],
     displayName: '0CodeKit',
     description:
         'Ready-made utilities for automations: dates and calendar weeks, conversions, validation, PDF and QR tools, file storage, AI text and image analysis, code execution, crypto and short links.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/0codekit.png',
+    logoUrl: 'asset:logos/0codekit.png',
     categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.PRODUCTIVITY],
     auth: zeroCodeKitAuth,
-    authors: ['OdaiAhmed99'],
+    authors: [],
     actions: [
         currentMonthAction,
         specificMonthAndYearAction,

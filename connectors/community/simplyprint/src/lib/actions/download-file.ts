@@ -5,7 +5,7 @@ import { BASE_URL } from '../common/base-url';
 
 /**
  * Download a file (user file, queue item, print job file, or temp upload)
- * and return it as an Activepieces file reference plus metadata. Subsequent
+ * and return it as a file reference plus metadata. Subsequent
  * steps consume the reference via Property.File.
  *
  * Uses native fetch (not the AP/axios httpClient) so the binary stream isn't
@@ -16,7 +16,7 @@ export const downloadFileAction = createAction({
   name: 'download_file',
   displayName: 'Download File',
   description:
-    'Download a file from SimplyPrint by user-file UID, queue-item ID, or print-job UID. Returns the file as an Activepieces file reference plus content-type / size metadata.',
+    'Download a file from SimplyPrint by user-file UID, queue-item ID, or print-job UID. Returns the file as a file reference plus content-type / size metadata.',
   audience: 'both',
   usageHints: {
     description:

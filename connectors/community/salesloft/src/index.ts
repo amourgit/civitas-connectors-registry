@@ -17,8 +17,8 @@ export const salesloft = createConnector({
   description:
     'Sales engagement platform for cadences, people, and revenue workflows.',
   auth: salesloftAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/salesloft.png',
-  authors: ['Harmatta'],
+  logoUrl: 'asset:logos/salesloft.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     createPersonAction,

@@ -16,7 +16,7 @@ const cloudProperty = Property.StaticDropdown({
 });
 
 const authDesc = `
-When you connect, Activepieces shows a **permissions** selector. Tick only the
+When you connect, the host shows a **permissions** selector. Tick only the
 scopes for the actions you plan to use — narrower connections request less
 access. **Keep \`openid\`, \`email\`, \`profile\`, \`offline_access\` and \`User.Read\`
 selected**: the connection needs them to sign in, refresh its token, and be

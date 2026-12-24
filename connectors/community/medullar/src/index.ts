@@ -14,8 +14,8 @@ export const medullar = createConnector({
     'AI-powered discovery & insight platform that acts as your extended digital mind',
   auth: medullarAuth,
   logoUrl:  
-    'https://cdn.activepieces.com/pieces/medullar.png',
-  authors: ['mllopart'],
+    'asset:logos/medullar.png',
+  authors: [],
   actions: [createSpace, listSpaces, addSpaceRecord, askSpace, deleteSpace, renameSpace],
   triggers: [],
   categories: [

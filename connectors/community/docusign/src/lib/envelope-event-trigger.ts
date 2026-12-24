@@ -5,8 +5,7 @@ import { createApiClient } from './common';
 import {
   createTrigger,
   Property,
-  TriggerStrategy,
-} from '@civitas/connector-sdk';
+  TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 
 type StoredConfig = { connectId: string };
 
@@ -48,7 +47,7 @@ export function createEnvelopeEventTrigger({
         context.propsValue.accountId,
         {
           connectCustomConfiguration: {
-            name: `Activepieces - ${displayName}`,
+            name: `${CLIENT_NAME} - ${displayName}`,
             urlToPublishTo: context.webhookUrl,
             events: [docusignEvent],
             allowEnvelopePublish: 'true',

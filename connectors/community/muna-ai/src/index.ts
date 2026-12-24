@@ -8,9 +8,9 @@ export const munaAi = createConnector({
   displayName: 'Muna',
   description: 'Run on-device AI predictions using Muna predictors.',
   auth: munaAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/muna-ai.png',
+  logoUrl: 'asset:logos/muna-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createPrediction,
     createCustomApiCallAction({

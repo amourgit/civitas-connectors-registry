@@ -20,8 +20,8 @@ import { newOffer } from './lib/triggers/new-offer';
 export const simplybookme = createConnector({
   displayName: 'SimplyBook.me',
   auth: simplybookAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/simplybookme.png',
-  authors: ['fortunamide','sanket-a11y'],
+  logoUrl: 'asset:logos/simplybookme.png',
+  authors: [],
   actions: [
     // Write Actions
     createBooking,

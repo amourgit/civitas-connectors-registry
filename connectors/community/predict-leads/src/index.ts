@@ -17,11 +17,9 @@ export const predictLeads = createConnector({
   displayName: 'PredictLeads',
   auth: PredictLeadsAuth,
   description: `Company Intelligence Data Source`,
-  logoUrl: 'https://cdn.activepieces.com/pieces/predict-leads.png',
+  logoUrl: 'asset:logos/predict-leads.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
-  authors: [
-    'codegino',
-  ],
+  authors: [],
   actions: [
     findCompaniesAction,
     findCompanyByDomainAction,

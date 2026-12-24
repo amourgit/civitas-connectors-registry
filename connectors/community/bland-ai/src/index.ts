@@ -9,10 +9,10 @@ import { listCalls } from './lib/actions/list-calls';
 export const blandAi = createConnector({
   displayName: 'Bland AI',
   description: 'AI phone calling platform for outbound and conversational voice workflows.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bland-ai.png',
+  logoUrl: 'asset:logos/bland-ai.png',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: blandAiAuth,
-  authors: ['Harmatta'],
+  authors: [],
   actions: [
     sendCall,
     getCallDetails,

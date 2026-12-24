@@ -63,8 +63,8 @@ export const codyAuth = ConnectorAuth.SecretText({
 export const cody = createConnector({
     displayName: "Cody",
     auth: codyAuth,
-    logoUrl: "https://cdn.activepieces.com/pieces/cody.png",
-    authors: [ 'Pranith124','sanket-a11y' ],
+    logoUrl: "asset:logos/cody.png",
+    authors: [],
     actions: [
         createDocumentFromText,
         uploadFileAction,

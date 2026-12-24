@@ -5,10 +5,11 @@ import { callCompletionReport } from './lib/triggers/call-completion-report';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const bolna = createConnector({
+  requires: ['public-url'],
   displayName: 'Bolna AI',
   auth: bolnaaiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bolna.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/bolna.png',
+  authors: [],
   actions: [
     makePhoneCall,
     createCustomApiCallAction({

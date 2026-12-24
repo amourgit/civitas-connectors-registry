@@ -1151,7 +1151,7 @@
   "Set when a built-in status was applied.": "Set when a built-in status was applied.",
   "Set when a custom status was applied.": "Set when a custom status was applied.",
   "Text, because the ID is too large to keep exact as a number.": "Text, because the ID is too large to keep exact as a number.",
-  "Added by Activepieces from the Salla date.": "Added by Activepieces from the Salla date.",
+  "Added by the registry from the Salla date.": "Added by the registry from the Salla date.",
   "Store-local time (Asia/Riyadh).": "Store-local time (Asia/Riyadh).",
   "Link to the invoice PDF as returned by Salla.": "Link to the invoice PDF as returned by Salla.",
   "original (built into Salla) or custom (created by the merchant).": "original (built into Salla) or custom (created by the merchant).",

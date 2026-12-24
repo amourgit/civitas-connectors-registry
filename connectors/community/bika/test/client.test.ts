@@ -85,7 +85,7 @@ describe('bika client', () => {
     expect(seen[0].path).toBe('/api/openapi/bika/v1/spaces/spc1/attachments');
     expect(seen[0].method).toBe('POST');
     const contentType = seen[0].headers.get('content-type') ?? '';
-    expect(contentType).toMatch(/^multipart\/form-data; boundary=----ActivepiecesBika[0-9a-f]+$/);
+    expect(contentType).toMatch(/^multipart\/form-data; boundary=----ConnectorBika[0-9a-f]+$/);
     const boundary = contentType.split('boundary=')[1];
     expect(seen[0].bytes).toBe(
       `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="a.txt"\r\nContent-Type: text/plain\r\n\r\nabc\r\n--${boundary}--\r\n`,

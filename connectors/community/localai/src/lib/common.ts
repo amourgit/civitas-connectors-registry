@@ -62,7 +62,7 @@ function describeFailure({
   }
   if (status === undefined) {
     return new Error(
-      `Could not reach the LocalAI server. Check the Server URL and that the server is running and reachable from Activepieces. ${detail}`
+      `Could not reach the LocalAI server. Check the Server URL and that the server is running and reachable from the registry. ${detail}`
     );
   }
   return new Error(`LocalAI error ${status}: ${detail}`);

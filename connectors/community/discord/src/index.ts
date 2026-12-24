@@ -69,7 +69,7 @@ import { discordGetUser } from './lib/actions/ai-get-user';
 export const discord = createConnector({
   displayName: 'Discord',
   description: 'Instant messaging and VoIP social platform',
-  logoUrl: 'https://cdn.activepieces.com/pieces/discord.png',
+  logoUrl: 'asset:logos/discord.png',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: discordAuth,
   actions: [
@@ -151,19 +151,6 @@ export const discord = createConnector({
       },
     }),
   ],
-  authors: [
-    'creed983',
-    'TaskMagicKyle',
-    'karimkhaleel',
-    'Abdallah-Alwarawreh',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'tintinthedev',
-    'AshotZaqoyan',
-    'OdaiAhmed99'
-  ],
+  authors: [],
   triggers: [newMessage, newMember],
 });

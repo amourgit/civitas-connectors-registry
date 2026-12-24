@@ -11,12 +11,13 @@ import { newUpdatedWorkItemWebhookTrigger } from './lib/triggers/new-updated-wor
 import { azureDevOpsAuth, azureDevOpsCommon } from './lib/common';
 
 export const azureDevOps = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Azure DevOps',
   description: 'Track work, code, and ship software with Azure Boards, Repos, and Pipelines.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/azure-devops.png',
+  logoUrl: 'asset:logos/azure-devops.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: azureDevOpsAuth,
-  authors: ['majewskibartosz'],
+  authors: [],
   actions: [
     createWorkItemAction,
     getWorkItemAction,

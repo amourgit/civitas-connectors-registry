@@ -68,7 +68,7 @@ const LIVE_BLUESKY_LINK_POST = {
 
 const LIVE_YOUTUBE_POST = {
   id: '6af2d17626f9e6aeeaf3352d',
-  text: 'ap-live-test link appended (AI create)\n\nhttps://www.activepieces.com',
+  text: 'ap-live-test link appended (AI create)\n\nhttps://www.example.com',
   channelService: 'youtube',
   assets: [],
   metadata: {
@@ -309,7 +309,7 @@ describe('edit_post', () => {
       .mockResolvedValueOnce(edited({ id: LIVE_YOUTUBE_POST.id }));
     await call({ fn: editPost.run, propsValue: { postId: LIVE_YOUTUBE_POST.id, metadata: { youtube: { title: 'New title' } } } });
     const input = variablesOf({ index: 1 }).input;
-    expect(input.text).toBe('ap-live-test link appended (AI create)\n\nhttps://www.activepieces.com');
+    expect(input.text).toBe('ap-live-test link appended (AI create)\n\nhttps://www.example.com');
     expect(input.metadata.youtube).toMatchObject({ title: 'New title', categoryId: '22', privacy: 'private' });
   });
 

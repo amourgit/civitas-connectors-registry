@@ -5,10 +5,11 @@ import { rssNewItemListTrigger } from './lib/triggers/new-item-list-triggers';
 import { rssNewItemTrigger } from './lib/triggers/new-item-trigger';
 
 export const rssFeed = createConnector({
+  requires: ['kv'],
 	displayName: 'RSS Feed',
 	description: 'Stay updated with RSS feeds',
-	authors: ['Abdallah-Alwarawreh', 'kishanprmr', 'khaledmashaly', 'abuaboud', 'Kevinyu-alan', 'OdaiAhmed99'],
-	logoUrl: 'https://cdn.activepieces.com/pieces/rss.png',
+	authors: [],
+	logoUrl: 'asset:logos/rss.png',
 	categories: [],
 	auth: ConnectorAuth.None(),
 	actions: [...rssAiActions],

@@ -8,10 +8,10 @@ import { newMessagesBatch } from './lib/triggers/new-messages-batch'
 export const apacheKafka = createConnector({
   displayName: 'Apache Kafka',
   description: 'Publish and consume messages on an Apache Kafka cluster.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/apache-kafka.png',
+  logoUrl: 'asset:logos/apache-kafka.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: kafkaAuth,
-  authors: ['eliseukadesh67'],
+  authors: [],
   actions: [publishMessage, publishMessages],
   triggers: [newMessage, newMessagesBatch],
 })

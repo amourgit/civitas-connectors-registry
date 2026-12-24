@@ -23,10 +23,10 @@ export const jsmOperations = createConnector({
     displayName: 'Jira Service Management Operations',
     description:
         'Opsgenie alerts in Jira Service Management: create, acknowledge, close and route on-call alerts, and see who is on call.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
+    logoUrl: 'asset:logos/jira.png',
     categories: [ConnectorCategory.DEVELOPER_TOOLS],
     auth: jsmOpsAuth,
-    authors: ['OdaiAhmed99'],
+    authors: [],
     actions: [
         createAlertAction,
         getAlertAction,

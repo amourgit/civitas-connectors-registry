@@ -17,8 +17,8 @@ import { BASE_URL } from './lib/common/client';
 export const airtop = createConnector({
 	displayName: 'Airtop',
 	auth: airtopAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/airtop.png',
-	authors: ['aryel780'],
+	logoUrl: 'asset:logos/airtop.png',
+	authors: [],
 	actions: [
 		createSessionAction,
 		terminateSessionAction,

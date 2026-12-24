@@ -22,10 +22,11 @@ import { newMessage } from './lib/triggers/new-message';
 export { amazonSqsAuth };
 
 export const awsSqs = createConnector({
+  requires: ['kv'],
   displayName: 'Amazon SQS',
   auth: amazonSqsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/aws-sqs.png',
-  authors: ['abuaboud'],
+  logoUrl: 'asset:logos/aws-sqs.png',
+  authors: [],
   actions: [
     sendMessage,
     sendMessageBatch,

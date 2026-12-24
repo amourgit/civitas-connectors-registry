@@ -47,12 +47,13 @@ export const promotekitAuth = ConnectorAuth.SecretText({
 });
 
 export const promotekit = createConnector({
+  requires: ['public-url'],
   displayName: 'PromoteKit',
   description: 'Affiliate marketing platform integrated with Stripe.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/promotekit.png',
+  logoUrl: 'asset:logos/promotekit.png',
   categories: [ConnectorCategory.MARKETING],
   auth: promotekitAuth,
-  authors: ['BasTech'],
+  authors: [],
   actions: [
     listAffiliates,
     findAffiliate,

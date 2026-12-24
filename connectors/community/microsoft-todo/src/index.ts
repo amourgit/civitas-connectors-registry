@@ -56,12 +56,13 @@ import { taskCompletedTrigger } from './lib/triggers/task-completed';
 import { newOrUpdatedTaskTrigger } from './lib/triggers/task-updated';
 
 export const microsoftTodo = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Microsoft To Do',
   description: 'Cloud based task management application.',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: microsoftToDoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-todo.png',
-  authors: ['onyedikachi-david', 'david-oluwaseun420'],
+  logoUrl: 'asset:logos/microsoft-todo.png',
+  authors: [],
   actions: [
     createTask,
     createTaskListAction,

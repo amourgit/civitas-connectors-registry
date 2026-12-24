@@ -9,11 +9,12 @@ import { taskFinishedSuccessfullyTrigger } from './lib/triggers/task-finished-su
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const browseAi = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Browse AI',
   auth: browseAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/browse-ai.png',
+  logoUrl: 'asset:logos/browse-ai.png',
   categories:[ConnectorCategory.PRODUCTIVITY],
-  authors: ['aryel780'],
+  authors: [],
   actions: [
     getTaskDetailsAction,
     listRobotsAction,

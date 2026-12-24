@@ -19,10 +19,10 @@ export const BASE_URL = 'https://api.personal.ai';
 export const aiAssistant = createConnector({
   displayName: 'Personal AI',
   description: 'Manage memory storage, messaging, and documents through AI integration.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/personal-ai.png',
+  logoUrl: 'asset:logos/personal-ai.png',
   auth: personalAiAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['reemayoush'],
+  authors: [],
   actions: [
     createMemory,
     createMessage,

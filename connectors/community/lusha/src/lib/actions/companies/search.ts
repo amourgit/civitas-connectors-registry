@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { createAction, Property } from "@civitas/connector-sdk";
 import { lushaAuth } from "../../..";
 
@@ -69,7 +70,7 @@ export const searchCompanies = createAction({
       const response = await fetch('https://api.lusha.com/prospecting/company/search', {
         method: 'POST',
         headers: {
-          'x-app': 'activepieces',
+          'x-app': CLIENT_NAME,
           'x-api-key': context.auth.secret_text,
           'Content-Type': 'application/json',
           'Accept': 'application/json'

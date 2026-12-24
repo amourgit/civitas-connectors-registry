@@ -11,8 +11,8 @@ export const serpstat = createConnector({
   displayName: "Serpstat",
   auth: serpstatAuth,
   categories:[ConnectorCategory.PRODUCTIVITY],
-  logoUrl: "https://cdn.activepieces.com/pieces/serpstat.png",
-  authors: ['geekyme'],
+  logoUrl: "asset:logos/serpstat.png",
+  authors: [],
   actions: [
     getKeywords,
     getSuggestions,

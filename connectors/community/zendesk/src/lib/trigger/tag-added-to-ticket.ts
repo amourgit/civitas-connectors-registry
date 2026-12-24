@@ -2,8 +2,7 @@ import {
   createTrigger,
   MarkdownVariant,
   Property,
-  TriggerStrategy,
-} from '@civitas/connector-sdk';
+  TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import {
   HttpMethod,
   httpClient,
@@ -38,7 +37,7 @@ export const tagAddedToTicket = createTrigger({
   auth: zendeskAuth,
   props: {
     setup: Property.MarkDown({
-      value: "After you publish, open Zendesk **Admin Center → Objects and rules → Business rules → Triggers** and add a trigger that runs when a ticket's tags change. Set its action to **Notify active webhook**, pick the webhook whose name starts with **Activepieces Tag Added Webhook**, and send a JSON body with a `ticket` object whose `tags` come from the `ticket.tags` placeholder.",
+      value: "After you publish, open Zendesk **Admin Center → Objects and rules → Business rules → Triggers** and add a trigger that runs when a ticket's tags change. Set its action to **Notify active webhook**, pick the webhook whose name starts with **the registry Tag Added Webhook**, and send a JSON body with a `ticket` object whose `tags` come from the `ticket.tags` placeholder.",
       variant: MarkdownVariant.INFO,
     }),
     specific_tag: Property.ShortText({
@@ -126,7 +125,7 @@ export const tagAddedToTicket = createTrigger({
         authentication: getZendeskAuthentication(authentication),
         body: {
           webhook: {
-            name: `Activepieces Tag Added Webhook - ${Date.now()}`,
+            name: `${CLIENT_NAME} Tag Added Webhook - ${Date.now()}`,
             endpoint: context.webhookUrl,
             http_method: 'POST',
             request_format: 'json',

@@ -19,13 +19,14 @@ export const frameAuth = ConnectorAuth.SecretText({
 });
 
 export const frame = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Frame',
   description: 'Video review and collaboration platform',
 
   auth: frameAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/frameio.png',
+  logoUrl: 'asset:logos/frameio.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["kanarelo","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => frameCommon.baseUrl,

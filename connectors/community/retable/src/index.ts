@@ -36,9 +36,9 @@ export const retable = createConnector({
   description: 'Turn your spreadsheets into smart database apps',
 
   auth: retableAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/retable.png',
+  logoUrl: 'asset:logos/retable.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["kishanprmr","MoShizzle","abuaboud","Talaljaber"],
+  authors: [],
   actions: [
     retableCreateRecordAction,
     retableGetAllWorkspacesAction,

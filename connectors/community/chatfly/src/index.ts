@@ -8,8 +8,8 @@ export const chatfly = createConnector({
   description: "ChatFly allows you to build AI chatbots trained on your data.",
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: chatflyAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/chatfly.png",
-  authors: ["onyedikachi-david"],
+  logoUrl: "asset:logos/chatfly.png",
+  authors: [],
   actions: [sendMessageAction],
   triggers: [],
 });

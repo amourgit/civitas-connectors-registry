@@ -73,21 +73,10 @@ import { sheetsUpdateSheetProperties } from './lib/actions/sheets-update-sheet-p
 import { sheetsUpdateValues } from './lib/actions/sheets-update-values';
 
 export const googleSheets = createConnector({
-	logoUrl: 'https://cdn.activepieces.com/pieces/google-sheets.png',
+  requires: ['kv', 'files', 'public-url'],
+	logoUrl: 'asset:logos/google-sheets.png',
 	categories: [ConnectorCategory.PRODUCTIVITY],
-	authors: [
-		'ShayPunter',
-		'Ozak93',
-		'Abdallah-Alwarawreh',
-		'Salem-Alaa',
-		'kishanprmr',
-		'MoShizzle',
-		'AbdulTheActivePiecer',
-		'khaledmashaly',
-		'abuaboud',
-		'geekyme',
-		'OdaiAhmed99',
-	],
+	authors: [],
 	actions: [
 		insertRowAction,
 		insertRowAtTopAction,

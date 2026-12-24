@@ -1,4 +1,4 @@
-import { createAction, Property } from '@civitas/connector-sdk';
+import { createAction, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { medullarAuth } from '../auth';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { getUser, medullarCommon, medullarPropsCommon } from '../common';
@@ -70,7 +70,7 @@ export const askSpace = createAction({
         method: HttpMethod.POST,
         url: `${medullarCommon.aiUrl}/chats/`,
         body: {
-          name: 'activepieces automated',
+          name: `${CLIENT_NAME} automated`,
           space: {
             uuid: context.propsValue['spaceId'],
           },

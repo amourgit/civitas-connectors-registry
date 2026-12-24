@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import {
   type HttpResponse,
   type HttpRequest,
@@ -15,7 +16,7 @@ export const callSevenApi = async <T>(
       ...httpRequest.headers,
       Accept: 'application/json',
       'Content-Type': 'application/json',
-      SentWith: 'Activepieces',
+      SentWith: CLIENT_NAME,
       'X-Api-Key': apiKey
     },
     url: `https://gateway.seven.io/api/${path}`

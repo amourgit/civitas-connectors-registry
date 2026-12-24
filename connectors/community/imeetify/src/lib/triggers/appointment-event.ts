@@ -10,7 +10,7 @@ const setupInstructions = `
 
 1. In iMeetify, open **Integrations > More > Webhook** and click **Config**.
 2. Fill in the form:
-   - **Webhook Name:** any label (e.g. \`Activepieces\`)
+   - **Webhook Name:** any label (e.g. \`the registry\`)
    - **URL:** \`{{webhookUrl}}\`
    - **Authentication Key:** click **Generate Key** to create one (kept inside iMeetify)
    - **Events:** select **Appointment Confirmation** and/or **Appointment Cancellation**

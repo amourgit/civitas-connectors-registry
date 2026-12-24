@@ -11,8 +11,8 @@ export const baremetrics = createConnector({
   description: "Analytics and metrics platform for subscription businesses. Create customers, plans, and subscriptions to track your revenue and customer data.",
   categories: [ConnectorCategory.COMMERCE],
   auth: baremetricsAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/baremetrics.png",
-  authors: ['onyedikachi-david'],
+  logoUrl: "asset:logos/baremetrics.png",
+  authors: [],
   actions: [createCustomer, createPlan, createSubscription, updateCustomer],
   triggers: [],
 });

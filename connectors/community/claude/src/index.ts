@@ -18,9 +18,9 @@ import { claudeAuth } from './lib/auth';
 export const claude = createConnector({
   displayName: 'Anthropic Claude',
   auth: claudeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/claude.png',
+  logoUrl: 'asset:logos/claude.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['dennisrongo', 'kishanprmr', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     askClaude,
     extractStructuredDataAction,

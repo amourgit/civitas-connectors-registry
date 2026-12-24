@@ -18,7 +18,7 @@ export const createPronunciationDictionaryFromRules = createAction({
   },
   props: {
     name: Property.ShortText({ displayName: 'Name', description: 'Dictionary name', required: true }),
-    rules: Property.Json({ displayName: 'Rules', description: 'JSON array of rules, such as [{"type": "alias", "string_to_replace": "AP", "alias": "Activepieces"}] or {"type": "phoneme", "string_to_replace": "...", "phoneme": "...", "alphabet": "ipa"}', required: true }),
+    rules: Property.Json({ displayName: 'Rules', description: 'JSON array of rules, such as [{"type": "alias", "string_to_replace": "AP", "alias": "Example"}] or {"type": "phoneme", "string_to_replace": "...", "phoneme": "...", "alphabet": "ipa"}', required: true }),
     description: Property.ShortText({ displayName: 'Description', required: false }),
   },
   async run({ auth, propsValue }) {

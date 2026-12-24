@@ -12,9 +12,9 @@ export const sendfox = createConnector({
   description: 'Email marketing made simple',
 
   auth: sendfoxAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sendfox.png',
+  logoUrl: 'asset:logos/sendfox.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['Salem-Alaa', 'kishanprmr', 'MoShizzle', 'abuaboud'],
+  authors: [],
   actions: [
     createListAction,
     unsubscribeContactAction,

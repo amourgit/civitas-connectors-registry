@@ -14,9 +14,9 @@ import { TAPFILIATE_BASE_URL } from './lib/common/tapfiliate.client';
 export const tapfiliate = createConnector({
   displayName: 'Tapfiliate',
   description: 'Affiliate tracking and conversion management platform.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/tapfiliate.png',
+  logoUrl: 'asset:logos/tapfiliate.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
-  authors: ['Harmatta', 'onyedikachi-david'],
+  authors: [],
   auth: tapfiliateAuth,
   actions: [
     createAffiliateAction,

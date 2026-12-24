@@ -26,7 +26,7 @@ export const deleteListItem = createAction({
       method: HttpMethod.DELETE,
       url:
         endpoint +
-        `public/v4/lists/${listId}/items/${itemId}?used-with-active-pieces=`,
+        `public/v4/lists/${listId}/items/${itemId}?`,
       headers: {
         'Content-Type': 'application/json',
         Authorization: context.auth.secret_text,

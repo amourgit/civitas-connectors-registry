@@ -12,11 +12,12 @@ import { pageSetLiveTrigger } from "./lib/triggers/page-set-live";
 import { pageRevivedLiveTrigger } from "./lib/triggers/page-revived-live";
 
 export const qwilr = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "Qwilr",
   description: "Create beautiful, interactive sales documents and proposals with Qwilr. Automate page creation, track views, and handle acceptance events.",
   auth: qwilrAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/qwilr.png",
-  authors: ["onyedikachi-david"],
+  logoUrl: "asset:logos/qwilr.png",
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     createPageAction,

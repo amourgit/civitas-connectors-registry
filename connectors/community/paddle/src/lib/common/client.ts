@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod, HttpRequest } from '@civitas/connector-common';
 
 import { PaddleAuthType } from '../auth';
@@ -150,7 +151,7 @@ async function createNotificationSetting({
       destination: url,
       subscribed_events: subscribedEvents,
       active: true,
-      description:"Activepieces"
+      description: CLIENT_NAME
     },
   });
 

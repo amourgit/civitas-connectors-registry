@@ -26,11 +26,12 @@ Follow these instructions to get your Clarifai (Personal Access Token) PAT Key:
 2. Copy the PAT token and paste it in the PAT Key field.
 `;
 export const clarifai = createConnector({
+  requires: ['files'],
   displayName: 'Clarifai',
   description: 'AI-powered visual recognition',
-  logoUrl: 'https://cdn.activepieces.com/pieces/clarifai.png',
+  logoUrl: 'asset:logos/clarifai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["akatechis","zeiler","Salem-Alaa","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   auth: clarifaiAuth,
   actions: [
     clarifaiAskLLM,

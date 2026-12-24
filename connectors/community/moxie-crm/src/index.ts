@@ -63,11 +63,12 @@ import { assertMoxieRequestUrl, normalizeBaseUrl } from './lib/common/client';
 import { moxieCRMTriggers } from './lib/triggers';
 
 export const moxieCrm = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Moxie',
   description: 'CRM build for the freelancers.',
   auth: moxieCRMAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/moxie-crm.png',
-  authors: ['kishanprmr', 'MoShizzle', 'abuaboud'],
+  logoUrl: 'asset:logos/moxie-crm.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     moxieCreateClientAction,

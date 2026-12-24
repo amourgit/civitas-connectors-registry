@@ -99,9 +99,10 @@ import { clickupStopTimeEntry } from './lib/actions/time-tracking/stop-time-entr
 import { clickupUpdateTimeEntry } from './lib/actions/time-tracking/update-time-entry';
 
 export const clickup = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'ClickUp',
   description: 'All-in-one productivity platform',
-  logoUrl: 'https://cdn.activepieces.com/pieces/clickup.png',
+  logoUrl: 'asset:logos/clickup.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: clickupAuth,
   actions: [
@@ -206,6 +207,6 @@ export const clickup = createConnector({
       },
     }),
   ],
-  authors: ["kanarelo","kishanprmr","MoShizzle","khaledmashaly","abuaboud","AbdulTheActivePiecer"],
+  authors: [],
   triggers,
 });

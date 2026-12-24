@@ -123,12 +123,12 @@ describe('flattenPropertyValue — all 24 types', () => {
           created_by: {
             object: 'user',
             id: 'b1',
-            name: 'Activepieces',
+            name: 'Example',
             type: 'bot',
           },
         })
       )
-    ).toBe('Activepieces'));
+    ).toBe('Example'));
   it('8b. created_by without name -> id', () =>
     expect(
       flattenPropertyValue(

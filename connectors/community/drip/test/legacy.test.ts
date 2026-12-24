@@ -7,7 +7,7 @@ import { dripCommon } from '../src/lib/common';
 import { dripConnection, run, runStep, SERVER, stubFetch, TOKEN } from './helpers';
 
 const A = '4617837';
-const EMAIL = 'odai+aptest-1@activepieces.com';
+const EMAIL = 'odai+aptest-1@example.com';
 const ctx = { server: SERVER, project: { id: 'p', externalId: () => undefined }, flows: {}, step: { name: 's' } };
 
 function options({ prop, propsValue = {} }: { prop: { options: (propsValue: never, context: never) => Promise<unknown> }; propsValue?: Record<string, unknown> }) {
@@ -52,8 +52,8 @@ describe('existing actions keep their request and raw response shape', () => {
 
 describe('dropdowns', () => {
   test('account dropdown lists accounts', async () => {
-    stubFetch(() => ({ body: { accounts: [{ id: A, name: 'activepieces' }] } }));
-    await expect(options({ prop: dripCommon.account_id })).resolves.toEqual({ disabled: false, options: [{ value: A, label: 'activepieces' }] });
+    stubFetch(() => ({ body: { accounts: [{ id: A, name: 'example' }] } }));
+    await expect(options({ prop: dripCommon.account_id })).resolves.toEqual({ disabled: false, options: [{ value: A, label: 'example' }] });
   });
   test('account dropdown shows the Drip error instead of throwing', async () => {
     stubFetch(() => ({ status: 401, body: { errors: [{ code: 'authentication_error', message: 'bad token' }] } }));

@@ -5,10 +5,11 @@ import { chatsistantAuth } from './lib/common/auth';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const chatsistant = createConnector({
+  requires: ['public-url'],
   displayName: 'Chatsistant',
   auth: chatsistantAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/chatsistant.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/chatsistant.png',
+  authors: [],
   actions: [
     sendMessage,
     createCustomApiCallAction({

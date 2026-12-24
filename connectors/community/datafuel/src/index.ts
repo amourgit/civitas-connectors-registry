@@ -9,8 +9,8 @@ import { BASE_URL } from './lib/common/constants';
 export const datafuel = createConnector({
 	displayName: 'DataFuel',
 	auth: dataFuelAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/datafuel.png',
-	authors: ['kishanprmr'],
+	logoUrl: 'asset:logos/datafuel.png',
+	authors: [],
 	actions: [
 		crawlWebsiteAction,
 		scrapeWebsiteAction,

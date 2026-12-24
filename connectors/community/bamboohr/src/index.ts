@@ -4,10 +4,11 @@ import { reportFieldChanged } from './lib/triggers/report-field-changed';
 import { bambooHrAuth } from './lib/common/auth';
 
 export const bambooHr = createConnector({
+  requires: ['kv'],
   displayName: 'BambooHR',
   auth: bambooHrAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bamboohr.png',
-  authors: ['AdamSelene'],
+  logoUrl: 'asset:logos/bamboohr.png',
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: (auth) =>

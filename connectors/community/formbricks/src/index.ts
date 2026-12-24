@@ -29,12 +29,13 @@ import { upsertContactAiAction } from './lib/actions/ai/upsert-contact';
 import { triggers } from './lib/triggers';
 
 export const formbricks = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Formbricks',
   description: 'Open source Survey Platform',
   auth: formBricksAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/formbricks.png',
+  logoUrl: 'asset:logos/formbricks.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['kanarelo', 'kishanprmr', 'MoShizzle', 'abuaboud', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     listSurveysAction,
     getSurveyAction,

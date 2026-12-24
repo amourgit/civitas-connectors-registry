@@ -16,10 +16,11 @@ import { BlobServiceClient } from '@azure/storage-blob';
 import { azureBlobStorageAuth } from './lib/auth';
 
 export const azureBlobStorage = createConnector({
+  requires: ['files'],
   displayName: 'Azure Blob Storage',
   auth: azureBlobStorageAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/azure-blob-storage.png',
-  authors: ['Daniel-Klippa'],
+  logoUrl: 'asset:logos/azure-blob-storage.png',
+  authors: [],
   actions: [
     // Container actions
     listContainers,

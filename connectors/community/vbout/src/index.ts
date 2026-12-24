@@ -16,8 +16,8 @@ export const vbout = createConnector({
   displayName: 'VBOUT',
   description: 'Marketing automation platform for agencies',
   auth: vboutAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/vbout.png',
-  authors: ["kishanprmr","abuaboud"],
+  logoUrl: 'asset:logos/vbout.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   actions: [
     addContactAction,

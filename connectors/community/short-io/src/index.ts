@@ -38,10 +38,11 @@ import { newLinkCreatedTrigger } from './lib/triggers/new-link-created';
 import { shortIoCustomApiCall } from './lib/actions/custom-api-call';
 
 export const shortIo = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Short.io',
   auth: shortIoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/short-io.png',
-  authors: ['aryel780', 'Talaljaber'],
+  logoUrl: 'asset:logos/short-io.png',
+  authors: [],
   actions: [
     createCountryTargetingRuleAction,
     createShortLinkAction,

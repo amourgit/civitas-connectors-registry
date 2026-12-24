@@ -43,12 +43,13 @@
     });
 
     export const promptmate = createConnector({
+  requires: ['kv', 'public-url'],
       displayName: "PromptMate",
       description: "AI-powered automation platform",
       auth: promptmateAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/promptmate.png",
+      logoUrl: "asset:logos/promptmate.png",
       categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-      authors: ["onyedikachi-david"],
+      authors: [],
       actions: [
         listApps,
         runApp,

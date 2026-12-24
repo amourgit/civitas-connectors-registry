@@ -8,11 +8,12 @@ import { customApiCallAction } from './lib/actions/custom-api-call';
 import { newAltTextGeneratedTrigger } from './lib/triggers/new-alt-text-generated';
 
 export const alttextify = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'AltTextify',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: alttextifyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/alttextify.png',
-  authors: ['kishanprmr'],
+  logoUrl: 'asset:logos/alttextify.png',
+  authors: [],
   actions: [
     generateAltTextAction,
     getImageAction,

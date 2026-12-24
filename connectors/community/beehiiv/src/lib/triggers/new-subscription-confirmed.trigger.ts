@@ -27,7 +27,7 @@ export const newSubscriptionConfirmedTrigger = createTrigger({
 			publicationId: context.propsValue.publicationId,
 			webhookUrl: context.webhookUrl,
 			eventTypes: ['subscription.confirmed'],
-			description: 'Activepieces trigger: New Subscription Confirmation',
+			description: 'The registry trigger: New Subscription Confirmation',
 			store: context.store,
 			storeKey: TRIGGER_KEY,
 		});

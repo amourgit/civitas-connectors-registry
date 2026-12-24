@@ -93,7 +93,7 @@ export const createAlertAction = createAction({
         source: Property.ShortText({
             displayName: 'Source',
             description: 'The tool that raised the alert.',
-            placeholder: 'e.g. Activepieces',
+            placeholder: 'e.g. The registry',
             required: false,
             advanced: true,
         }),

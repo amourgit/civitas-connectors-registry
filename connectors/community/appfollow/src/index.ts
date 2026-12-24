@@ -13,10 +13,10 @@ import { addUser } from './lib/actions/add-user';
 export const appfollow = createConnector({
   displayName: 'AppFollow',
   auth: appfollowAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/appfollow.png',
+  logoUrl: 'asset:logos/appfollow.png',
   description: 'Appfollow helps to manage and improve app reviews and ratings.',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     addUser,
     replyToReview,

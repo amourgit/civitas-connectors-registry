@@ -1,4 +1,4 @@
-# Activepieces Xquik Piece
+# the registry Xquik Piece
 
 ## Building
 

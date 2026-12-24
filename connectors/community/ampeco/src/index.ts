@@ -389,10 +389,11 @@ import { webhookTrigger } from './lib/triggers/webhook';
  * AMPECO.CHARGE Public API
  */
 export const ampeco = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'AMPECO',
   description: 'AMPECO piece provides integrations of APIs and webhook notifications of the AMPECO platform for managing EV charging infrastructure and operations.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/ampeco.png',
-  authors: ["Ampeco"],
+  logoUrl: 'asset:logos/ampeco.png',
+  authors: [],
   auth: ampecoAuth,
   actions: [
     createCustomApiCallAction({

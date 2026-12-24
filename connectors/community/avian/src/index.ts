@@ -8,8 +8,8 @@ export const avian = createConnector({
   description: 'Integrate with Avian  to leverage its powerful language models for generating human-like text based on your prompts.',
   auth: avianAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/avian.png',
-  authors: ['avianion'],
+  logoUrl: 'asset:logos/avian.png',
+  authors: [],
   actions: [askAvian],
   triggers: [],
 });

@@ -25,12 +25,13 @@ import { savvyCalAuth, getToken } from './lib/auth';
 import { SAVVYCAL_BASE_URL } from './lib/common';
 
 export const savvyCal = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'SavvyCal',
   description: 'Scheduling tool that lets invitees overlay their calendar when picking a time.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/savvycal.png',
+  logoUrl: 'asset:logos/savvycal.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: savvyCalAuth,
-  authors: ['bst1n','sanket-a11y', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createEventAction,
     cancelEventAction,

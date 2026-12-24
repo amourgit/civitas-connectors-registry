@@ -35,10 +35,11 @@ import { newAttachmentTrigger } from './lib/triggers/new-attachment';
 import { newBlogPostTrigger } from './lib/triggers/new-blog-post';
 
 export const confluence = createConnector({
+  requires: ['files'],
   displayName: 'Confluence',
   auth: confluenceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/confluence.png',
-  authors: ['geekyme', 'sanket-a11y', 'Talaljaber'],
+  logoUrl: 'asset:logos/confluence.png',
+  authors: [],
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     getPageContent,

@@ -14,7 +14,7 @@ export const runScriptAction = createAction({
   audience: 'both',
   usageHints: {
     description:
-      'Queue a script on one Fleet host; pass the host as a serial number, UUID or hostname, or as id:<n> with the numeric id from List or Search Hosts or List Hosts by Policy Result (for example id:42). Set script_source to "saved" with a saved script ID, or to "contents" with inline script contents (under 10,000 characters); only the field that matches script_source is used. Mode "async" returns the execution ID at once (check it with Get Script Result); "wait" polls for up to the timeout (at most 120 seconds). Each call starts a new run, so retries run the script again. Activepieces replaces any {{...}} in inline contents before sending, so scripts that need literal double braces must be saved in Fleet and run by ID.',
+      'Queue a script on one Fleet host; pass the host as a serial number, UUID or hostname, or as id:<n> with the numeric id from List or Search Hosts or List Hosts by Policy Result (for example id:42). Set script_source to "saved" with a saved script ID, or to "contents" with inline script contents (under 10,000 characters); only the field that matches script_source is used. Mode "async" returns the execution ID at once (check it with Get Script Result); "wait" polls for up to the timeout (at most 120 seconds). Each call starts a new run, so retries run the script again. The registry replaces any {{...}} in inline contents before sending, so scripts that need literal double braces must be saved in Fleet and run by ID.',
     idempotent: false,
   },
   props: {

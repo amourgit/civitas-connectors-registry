@@ -13,8 +13,8 @@ export const comfyicu = createConnector({
   displayName: 'Comfy.ICU',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: comfyIcuAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/comfyicu.png',
-  authors: ['rimjhimyadav'],
+  logoUrl: 'asset:logos/comfyicu.png',
+  authors: [],
   actions: [getRunOutputAction,getRunStatusAction,listWorkflowsAction,submitWorkflowRunAction],
   triggers: [newWorkflowCreatedTrigger,runCompletedTrigger,runFailedTrigger],
 });

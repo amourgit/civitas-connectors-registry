@@ -8,8 +8,8 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const everhour = createConnector({
   displayName: 'Everhour',
   description: 'Time tracking software that integrates into project management tools to track billable hours, set budgets, and monitor spending.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/everhour.png',
-  authors: ['Slim-Hady'],
+  logoUrl: 'asset:logos/everhour.png',
+  authors: [],
   auth: everhourAuth,
   actions: [
     createTaskAction,

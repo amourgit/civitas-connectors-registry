@@ -9,8 +9,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const guidelite = createConnector({
   displayName: 'GuideLite',
   auth: guideliteAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/guidelite.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/guidelite.png',
+  authors: [],
   description:
     'GuideLite is a platform that helps organizations build and utilize AI assistants',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],

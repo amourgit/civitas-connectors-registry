@@ -62,7 +62,7 @@ export const getAllListItems = createAction({
       method: HttpMethod.GET,
       url:
         endpoint +
-        `public/v4/lists/${listId}/items?${parameters}used-with-activepieces=`,
+        `public/v4/lists/${listId}/items?${parameters}`,
       headers: {
         'Content-Type': 'application/json',
         Authorization: context.auth.secret_text,

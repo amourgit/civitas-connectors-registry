@@ -14,7 +14,7 @@ const customAuth = {
   props: {
     email: 'agent@example.com',
     token: 'my-api-token',
-    subdomain: 'activepieceshelp',
+    subdomain: 'examplehelp',
   },
 } as unknown as ZendeskAuthValue;
 
@@ -22,24 +22,24 @@ const oauth2Auth = {
   type: CredentialType.OAUTH2,
   access_token: 'my-access-token',
   props: {
-    subdomain: 'activepieceshelp',
+    subdomain: 'examplehelp',
   },
 } as unknown as ZendeskAuthValue;
 
 describe('getZendeskSubdomain', () => {
   it('reads the subdomain from a CustomAuth connection', () => {
-    expect(getZendeskSubdomain(customAuth)).toBe('activepieceshelp');
+    expect(getZendeskSubdomain(customAuth)).toBe('examplehelp');
   });
 
   it('reads the subdomain from an OAuth2 connection', () => {
-    expect(getZendeskSubdomain(oauth2Auth)).toBe('activepieceshelp');
+    expect(getZendeskSubdomain(oauth2Auth)).toBe('examplehelp');
   });
 });
 
 describe('getZendeskBaseUrl', () => {
   it('builds the API v2 base URL from the connection subdomain', () => {
-    expect(getZendeskBaseUrl(customAuth)).toBe('https://activepieceshelp.zendesk.com/api/v2');
-    expect(getZendeskBaseUrl(oauth2Auth)).toBe('https://activepieceshelp.zendesk.com/api/v2');
+    expect(getZendeskBaseUrl(customAuth)).toBe('https://examplehelp.zendesk.com/api/v2');
+    expect(getZendeskBaseUrl(oauth2Auth)).toBe('https://examplehelp.zendesk.com/api/v2');
   });
 });
 

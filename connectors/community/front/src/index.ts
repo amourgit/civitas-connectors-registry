@@ -30,10 +30,11 @@ import { frontAuth } from "./lib/common/auth";
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const front = createConnector({
+  requires: ['kv'],
   displayName: "Front",
   auth: frontAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/front.jpg",
-  authors: ['Niket2035'],
+  logoUrl: "asset:logos/front.jpg",
+  authors: [],
   categories:[ConnectorCategory.CUSTOMER_SUPPORT],
   actions: [
     addComment,

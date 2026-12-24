@@ -47,8 +47,8 @@ export const dust = createConnector({
   displayName: 'Dust',
   description: 'Secure messaging and collaboration',
   auth: dustAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/dust.png',
-  authors: ['AdamSelene', 'abuaboud'],
+  logoUrl: 'asset:logos/dust.png',
+  authors: [],
   actions: [
     createConversation,
     getConversation,

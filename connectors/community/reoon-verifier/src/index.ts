@@ -50,10 +50,10 @@ export const reoonEmailVerify = createConnector({
   displayName: 'Reoon Email Verifier',
   auth: reoonEmailVerifyAuth,
   categories: [ConnectorCategory.MARKETING],
-  logoUrl: 'https://cdn.activepieces.com/pieces/reoon-verifier.png',
+  logoUrl: 'asset:logos/reoon-verifier.png',
   description:
     'Email validation service that cleans invalid, temporary & unsafe email addresses.',
-  authors: ['AnneMariel95'],
+  authors: [],
   actions: [
     verifyEmail,
     bulkEmailVerification,

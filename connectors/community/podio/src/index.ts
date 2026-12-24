@@ -20,10 +20,11 @@ import { newOrganizationTrigger } from './lib/triggers/new-organization';
 import { newWorkspaceTrigger } from './lib/triggers/new-workspace';
 
 export const podio = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: "Podio",
   auth: podioAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/podio.png",
-  authors: ["sparkybug", "onyedikachi-david"],
+  logoUrl: "asset:logos/podio.png",
+  authors: [],
   actions: [
     createItemAction,
     updateItemAction,

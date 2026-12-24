@@ -11,9 +11,9 @@ export const tenzo = createConnector({
   displayName: "Tenzo",
   description: "Extract data and insights from the Tenzo platform for sales, forecasting, and analytics.",
   auth: tenzoAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/tenzo.png",
+  logoUrl: "asset:logos/tenzo.png",
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [],
   triggers: [newDailyForecastTrigger, newSummaryPaymentsTrigger, newSummarySalesTrigger],
 });

@@ -74,7 +74,7 @@ describe('webhook endpoint body', () => {
     expect(body['enabled_events[0]']).toBe('subscription_cancelled');
     expect(body.url).toBe('https://x/y');
     expect(body.name.length).toBeLessThanOrEqual(50);
-    expect(body.name.startsWith('Activepieces subscription_cancelled ')).toBe(true);
+    expect(body.name.startsWith('connector-registry subscription_cancelled ')).toBe(true);
   });
 });
 

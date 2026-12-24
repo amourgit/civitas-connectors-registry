@@ -9,8 +9,8 @@ import { BASE_URL } from "./lib/common/constants";
 export const raiaAi = createConnector({
   displayName: "raia",
   auth: raiaAiAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/raia-ai.png",
-  authors: ["kishanprmr"],
+  logoUrl: "asset:logos/raia-ai.png",
+  authors: [],
   actions: [promptAgentAction, uploadAgentFileAction,
     createCustomApiCallAction({
       auth: raiaAiAuth,

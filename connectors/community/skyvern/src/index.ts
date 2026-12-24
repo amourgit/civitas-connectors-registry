@@ -9,10 +9,11 @@ import { skyvernAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/client';
 
 export const skyvern = createConnector({
+  requires: ['public-url'],
 	displayName: 'Skyvern',
 	auth: skyvernAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/skyvern.jpg',
-	authors: ['rimjhimyadav','kishanprmr'],
+	logoUrl: 'asset:logos/skyvern.jpg',
+	authors: [],
 	actions: [
 		runAgentTaskAction,
 		runWorkflowAction,

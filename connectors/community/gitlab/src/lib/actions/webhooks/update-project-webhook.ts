@@ -16,7 +16,7 @@ export const updateProjectWebhookAction = createAction({
   audience: 'ai',
   classification: 'WRITE',
   usageHints: {
-    description: 'Changes a GitLab project webhook: URL, name, description, branch filter, SSL verification and which events fire it. URL is required (GitLab needs it on every update; pass the current one to keep it). Only the other fields you set are sent; use Clear Fields to remove a description or branch filter. The secret token is not managed here. Changing a webhook created by an Activepieces trigger can stop that trigger. Requires Maintainer role.',
+    description: 'Changes a GitLab project webhook: URL, name, description, branch filter, SSL verification and which events fire it. URL is required (GitLab needs it on every update; pass the current one to keep it). Only the other fields you set are sent; use Clear Fields to remove a description or branch filter. The secret token is not managed here. Changing a webhook created by an the registry trigger can stop that trigger. Requires Maintainer role.',
     idempotent: true,
   },
   props: {

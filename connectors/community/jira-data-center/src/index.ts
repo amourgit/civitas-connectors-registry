@@ -24,11 +24,12 @@ import { transitionIssueAction } from './lib/actions/transition-issue';
 import { jiraBaseUrl, jiraToken } from './lib/common';
 
 export const jiraDataCenter = createConnector({
+  requires: ['files'],
 	displayName: 'Jira Data Center',
 	description: 'Issue tracking and project management for Jira Data Center and Server',
 
 	auth: jiraDataCenterAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
+	logoUrl: 'asset:logos/jira.png',
 	categories: [ConnectorCategory.PRODUCTIVITY],
 	authors: [],
 	actions: [

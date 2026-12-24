@@ -1,8 +1,7 @@
 import {
   createTrigger,
   Property,
-  TriggerStrategy,
-} from '@civitas/connector-sdk';
+  TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { linearAuth } from '../..';
 import { linearWebhook } from '../common/webhook';
 import { updatedIssueWebhookOutputSchema } from '../output-schemas';
@@ -53,7 +52,7 @@ export const linearUpdatedIssue = createTrigger({
       store: context.store,
       storeKey: '_updated_issue_trigger',
       input: {
-        label: 'ActivePieces Updated Issue',
+        label: `${CLIENT_NAME} Updated Issue`,
         url: context.webhookUrl,
         resourceTypes: ['Issue'],
         ...(teamId ? { teamId } : { allPublicTeams: true }),

@@ -17,13 +17,14 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
 export const voipstudio = createConnector({
+  requires: ['public-url'],
   displayName: 'VoIPstudio',
   auth: voipstudioAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/voipstudio.png',
+  logoUrl: 'asset:logos/voipstudio.png',
   categories: [ConnectorCategory.COMMUNICATION],
   description:
     'VoIPstudio is a complete business phone system and scalable call center',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createContact,
     makeACallToLead,

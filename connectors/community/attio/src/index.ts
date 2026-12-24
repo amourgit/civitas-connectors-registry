@@ -27,12 +27,13 @@ import { BASE_URL } from './lib/common/client';
 import { attioAuth } from './lib/auth';
 
 export const attio = createConnector({
+  requires: ['kv', 'files', 'public-url'],
 	displayName: 'Attio',
 	description: 'Modern, collaborative CRM platform built to be fully customizable and real-time.',
 	auth: attioAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/attio.png',
+	logoUrl: 'asset:logos/attio.png',
 	categories: [ConnectorCategory.SALES_AND_CRM],
-	authors: ['AnkitSharmaOnGithub', 'kishanprmr', 'onyedikachi-david', 'Talaljaber'],
+	authors: [],
 	actions: [
 		createRecordAction,
 		updateRecordAction,

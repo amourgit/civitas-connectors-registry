@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { whatsscaleAuth } from '../auth';
 import { whatsscaleClient } from '../common/client';
@@ -44,7 +44,7 @@ export const watchIncomingMessagesTrigger = createTrigger({
     await whatsscaleClient(auth, HttpMethod.POST, '/make/hooks/subscribe', {
       session: context.propsValue.session,
       webhook_url: context.webhookUrl,
-      platform: 'activepieces',
+      platform: CLIENT_NAME,
       // No trigger_type — proxy defaults to '1on1' when absent
     });
   },

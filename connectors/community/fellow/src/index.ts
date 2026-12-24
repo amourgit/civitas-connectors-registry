@@ -10,8 +10,8 @@ export const fellow = createConnector({
   description: 'AI Meeting Assistant and Notetaker',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
   auth: fellowAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/fellow.png',
-  authors: ['kishanprmr'],
+  logoUrl: 'asset:logos/fellow.png',
+  authors: [],
   actions: [getNoteAction,
     createCustomApiCallAction({
       auth: fellowAuth,

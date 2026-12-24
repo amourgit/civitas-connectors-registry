@@ -20,8 +20,8 @@ export function generateColumnIdTypeMap(
   return result;
 }
 
-// creates activepiece prop type for monday column
-export const convertMondayColumnToActivepiecesProp = (column: MondayColumn) => {
+// creates connector prop type for monday column
+export const convertMondayColumnToConnectorProp = (column: MondayColumn) => {
   switch (column.type) {
     case MondayColumnType.CHECKBOX:
       return Property.Checkbox({

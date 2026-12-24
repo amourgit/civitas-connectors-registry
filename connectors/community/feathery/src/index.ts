@@ -14,9 +14,9 @@ export const feathery = createConnector({
   displayName: "Feathery",
   description: "Build powerful forms, workflows, and document automation.",
   auth: featheryAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/feathery.png",
+  logoUrl: "asset:logos/feathery.png",
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [
     createFormAction,
     updateFormAction,

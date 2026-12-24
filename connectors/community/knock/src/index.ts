@@ -14,9 +14,9 @@ export const knock = createConnector({
   description:
     'Notification infrastructure for developers. Manage users, trigger workflows, and track messages.',
   auth: knockAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/knock.png',
+  logoUrl: 'asset:logos/knock.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['Harmatta'],
+  authors: [],
   actions: [
     triggerWorkflow,
     identifyUser,

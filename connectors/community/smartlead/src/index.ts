@@ -26,13 +26,14 @@ import { aiGetLeadMessageHistoryAction } from './lib/actions/ai/ai-get-lead-mess
 import { newCampaignEventTrigger } from './lib/triggers/new-campaign-event';
 
 export const smartlead = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'SmartLead',
   description:
     'Powerful cold email outreach platform with multi-account rotation, email warmup, unified inbox, and advanced analytics.',
   auth: smartleadAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/smartlead.png',
+  logoUrl: 'asset:logos/smartlead.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
-  authors: ['Harmatta', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createCampaignAction,
     addLeadsToCampaignAction,

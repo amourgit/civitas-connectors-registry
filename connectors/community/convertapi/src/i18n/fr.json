@@ -94,7 +94,7 @@
   "Conversion Cost": "Coût de conversion",
   "PDF Parts": "Parties PDF",
   "Converted Files": "Fichiers convertis",
-  "The converted file, stored in Activepieces. Pass this to any step that takes a file input.": "Le fichier converti, stocké dans Activepieces. Transmettez-le à toute étape qui prend une entrée de fichier.",
+  "The converted file, stored in le registre. Pass this to any step that takes a file input.": "Le fichier converti, stocké dans le registre. Transmettez-le à toute étape qui prend une entrée de fichier.",
   "Name of the output file, including its extension.": "Nom du fichier de sortie, y compris son extension.",
   "Extension of the output file without the dot, such as pdf or jpg. Empty when ConvertAPI does not report one.": "Extension du fichier de sortie sans le point, par exemple pdf ou jpg. Vide lorsque ConvertAPI n’en envoie pas.",
   "Size of the output file in bytes.": "Taille du fichier de sortie en octets.",

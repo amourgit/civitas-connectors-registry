@@ -17,8 +17,8 @@ export const leexi = createConnector({
   description: 'AI Notetaker',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
   auth: leexiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/leexi.png',
-  authors: ['kishanprmr', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/leexi.png',
+  authors: [],
   actions: [
     getCallAction,
     queryCallsAction,

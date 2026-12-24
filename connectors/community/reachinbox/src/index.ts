@@ -47,11 +47,12 @@ export const ReachinboxAuth = ConnectorAuth.SecretText({
 });
 
 export const reachinbox = createConnector({
+  requires: ['public-url'],
   displayName: 'ReachInbox',
   auth: ReachinboxAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/reachinbox.png',
+  logoUrl: 'asset:logos/reachinbox.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['support@reachinbox.ai', 'ManojKumard', 'Mitrajit'],
+  authors: [],
   actions: [
     addLeads,
     addBlocklist,

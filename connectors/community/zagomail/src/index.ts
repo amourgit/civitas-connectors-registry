@@ -13,11 +13,12 @@ import { zagoMailApiService } from './lib/common/request';
 import { zagomailAuth } from './lib/auth';
 
 export const zagomail = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Zagomail',
 	description: 'All-in-one email marketing and automation platform',
-	logoUrl: 'https://cdn.activepieces.com/pieces/zagomail.png',
+	logoUrl: 'asset:logos/zagomail.png',
 	deprecated: true,
-	authors: ['gs03dev'],
+	authors: [],
 	auth: zagomailAuth,
 	actions: [
 		createSubscriber,

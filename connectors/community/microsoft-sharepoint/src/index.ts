@@ -35,11 +35,12 @@ import { newOrUpdatedListTrigger } from './lib/triggers/new-or-updated-list';
 import { updatedListItemTrigger } from './lib/triggers/updated-list-item';
 
 export const microsoftSharePoint = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Microsoft SharePoint',
   auth: microsoftSharePointAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-sharepoint.png',
+  logoUrl: 'asset:logos/microsoft-sharepoint.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['kishanprmr', 'pranith124', 'onyedikachi-david', 'Talaljaber'],
+  authors: [],
   actions: [
     createFolderAction,
     createListAction,

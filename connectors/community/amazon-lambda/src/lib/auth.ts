@@ -19,7 +19,7 @@ Saving the connection calls \`ListFunctions\` once. A bad key, region, or missin
 const oidcDescription = `
 Connect with an IAM role via OIDC. No long-lived access key is stored.
 
-Activepieces acts as an OIDC identity provider. AWS trusts it and issues temporary credentials with \`AssumeRoleWithWebIdentity\`.
+The host acts as an OIDC identity provider. AWS trusts it and issues temporary credentials with \`AssumeRoleWithWebIdentity\`.
 
 **Setup steps:**
 1. In AWS IAM → Identity providers → Create provider:

@@ -14,8 +14,8 @@ export const webscrapingAi = createConnector({
   auth: webscrapingAiAuth,
   description: 'Scrape web pages and pull data out of them with AI.',
   categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/webscraping-ai.png',
-  authors: ['LuizDMM', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/webscraping-ai.png',
+  authors: [],
   actions: [
     askAQuestionAboutTheWebPageAction,
     getPageHtmlAction,

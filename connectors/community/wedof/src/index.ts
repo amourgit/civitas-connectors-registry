@@ -75,17 +75,18 @@ import { createRegistrationFolder } from './lib/actions/registration-folders/cre
 import { wedofAuth } from './lib/auth';
 
 export const wedof = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Wedof',
   auth: wedofAuth,
   description:
     'Automatisez la gestion de vos dossiers de formations (CPF, EDOF, Kairos, AIF, OPCO et autres)',
-  logoUrl: 'https://cdn.activepieces.com/pieces/wedof.svg',
+  logoUrl: 'asset:logos/wedof.svg',
   categories: [
     ConnectorCategory.SALES_AND_CRM,
     ConnectorCategory.CONTENT_AND_FILES,
     ConnectorCategory.PRODUCTIVITY,
   ],
-  authors: ['vbarrier','obenazouz'],
+  authors: [],
   actions: [
     /////////////// certification /////////////////
     listPartnerStats,

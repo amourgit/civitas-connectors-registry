@@ -10,11 +10,12 @@ import { buttondownSubscriberConfirmed } from './lib/triggers/subscriber-confirm
 import { buttondownEmailSent } from './lib/triggers/email-sent';
 
 export const buttondown = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Buttondown',
   description: 'Automate your Buttondown newsletter workflows.',
   auth: buttondownAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/buttondown.png',
-  authors: ['jacksbox-cassandra'],
+  logoUrl: 'asset:logos/buttondown.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   actions: [createSubscriber, listSubscribers, sendEmail, customApiCall],
   triggers: [

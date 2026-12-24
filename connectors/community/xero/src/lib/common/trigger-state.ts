@@ -241,7 +241,7 @@ async function writeSeenEvents({ store, now, add = [], remove = [] }: { store: S
 
 function instructions({ category }: { category: 'Contact' | 'Invoice' }): string {
   return `
-This trigger needs a webhook on **your own Xero app** (the app whose Client ID and Secret this connection uses). Xero allows one delivery URL per app, so one app can feed only one flow, and connections made through a shared app (such as Activepieces Cloud's built-in Xero app) cannot set up webhooks.
+This trigger needs a webhook on **your own Xero app** (the app whose Client ID and Secret this connection uses). Xero allows one delivery URL per app, so one app can feed only one flow, and connections made through a shared app (such as the registry Cloud's built-in Xero app) cannot set up webhooks.
 
 1. Publish this flow first, so the URL below is live.
 2. Go to Xero Developer > My Apps > [Your App] > Webhooks.

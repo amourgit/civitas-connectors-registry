@@ -28,8 +28,8 @@ export const mem = createConnector({
   displayName: 'Mem',
   description: 'Capture and organize your thoughts using Mem.ai',
   auth: memAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mem.png',
-  authors: ['krushnarout', 'kishanprmr', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/mem.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createMemAction,

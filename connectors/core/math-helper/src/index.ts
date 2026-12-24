@@ -10,9 +10,9 @@ export const math = createConnector({
   displayName: 'Math Helper',
   description: 'Add, subtract, multiply, divide, or pick a random number.',
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/math-helper.svg',
+  logoUrl: 'asset:logos/new-core/math-helper.svg',
   categories: [ConnectorCategory.CORE],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     addition,
     subtraction,

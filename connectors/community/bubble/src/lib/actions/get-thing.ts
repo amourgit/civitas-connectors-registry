@@ -1,4 +1,4 @@
-import { createAction, Property } from '@civitas/connector-sdk';
+import { createAction, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   httpClient,
@@ -30,7 +30,7 @@ export const bubbleGetThingAction = createAction({
       method: HttpMethod.GET,
       url: server_url,
       headers: {
-        'user-agent': 'activepieces',
+        'user-agent': CLIENT_NAME,
         Authorization: `Bearer ${token}`,
       },
       authentication: {

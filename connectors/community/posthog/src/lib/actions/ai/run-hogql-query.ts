@@ -41,7 +41,7 @@ export const runHogqlQuery = createAction({
         auth: auth.props,
         method: HttpMethod.POST,
         path: posthogClient.projectPath({ auth: auth.props, segments: ['query'] }),
-        body: { query: { kind: 'HogQLQuery', query }, name: 'activepieces' },
+        body: { query: { kind: 'HogQLQuery', query }, name: 'example' },
       }),
     );
     if (typeof body['error'] === 'string' && body['error'] !== '') {

@@ -7,12 +7,13 @@ import { getChatwootAuth } from './lib/common/types';
 import { CHATWOOT_AUTH_HEADER } from './lib/common/constants';
 
 export const chatwoot = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Chatwoot',
   description: 'Receive and reply to customer messages with Chatwoot',
   auth: chatwootAuth,
   logoUrl:
-    'https://cdn.activepieces.com/pieces/chatwoot.png',
-  authors: ['AhmadTash'],
+    'asset:logos/chatwoot.png',
+  authors: [],
   actions: [sendMessage,
     createCustomApiCallAction({
       auth:chatwootAuth,

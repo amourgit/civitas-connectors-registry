@@ -8,3 +8,4 @@ export * from './output-schema';
 export * from './i18n'
 export * from './test'
 export * from './ports'
+export * from './client-identity'

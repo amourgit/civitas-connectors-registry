@@ -37,8 +37,8 @@ export const googleBusiness = createConnector({
   displayName: 'Google My Business',
   description: 'Publish posts and reply to reviews on Google Business Profile.',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-business.png',
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  logoUrl: 'asset:logos/google-business.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   actions: [
     createPost,

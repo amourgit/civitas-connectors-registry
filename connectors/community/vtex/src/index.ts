@@ -55,9 +55,9 @@ export const vtexAuth = ConnectorAuth.CustomAuth({
 export const vtex = createConnector({
   displayName: 'VTEX',
   description: 'Unified commerce platform',
-  logoUrl: 'https://cdn.activepieces.com/pieces/vtex.png',
+  logoUrl: 'asset:logos/vtex.png',
   categories: [ConnectorCategory.COMMERCE],
-  authors: ["Willianwg","kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: [],
   auth: vtexAuth,
   actions: [
     getProductById,

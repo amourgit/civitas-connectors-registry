@@ -14,7 +14,7 @@ import { Client, PageCollection } from '@microsoft/microsoft-graph-client';
 import { DriveItem } from '@microsoft/microsoft-graph-types';
 import { newFileInSubfoldersOutputSchema } from '../output-schemas';
 
-const clientState = 'activepieces_sharepoint_subfolder_trigger';
+const clientState = 'connector_sharepoint_subfolder_trigger';
 
 export const newFileInSubfoldersTrigger = createTrigger({
   auth: microsoftSharePointAuth,

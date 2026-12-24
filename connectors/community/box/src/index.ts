@@ -19,13 +19,14 @@ export const boxAuth = ConnectorAuth.OAuth2({
 });
 
 export const box = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Box',
   description: 'Secure content management and collaboration',
 
   auth: boxAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/box.png',
+  logoUrl: 'asset:logos/box.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => common.baseUrl,

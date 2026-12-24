@@ -6,13 +6,14 @@ import { zohoInvoiceClient } from './lib/common/client';
 import { newInvoiceTrigger } from './lib/triggers/new-invoice';
 
 export const zohoInvoice = createConnector({
+  requires: ['files'],
   displayName: 'Zoho Invoice',
   description: 'Online invoicing software for businesses',
 
   auth: zohoInvoiceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/zoho-invoice.png',
+  logoUrl: 'asset:logos/zoho-invoice.png',
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     ...zohoInvoiceAiActions,
     createCustomApiCallAction({

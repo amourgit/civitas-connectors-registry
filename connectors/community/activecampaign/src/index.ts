@@ -30,13 +30,14 @@ import { contactUnsubscribedTrigger } from './lib/triggers/contact-unsubscribed'
 import { activeCampaignAuth } from './lib/auth';
 
 export const activecampaign = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'ActiveCampaign',
   description:
     'Email marketing, marketing automation, and CRM tools you need to create incredible customer experiences.',
   auth: activeCampaignAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/activecampaign.png',
+  logoUrl: 'asset:logos/activecampaign.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
-  authors: ["kishanprmr","abuaboud","OdaiAhmed99"],
+  authors: [],
   actions: [
     addContactToAccountAction,
     addTagToContactAction,

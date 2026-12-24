@@ -8,9 +8,9 @@ import { doctlyAiActions } from './lib/actions/ai';
 export const doctly = createConnector({
 	displayName: 'Doctly AI',
 	auth: doctlyAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/doctly.png',
+	logoUrl: 'asset:logos/doctly.png',
 	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-	authors: ['kishanprmr'],
+	authors: [],
 	actions: [
 		convertPdfToTextAction,
 		...doctlyAiActions,

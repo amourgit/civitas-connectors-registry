@@ -18,10 +18,10 @@ import { newTestimonialTrigger } from './lib/triggers/new-testimonial';
 export const trust = createConnector({
   displayName: 'Trust',
   description: 'Collect and manage video and text testimonials from your customers.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/trust.png',
+  logoUrl: 'asset:logos/trust.png',
   categories: [ConnectorCategory.MARKETING],
   auth: trustAuth,
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createTestimonialAction,
     updateTestimonialAction,

@@ -16,10 +16,11 @@ import { updateContact } from "./lib/actions/update-contact";
 import { organizationIdDropdown } from "./lib/common/props";
 
 export const videoask = createConnector({
+  requires: ['public-url'],
   displayName: "VideoAsk",
   auth: videoaskAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/videoask.png",
-  authors: ['sanket-a11y'],
+  logoUrl: "asset:logos/videoask.png",
+  authors: [],
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     addTagToContact,

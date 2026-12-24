@@ -45,12 +45,13 @@ import { onedriveUpdateItem } from './lib/actions/onedrive-update-item';
 import { onedriveUploadFile } from './lib/actions/onedrive-upload-file';
 
 export const microsoftOneDrive = createConnector({
+  requires: ['files'],
   displayName: 'Microsoft OneDrive',
   description: 'Cloud storage by Microsoft',
   auth: oneDriveAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/oneDrive.png',
+  logoUrl: 'asset:logos/oneDrive.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['BastienMe', 'kishanprmr', 'MoShizzle', 'abuaboud', 'ikus060'],
+  authors: [],
   actions: [
     uploadFile,
     downloadFile,

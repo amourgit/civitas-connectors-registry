@@ -23,7 +23,7 @@ export const newCampaignBounceTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces Campaign Bounce Hook',
+			hookName: 'Example Campaign Bounce Hook',
 			events: ['bounce'],
 		});
 	},

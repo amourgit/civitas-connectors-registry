@@ -30,10 +30,10 @@ Bot resource → **Channels** → add **Microsoft Teams** → accept the terms �
 Bot resource → **Configuration** → **Messaging endpoint**:
 
 ```
-https://<your-activepieces-url>/api/v1/app-events/microsoft-teams-bot
+https://<your-registry-url>/api/v1/app-events/microsoft-teams-bot
 ```
 
-e.g. `https://cloud.activepieces.com/api/v1/app-events/microsoft-teams-bot`, or your tunnel URL when developing locally. Azure requires a messaging endpoint to be set; Activepieces acknowledges the activities Teams delivers here and does not need them to send messages.
+e.g. `<your registry's public URL>/app-events/microsoft-teams-bot`, or your tunnel URL when developing locally. Azure requires a messaging endpoint to be set; the registry acknowledges the activities Teams delivers here and does not need them to send messages.
 
 ## 4. Create a client secret
 
@@ -62,7 +62,7 @@ In `manifest.json`, replace the **`<TEAMS_BOT_APP_ID>`** placeholder (it appears
 
 ```bash
 cd teams-app
-zip activepieces-teams-bot.zip manifest.json color.png outline.png
+zip connector-registry-teams-bot.zip manifest.json color.png outline.png
 ```
 
 ## 7. Install the app in your team
@@ -72,7 +72,7 @@ zip activepieces-teams-bot.zip manifest.json color.png outline.png
 
 **The bot must be installed in a team before you can post to its channels.** Sending to a team the bot is not a member of fails with `403 The bot is not part of the conversation roster`.
 
-## 8. Connect in Activepieces
+## 8. Connect in the registry
 
 Create a connection on the **Microsoft Teams Bot** piece with:
 
@@ -92,4 +92,4 @@ Create a connection on the **Microsoft Teams Bot** piece with:
 | Send fails: `Authorization has been denied for this request` | The **Tenant ID** (or the bot) is a *different* tenant than your Teams. Bot and Teams must be the same tenant. |
 | Install fails: `BulkMembershipRequest` | The **Microsoft Teams channel** isn't enabled on the bot (step 2). |
 | Send fails: `Incorrect conversation creation parameters` | The bot isn't installed in that team, or the channel id is wrong; reinstall the app (step 7). |
-| `Activepieces Bot is not installed in this team` | Install the app into the team (step 7) so the bot's endpoint gets registered. |
+| `the registry Bot is not installed in this team` | Install the app into the team (step 7) so the bot's endpoint gets registered. |

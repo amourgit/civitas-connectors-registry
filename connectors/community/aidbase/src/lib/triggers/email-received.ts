@@ -38,7 +38,7 @@ export const emailReceived = createTrigger({
     return;
   },
 
-  // onDisable is not needed because the webhook is managed outside of Activepieces.
+  // onDisable is not needed because the webhook is managed outside of the registry.
   async onDisable(context) {
     return;
   },

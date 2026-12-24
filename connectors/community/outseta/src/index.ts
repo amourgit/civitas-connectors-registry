@@ -77,11 +77,12 @@ import { newPlanEventTrigger } from './triggers/new-plan-event';
 import { newAddOnEventTrigger } from './triggers/new-add-on-event';
 
 export const outseta = createConnector({
+  requires: ['public-url'],
   displayName: 'Outseta',
   description: 'Triggers and actions for Outseta CRM and Billing',
   auth: outsetaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/outseta.png',
-  authors: ['bst1n', 'sanket-a11y'],
+  logoUrl: 'asset:logos/outseta.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   triggers: [
     newAccountEventTrigger,

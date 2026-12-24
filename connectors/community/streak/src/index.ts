@@ -33,13 +33,14 @@ import { updatedBoxTrigger } from './lib/triggers/updated-box';
 import { updatedContactTrigger } from './lib/triggers/updated-contact';
 
 export const streak = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Streak',
   description:
     'CRM built into Gmail. Manage pipelines, boxes, tasks, comments, contacts and organizations from your flows.',
   auth: streakAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/streak.png',
+  logoUrl: 'asset:logos/streak.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['sanket-a11y', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createBoxAction,
     updateBoxAction,

@@ -426,7 +426,7 @@
   "Fires when a short link is created on the selected domain.": "Se déclenche quand un lien court est créé sur le domaine sélectionné.",
   "Polling Interval": "Intervalle de vote",
   "New links on this domain fire the trigger.": "Les nouveaux liens sur ce domaine déclenchent le trigger.",
-  "Not used. Activepieces sets how often this trigger checks.": "Non utilisé. Activepieces définit la fréquence de vérification de ce déclencheur.",
+  "Not used. le registre sets how often this trigger checks.": "Non utilisé. le registre définit la fréquence de vérification de ce déclencheur.",
   "Every 1 minute": "Toutes les 1 minute",
   "Every 5 minutes": "Toutes les 5 minutes",
   "Every 15 minutes": "Toutes les 15 minutes",

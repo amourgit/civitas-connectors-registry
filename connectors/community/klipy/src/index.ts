@@ -10,9 +10,9 @@ export const klipy = createConnector({
   displayName: 'Klipy',
   description: 'Search and retrieve GIFs, stickers, and video clips from KLIPY\'s media library.',
   auth: klipyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/klipy.png',
+  logoUrl: 'asset:logos/klipy.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     searchGifsAction,
     searchStickersAction,

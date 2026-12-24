@@ -52,9 +52,9 @@ export const deepl = createConnector({
   displayName: 'DeepL',
   description: 'AI-powered language translation',
   auth: deeplAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/deepl.png',
+  logoUrl: 'asset:logos/deepl.png',
   categories: [],
-  authors: ["BBND","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     translateText,
     createCustomApiCallAction({

@@ -14,10 +14,11 @@ import { newEventTrigger } from './lib/triggers/new-event';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const okta = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Okta',
   auth: oktaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/okta.png',
-  authors: ['Ani-4x', 'sanket-a11y'],
+  logoUrl: 'asset:logos/okta.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createUserAction,

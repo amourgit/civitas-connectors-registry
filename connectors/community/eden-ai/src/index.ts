@@ -46,8 +46,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
     export const edenAi = createConnector({
       displayName: "Eden AI",
       auth: edenAiAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/eden-ai.png",
-      authors: ["sparkybug"],
+      logoUrl: "asset:logos/eden-ai.png",
+      authors: [],
       description: "Eden AI is a platform that provides a range of AI services, including text generation, summarization, translation, and more.",
       categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
       actions: [

@@ -29,12 +29,13 @@ import { newPaymentReceivedTrigger } from './lib/triggers/new-payment-received';
 import { newVendorTrigger } from './lib/triggers/new-vendor';
 
 export const sageIntacct = createConnector({
+  requires: ['kv'],
   displayName: 'Sage Intacct',
   description: 'Cloud financial management and accounting software.',
   auth: sageIntacctAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sage-intacct.png',
+  logoUrl: 'asset:logos/sage-intacct.png',
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ['OdaiAhmed99'],
+  authors: [],
   actions: [
     createCustomerAction,
     updateCustomerAction,

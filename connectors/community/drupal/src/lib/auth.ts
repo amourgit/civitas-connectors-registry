@@ -5,7 +5,7 @@ const markdownPropertyDescription = `
 Connect with a Drupal user account over JSON:API.
 
 1. On your site, enable the **JSON:API** and **HTTP Basic Authentication** modules (both ship with Drupal core).
-2. Create a user for Activepieces and give it the permissions your flows need.
+2. Create a user for the registry and give it the permissions your flows need.
 3. Enter your site's address and that user's username and password below.
 
 The Call Service action and the triggers also need the [Drupal Orchestration](https://www.drupal.org/project/orchestration) module.
@@ -24,7 +24,7 @@ export const drupalAuth = ConnectorAuth.CustomAuth({
     username: Property.ShortText({
       displayName: 'Username',
       required: true,
-      description: 'The Drupal user Activepieces signs in as.',
+      description: 'The Drupal user the registry signs in as.',
     }),
     password: Property.ShortText({
       displayName: 'Password',

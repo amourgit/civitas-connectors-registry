@@ -17,9 +17,9 @@ export const bubble = createConnector({
   description: 'No-code platform for web and mobile apps',
 
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/bubble.png',
+  logoUrl: 'asset:logos/bubble.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ["TaskMagicKyle","kishanprmr","abuaboud"],
+  authors: [],
   actions: [
     bubbleCreateThingAction,
     bubbleDeleteThingAction,

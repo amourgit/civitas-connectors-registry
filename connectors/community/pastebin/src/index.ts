@@ -8,8 +8,8 @@ export const pastebin = createConnector({
   displayName: 'Pastebin',
   description: 'Simple and secure text sharing',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/pastebin.png',
-  authors: ["JanHolger","kishanprmr","khaledmashaly","abuaboud"],
+  logoUrl: 'asset:logos/pastebin.png',
+  authors: [],
   categories: [],
   auth: pastebinAuth,
   actions: [createPasteAction, getPasteContentAction, ...pastebinAiActions],

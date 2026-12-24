@@ -23,11 +23,12 @@ import { newGroupTrigger } from './lib/triggers/new-group';
 import { newUserTrigger } from './lib/triggers/new-user';
 
 export const azureAd = createConnector({
+  requires: ['kv'],
     displayName: 'Azure Active Directory',
     description: 'Manage users, groups, and licenses in Microsoft Entra ID (Azure AD) via Microsoft Graph.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/azure-ad.png',
+    logoUrl: 'asset:logos/azure-ad.png',
     categories: [ConnectorCategory.SALES_AND_CRM],
-    authors: ['maurivan', 'sanket-a11y'],
+    authors: [],
     auth: azureAdAuth,
     actions: [
         addMemberToGroupAction,

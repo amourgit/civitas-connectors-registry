@@ -112,8 +112,8 @@ const convertUnderFill = {
 };
 
 function fakeFiles() {
-  const write = vi.fn<FilesService['write']>(async ({ fileName }) => `https://cloud.activepieces.com/api/v1/files/${fileName}`);
-  const upload = vi.fn<FilesService['upload']>(async () => ({ id: 'f1', url: 'https://cloud.activepieces.com/api/v1/files/f1' }));
+  const write = vi.fn<FilesService['write']>(async ({ fileName }) => `https://registry.example.com/files/${fileName}`);
+  const upload = vi.fn<FilesService['upload']>(async () => ({ id: 'f1', url: 'https://registry.example.com/files/f1' }));
   const files: FilesService = { write, upload };
   return { files, write };
 }
@@ -175,7 +175,7 @@ describe('getResultOperation.run shaping', () => {
       content: '# Invoice\n\n![](img_1.jpeg)',
       page_count: 2,
       parse_quality_score: 4.5,
-      images: [{ file: 'https://cloud.activepieces.com/api/v1/files/img_1.jpeg', file_name: 'img_1.jpeg' }],
+      images: [{ file: 'https://registry.example.com/files/img_1.jpeg', file_name: 'img_1.jpeg' }],
       file: null,
     });
     expect(write).toHaveBeenCalledTimes(1);
@@ -216,7 +216,7 @@ describe('getResultOperation.run shaping', () => {
     expect(output).toMatchObject({
       completed: true,
       request_id: REQUEST_ID,
-      file: 'https://cloud.activepieces.com/api/v1/files/filled-form.pdf',
+      file: 'https://registry.example.com/files/filled-form.pdf',
       file_name: 'filled-form.pdf',
       output_format: 'pdf',
       fields_filled: ['Full Name'],
@@ -246,7 +246,7 @@ describe('getResultOperation.run shaping', () => {
     expect(output).toMatchObject({
       completed: true,
       request_id: REQUEST_ID,
-      file: 'https://cloud.activepieces.com/api/v1/files/document.docx',
+      file: 'https://registry.example.com/files/document.docx',
       file_name: 'document.docx',
       output_format: 'docx',
       page_count: 1,

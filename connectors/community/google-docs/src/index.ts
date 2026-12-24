@@ -50,19 +50,12 @@ import { googleDocsAuth, getAccessToken, GoogleDocsAuthValue } from './lib/auth'
 export { googleDocsAuth, getAccessToken, GoogleDocsAuthValue } from './lib/auth';
 
 export const googleDocs = createConnector({
+  requires: ['files'],
 	displayName: 'Google Docs',
 	description: 'Create and edit documents online',
-	logoUrl: 'https://cdn.activepieces.com/pieces/google-docs.png',
+	logoUrl: 'asset:logos/google-docs.png',
 	categories: [ConnectorCategory.CONTENT_AND_FILES],
-	authors: [
-		'pfernandez98',
-		'kishanprmr',
-		'MoShizzle',
-		'khaledmashaly',
-		'abuaboud',
-		'AbdullahBitar',
-		'Kevinyu-alan'
-	],
+	authors: [],
 	auth: googleDocsAuth,
 	actions: [
 		createDocument,

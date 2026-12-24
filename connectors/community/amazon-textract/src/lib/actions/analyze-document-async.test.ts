@@ -56,7 +56,7 @@ import { ApFile, ApStreamingFile, CredentialType, createMockActionContext } from
 import { analyzeDocumentAsync } from './analyze-document-async';
 
 const BUCKET = 'docs-bucket';
-const UPLOAD_KEY = /^activepieces-textract-uploads\/[0-9a-f-]{36}\.pdf$/;
+const UPLOAD_KEY = /^connector-textract-uploads\/[0-9a-f-]{36}\.pdf$/;
 const uploadedBodies: Buffer[] = [];
 
 describe('Analyze Document from S3 (Multi-Page)', () => {
@@ -149,7 +149,7 @@ describe('Analyze Document from S3 (Multi-Page)', () => {
     it('uploads a file with no extension under a key with no extension', async () => {
       await runAction({ source: 'file', file: new ApFile('scan', Buffer.from('%PDF'), undefined) });
 
-      expect(uploadParams().Key).toMatch(/^activepieces-textract-uploads\/[0-9a-f-]{36}$/);
+      expect(uploadParams().Key).toMatch(/^connector-textract-uploads\/[0-9a-f-]{36}$/);
     });
 
     it('deletes the exact version it uploaded when the bucket is versioned', async () => {
@@ -227,7 +227,7 @@ describe('Analyze Document from S3 (Multi-Page)', () => {
       const message = error instanceof Error ? error.message : '';
       expect(message).toMatch(/^Could not upload the file to S3 bucket "docs-bucket" \(TypeError: terminated\)\. /);
       expect(message).toMatch(
-        /The parts already sent could not be removed from s3:\/\/docs-bucket\/activepieces-textract-uploads\/[0-9a-f-]{36}\.pdf \(AccessDenied: Access Denied\)\. Give the connection s3:AbortMultipartUpload on this bucket, or add a lifecycle rule that aborts incomplete multipart uploads\.$/
+        /The parts already sent could not be removed from s3:\/\/docs-bucket\/connector-textract-uploads\/[0-9a-f-]{36}\.pdf \(AccessDenied: Access Denied\)\. Give the connection s3:AbortMultipartUpload on this bucket, or add a lifecycle rule that aborts incomplete multipart uploads\.$/
       );
     });
 
@@ -320,7 +320,7 @@ describe('Analyze Document from S3 (Multi-Page)', () => {
 
       expect(error).toBeInstanceOf(Error);
       expect(error instanceof Error ? error.message : error).toMatch(
-        /^Document analysis failed: Unsupported document The uploaded file could not be deleted from s3:\/\/docs-bucket\/activepieces-textract-uploads\/[0-9a-f-]{36}\.pdf \(AccessDenied: Access Denied\)\. Delete it yourself, or give the connection s3:DeleteObject on this bucket\.$/
+        /^Document analysis failed: Unsupported document The uploaded file could not be deleted from s3:\/\/docs-bucket\/connector-textract-uploads\/[0-9a-f-]{36}\.pdf \(AccessDenied: Access Denied\)\. Delete it yourself, or give the connection s3:DeleteObject on this bucket\.$/
       );
     });
 
@@ -332,7 +332,7 @@ describe('Analyze Document from S3 (Multi-Page)', () => {
       expect(result).toMatchObject({
         pageCount: 3,
         warnings: expect.stringMatching(
-          /^The uploaded file could not be deleted from s3:\/\/docs-bucket\/activepieces-textract-uploads\/[0-9a-f-]{36}\.pdf \(AccessDenied: Access Denied\)\. Delete it yourself, or give the connection s3:DeleteObject on this bucket\.$/
+          /^The uploaded file could not be deleted from s3:\/\/docs-bucket\/connector-textract-uploads\/[0-9a-f-]{36}\.pdf \(AccessDenied: Access Denied\)\. Delete it yourself, or give the connection s3:DeleteObject on this bucket\.$/
         ),
       });
     });

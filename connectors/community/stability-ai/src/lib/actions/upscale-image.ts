@@ -52,7 +52,7 @@ export const upscaleImage = createAction({
   audience: 'both',
   usageHints: {
     description:
-      'Enlarges an image and returns the result as a file. Fast mode (2 credits) makes it 4x larger but only accepts inputs of at most 1,048,576 pixels (e.g. 1024x1024), so 1536x1536 images from Generate Image Core or Ultra must use Conservative mode (40 credits), which outputs 4 megapixels, needs an English prompt describing the image and keeps details close to the original. Output defaults to WebP because PNG results can exceed the Activepieces file size limit (10 MB on Cloud). For low-resolution images that need heavy reimagining use Creative Upscale. Each call is charged.',
+      'Enlarges an image and returns the result as a file. Fast mode (2 credits) makes it 4x larger but only accepts inputs of at most 1,048,576 pixels (e.g. 1024x1024), so 1536x1536 images from Generate Image Core or Ultra must use Conservative mode (40 credits), which outputs 4 megapixels, needs an English prompt describing the image and keeps details close to the original. Output defaults to WebP because PNG results can exceed the the registry file size limit (10 MB on Cloud). For low-resolution images that need heavy reimagining use Creative Upscale. Each call is charged.',
     idempotent: false,
   },
   props: {

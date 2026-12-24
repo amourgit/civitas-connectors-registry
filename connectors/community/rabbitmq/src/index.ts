@@ -13,8 +13,8 @@ import { rabbitmqAuth } from './lib/auth';
 export const rabbitmq = createConnector({
   displayName: 'RabbitMQ',
   auth: rabbitmqAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/rabbitmq.png',
-  authors: ['alinperghel', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/rabbitmq.png',
+  authors: [],
   actions: [
     sendMessageToExchange,
     sendMessageToQueue,

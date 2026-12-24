@@ -107,7 +107,7 @@ const optimizeFileProps = () => ({
   }),
   store_file: Property.Checkbox({
     displayName: 'Store File',
-    description: 'Download and store the optimized file in Activepieces',
+    description: 'Download and store the optimized file in file storage',
     required: false,
     defaultValue: true,
   }),
@@ -118,7 +118,7 @@ export const optimizeFile = createAction({
   displayName: 'Optimize File',
   description: 'Creates a task to optimize and compress a file',
   audience: 'both',
-  usageHints: { description: 'Compresses and optimizes a PDF or image (PNG/JPG) to reduce file size via CloudConvert, targeting a profile such as web, print, archive, MRC, or max. Choose this to shrink a file without changing its format. Supply the input via one of three import methods — a public URL, an uploaded file, or a previously stored Activepieces file ID. Each call creates a new optimize job, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Compresses and optimizes a PDF or image (PNG/JPG) to reduce file size via CloudConvert, targeting a profile such as web, print, archive, MRC, or max. Choose this to shrink a file without changing its format. Supply the input via one of three import methods — a public URL, an uploaded file, or a previously stored the registry file ID. Each call creates a new optimize job, so it is not idempotent.', idempotent: false },
   auth: cloudconvertAuth,
   requireAuth: true,
   props: optimizeFileProps(),

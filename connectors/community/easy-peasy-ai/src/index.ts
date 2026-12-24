@@ -11,9 +11,9 @@ export const easyPeasyAi = createConnector({
   description:
     'Create professional-quality music in any genre with just a text prompt. From hip-hop to classical, our AI generates custom tracks for your projects in seconds.',
   auth: easyPeasyAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/easy-peasy-ai.png',
+  logoUrl: 'asset:logos/easy-peasy-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     customGeneratorText,
     generateAiImage,

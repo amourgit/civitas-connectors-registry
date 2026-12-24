@@ -76,7 +76,7 @@ const mergePdfProps = () => ({
   }),
   store_file: Property.Checkbox({
     displayName: 'Store File',
-    description: 'Download and store the merged PDF in Activepieces',
+    description: 'Download and store the merged PDF in the registry',
     required: false,
     defaultValue: true,
   }),
@@ -87,7 +87,7 @@ export const mergePdf = createAction({
   displayName: 'Merge Files to PDF',
   description: 'Combine multiple documents/images into a single PDF',
   audience: 'both',
-  usageHints: { description: 'Merges two or more files into a single PDF via CloudConvert. Choose this to combine separate documents or images into one PDF. Requires at least two input files supplied via the selected import method (file URL or previously stored Activepieces file ID; multi-file uploads are not supported). Each call creates a new merge job, so it is not idempotent.', idempotent: false },
+  usageHints: { description: 'Merges two or more files into a single PDF via CloudConvert. Choose this to combine separate documents or images into one PDF. Requires at least two input files supplied via the selected import method (file URL or previously stored the registry file ID; multi-file uploads are not supported). Each call creates a new merge job, so it is not idempotent.', idempotent: false },
   auth: cloudconvertAuth,
   requireAuth: true,
   props: mergePdfProps(),

@@ -118,7 +118,7 @@ async function collectNewestGroup({
     return collected;
   }
   throw new Error(
-    `More than ${MAX_PAGES * PAGE_SIZE} objects in collection "${collection}" share the newest "${field}" date, so Activepieces cannot tell which ones already exist. Try again after newer objects are added.`,
+    `More than ${MAX_PAGES * PAGE_SIZE} objects in collection "${collection}" share the newest "${field}" date, so the registry cannot tell which ones already exist. Try again after newer objects are added.`,
   );
 }
 
@@ -169,7 +169,7 @@ async function assertTimestampField({ auth, collection, field }: { auth: TotalCm
   const properties = totalcmsHelpers.isRecord(schema['properties']) ? schema['properties'] : {};
   if (!(field in properties) || !index.includes(field)) {
     throw new Error(
-      `Collection "${collection}" does not record a "${field}" date for its objects, so Activepieces cannot tell when objects are ${field === 'created' ? 'added' : 'changed'}. Add a "${field}" datetime field to its schema (and to the schema index), or pick another collection.`,
+      `Collection "${collection}" does not record a "${field}" date for its objects, so the registry cannot tell when objects are ${field === 'created' ? 'added' : 'changed'}. Add a "${field}" datetime field to its schema (and to the schema index), or pick another collection.`,
     );
   }
 }

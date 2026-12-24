@@ -8,7 +8,7 @@ You need the WhatsApp Business Account ID and a permanent System User access tok
 3. Go to **WhatsApp > API Setup** and copy the **WhatsApp Business Account ID**.
 4. In [Meta Business Manager](https://business.facebook.com/) open **Settings > System Users**, add a system user with access to the app, and generate a permanent token with the **whatsapp_business_messaging** and **whatsapp_business_management** permissions.
 
-Optional: to have Activepieces verify that webhook deliveries really come from Meta, also paste your **App Secret** (App settings > Basic > App Secret). Triggers then reject any request that is not signed with it.
+Optional: to have the registry verify that webhook deliveries really come from Meta, also paste your **App Secret** (App settings > Basic > App Secret). Triggers then reject any request that is not signed with it.
 `;
 
 export const whatsappAuth = ConnectorAuth.CustomAuth({

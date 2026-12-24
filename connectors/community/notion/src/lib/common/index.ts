@@ -222,7 +222,7 @@ export const notionCommon = {
               });
             } else {
               fields[property.name] =
-                NotionFieldMapping[property.type].buildActivepieceType(
+                NotionFieldMapping[property.type].buildConnectorType(
                   property
                 );
             }
@@ -296,7 +296,7 @@ export const notionCommon = {
               });
             } else {
               fields[property.name] =
-                NotionFieldMapping[property.type].buildActivepieceType(
+                NotionFieldMapping[property.type].buildConnectorType(
                   property
                 );
             }

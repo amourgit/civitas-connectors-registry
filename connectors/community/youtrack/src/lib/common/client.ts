@@ -228,7 +228,7 @@ function networkError({ error, baseUrl, operation }: { error: unknown; baseUrl: 
   const code = errorCode(error);
   if (code !== undefined && CERTIFICATE_ERROR_CODES.has(code)) {
     return new Error(
-      `YouTrack could not ${operation}: the TLS certificate of ${baseUrl} is self-signed, expired or not trusted (${code}). Activepieces verifies certificates; install a certificate from a trusted certificate authority on your YouTrack Server.`
+      `YouTrack could not ${operation}: the TLS certificate of ${baseUrl} is self-signed, expired or not trusted (${code}). The registry verifies certificates; install a certificate from a trusted certificate authority on your YouTrack Server.`
     );
   }
   const reason = error instanceof Error ? error.message : String(error);

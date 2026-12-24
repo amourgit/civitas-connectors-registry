@@ -5,9 +5,10 @@ import { respaidAuth } from './lib/auth';
 
     
 export const respaid = createConnector({
+  requires: ['public-url'],
   displayName: "Respaid",
   auth: respaidAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/respaid.jpg",
+  logoUrl: "asset:logos/respaid.jpg",
   authors: [],
   actions: respaidActions,
   triggers: respaidTriggers,

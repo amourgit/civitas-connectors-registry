@@ -10,9 +10,9 @@ export const tidycal = createConnector({
   displayName: 'TidyCal',
   description: 'Streamline your scheduling',
   auth: tidyCalAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/tidycal.png',
+  logoUrl: 'asset:logos/tidycal.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["Salem-Alaa","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => TIDYCAL_API_BASE_URL,

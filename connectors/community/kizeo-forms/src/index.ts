@@ -30,11 +30,12 @@ export const kizeoFormsAuth = ConnectorAuth.SecretText({
 });
 
 export const kizeoForms = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Kizeo Forms',
   description: 'Create custom mobile forms',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/kizeo-forms.png',
-  authors: ["BastienMe","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  logoUrl: 'asset:logos/kizeo-forms.png',
+  authors: [],
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   auth: kizeoFormsAuth,
   actions: [

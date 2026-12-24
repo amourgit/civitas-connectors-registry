@@ -189,7 +189,7 @@ function aiProps() {
     }),
     save_as_file: Property.Checkbox({
       displayName: 'Also Save as File',
-      description: 'true also saves the result as a .md, .html or .json file and returns its link in file. Default false. A result over 4 MB is always saved as a file and returned only in file, even when this is false. A saved file is limited to 10 MB on Activepieces Cloud.',
+      description: 'true also saves the result as a .md, .html or .json file and returns its link in file. Default false. A result over 4 MB is always saved as a file and returned only in file, even when this is false. A saved file is limited to 10 MB on the registry Cloud.',
       required: false,
     }),
   };
@@ -402,7 +402,7 @@ function baseFileName(source: DatalabSource): string | undefined {
 }
 
 const savedFileFields: OutputSchema['fields'] = [
-  { key: 'file', label: 'File', format: 'url', description: 'The file stored in Activepieces. Pass it to any step that takes a file.' },
+  { key: 'file', label: 'File', format: 'url', description: 'The file stored in the registry. Pass it to any step that takes a file.' },
   { key: 'file_name', label: 'File Name' },
   { key: 'size', label: 'Size', format: 'filesize' },
 ];

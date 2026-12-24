@@ -7,7 +7,7 @@ To get your Alai API key:
 
 1. Sign in at [app.getalai.com](https://app.getalai.com).
 2. Open the account menu and choose **API**.
-3. Click **Add new API key**, name it (for example "Activepieces") and copy the key.
+3. Click **Add new API key**, name it (for example "Example") and copy the key.
 4. Paste it below.
 
 API calls use the same AI credits as the Alai app.

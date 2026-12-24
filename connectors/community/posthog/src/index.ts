@@ -49,9 +49,10 @@ export { posthogAuth };
 export type PostHogAuth = PostHogAuthValue;
 
 export const posthog = createConnector({
+  requires: ['files'],
   displayName: 'PostHog',
   description: 'Open-source product analytics',
-  logoUrl: 'https://cdn.activepieces.com/pieces/posthog.png',
+  logoUrl: 'asset:logos/posthog.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: posthogAuth,
   actions: [
@@ -98,6 +99,6 @@ export const posthog = createConnector({
     listSessionRecordings,
     posthogCustomApiCall,
   ],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'Tosh94', 'OdaiAhmed99'],
+  authors: [],
   triggers: [posthogNewEvent],
 });

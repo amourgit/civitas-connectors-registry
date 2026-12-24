@@ -269,7 +269,7 @@ export const addFeedbackToOpportunity = createAction({
             }) => {
               const mappedField =
                 LeverFieldMapping[field.type] || LeverFieldMapping['default'];
-              mappedField.buildActivepieceType(fields, field);
+              mappedField.buildConnectorType(fields, field);
             }
           );
         } catch (e) {

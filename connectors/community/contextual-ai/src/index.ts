@@ -37,9 +37,9 @@ export const contextualAi = createConnector({
   displayName: "Contextual AI",
   description: "Integrate with Contextual AI to automate document processing and AI workflows",
   auth: contextualAiAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/contextual-ai.png",
+  logoUrl: "asset:logos/contextual-ai.png",
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [queryAgentAction, generateAction, ingestDocumentAction, parseFileAction, createAgentAction, inviteUsersAction, createDatastoreAction],
   triggers: [newAgentTrigger],
 });

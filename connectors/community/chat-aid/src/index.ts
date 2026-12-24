@@ -11,9 +11,9 @@ export const chatAid = createConnector({
   displayName: 'Chat Aid',
   description: 'AI-powered assistant for your knowledge base.',
   auth: ChatAidAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/chat-aid.png',
+  logoUrl: 'asset:logos/chat-aid.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     addCustomSources,
     askQuestions,

@@ -14,8 +14,8 @@ export const contiguity = createConnector({
   displayName: 'Contiguity',
   description: 'Communications for what you\'re building',
   auth: contiguityAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/contiguity.png',
-  authors: ["Owlcept","Ozak93","kishanprmr","MoShizzle","abuaboud","Contiguity"],
+  logoUrl: 'asset:logos/contiguity.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   actions: [
     sendText,

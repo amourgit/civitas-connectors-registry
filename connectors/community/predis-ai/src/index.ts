@@ -10,11 +10,12 @@ export const predisAiAuth = ConnectorAuth.SecretText({
 });
 
 export const predisAi = createConnector({
+  requires: ['public-url'],
   displayName: 'Predis.ai',
   description: 'AI-powered social media content creation platform. Generate posts, videos, carousels, images, quotes, and memes with automated creation and webhook notifications.',
   auth: predisAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/predis-ai.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/predis-ai.png',
+  authors: [],
   actions: predisAiActions,
   triggers: predisAiTriggers,
 });

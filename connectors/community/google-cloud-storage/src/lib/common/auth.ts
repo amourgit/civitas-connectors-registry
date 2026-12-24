@@ -20,7 +20,7 @@ export const googleCloudStorageOAuth2Auth = ConnectorAuth.OAuth2({
 const oidcDescription = `
 Connect through **Workload Identity Federation**: no client secret or service account key is stored.
 
-📖 **[Setup guide](https://github.com/activepieces/activepieces/blob/main/packages/pieces/community/google-cloud-storage/docs/workload-identity-federation.md)**: pool, provider, roles and troubleshooting.
+📖 **[Setup guide](https://github.com/example-org/example-repo/blob/main/packages/pieces/community/google-cloud-storage/docs/workload-identity-federation.md)**: pool, provider, roles and troubleshooting.
 
 Values for your Google Cloud provider:
 - **Issuer URL:** \`{{frontendUrl}}\`

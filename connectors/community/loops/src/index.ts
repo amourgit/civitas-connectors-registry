@@ -20,8 +20,8 @@ export const loops = createConnector({
   displayName: 'Loops',
   description:
     'Loops is an email platform for sending beautiful transactional and marketing emails. Manage contacts, trigger automations with events, and send transactional emails from your workflows.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/loops.png',
-  authors: ['Harmatta', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/loops.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   auth: loopsAuth,
   actions: [

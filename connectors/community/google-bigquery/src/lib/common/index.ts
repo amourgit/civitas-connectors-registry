@@ -36,7 +36,7 @@ export const bigQueryAuth = [
 1. Open [Google Cloud Console](https://console.cloud.google.com/) and select your project from the top dropdown.
 2. Go to **IAM & Admin** → **Service Accounts** in the left sidebar.
 3. Click **Create Service Account** (or open an existing one).
-4. Give it a name (e.g. \`activepieces-bigquery\`) and click **Create and Continue**.
+4. Give it a name (e.g. \`connector-bigquery\`) and click **Create and Continue**.
 5. Under **Grant this service account access**, add the **BigQuery User** role (or **BigQuery Admin** for full access). Click **Done**.
 6. Click on the service account you just created, then open the **Keys** tab.
 7. Click **Add Key** → **Create new key** → select **JSON** → click **Create**.

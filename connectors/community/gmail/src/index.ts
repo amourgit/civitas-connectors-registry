@@ -50,7 +50,8 @@ export {
 } from './lib/auth';
 
 export const gmail = createConnector({
-  logoUrl: 'https://cdn.activepieces.com/pieces/gmail.png',
+  requires: ['kv', 'files'],
+  logoUrl: 'asset:logos/gmail.png',
   categories: [
     ConnectorCategory.COMMUNICATION,
     ConnectorCategory.BUSINESS_INTELLIGENCE,
@@ -102,21 +103,7 @@ export const gmail = createConnector({
   displayName: 'Gmail',
   description: 'Email service by Google',
 
-  authors: [
-    'kanarelo',
-    'abdullahranginwala',
-    'BastienMe',
-    'Salem-Alaa',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'AdamSelene',
-    'sanket-a11y',
-    'onyedikachi-david',
-    'OdaiAhmed99',
-  ],
+  authors: [],
   triggers: [
     gmailNewEmailTrigger,
     gmailNewLabeledEmailTrigger,

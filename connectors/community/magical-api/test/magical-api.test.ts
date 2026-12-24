@@ -87,7 +87,7 @@ describe('validateMagicalApiKey', () => {
     respondWith({ status: 404, body: { message: 'request id not found!' } });
     await expect(validateMagicalApiKey({ apiKey: 'good' })).resolves.toEqual({ valid: true });
     expect(requests).toHaveLength(1);
-    expect(requests[0].body).toEqual({ request_id: 'activepieces-connection-check' });
+    expect(requests[0].body).toEqual({ request_id: 'connection-check' });
     expect(Object.keys(requests[0].body ?? {})).toEqual(['request_id']);
   });
 

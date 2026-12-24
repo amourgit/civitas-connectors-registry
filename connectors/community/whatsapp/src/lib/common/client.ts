@@ -53,7 +53,7 @@ async function sendMessage({
 }
 
 function buildMultipartBody({ fields, file }: MultipartParams): { body: Buffer; contentType: string } {
-	const boundary = `----ActivepiecesWhatsApp${randomBytes(12).toString('hex')}`;
+	const boundary = `----ConnectorWhatsApp${randomBytes(12).toString('hex')}`;
 	const fieldParts = Object.entries(fields).map(([name, value]) =>
 		Buffer.from(`--${boundary}${CRLF}Content-Disposition: form-data; name="${name}"${CRLF}${CRLF}${value}${CRLF}`, 'utf8'),
 	);

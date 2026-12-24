@@ -106,7 +106,7 @@ function stillWorkingMessage({ requestId, operation, status }: { requestId: stri
 
 const SHARED_FIELDS: Record<string, OutputSchemaField> = {
   output_format: { key: 'output_format', label: 'Output Format', description: 'The format of the result: markdown, html, json or chunks for Convert Document, pdf or png for Fill Form, docx for Create Document.' },
-  file: { key: 'file', label: 'File', format: 'url', description: 'The result file stored in Activepieces, for Fill Form and Create Document. Pass it to any step that takes a file.' },
+  file: { key: 'file', label: 'File', format: 'url', description: 'The result file stored in the registry, for Fill Form and Create Document. Pass it to any step that takes a file.' },
   file_name: { key: 'file_name', label: 'File Name' },
   size: { key: 'size', label: 'File Size', format: 'filesize' },
 };

@@ -1,4 +1,4 @@
-﻿import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+﻿import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { sendrAuth } from '../auth';
 import { sendrApiCall } from '../common';
@@ -47,7 +47,7 @@ export const pageRenderUpdated = createTrigger({
         method: HttpMethod.POST,
         path: '/webhook',
         body: {
-          name: 'Activepieces - Page Render Updated',
+          name: `${CLIENT_NAME} - Page Render Updated`,
           url: context.webhookUrl,
           events: ['page_render.updated'],
         },

@@ -23,11 +23,12 @@ import { deleteEmails } from './lib/actions/delete-emails';
 import { createDraft } from './lib/actions/create-draft';
 
 export const imapPiece = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'IMAP',
   description: 'Watch for new emails and copy, move, mark or delete them over IMAP.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/imap.png',
+  logoUrl: 'asset:logos/imap.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'simonc'],
+  authors: [],
   auth: imapAuth,
   actions: [
     markEmailAsRead,

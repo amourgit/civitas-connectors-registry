@@ -75,7 +75,7 @@ export const createArtifact = createAction({
     orientation: rendexProps.choice({ displayName: 'Orientation', description: 'Page orientation. Default portrait.', values: ORIENTATION_OPTIONS }),
     template_data: Property.Json({
       displayName: 'Template Data',
-      description: 'Values for Rendex {{placeholders}} in Content, like {"customer": "Ada"} (up to 256 KB). Activepieces replaces {{...}} that you type in a field with its own data before Rendex sees it, so placeholders typed here never reach Rendex. Template Data only works when the HTML or Markdown with {{placeholders}} is mapped in from an earlier step (mapped values are passed as-is); otherwise insert the values directly with the data selector.',
+      description: 'Values for Rendex {{placeholders}} in Content, like {"customer": "Ada"} (up to 256 KB). The registry replaces {{...}} that you type in a field with its own data before Rendex sees it, so placeholders typed here never reach Rendex. Template Data only works when the HTML or Markdown with {{placeholders}} is mapped in from an earlier step (mapped values are passed as-is); otherwise insert the values directly with the data selector.',
       required: false,
     }),
     expires_in_seconds: Property.Number({

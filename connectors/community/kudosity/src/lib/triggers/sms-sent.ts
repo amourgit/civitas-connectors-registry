@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { kudosityAuth } from '../common/auth';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { stat } from 'fs';
@@ -39,7 +39,7 @@ export const smsSent = createTrigger({
         'Content-Type': 'application/json',
       },
       body: {
-        name: 'ActivePieces SMS Sent Webhook',
+        name: `${CLIENT_NAME} SMS Sent Webhook`,
         filter: {
           event_type: ['SMS_STATUS'],
           status: ['SENT'],

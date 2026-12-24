@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 import { searchCompanies } from "./lib/actions/companies/search";
@@ -12,8 +13,8 @@ export const lushaAuth = ConnectorAuth.SecretText({
 export const lusha = createConnector({
   displayName: "Lusha",
   auth: lushaAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/lusha.png",
-  authors: ["Kevinyu-alan"],
+  logoUrl: "asset:logos/lusha.png",
+  authors: [],
   actions: [
     searchCompanies,
     enrichCompanies,
@@ -23,7 +24,7 @@ export const lusha = createConnector({
       },
       auth: lushaAuth,
       authMapping: async (auth) => ({
-        'x-app': 'activepieces',
+        'x-app': CLIENT_NAME,
         'api_key': auth.secret_text,
       }),
     })

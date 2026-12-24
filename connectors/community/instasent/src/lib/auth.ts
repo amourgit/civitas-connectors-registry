@@ -2,11 +2,11 @@ import { ConnectorAuth } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { BASE_URL } from './common/constants';
 
-const authDescriptionMarkdown = `Connect Instasent with the credentials of an Activepieces data source.
+const authDescriptionMarkdown = `Connect Instasent with the credentials of an integration data source.
 
 1. Sign in to the [Instasent dashboard](https://dashboard.instasent.com).
 2. Open your project.
-3. Create an **Activepieces** data source.
+3. Create an **integration** data source.
 4. Copy its Project ID, Datasource ID and API Key into the fields below.`;
 
 function getBaseUrl(auth: { projectId: string, datasourceId: string }) {
@@ -18,12 +18,12 @@ export const instasentAuth = ConnectorAuth.CustomAuth({
     props: {
         projectId: ConnectorAuth.SecretText({
             displayName: 'Project ID',
-            description: 'Shown in your Activepieces data source settings.',
+            description: 'Shown in your data source settings.',
             required: true,
         }),
         datasourceId: ConnectorAuth.SecretText({
             displayName: 'Datasource ID',
-            description: 'Shown in your Activepieces data source settings.',
+            description: 'Shown in your data source settings.',
             required: true,
         }),
         apiKey: ConnectorAuth.SecretText({

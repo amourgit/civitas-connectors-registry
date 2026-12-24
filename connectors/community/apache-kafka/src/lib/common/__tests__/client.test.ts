@@ -153,7 +153,7 @@ const auth = {
 const pollInput = {
   auth,
   topic: 'orders',
-  consumerGroup: 'activepieces-orders',
+  consumerGroup: 'connector-orders',
   maxMessages: 10,
   pollTimeoutSeconds: 20,
   fromBeginning: false,
@@ -289,7 +289,7 @@ describe('kafkaClient', () => {
   it('pins the start offset of every partition without a commit before a trigger run reads', async () => {
     await kafkaClient.poll(pollInput)
     expect(kafkaMock.setOffsets).toHaveBeenCalledWith({
-      groupId: 'activepieces-orders',
+      groupId: 'connector-orders',
       topic: 'orders',
       partitions: [{ partition: 0, offset: '20' }],
     })
@@ -311,7 +311,7 @@ describe('kafkaClient', () => {
     await kafkaClient.pinStartOffsets({
       auth,
       topic: 'orders',
-      consumerGroup: 'activepieces-orders',
+      consumerGroup: 'connector-orders',
       fromBeginning: true,
     })
     expect(kafkaMock.fetchOffsets.mock.invocationCallOrder[0]).toBeLessThan(kafkaMock.fetchTopicOffsets.mock.invocationCallOrder[0])
@@ -329,7 +329,7 @@ describe('kafkaClient', () => {
     await kafkaClient.pinStartOffsets({
       auth,
       topic: 'orders',
-      consumerGroup: 'activepieces-orders',
+      consumerGroup: 'connector-orders',
       fromBeginning: true,
     })
     expect(kafkaMock.setOffsets).not.toHaveBeenCalled()
@@ -340,7 +340,7 @@ describe('kafkaClient', () => {
     const records = await kafkaClient.sample({
       auth,
       topic: 'orders',
-      consumerGroup: 'activepieces-orders',
+      consumerGroup: 'connector-orders',
       count: 5,
       pollTimeoutSeconds: 1,
     })
@@ -350,7 +350,7 @@ describe('kafkaClient', () => {
       topic: 'orders',
       partitions: [{ partition: 0, offset: '15' }, { partition: 1, offset: '4' }],
     })
-    expect(setCall[0].groupId).toMatch(/^activepieces-orders-activepieces-test-/)
+    expect(setCall[0].groupId).toMatch(/^connector-orders-connector-test-/)
     expect(kafkaMock.fetchOffsets).not.toHaveBeenCalled()
     expect(kafkaMock.commitOffsets).not.toHaveBeenCalled()
     expect(kafkaMock.deleteGroups).toHaveBeenCalledWith([setCall[0].groupId])
@@ -361,7 +361,7 @@ describe('kafkaClient', () => {
     const records = await kafkaClient.sample({
       auth,
       topic: 'orders',
-      consumerGroup: 'activepieces-orders',
+      consumerGroup: 'connector-orders',
       count: 5,
       pollTimeoutSeconds: 5,
     })
@@ -438,8 +438,8 @@ describe('kafkaClient', () => {
   it('explains the prefixed ACL when the broker refuses the test group', async () => {
     kafkaMock.setOffsets.mockRejectedValueOnce(Object.assign(new Error('Not authorized to access group'), { type: 'GROUP_AUTHORIZATION_FAILED' }))
 
-    await expect(kafkaClient.sample({ auth, topic: 'orders', consumerGroup: 'activepieces-orders', count: 5, pollTimeoutSeconds: 1 }))
-      .rejects.toThrow(/PREFIXED group ACL on "activepieces-orders"/)
+    await expect(kafkaClient.sample({ auth, topic: 'orders', consumerGroup: 'connector-orders', count: 5, pollTimeoutSeconds: 1 }))
+      .rejects.toThrow(/PREFIXED group ACL on "connector-orders"/)
   })
 
   it('finishes and commits past a trailing transaction marker without waiting for the timeout', async () => {

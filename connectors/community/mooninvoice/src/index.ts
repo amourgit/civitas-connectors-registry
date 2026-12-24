@@ -11,8 +11,8 @@ import { createTask } from './lib/actions/create-task';
 export const mooninvoice = createConnector({
   displayName: 'Moon Invoice',
   auth: mooninvoiceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mooninvoice.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/mooninvoice.png',
+  authors: [],
   actions: [
     addNewContact,
     createCreditNote,

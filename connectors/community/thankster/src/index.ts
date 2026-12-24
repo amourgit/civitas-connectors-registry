@@ -11,7 +11,7 @@
     export const thankster = createConnector({
       displayName: "Thankster",
       auth: thanksterAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/thankster.png",
+      logoUrl: "asset:logos/thankster.png",
       authors: [],
       actions: [sendCards],
       triggers: [],

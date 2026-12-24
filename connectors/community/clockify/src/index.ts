@@ -15,10 +15,11 @@ import { clockifyAiActions } from './lib/actions/ai';
 import { clockifyAuth } from './lib/auth';
 
 export const clockify = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Clockify',
 	auth: clockifyAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/clockify.png',
-	authors: ['rimjhimyadav', 'kishanprmr', 'Talaljaber'],
+	logoUrl: 'asset:logos/clockify.png',
+	authors: [],
 	actions: [
 		createTaskAction,
 		createTimeEntryAction,

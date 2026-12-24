@@ -7,8 +7,8 @@ export const azureOpenai = createConnector({
   displayName: 'Azure OpenAI',
   description: 'Powerful AI tools from Microsoft',
   auth: azureOpenaiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/azure-openai.png',
-  authors: ["MoShizzle","abuaboud"],
+  logoUrl: 'asset:logos/azure-openai.png',
+  authors: [],
   actions: [
     askGpt,
     createCustomApiCallAction({

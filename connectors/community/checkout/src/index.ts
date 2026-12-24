@@ -11,10 +11,11 @@ import { paymentEventsTrigger } from './lib/triggers/payment-events';
 import { disputeEventsTrigger } from './lib/triggers/dispute-events';
 
 export const checkout = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Checkout.com',
   auth: checkoutComAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/checkout.png',
-  authors: ['sparkybug','onyedikachi-david'],
+  logoUrl: 'asset:logos/checkout.png',
+  authors: [],
   actions: [
     createCustomerAction,
     updateCustomerAction,

@@ -35,11 +35,12 @@ import { subscriptionCreated } from './lib/triggers/subscription-created';
 import { subscriptionRenewed } from './lib/triggers/subscription-renewed';
 
 export const chargebee = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Chargebee',
   description:
     'Subscription billing and revenue operations platform for managing customers and subscriptions.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/chargebee.png',
-  authors: ['Harmatta', 'sanket-a11y', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/chargebee.png',
+  authors: [],
   categories: [ConnectorCategory.ACCOUNTING, ConnectorCategory.PAYMENT_PROCESSING],
   auth: chargebeeAuth,
   actions: [

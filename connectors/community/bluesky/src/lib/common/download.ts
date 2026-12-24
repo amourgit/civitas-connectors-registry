@@ -5,7 +5,7 @@ import { BlockList, isIP } from 'node:net';
 
 const MAX_REDIRECTS = 5;
 const REDIRECT_STATUSES = [301, 302, 303, 307, 308];
-const USER_AGENT = 'Mozilla/5.0 (compatible; Activepieces-Bot/1.0)';
+const USER_AGENT = 'Mozilla/5.0 (compatible; connector-registry-Bot/1.0)';
 const BLOCKED_IPV4_SUBNETS: [string, number][] = [
   ['0.0.0.0', 8],
   ['10.0.0.0', 8],

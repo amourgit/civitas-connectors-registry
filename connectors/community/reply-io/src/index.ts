@@ -19,8 +19,8 @@ export const replyIo = createConnector({
   description:
     'Sales engagement platform for contacts, campaigns, and outbound outreach workflows.',
   auth: replyIoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/reply-io.png',
-  authors: ['Harmatta', 'sanket-a11y'],
+  logoUrl: 'asset:logos/reply-io.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.MARKETING],
   actions: [
     getContactAction,

@@ -4,11 +4,11 @@ import { microsoftTeamsBotAuth } from './lib/auth';
 
 export const microsoftTeamsBot = createConnector({
   displayName: 'Microsoft Teams Bot',
-  description: 'Send messages to Teams channels from the Activepieces Bot, once it has been installed into a team.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-teams.png',
+  description: 'Send messages to Teams channels from the registry bot, once it has been installed into a team.',
+  logoUrl: 'asset:logos/microsoft-teams.png',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: microsoftTeamsBotAuth,
-  authors: ['kishanprmr'],
+  authors: [],
   events: {
     parseAndReply: () => ({ reply: { headers: {}, body: {} } }),
     verify: () => false,

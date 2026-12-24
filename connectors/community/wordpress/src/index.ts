@@ -129,22 +129,14 @@ export const wordpressAuth = ConnectorAuth.CustomAuth({
 });
 
 export const wordpress = createConnector({
+  requires: ['kv'],
   displayName: 'WordPress',
   description: 'Open-source website creation software',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/wordpress.png',
+  logoUrl: 'asset:logos/wordpress.png',
   categories: [ConnectorCategory.MARKETING],
   auth: wordpressAuth,
-  authors: [
-    'pfernandez98',
-    'Salem-Alaa',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'OdaiAhmed99',
-  ],
+  authors: [],
   actions: [
     createWordPressPost,
     createWordPressPage,

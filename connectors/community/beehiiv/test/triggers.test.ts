@@ -38,7 +38,7 @@ describe('webhook triggers', () => {
     await newSubscriberCreatedTrigger.onEnable(hookContext({ store }));
     expect(seen[0].method).toBe('POST');
     expect(seen[0].path).toBe(`/v2/publications/${PUB}/webhooks`);
-    expect(seen[0].body).toEqual({ url: 'https://ap.example.com/hook', event_types: ['subscription.created'], description: 'Activepieces trigger: New Subscriber Created' });
+    expect(seen[0].body).toEqual({ url: 'https://ap.example.com/hook', event_types: ['subscription.created'], description: 'The registry trigger: New Subscriber Created' });
     expect(store.data.get(KEY)).toBe('ep_1');
   });
 

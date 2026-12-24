@@ -13,17 +13,11 @@ import { fillPdfForm } from './lib/actions/fill-pdf-form';
 import { inspectPdfForm } from './lib/actions/inspect-pdf-form';
 
 export const PDF = createConnector({
+  requires: ['files'],
   displayName: 'PDF',
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/pdf.svg',
-  authors: [
-    'nyamkamunhjin',
-    'abuaboud',
-    'AbdulTheActivepiecer',
-    'jmgb27',
-    'danielpoonwj',
-    'bertrandong',
-  ],
+  logoUrl: 'asset:logos/pdf.svg',
+  authors: [],
   categories: [ConnectorCategory.CORE],
   actions: [
     extractText,

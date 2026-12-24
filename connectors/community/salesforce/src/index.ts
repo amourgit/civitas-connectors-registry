@@ -162,19 +162,11 @@ export const salesforceAuth = ConnectorAuth.OAuth2({
 });
 
 export const salesforce = createConnector({
+  requires: ['kv', 'files', 'public-url'],
 	displayName: 'Salesforce',
 	description: 'CRM software solutions and enterprise cloud computing',
-	logoUrl: 'https://cdn.activepieces.com/pieces/salesforce.png',
-	authors: [
-		'HKudria',
-		'tanoggy',
-		'landonmoir',
-		'kishanprmr',
-		'khaledmashaly',
-		'abuaboud',
-		'Pranith124',
-		'sanket-a11y',
-	],
+	logoUrl: 'asset:logos/salesforce.png',
+	authors: [],
 	categories: [ConnectorCategory.SALES_AND_CRM],
 	auth: salesforceAuth,
 	actions: [

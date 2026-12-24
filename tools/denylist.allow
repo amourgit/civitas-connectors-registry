@@ -1,0 +1,5 @@
+# Exceptions à la porte « sans Activepieces » (identifiants imposés par des fournisseurs tiers)
+connectors/community/connectuc/
+connectors/community/opnform/
+connectors/community/krisp-call/
+tools/inventory.mjs

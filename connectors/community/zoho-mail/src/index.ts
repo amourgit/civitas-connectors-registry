@@ -16,10 +16,11 @@ import { zohoMailAuth } from './lib/common/auth';
 import { newEmailReceivedTrigger } from './lib/triggers/new-email-received-trigger';
 
 export const zohoMail = createConnector({
+  requires: ['files'],
 	displayName: 'Zoho Mail',
-	logoUrl: 'https://cdn.activepieces.com/pieces/zoho-mail.png',
+	logoUrl: 'asset:logos/zoho-mail.png',
 	auth: zohoMailAuth,
-	authors: ['onyedikachi-david', 'kishanprmr', 'kdurek'],
+	authors: [],
 	description:
 		'Zoho Mail is a powerful email service that allows you to manage your email, contacts, and calendars efficiently.',
 	categories: [ConnectorCategory.COMMUNICATION],

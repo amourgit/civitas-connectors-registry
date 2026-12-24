@@ -13,7 +13,7 @@ export const listWebhooksAction = createAction({
 	audience: 'ai',
 	usageHints: {
 		description:
-			'List the MailerLite webhooks in the account with their IDs, URLs, events and enabled state. Signing secrets are never returned. Webhooks created by Activepieces MailerLite triggers appear here too. Read-only.',
+			'List the MailerLite webhooks in the account with their IDs, URLs, events and enabled state. Signing secrets are never returned. Webhooks created by the registry MailerLite triggers appear here too. Read-only.',
 		idempotent: true,
 	},
 	outputSchema: listWebhooksOutputSchema,

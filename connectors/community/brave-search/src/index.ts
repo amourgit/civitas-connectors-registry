@@ -13,8 +13,8 @@ export const braveSearch = createConnector({
   displayName: 'Brave Search',
   description: 'Privacy-preserving search engine',
   auth: braveSearchAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/brave-search.png',
-  authors: ['ErisMorn', 'sanket-a11y', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/brave-search.png',
+  authors: [],
   actions: [
     braveWebSearchAction,
     aiSearchWebAction,
@@ -33,7 +33,7 @@ export const braveSearch = createConnector({
       props: {
         url: {
           description: `Full URL, or a path relative to ${braveBaseUrl}`,
-          placeholder: '/web/search?q=activepieces',
+          placeholder: '/web/search?q=connectors',
         },
       },
     }),

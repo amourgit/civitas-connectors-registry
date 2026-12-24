@@ -13,7 +13,7 @@ export const createWebhook = createAction({
   audience: 'ai',
   usageHints: {
     description:
-      "Creates a user-level Hub webhook that POSTs an event to an https target URL (for example an Activepieces Catch Webhook URL) whenever a watched user, organization or repository changes: repository updates (commits, tags, settings) and/or discussion and pull-request activity. An optional secret is sent back in the X-Webhook-Secret header so the receiver can verify the call; it is never returned by any action. Needs a 'write' role token or a fine-grained token with webhook permission. Each call creates a new webhook, so a retry creates a duplicate; check List Webhooks first.",
+      "Creates a user-level Hub webhook that POSTs an event to an https target URL (for example a webhook URL of your service) whenever a watched user, organization or repository changes: repository updates (commits, tags, settings) and/or discussion and pull-request activity. An optional secret is sent back in the X-Webhook-Secret header so the receiver can verify the call; it is never returned by any action. Needs a 'write' role token or a fine-grained token with webhook permission. Each call creates a new webhook, so a retry creates a duplicate; check List Webhooks first.",
     idempotent: false,
   },
   outputSchema: webhookOutputSchema,

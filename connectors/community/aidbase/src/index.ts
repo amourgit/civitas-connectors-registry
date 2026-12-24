@@ -22,8 +22,8 @@ export const aidbase = createConnector({
   displayName: 'Aidbase',
   auth: aidbaseAuth,
   categories:[ConnectorCategory.CUSTOMER_SUPPORT, ConnectorCategory.COMMUNICATION],
-  logoUrl: 'https://cdn.activepieces.com/pieces/aidbase.png',
-  authors: ['Prabhukiran161', 'sanket-a11y'],
+  logoUrl: 'asset:logos/aidbase.png',
+  authors: [],
   actions: [
     addVideo,
     addWebsite,

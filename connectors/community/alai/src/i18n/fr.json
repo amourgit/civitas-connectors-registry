@@ -4,7 +4,7 @@
   "Connection": "Connexion",
   "API Key": "Clé API",
   "Your Alai API key.": "Votre clé API Alai.",
-  "\nTo get your Alai API key:\n\n1. Sign in at [app.getalai.com](https://app.getalai.com).\n2. Open the account menu and choose **API**.\n3. Click **Add new API key**, name it (for example \"Activepieces\") and copy the key.\n4. Paste it below.\n\nAPI calls use the same AI credits as the Alai app.\n": "\nPour obtenir votre clé API Alai :\n\n1. Connectez-vous sur [app.getalai.com](https://app.getalai.com).\n2. Ouvrez le menu du compte et choisissez **API**.\n3. Cliquez sur **Add new API key**, nommez-la (par exemple \"Activepieces\") et copiez la clé.\n4. Collez-la ci-dessous.\n\nLes appels API utilisent les mêmes crédits IA que l’application Alai.\n",
+  "\nTo get your Alai API key:\n\n1. Sign in at [app.getalai.com](https://app.getalai.com).\n2. Open the account menu and choose **API**.\n3. Click **Add new API key**, name it (for example \"le registre\") and copy the key.\n4. Paste it below.\n\nAPI calls use the same AI credits as the Alai app.\n": "\nPour obtenir votre clé API Alai :\n\n1. Connectez-vous sur [app.getalai.com](https://app.getalai.com).\n2. Ouvrez le menu du compte et choisissez **API**.\n3. Cliquez sur **Add new API key**, nommez-la (par exemple \"le registre\") et copiez la clé.\n4. Collez-la ci-dessous.\n\nLes appels API utilisent les mêmes crédits IA que l’application Alai.\n",
   "Generate Presentation": "Generate Presentation",
   "Generate Presentation (Agent)": "Générer une présentation (Agent)",
   "Add Slide (Agent)": "Ajouter une diapositive (Agent)",

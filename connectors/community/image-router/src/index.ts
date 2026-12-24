@@ -8,12 +8,13 @@ import { imageRouterAuth } from "./lib/auth";
 import { imageRouterClient } from "./lib/common/client";
 
 export const imageRouter = createConnector({
+  requires: ['files'],
   displayName: "ImageRouter",
   auth: imageRouterAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description: "Generate images with any model available on ImageRouter.",
-  logoUrl: "https://cdn.activepieces.com/pieces/image-router.png",
-  authors: ["onyedikachi-david"],
+  logoUrl: "asset:logos/image-router.png",
+  authors: [],
   actions: [
     createImageAction,
     imageToImageAction,

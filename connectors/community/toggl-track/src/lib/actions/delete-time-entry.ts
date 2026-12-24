@@ -13,7 +13,7 @@ export const deleteTimeEntry = createAction({
   audience: 'both',
   usageHints: {
     description:
-      'Deletes a time entry by ID. Returns { success, id }; a second call fails because it is already gone. Cannot be undone from Activepieces.',
+      'Deletes a time entry by ID. Returns { success, id }; a second call fails because it is already gone. Cannot be undone.',
     idempotent: false,
   },
   props: {

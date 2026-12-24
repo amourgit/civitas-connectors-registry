@@ -26,11 +26,12 @@ import { matrixAuth } from './lib/auth';
 import { matrixCustomApiCall } from './lib/actions/custom-api-call';
 
 export const matrix = createConnector({
+  requires: ['files'],
   displayName: 'Matrix',
   description: 'Open standard for interoperable, decentralized, real-time communication',
-  logoUrl: 'https://cdn.activepieces.com/pieces/matrix.png',
+  logoUrl: 'asset:logos/matrix.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['MyWay', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
+  authors: [],
   auth: matrixAuth,
   actions: [
     sendMessage,

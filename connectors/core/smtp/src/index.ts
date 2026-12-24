@@ -90,17 +90,9 @@ export const smtpAuth = ConnectorAuth.CustomAuth({
 export const smtp = createConnector({
   displayName: 'SMTP',
   description: 'Send emails using Simple Mail Transfer Protocol',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/smtp.svg',
+  logoUrl: 'asset:logos/new-core/smtp.svg',
   categories: [ConnectorCategory.CORE],
-  authors: [
-    'tahboubali',
-    'abaza738',
-    'kishanprmr',
-    'MoShizzle',
-    'khaledmashaly',
-    'abuaboud',
-    'pfernandez98'
-  ],
+  authors: [],
   auth: smtpAuth,
   actions: [sendEmail],
   triggers: [],

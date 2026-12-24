@@ -65,9 +65,9 @@ export const village = createConnector({
   displayName: 'Village',
   description: 'The Social Capital API',
   auth: villageAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/village.png',
+  logoUrl: 'asset:logos/village.png',
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.SALES_AND_CRM],
-  authors: ['rafaelmuttoni'],
+  authors: [],
   actions: [
     getAppInfo,
     checkCompanyPaths,

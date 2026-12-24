@@ -13,11 +13,12 @@ import { documentParsedTrigger } from './lib/triggers/document-parsed';
 import { airparserAuth } from './lib/auth';
 
 export const airparser = createConnector({
+  requires: ['public-url'],
 	displayName: 'Airparser',
 	description: 'Extract structured data from emails, PDFs, or documents with Airparser.',
 	auth: airparserAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/airparser.png',
-	authors: ['krushnarout', 'kishanprmr'],
+	logoUrl: 'asset:logos/airparser.png',
+	authors: [],
 	categories: [ConnectorCategory.PRODUCTIVITY],
 	actions: [
 		uploadDocumentAction,

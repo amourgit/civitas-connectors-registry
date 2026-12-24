@@ -7,8 +7,8 @@ import { gptzeroDetectAiAuth } from './lib/common/auth';
 export const gptzeroDetectAi = createConnector({
   displayName: 'GPTZero',
   auth: gptzeroDetectAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/gptzero-detect-ai.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/gptzero-detect-ai.png',
+  authors: [],
   description: 'Detect AI-generated text with GPTZero API',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [scanFile, scanText],

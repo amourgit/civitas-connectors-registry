@@ -312,7 +312,7 @@ export interface NotionDatabase {
 
 export const NotionFieldMapping: Record<string, any> = {
   checkbox: {
-    buildActivepieceType: (property: CheckboxDatabaseProperty) =>
+    buildConnectorType: (property: CheckboxDatabaseProperty) =>
       Property.Checkbox({
         displayName: property.name,
         required: false,
@@ -322,7 +322,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   date: {
-    buildActivepieceType: (property: DateDatabaseProperty) =>
+    buildConnectorType: (property: DateDatabaseProperty) =>
       Property.DateTime({
         displayName: property.name,
         required: false,
@@ -334,7 +334,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   email: {
-    buildActivepieceType: (property: EmailDatabaseProperty) =>
+    buildConnectorType: (property: EmailDatabaseProperty) =>
       Property.ShortText({
         displayName: property.name,
         required: false,
@@ -345,7 +345,7 @@ export const NotionFieldMapping: Record<string, any> = {
   },
   // formula: Property.ShortText,
   select: {
-    buildActivepieceType: (property: SelectDatabaseProperty) =>
+    buildConnectorType: (property: SelectDatabaseProperty) =>
       Property.StaticDropdown({
         displayName: property.name,
         required: false,
@@ -366,7 +366,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   multi_select: {
-    buildActivepieceType: (property: MultiSelectDatabaseProperty) =>
+    buildConnectorType: (property: MultiSelectDatabaseProperty) =>
       Property.StaticMultiSelectDropdown({
         displayName: property.name,
         required: false,
@@ -385,7 +385,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   status: {
-    buildActivepieceType: (property: StatusDatabaseProperty) =>
+    buildConnectorType: (property: StatusDatabaseProperty) =>
       Property.StaticDropdown({
         displayName: property.name,
         required: false,
@@ -406,7 +406,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   number: {
-    buildActivepieceType: (property: NumberDatabaseProperty) =>
+    buildConnectorType: (property: NumberDatabaseProperty) =>
       Property.Number({
         displayName: property.name,
         required: false,
@@ -416,7 +416,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   phone_number: {
-    buildActivepieceType: (property: PhoneNumberDatabaseProperty) =>
+    buildConnectorType: (property: PhoneNumberDatabaseProperty) =>
       Property.Number({
         displayName: property.name,
         required: false,
@@ -426,7 +426,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   rich_text: {
-    buildActivepieceType: (property: RichTextDatabaseProperty) =>
+    buildConnectorType: (property: RichTextDatabaseProperty) =>
       Property.LongText({ displayName: property.name, required: false }),
     buildNotionType: (property: DynamicPropsValue) => ({
       rich_text: [
@@ -440,7 +440,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   title: {
-    buildActivepieceType: (property: TitleDatabaseProperty) =>
+    buildConnectorType: (property: TitleDatabaseProperty) =>
       Property.ShortText({ displayName: property.name, required: false }),
     buildNotionType: (property: DynamicPropsValue) => ({
       title: [
@@ -454,7 +454,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   url: {
-    buildActivepieceType: (property: UrlDatabaseProperty) =>
+    buildConnectorType: (property: UrlDatabaseProperty) =>
       Property.ShortText({
         displayName: property.name,
         required: false,
@@ -464,7 +464,7 @@ export const NotionFieldMapping: Record<string, any> = {
     }),
   },
   people: {
-    buildActivepieceType: undefined,
+    buildConnectorType: undefined,
     buildNotionType: (property: DynamicPropsValue) => ({
       people: property.map((id: any) => ({ id: id })),
     }),

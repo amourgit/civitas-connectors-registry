@@ -137,7 +137,7 @@ function describeHttpError({ status, body }: { status: number; body: unknown }):
 }
 
 const BASE_URL = 'https://oauth.reddit.com';
-const USER_AGENT = 'ActivePieces Reddit Client';
+const USER_AGENT = 'the registry Reddit Client';
 const FULLNAME_PATTERN = /^t[1-6]_/;
 const POST_FIELDS = [
   'id', 'name', 'title', 'author', 'subreddit', 'subreddit_name_prefixed', 'selftext', 'url', 'permalink', 'domain',

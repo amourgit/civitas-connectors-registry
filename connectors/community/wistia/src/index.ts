@@ -49,10 +49,10 @@ export const wistiaAuth = ConnectorAuth.SecretText({
 export const wistia = createConnector({
   displayName: 'Wistia',
   description: 'Video hosting and analytics for business. Manage your projects and media library.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/wistia.png',
+  logoUrl: 'asset:logos/wistia.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.CONTENT_AND_FILES],
   auth: wistiaAuth,
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createProjectAction,
     updateProjectAction,

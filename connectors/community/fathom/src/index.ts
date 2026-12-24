@@ -20,10 +20,11 @@ import { fathomClient } from './lib/common/client';
 export { fathomAuth };
 
 export const fathom = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Fathom',
   auth: fathomAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/fathom.png',
-  authors: ['fortunamide', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/fathom.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   description:
     'Fathom is an AI meeting assistant that automatically records, transcribes, highlights, and generates AI summaries and action items from your meetings. Integrate with workflows to react to meeting events and retrieve meeting data.',

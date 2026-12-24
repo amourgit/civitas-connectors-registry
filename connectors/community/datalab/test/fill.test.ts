@@ -16,7 +16,7 @@ function fakeTiming(): DatalabTiming {
 
 function fakeFiles() {
   return {
-    write: vi.fn(async ({ fileName }: { fileName: string; data: unknown }) => `https://cloud.activepieces.com/api/v1/files/${fileName}`),
+    write: vi.fn(async ({ fileName }: { fileName: string; data: unknown }) => `https://registry.example.com/files/${fileName}`),
     upload: vi.fn(),
   };
 }
@@ -226,7 +226,7 @@ describe('run', () => {
       completed: true,
       status: 'complete',
       request_id: 'req_fill',
-      file: 'https://cloud.activepieces.com/api/v1/files/jane-doe.pdf',
+      file: 'https://registry.example.com/files/jane-doe.pdf',
       file_name: 'jane-doe.pdf',
       size: pdfBytes.length,
       output_format: 'pdf',
@@ -331,7 +331,7 @@ describe('shape', () => {
     expect(written.fileName).toBe('filled-form.png');
     expect(Buffer.isBuffer(written.data) && written.data.equals(pngBytes)).toBe(true);
     expect(output).toEqual({
-      file: 'https://cloud.activepieces.com/api/v1/files/filled-form.png',
+      file: 'https://registry.example.com/files/filled-form.png',
       file_name: 'filled-form.png',
       size: pngBytes.length,
       output_format: 'png',

@@ -5,12 +5,13 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { moveoAuth } from './lib/auth';
 
 export const moveoAi = createConnector({
+  requires: ['public-url'],
   displayName: 'Moveo',
   description: 'Moveo.AI is a conversational AI platform that powers the toughest conversations through GenAI agents, driving efficiency and financial outcomes.',
   auth: moveoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/moveo-ai.png',
+  logoUrl: 'asset:logos/moveo-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     createCustomApiCallAction({
       auth: moveoAuth,

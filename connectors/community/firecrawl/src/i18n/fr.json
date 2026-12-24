@@ -1,7 +1,6 @@
 {
   "The context API to search, scrape, and interact with the web at scale.": "L'API contextuelle pour rechercher, scraper et interagir avec le Web à grande échelle.",
   "API Key": "Clé API",
-  "\nFollow these steps to obtain your Firecrawl API Key:\n\n1. Sign in or create an account at [Firecrawl](https://www.firecrawl.dev/app/api-keys?utm_source=activepieces&utm_medium=integration).\n2. Copy your API key from the API Keys page.\n": "\nSuivez ces étapes pour obtenir votre clé API Firecrawl :\n\n1. Connectez-vous ou créez un compte sur [Firecrawl](https://www.firecrawl.dev/app/api-keys?utm_source=activepieces&utm_medium=integration).\n2. Copiez votre clé API depuis la page des clés API.\n",
   "Scrape Website": "Site Web de Scrape",
   "Extract Structured Data": "Extraire des données structurées",
   "Crawl": "Rampes",

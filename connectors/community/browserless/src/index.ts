@@ -22,11 +22,12 @@ import { browserlessAuth } from './lib/common/auth';
 import { browserlessApi } from './lib/common/client';
 
 export const browserless = createConnector({
+  requires: ['files'],
     displayName: 'Browserless',
-    logoUrl: 'https://cdn.activepieces.com/pieces/browserless.png',
+    logoUrl: 'asset:logos/browserless.png',
     categories: [ConnectorCategory.DEVELOPER_TOOLS],
     description: 'Browserless is a headless browser automation tool that allows you to scrape websites, take screenshots, and more.',
-    authors: ['owuzo', 'onyedikachi-david'],
+    authors: [],
     auth: browserlessAuth,
     actions: [
         captureScreenshot,

@@ -71,7 +71,7 @@ export const copilotInteractionWebhook = createTrigger({
   sampleData: {
     subscriptionId: '10493aa0-4d29-4df5-bc0c-ef742cc6cd7f',
     changeType: 'created',
-    clientState: 'activepieces-copilot-trigger',
+    clientState: 'connector-copilot-trigger',
     subscriptionExpirationDateTime: new Date().toISOString(),
     resource: "copilot/interactionHistory/interactions('1731701801008')",
     resourceData: {
@@ -121,7 +121,7 @@ export const copilotInteractionWebhook = createTrigger({
       resource: resourcePath,
       includeResourceData: true,
       expirationDateTime: expirationDateTime.toISOString(),
-      clientState: 'activepieces-copilot-trigger',
+      clientState: 'connector-copilot-trigger',
     };
 
     const subscription = await client

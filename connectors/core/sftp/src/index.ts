@@ -15,18 +15,12 @@ import { sftpAuth } from './lib/auth';
 export { getProtocolBackwardCompatibility, getClient, endClient } from './lib/common';
 
 export const ftpSftp = createConnector({
+  requires: ['files'],
   displayName: 'FTP/SFTP',
   description: 'Connect to FTP, FTPS or SFTP servers',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/sftp.svg',
+  logoUrl: 'asset:logos/new-core/sftp.svg',
   categories: [ConnectorCategory.CORE, ConnectorCategory.DEVELOPER_TOOLS],
-  authors: [
-    'Abdallah-Alwarawreh',
-    'kishanprmr',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'prasanna2000-max',
-  ],
+  authors: [],
   auth: sftpAuth,
   actions: [
     createFile,

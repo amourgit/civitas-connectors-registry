@@ -82,7 +82,7 @@ describe('lifecycle', () => {
     const store = memoryStore();
     await handlers.onEnable({ auth: TEST_AUTH, webhookUrl: 'https://hook', store, propsValue: { groupId: 'grp_1' } });
     expect(sendRequest.mock.calls[0][0].body).toEqual({
-      name: 'Activepieces Person Added',
+      name: 'connector-registry Person Added',
       targetUrl: 'https://hook',
       subscribedEvents: [{ eventType: 'person.created', filter: { groupId: 'grp_1' } }],
     });

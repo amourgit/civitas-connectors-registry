@@ -47,11 +47,12 @@ export const autocallsAuth =  ConnectorAuth.SecretText({
   })
 
 export const autocalls = createConnector({
+  requires: ['public-url'],
   displayName: "Autocalls",
   auth:autocallsAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/autocalls.png",
+  logoUrl: "asset:logos/autocalls.png",
   description: "Automate phone calls using our AI calling platform.",
-  authors: ['Zebi15'],
+  authors: [],
   actions: [addLead,sendSms,campaignControl,makePhoneCall,deleteLead],
   triggers: [phoneCallEnded,getAssistants,inboundCall],
 });

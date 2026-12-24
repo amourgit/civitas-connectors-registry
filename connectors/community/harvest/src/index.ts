@@ -24,10 +24,10 @@
     export const harvest = createConnector({
       displayName: "Harvest",
       auth: harvestAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/harvest.png",
+      logoUrl: "asset:logos/harvest.png",
       categories:[ConnectorCategory.PRODUCTIVITY],
       description:'Time Tracking Software with Invoicing',
-      authors: ["D-Rowe-FS"],
+      authors: [],
       actions: [getClients, getEstimates, getExpenses, getInvoices, getProjects, getRoles, getTasks, getTime_entries, getUsers,
          reportsUninvoiced,
          createCustomApiCallAction({

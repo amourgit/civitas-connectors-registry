@@ -231,14 +231,14 @@ describe('Send Interactive List', () => {
 describe('Send Interactive CTA URL', () => {
 	test('builds the cta_url action with an image header', async () => {
 		await sendInteractiveCtaUrl.run(
-			context({ ...BASE, body: 'Visit', button_text: 'Open', url: 'https://activepieces.com', header_type: 'image', header_media_url: 'https://x/i.png' }),
+			context({ ...BASE, body: 'Visit', button_text: 'Open', url: 'https://example.com', header_type: 'image', header_media_url: 'https://x/i.png' }),
 		);
 		expect(requests[0].body).toMatchObject({
 			interactive: {
 				type: 'cta_url',
 				header: { type: 'image', image: { link: 'https://x/i.png' } },
 				body: { text: 'Visit' },
-				action: { name: 'cta_url', parameters: { display_text: 'Open', url: 'https://activepieces.com' } },
+				action: { name: 'cta_url', parameters: { display_text: 'Open', url: 'https://example.com' } },
 			},
 		});
 	});
@@ -324,7 +324,7 @@ describe('Upload Media', () => {
 		);
 		expect(result).toEqual({ id: 'MEDIA' });
 		const contentType = String(requests[0].headers?.['Content-Type']);
-		expect(contentType).toMatch(/^multipart\/form-data; boundary=----ActivepiecesWhatsApp[0-9a-f]{24}$/);
+		expect(contentType).toMatch(/^multipart\/form-data; boundary=----ConnectorWhatsApp[0-9a-f]{24}$/);
 		const boundary = contentType.split('boundary=')[1];
 		const body = bufferBody(requests[0].body).toString('utf8');
 		expect(body).toContain(`--${boundary}\r\nContent-Disposition: form-data; name="messaging_product"\r\n\r\nwhatsapp\r\n`);

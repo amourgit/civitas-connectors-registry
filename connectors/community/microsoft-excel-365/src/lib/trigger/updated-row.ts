@@ -20,7 +20,7 @@ const triggerName = 'updated_row';
 
 function createRowHash(rowData: unknown[]): string {
     const rowString = JSON.stringify(rowData);
-    return createHmac('sha1', 'activepieces').update(rowString).digest('hex');
+    return createHmac('sha1', 'row-hash').update(rowString).digest('hex');
 }
 
 async function getWorksheetRows(auth: ExcelAuthValue, workbookId: string, worksheetId: string, drivePath: string): Promise<{ values?: (string | number | boolean)[][]; columnIndex?: number }> {

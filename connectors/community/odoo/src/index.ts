@@ -9,11 +9,12 @@ import { newRecordTrigger } from './lib/triggers/new-record';
 import { newSalesOrderTrigger } from './lib/triggers/new-sales-order';
 
 export const odoo = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Odoo',
   description: 'Open source all-in-one management software',
   auth: odooAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/odoo.png',
-  authors: ["mariomeyer","kishanprmr","abuaboud"],
+  logoUrl: 'asset:logos/odoo.png',
+  authors: [],
   actions: [...actions, ...odooAtomics],
   triggers: [
     newRecordTrigger,

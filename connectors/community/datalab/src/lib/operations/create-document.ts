@@ -17,7 +17,7 @@ const outputSchema: OutputSchema = {
       key: 'file',
       label: 'Word File',
       format: 'url',
-      description: 'The Word (.docx) file, stored in Activepieces. Pass it to any step that takes a file. A saved file is limited to 10 MB on Activepieces Cloud.',
+      description: 'The Word (.docx) file, stored in the registry. Pass it to any step that takes a file. A saved file is limited to 10 MB on the registry Cloud.',
     },
     { key: 'file_name', label: 'File Name' },
     { key: 'size', label: 'Size', format: 'filesize' },

@@ -5,13 +5,14 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const livesession = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'LiveSession',
   auth: livesessionAuth,
   description:
     'LiveSession is the analytics platform that helps businesses scale up based on data.',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/livesession.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/livesession.png',
+  authors: [],
   actions: [
     createCustomApiCallAction({
       auth: livesessionAuth,

@@ -9,9 +9,9 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const recallAi = createConnector({
   displayName: 'Recall.ai',
   auth: recallAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/recall-ai.png',
+  logoUrl: 'asset:logos/recall-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createBot,
     retrieveBot,

@@ -4,7 +4,8 @@ import { textHelper } from '@civitas/connector-text-helper'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { ConnectorRegistry, ConnectorRuntime, createRegistryServer, RegistryError } from '../src'
 import path from 'node:path'
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 
 function countConnectors(root: string): number {
   let n = 0
@@ -82,6 +83,25 @@ describe('API HTTP', () => {
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   })
   afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())))
+
+  it('sert les logos et une icône par défaut, sans sortir du dossier', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'assets-'))
+    mkdirSync(path.join(dir, 'logos'))
+    writeFileSync(path.join(dir, 'logos', '_default.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>')
+    writeFileSync(path.join(dir, 'logos', 'demo.png'), 'png')
+    const srv = createRegistryServer(new ConnectorRuntime(registry), { apiKey: 'secret', assetsDir: dir })
+    await new Promise<void>((resolve) => srv.listen(0, '127.0.0.1', resolve))
+    const b = `http://127.0.0.1:${(srv.address() as AddressInfo).port}`
+    try {
+      const ok = await fetch(`${b}/assets/logos/demo.png`)
+      expect([ok.status, ok.headers.get('content-type')]).toEqual([200, 'image/png'])
+      const fallback = await fetch(`${b}/assets/logos/inconnu.png`)
+      expect([fallback.status, fallback.headers.get('content-type')]).toEqual([200, 'image/svg+xml'])
+      expect((await fetch(`${b}/assets/..%2F..%2Fetc%2Fpasswd`)).status).not.toBe(200)
+    } finally {
+      await new Promise<void>((resolve) => srv.close(() => resolve()))
+    }
+  })
 
   it('/health est public', async () => {
     const res = await fetch(`${base}/health`)

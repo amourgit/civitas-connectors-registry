@@ -79,13 +79,14 @@ export const mailgunAuth = ConnectorAuth.CustomAuth({
 });
 
 export const mailgun = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Mailgun',
   description:
     'Email delivery service for sending, receiving, and tracking emails',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mailgun.png',
+  logoUrl: 'asset:logos/mailgun.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
   auth: mailgunAuth,
-  authors: ['bst1n', 'onyedikachi-david'],
+  authors: [],
   actions: [
     sendEmail,
     validateEmail,

@@ -16,8 +16,8 @@ import { deleteUserAction } from './lib/actions/delete-user';
 export const dittofeed = createConnector({
   displayName: 'Dittofeed',
   auth: dittofeedAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/dittofeed.png',
-  authors: ['SmarterService', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/dittofeed.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.BUSINESS_INTELLIGENCE],
   description: 'Customer data platform for user analytics and tracking',
   actions: [

@@ -14,9 +14,9 @@ export const kustomer = createConnector({
   displayName: 'Kustomer',
   description:
     'Create and manage Kustomer customers, conversations, and custom objects.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/kustomer.png',
+  logoUrl: 'asset:logos/kustomer.png',
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
-  authors: ['veri5ied', 'sanket-a11y'],
+  authors: [],
   auth: kustomerAuth,
   actions: [
     createCustomerAction,

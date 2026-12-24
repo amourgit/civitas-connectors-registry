@@ -30,9 +30,9 @@ export const meistertask = createConnector({
   displayName: 'MeisterTask',
   description: 'Intuitive online task manager for teams, personal productivity, and everything in between.',
   auth: meistertaskAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/meistertask.png',
+  logoUrl: 'asset:logos/meistertask.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['Ani-4x', 'sanket-a11y'],
+  authors: [],
   actions: [
     createLabel,
     createTaskLabel,

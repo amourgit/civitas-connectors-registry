@@ -13,7 +13,7 @@ import { Client, PageCollection } from '@microsoft/microsoft-graph-client';
 import { DriveItem } from '@microsoft/microsoft-graph-types';
 import { newFileInFolderOutputSchema } from '../output-schemas';
 
-const clientState = 'activepieces_sharepoint_trigger';
+const clientState = 'connector_sharepoint_trigger';
 
 export const newFileInFolderTrigger = createTrigger({
   auth: microsoftSharePointAuth,

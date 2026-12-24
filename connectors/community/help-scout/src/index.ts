@@ -31,11 +31,12 @@ import { newCustomer } from './lib/triggers/new-customer';
 import { tagsUpdated } from './lib/triggers/tags-updated';
 
 export const helpScout = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Help Scout',
   auth: helpScoutAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/help-scout.png',
+  logoUrl: 'asset:logos/help-scout.png',
   categories: [ConnectorCategory.CUSTOMER_SUPPORT],
-  authors: ['sparkybug', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createConversation,
     sendReply,

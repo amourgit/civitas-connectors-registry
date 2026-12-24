@@ -7,8 +7,8 @@ import { getGeneration } from "./lib/actions/get-generation";
 export const gamma = createConnector({
   displayName: "Gamma",
   auth: gammaAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/gamma.png",
-  authors: ['Pranith124'],
+  logoUrl: "asset:logos/gamma.png",
+  authors: [],
   description: "An AI-powered design partner that helps users generate presentations, documents, social media posts, cards, etc., via natural language.",
   categories: [
     ConnectorCategory.CONTENT_AND_FILES, 

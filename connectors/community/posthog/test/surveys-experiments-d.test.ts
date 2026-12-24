@@ -108,7 +108,7 @@ describe('experiments', () => {
     const spy = mockSeq({ id: 7, name: 'Exp', status: 'running', metrics }, result, failure, result, result, result);
     const out = await run({ action: getExperimentResults, propsValue: { experimentId: '7' } });
     expect(spy).toHaveBeenCalledTimes(6);
-    expect(spy.mock.calls[1][0].body).toEqual({ query: { kind: 'ExperimentQuery', experiment_id: 7, metric: metrics[0] }, name: 'activepieces' });
+    expect(spy.mock.calls[1][0].body).toEqual({ query: { kind: 'ExperimentQuery', experiment_id: 7, metric: metrics[0] }, name: 'example' });
     expect(out.metrics).toHaveLength(5);
     expect(out.metrics[0]).toMatchObject({ uuid: 'm0', error: null, control: { key: 'control', samples: 100 }, variants: [{ key: 'test', chanceToWin: 0.8, credibleInterval: [-0.1, 0.3] }] });
     expect(out.metrics[1].error).toContain('bad metric');

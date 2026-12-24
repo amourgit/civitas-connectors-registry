@@ -3,20 +3,20 @@
   "manifestVersion": "1.16",
   "version": "1.0.0",
   "id": "<TEAMS_BOT_APP_ID>",
-  "packageName": "com.activepieces.teamsbot",
+  "packageName": "com.example.connectorsbot",
   "developer": {
-    "name": "Activepieces",
-    "websiteUrl": "https://activepieces.com",
-    "privacyUrl": "https://activepieces.com/privacy",
-    "termsOfUseUrl": "https://activepieces.com/terms"
+    "name": "Connector Registry",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
   },
   "name": {
-    "short": "Activepieces",
-    "full": "Activepieces Automation"
+    "short": "Connector Registry",
+    "full": "Connector Registry Automation"
   },
   "description": {
-    "short": "Automate workflows with Activepieces",
-    "full": "Send automated messages to Teams channels from your Activepieces workflows."
+    "short": "Automate workflows with Connector Registry",
+    "full": "Send automated messages to Teams channels from your Connector Registry workflows."
   },
   "icons": {
     "color": "color.png",
@@ -34,5 +34,5 @@
     }
   ],
   "permissions": ["messageTeamMembers"],
-  "validDomains": ["activepieces.com"]
+  "validDomains": ["example.com"]
 }

@@ -14,9 +14,10 @@ import { mergeCsvAction } from './lib/actions/merge-csv';
 import { splitCsvAction } from './lib/actions/split-csv';
 
 export const csv = createConnector({
+  requires: ['files'],
   displayName: 'CSV',
   description: 'Manipulate CSV text',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/csv.svg',
+  logoUrl: 'asset:logos/new-core/csv.svg',
   auth: ConnectorAuth.None(),
   categories: [ConnectorCategory.CORE],
   actions: [
@@ -33,6 +34,6 @@ export const csv = createConnector({
     mergeCsvAction,
     splitCsvAction,
   ],
-  authors: ["kishanprmr", "MoShizzle", "khaledmashaly", "abuaboud", 'sanket-a11y'],
+  authors: [],
   triggers: [],
 });

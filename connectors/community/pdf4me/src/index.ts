@@ -16,10 +16,10 @@ export { pdf4meAuth };
 export const pdf4me = createConnector({
   displayName: 'PDF4me',
   description: 'Convert, merge, split, compress, and protect PDF documents.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/pdf4me.png',
+  logoUrl: 'asset:logos/pdf4me.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   auth: pdf4meAuth,
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     convertToPdfAction,
     mergePdfsAction,

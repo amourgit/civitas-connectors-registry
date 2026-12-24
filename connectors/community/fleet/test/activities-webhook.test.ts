@@ -8,7 +8,7 @@ import { CredentialType, Store } from '@civitas/connector-sdk';
 import { createMockPollingTriggerContext } from '@civitas/connector-sdk';
 
 const auth = { serverUrl: 'https://fleet.example.com', apiToken: 'tok' };
-const flowUrl = 'https://cloud.activepieces.com/api/v1/webhooks/FLOW1';
+const flowUrl = 'https://registry.example.com/api/v1/webhooks/FLOW1';
 const testUrl = `${flowUrl}/test`;
 
 function readHook(body: unknown): { enabled: boolean; destinationUrl: string } {
@@ -102,8 +102,8 @@ describe('activities webhook auto-registration', () => {
   });
 
   it('does not treat another flow on the same server as its own', async () => {
-    fakeFleet({ destinationUrl: 'https://cloud.activepieces.com/api/v1/webhooks/FLOW2', enabled: true });
-    await expect(fleetActivitiesWebhook.register({ auth, webhookUrl: flowUrl, secret: 'k', settleMs: 0 })).rejects.toThrow('Activepieces flow FLOW2 already uses the Fleet activities webhook, and Fleet allows only one. Clear the URL in Fleet (or turn that flow off if it still uses this trigger), or use the New Activity trigger.');
+    fakeFleet({ destinationUrl: 'https://registry.example.com/api/v1/webhooks/FLOW2', enabled: true });
+    await expect(fleetActivitiesWebhook.register({ auth, webhookUrl: flowUrl, secret: 'k', settleMs: 0 })).rejects.toThrow('Subscription FLOW2 already uses the Fleet activities webhook, and Fleet allows only one. Clear the URL in Fleet (or turn that flow off if it still uses this trigger), or use the New Activity trigger.');
   });
 
   it('never registers the builder test URL', async () => {
@@ -125,7 +125,7 @@ describe('activities webhook auto-registration', () => {
   });
 
   it('fails clearly when another writer wins a race', async () => {
-    fakeFleet({ overwriteAfterPatch: 'https://cloud.activepieces.com/api/v1/webhooks/FLOW2' });
+    fakeFleet({ overwriteAfterPatch: 'https://registry.example.com/api/v1/webhooks/FLOW2' });
     await expect(fleetActivitiesWebhook.register({ auth, webhookUrl: flowUrl, secret: '', settleMs: 0 })).rejects.toThrow(/at the same time/);
   });
 
@@ -316,9 +316,9 @@ describe('instant trigger on/off wiring', () => {
     expect(store.size()).toBe(0);
   });
 
-  it('a URL on the same host but another port is not called an Activepieces flow', async () => {
-    fakeFleet({ destinationUrl: 'https://cloud.activepieces.com:8443/webhooks/ingest', enabled: true });
-    await expect(fleetActivitiesWebhook.register({ auth, webhookUrl: flowUrl, secret: 'k', settleMs: 0 })).rejects.toThrow('Fleet already sends activities to cloud.activepieces.com:8443');
+  it('a URL on the same host but another port is not called another subscription', async () => {
+    fakeFleet({ destinationUrl: 'https://registry.example.com:8443/webhooks/ingest', enabled: true });
+    await expect(fleetActivitiesWebhook.register({ auth, webhookUrl: flowUrl, secret: 'k', settleMs: 0 })).rejects.toThrow('Fleet already sends activities to registry.example.com:8443');
   });
 
   it('a republish under GitOps reuses its own URL instead of failing', async () => {
@@ -346,14 +346,14 @@ describe('instant trigger on/off wiring', () => {
   });
 
   it('treats its own URL as its own after the instance URL changes scheme, port or host case', () => {
-    for (const url of ['http://cloud.activepieces.com/api/v1/webhooks/FLOW1?secret=a', 'https://cloud.activepieces.com:443/api/v1/webhooks/FLOW1', 'https://CLOUD.activepieces.com/api/v1/webhooks/FLOW1/']) {
+    for (const url of ['https://registry.example.com/api/v1/webhooks/FLOW1?secret=a', 'https://registry.example.com:443/api/v1/webhooks/FLOW1', 'https://REGISTRY.EXAMPLE.COM/api/v1/webhooks/FLOW1/']) {
       expect(fleetActivitiesWebhook.belongsToFlow({ url, webhookUrl: flowUrl })).toBe(true);
     }
-    expect(fleetActivitiesWebhook.belongsToFlow({ url: 'https://cloud.activepieces.com/api/v1/webhooks/flow1', webhookUrl: flowUrl })).toBe(false);
+    expect(fleetActivitiesWebhook.belongsToFlow({ url: 'https://registry.example.com/api/v1/webhooks/flow1', webhookUrl: flowUrl })).toBe(false);
   });
 
   it('a second flow that writes after the first one is caught by the delayed check-back', async () => {
-    const other = 'https://cloud.activepieces.com/api/v1/webhooks/FLOW2';
+    const other = 'https://registry.example.com/api/v1/webhooks/FLOW2';
     const state = { destinationUrl: '', enabled: false };
     vi.spyOn(httpClient, 'sendRequest').mockImplementation(async (request) => {
       if (request.method === HttpMethod.PATCH) {

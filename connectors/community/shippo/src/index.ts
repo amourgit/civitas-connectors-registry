@@ -12,8 +12,8 @@ export const shippo = createConnector({
   description:
     'Multi-carrier shipping platform for real-time rates, labels, and tracking',
   auth: shippoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/shippo.png',
-  authors: ['SinghaAnirban005', 'sanket-a11y'],
+  logoUrl: 'asset:logos/shippo.png',
+  authors: [],
   actions: [createOrder, findOrder, findShippingLabel],
   triggers: [newShippingLabel, newOrder],
 });

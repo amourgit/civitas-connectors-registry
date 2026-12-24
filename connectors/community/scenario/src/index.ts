@@ -24,8 +24,8 @@ export const scenarioAuth = ConnectorAuth.BasicAuth({
 export const scenario = createConnector({
   displayName: 'Scenario',
   auth: scenarioAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/scenario.png',
-  authors: ['AdamSelene'],
+  logoUrl: 'asset:logos/scenario.png',
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => `https://api.cloud.scenario.com/v1/`,

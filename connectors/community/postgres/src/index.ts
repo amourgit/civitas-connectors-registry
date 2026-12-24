@@ -13,11 +13,12 @@ import { postgresAiActions } from './lib/actions/ai';
 export { postgresAuth };
 
 export const postgres = createConnector({
+  requires: ['kv'],
   displayName: 'Postgres',
   description: "The world's most advanced open-source relational database",
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  logoUrl: 'https://cdn.activepieces.com/pieces/postgres.png',
-  authors: ["AbdullahBitar", "Willianwg", "dentych", "kishanprmr", "AbdulTheActivePiecer", "khaledmashaly", "abuaboud", "OdaiAhmed99"],
+  logoUrl: 'asset:logos/postgres.png',
+  authors: [],
   auth: postgresAuth,
   actions: [findRows, insertRow, insertRows, updateRow, deleteRow, getTables, runQuery, ...postgresAiActions],
   triggers: [newRow],

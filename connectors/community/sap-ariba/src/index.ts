@@ -20,9 +20,9 @@ export const sapAriba = createConnector({
   displayName: "SAP Ariba",
   description: "Automate procurement, contracts, and invoices with SAP Ariba.",
   auth: sapAribaAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/sap-ariba.png",
+  logoUrl: "asset:logos/sap-ariba.png",
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.COMMERCE],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     listPurchaseOrders,
     listPurchaseOrderItems,

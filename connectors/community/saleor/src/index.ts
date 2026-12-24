@@ -23,8 +23,8 @@ export const saleorAuth = ConnectorAuth.CustomAuth({
 export const saleor = createConnector({
   displayName: "Saleor",
   auth: saleorAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/saleor.png",
-  authors: ["Kevinyu-alan"],
+  logoUrl: "asset:logos/saleor.png",
+  authors: [],
   actions: [
     saleorRawGraphqlQuery,
     getOrder,

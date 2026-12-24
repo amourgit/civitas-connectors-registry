@@ -1,4 +1,4 @@
-# Activepieces Brave Search Piece (MCP)
+# the registry Brave Search Piece (MCP)
 
 ## Building
 

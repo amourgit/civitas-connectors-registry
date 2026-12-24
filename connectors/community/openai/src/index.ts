@@ -25,9 +25,10 @@ import { openaiAuth } from './lib/auth';
 import { baseUrl } from './lib/common/common';
 
 export const openai = createConnector({
+  requires: ['files'],
   displayName: 'OpenAI',
   description: 'Chat, images, audio and embeddings from OpenAI models.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/openai.png',
+  logoUrl: 'asset:logos/openai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: openaiAuth,
   actions: [
@@ -59,19 +60,6 @@ export const openai = createConnector({
       },
     }),
   ],
-  authors: [
-    'OdaiAhmed99',
-    'aboudzein',
-    'astorozhevsky',
-    'Willianwg',
-    'Nilesh',
-    'Salem-Alaa',
-    'kishanprmr',
-    'MoShizzle',
-    'khaledmashaly',
-    'abuaboud',
-    'amrdb',
-    'onyedikachi-david'
-  ],
+  authors: [],
   triggers: [],
 });

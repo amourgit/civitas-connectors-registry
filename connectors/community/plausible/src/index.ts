@@ -58,9 +58,9 @@ export const plausible = createConnector({
   displayName: 'Plausible Analytics',
   description: 'Privacy-friendly website analytics',
   auth: plausibleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/plausible.png',
+  logoUrl: 'asset:logos/plausible.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['Tosh94'],
+  authors: [],
   actions: [
     getRealtimeVisitors,
     getAggregateStats,

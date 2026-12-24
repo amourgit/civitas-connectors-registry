@@ -7,10 +7,11 @@ import { youformClient } from './lib/common/client';
 import { newSubmissionTrigger } from './lib/triggers/new-form-submission';
 
 export const youform = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Youform',
   auth: youformAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/youform.png',
-  authors: ['kishanprmr'],
+  logoUrl: 'asset:logos/youform.png',
+  authors: [],
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     ...youformAiActions,

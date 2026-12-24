@@ -87,12 +87,13 @@ import { newOrUpdatedTask } from './lib/triggers/new-or-updated-task';
 import { newTask } from './lib/triggers/new-task';
 
 export const ninjapipe = createConnector({
+  requires: ['public-url'],
   displayName: 'NinjaPipe',
   description: 'NinjaPipe CRM integration with contacts, companies, deals, tasks (under projects), pipelines and pipeline items, products, budgets, projects, orders, lists, and Databin webhook delivery.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/ninjapipe.png',
+  logoUrl: 'asset:logos/ninjapipe.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
   auth: ninjapipeAuth,
-  authors: ['hemmilicious', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     addContactNote,
     addToList,

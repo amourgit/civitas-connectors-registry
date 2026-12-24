@@ -15,11 +15,12 @@
       required: true,
     });
     export const insightoAi = createConnector({
+  requires: ['kv', 'public-url'],
       displayName: "Insighto.ai",
       description: "AI-powered platform for capturing forms, conversations, and data sources with automated processing and outbound communications",
       auth: insightoAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/insighto-ai.png",
-      authors: ['fortunamide', 'onyedikachi-david'],
+      logoUrl: "asset:logos/insighto-ai.png",
+      authors: [],
       categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.COMMUNICATION],
       actions: [addTextBlobAction, upsertContactAction, makeOutboundCallAction, createCampaignAction],
       triggers: [newCapturedForm, newConversation, newContact],

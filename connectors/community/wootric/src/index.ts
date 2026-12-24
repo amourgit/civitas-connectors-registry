@@ -13,7 +13,7 @@ export const wootric = createConnector({
 
   auth: wootricAuth,
   logoUrl: WOOTRIC_IMAGE_URL,
-  authors: ["abuaboud"],
+  authors: [],
   actions: [createWootricSurvey],
   triggers: [],
 });

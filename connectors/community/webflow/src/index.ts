@@ -18,19 +18,12 @@ import { webflowClient } from './lib/common/client';
 import { formSubmittedTrigger } from './lib/triggers/form-submitted';
 
 export const webflow = createConnector({
+  requires: ['kv', 'public-url'],
 	displayName: 'Webflow',
 	description: 'Design, build, and launch responsive websites visually',
-	logoUrl: 'https://cdn.activepieces.com/pieces/webflow.png',
+	logoUrl: 'asset:logos/webflow.png',
 	categories: [ConnectorCategory.MARKETING],
-	authors: [
-		'Angelebeats',
-		'Ahmad-AbuOsbeh',
-		'TaskMagicKyle',
-		'kishanprmr',
-		'MoShizzle',
-		'khaledmashaly',
-		'abuaboud',
-	],
+	authors: [],
 	auth: webflowAuth,
 	actions: [
 		createCollectionItemAction,

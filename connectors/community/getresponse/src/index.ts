@@ -13,9 +13,9 @@ export const getresponse = createConnector({
   displayName: 'GetResponse',
   description:
     'Email marketing and automation platform for contacts, campaigns, and newsletters.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/getresponse.png',
+  logoUrl: 'asset:logos/getresponse.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['veri5ied'],
+  authors: [],
   auth: getresponseAuth,
   actions: [
     createContactAction,

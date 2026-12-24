@@ -16,9 +16,9 @@ import { gotifyAuth } from './lib/auth';
 export const gotify = createConnector({
   displayName: 'Gotify',
   description: 'Self-hosted push notification service',
-  logoUrl: 'https://cdn.activepieces.com/pieces/gotify.png',
+  logoUrl: 'asset:logos/gotify.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['MyWay', 'kishanprmr', 'khaledmashaly', 'abuaboud'],
+  authors: [],
   auth: gotifyAuth,
   actions: [
     sendNotification,

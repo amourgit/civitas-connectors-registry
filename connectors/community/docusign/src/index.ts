@@ -31,10 +31,11 @@ export type DocusignAuthType = {
 };
 
 export const docusign = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Docusign',
   auth: docusignAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/docusign.png',
-  authors: ['AdamSelene', 'sanket-a11y'],
+  logoUrl: 'asset:logos/docusign.png',
+  authors: [],
   actions: [
     listEnvelopes,
     getEnvelope,

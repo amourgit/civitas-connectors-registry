@@ -25,10 +25,11 @@ import { quickbooksAuth } from './lib/auth';
 import { quickbooksSandboxAiActions } from './lib/actions/ai';
 
 export const quickbooksSandbox = createConnector({
+  requires: ['files'],
   displayName: "QuickBooks Online (Sandbox)",
   auth: quickbooksAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/quickbooks.png",
-  authors: [ 'onyedikachi-david', 'sanket-a11y'],
+  logoUrl: "asset:logos/quickbooks.png",
+  authors: [],
   actions: [
     findInvoiceAction,
     findCustomerAction,

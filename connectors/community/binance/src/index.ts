@@ -15,7 +15,7 @@ export const binance = createConnector({
   displayName: 'Binance',
   description:
     'Get public Binance spot market data: prices, 24h statistics, order book, recent trades, candles and trading pairs. No API key needed.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/binance.png',
+  logoUrl: 'asset:logos/binance.png',
   categories: [],
   auth: ConnectorAuth.None(),
   actions: [
@@ -31,6 +31,6 @@ export const binance = createConnector({
     listTradingPairs,
     getTradingPairRules,
   ],
-  authors: ["kishanprmr","khaledmashaly","abuaboud"],
+  authors: [],
   triggers: [],
 });

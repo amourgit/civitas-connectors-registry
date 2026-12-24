@@ -9,9 +9,9 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const echowin = createConnector({
   displayName: 'Echowin',
   auth: echowinAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/echowin.png',
+  logoUrl: 'asset:logos/echowin.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [createContact, deleteContact, findContactByName],
   triggers: [newContact],
 });

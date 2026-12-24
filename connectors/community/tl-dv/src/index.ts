@@ -12,12 +12,13 @@ import { transcriptReady } from "./lib/triggers/transcript-ready";
 export { tldvAuth } from "./lib/common/auth";
 
 export const tlDv = createConnector({
+  requires: ['public-url'],
   displayName: "tl;dv",
   description: "Record meetings, get transcripts, and access meeting notes automatically.",
   auth: tldvAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/tl-dv.png",
+  logoUrl: "asset:logos/tl-dv.png",
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [
     uploadRecording,
     listMeetings,

@@ -8,9 +8,9 @@ export const afforai = createConnector({
   description:
     'Helps you search, summarize, and translate knowledge from hundreds of documents to help you produce trustworthy research.',
   auth: afforaiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/afforai.png',
+  logoUrl: 'asset:logos/afforai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["kishanprmr","abuaboud"],
+  authors: [],
   actions: [askChatbotAction],
   triggers: [],
 });

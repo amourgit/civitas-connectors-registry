@@ -14,8 +14,8 @@ export const ashbyAuth = ConnectorAuth.CustomAuth({
 export const ashby = createConnector({
   displayName: 'Ashby',
   auth: ashbyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/ashby.png',
-  authors: ['AdamSelene'],
+  logoUrl: 'asset:logos/ashby.png',
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => `https://api.ashbyhq.com/`,

@@ -302,7 +302,7 @@
   "What the voice will say. The step returns an MP3 file.": "What the voice will say. The step returns an MP3 file.",
   "Leave empty to use ElevenLabs' default model.": "Leave empty to use ElevenLabs' default model.",
   "The id from Create Pronunciation Dictionary or List Pronunciation Dictionaries": "The id from Create Pronunciation Dictionary or List Pronunciation Dictionaries",
-  "JSON array of rules, such as [{\"type\": \"alias\", \"string_to_replace\": \"AP\", \"alias\": \"Activepieces\"}] or {\"type\": \"phoneme\", \"string_to_replace\": \"...\", \"phoneme\": \"...\", \"alphabet\": \"ipa\"}": "JSON array of rules, such as [{\"type\": \"alias\", \"string_to_replace\": \"AP\", \"alias\": \"Activepieces\"}] or {\"type\": \"phoneme\", \"string_to_replace\": \"...\", \"phoneme\": \"...\", \"alphabet\": \"ipa\"}",
+  "JSON array of rules, such as [{\"type\": \"alias\", \"string_to_replace\": \"AP\", \"alias\": \"the registry\"}] or {\"type\": \"phoneme\", \"string_to_replace\": \"...\", \"phoneme\": \"...\", \"alphabet\": \"ipa\"}": "JSON array of rules, such as [{\"type\": \"alias\", \"string_to_replace\": \"AP\", \"alias\": \"the registry\"}] or {\"type\": \"phoneme\", \"string_to_replace\": \"...\", \"phoneme\": \"...\", \"alphabet\": \"ipa\"}",
   "The agent_id from List Agents or Create Agent": "The agent_id from List Agents or Create Agent",
   "Prompt length in characters, defaults to the agent prompt": "Prompt length in characters, defaults to the agent prompt",
   "Knowledge base pages, defaults to the agent knowledge base": "Knowledge base pages, defaults to the agent knowledge base",

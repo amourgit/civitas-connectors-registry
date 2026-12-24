@@ -14,8 +14,8 @@ export const vlmRun = createConnector({
     'VLM Run is a visual AI platform that extracts data from images, videos, audio, and documents. It helps automate analysis workflows, such as object detection, transcription, image/audio analysis, and document parsing.',
   auth: vlmRunAuth,
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.CONTENT_AND_FILES],
-  logoUrl: 'https://cdn.activepieces.com/pieces/vlm-run.png',
-  authors: ['LuizDMM', 'sanket-a11y'],
+  logoUrl: 'asset:logos/vlm-run.png',
+  authors: [],
   actions: [
     analyzeAudio,
     analyzeImage,

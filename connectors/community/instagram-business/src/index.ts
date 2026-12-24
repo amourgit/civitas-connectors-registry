@@ -32,9 +32,9 @@ import { instagramCommon } from './lib/common';
 export const instagramBusiness = createConnector({
   displayName: 'Instagram for Business',
   description: 'Grow your business on Instagram',
-  logoUrl: 'https://cdn.activepieces.com/pieces/instagram.png',
+  logoUrl: 'asset:logos/instagram.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   auth: instagramCommon.authentication,
   actions: [
     uploadPhoto,

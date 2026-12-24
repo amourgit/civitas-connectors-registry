@@ -16,13 +16,13 @@ export const databricks = createConnector({
   displayName: 'Databricks',
   description:
     'Data and AI platform: query and load Unity Catalog tables, upload files to volumes and ask Genie questions.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/databricks.png',
+  logoUrl: 'asset:logos/databricks.png',
   categories: [
     ConnectorCategory.DEVELOPER_TOOLS,
     ConnectorCategory.BUSINESS_INTELLIGENCE,
   ],
   auth: databricksAuth,
-  authors: ['kishanprmr'],
+  authors: [],
   actions: [
     insertRowAction,
     insertRowsAction,

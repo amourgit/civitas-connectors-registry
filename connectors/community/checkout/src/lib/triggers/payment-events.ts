@@ -122,7 +122,7 @@ export const paymentEventsTrigger = createTrigger({
           'Content-Type': 'application/json',
         },
         body: {
-          name: 'Activepieces Payment Events Workflow',
+          name: 'Example Payment Events Workflow',
           active: true,
           conditions: [
             {

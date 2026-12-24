@@ -9,12 +9,13 @@ import { packageCreated } from './lib/triggers/package-created';
 import { packageStatusUpdate } from './lib/triggers/package-status-update';
 
 export const motiontools = createConnector({
+  requires: ['public-url'],
   displayName: 'MotionTools',
   auth: motiontoolsAuth,
   description:
     'Digitize processes, boost efficiency and excite users with MotionTools, the operating system for fleet-based service providers.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/motiontools.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/motiontools.png',
+  authors: [],
   actions: [create1stopBooking, create2stopBooking],
   triggers: [
     bookingCreated,

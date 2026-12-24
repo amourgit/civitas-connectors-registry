@@ -9,13 +9,14 @@ export const formsiteAuth = ConnectorAuth.SecretText({
 });
 
 export const formsite = createConnector({
+  requires: ['public-url'],
   displayName: 'Formsite',
   auth: ConnectorAuth.None(),
   description:
     'Formsite is an online form builder that allows you to create forms and surveys easily.',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  logoUrl: 'https://cdn.activepieces.com/pieces/formsite.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/formsite.png',
+  authors: [],
   actions: [],
   triggers: [newFormResult],
 });

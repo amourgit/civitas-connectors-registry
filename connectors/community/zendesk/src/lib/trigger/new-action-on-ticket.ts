@@ -2,8 +2,7 @@ import {
   createTrigger,
   MarkdownVariant,
   Property,
-  TriggerStrategy,
-} from '@civitas/connector-sdk';
+  TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import {
   HttpMethod,
   httpClient,
@@ -38,7 +37,7 @@ export const newActionOnTicket = createTrigger({
   auth: zendeskAuth,
   props: {
     setup: Property.MarkDown({
-      value: "After you publish, open Zendesk **Admin Center → Objects and rules → Business rules → Triggers** and add a trigger that runs when a ticket is updated. Set its action to **Notify active webhook**, pick the webhook whose name starts with **Activepieces Ticket Action Webhook**, and send a JSON body with a `ticket` object whose `id` is the `ticket.id` placeholder without quotes, so it arrives as a number.",
+      value: "After you publish, open Zendesk **Admin Center → Objects and rules → Business rules → Triggers** and add a trigger that runs when a ticket is updated. Set its action to **Notify active webhook**, pick the webhook whose name starts with **the registry Ticket Action Webhook**, and send a JSON body with a `ticket` object whose `id` is the `ticket.id` placeholder without quotes, so it arrives as a number.",
       variant: MarkdownVariant.INFO,
     }),
     ticket_id: Property.Number({
@@ -134,7 +133,7 @@ export const newActionOnTicket = createTrigger({
         authentication: getZendeskAuthentication(authentication),
         body: {
           webhook: {
-            name: `Activepieces Ticket Action Webhook - ${Date.now()}`,
+            name: `${CLIENT_NAME} Ticket Action Webhook - ${Date.now()}`,
             endpoint: context.webhookUrl,
             http_method: 'POST',
             request_format: 'json',

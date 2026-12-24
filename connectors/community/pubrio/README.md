@@ -1,6 +1,6 @@
 # @civitas/connector-pubrio
 
-Activepieces piece for [Pubrio](https://pubrio.com) — the glocalized business data layer for AI agents and revenue teams. Search the whole market, not just the 30% in mainstream datasets.
+The registry piece for [Pubrio](https://pubrio.com) — the glocalized business data layer for AI agents and revenue teams. Search the whole market, not just the 30% in mainstream datasets.
 
 ## Actions (51)
 

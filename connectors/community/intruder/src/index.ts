@@ -11,8 +11,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const intruder = createConnector({
   displayName: 'Intruder',
   auth: intruderAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/intruder.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/intruder.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   description:
     ' Intruder is a powerful vulnerability management platform that helps businesses identify, assess, and remediate security risks across their digital assets. With its comprehensive scanning capabilities and user-friendly interface, Intruder enables organizations to stay ahead of potential threats and maintain a robust security posture.',

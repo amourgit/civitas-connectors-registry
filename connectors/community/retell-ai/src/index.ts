@@ -55,10 +55,11 @@ import { callEndedTrigger } from './lib/triggers/call-ended';
 import { newCallTrigger } from './lib/triggers/new-call';
 
 export const retellAi = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Retell AI',
   auth: retellAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/retell-ai.png',
-  authors: ['aryel780'],
+  logoUrl: 'asset:logos/retell-ai.png',
+  authors: [],
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY, ConnectorCategory.COMMUNICATION],
   actions: [
     makePhoneCall,

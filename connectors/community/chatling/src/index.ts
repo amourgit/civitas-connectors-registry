@@ -25,9 +25,9 @@ export const chatling = createConnector({
   displayName: 'Chatling',
   description: 'Build AI chatbots trained on your data.',
   auth: chatlingAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/chatling.png',
+  logoUrl: 'asset:logos/chatling.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     sendMessage,
     createChatbot,

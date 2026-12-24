@@ -6,8 +6,7 @@ import {
 	Property,
 	TriggerStrategy,
 	createTrigger,
-	isNil,
-} from '@civitas/connector-sdk';
+	isNil, CLIENT_NAME } from '@civitas/connector-sdk';
 import { sendinblueAuth } from '../auth';
 import { brevoCommon } from '../common';
 
@@ -40,7 +39,7 @@ export const brevoRegisterTrigger = ({
 				resourceUri: '/webhooks',
 				body: {
 					url: context.webhookUrl,
-					description: `Activepieces - ${displayName}`,
+					description: `${CLIENT_NAME} - ${displayName}`,
 					events,
 					type,
 				},

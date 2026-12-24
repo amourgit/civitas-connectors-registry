@@ -56,11 +56,12 @@ import { listSubscriptionItems } from "./lib/actions/list-subscription-items";
 import { validateLicense } from "./lib/actions/validate-license";
 
 export const lemonSqueezy = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "Lemon Squeezy",
   auth: lemonSqueezyAuth,
   description: "Lemon Squeezy is a payment gateway for e-commerce and subscription-based businesses.",
-  logoUrl: "https://cdn.activepieces.com/pieces/lemon-squeezy.png",
-  authors: ["onyedikachi-david", "Harmatta"],
+  logoUrl: "asset:logos/lemon-squeezy.png",
+  authors: [],
   actions: [
     listProducts,
     listOrders,

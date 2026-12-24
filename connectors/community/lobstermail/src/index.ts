@@ -30,11 +30,12 @@ Need help? See https://lobstermail.ai/docs`,
 });
 
 export const lobstermail = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'LobsterMail',
   description:
     'Email infrastructure for AI agents — create inboxes, send and receive email, search, threads, and webhooks.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/lobstermail.png',
-  authors: ['ibussieres'],
+  logoUrl: 'asset:logos/lobstermail.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION],
   auth: lobstermailAuth,
   actions: [

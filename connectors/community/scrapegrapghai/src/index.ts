@@ -8,11 +8,12 @@ import { markdownifyAction } from './lib/actions/convert-to-markdown';
 import { scrapegraphaiAiActions } from './lib/actions/ai';
 
 export const scrapegraphai = createConnector({
+  requires: ['public-url'],
   displayName: 'ScrapeGraphAI',
   description: 'AI-powered web scraping and content extraction.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/scrapegraphai.jpg',
+  logoUrl: 'asset:logos/scrapegraphai.jpg',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["OsamaHaikal"],
+  authors: [],
   auth: scrapegraphaiAuth,
   actions: [
     smartScraperAction,

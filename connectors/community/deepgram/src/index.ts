@@ -36,12 +36,13 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { deepgramCustomApiCall } from './actions/custom-api-call';
 
 export const deepgramPiece = createConnector({
+  requires: ['files'],
   displayName: 'Deepgram',
-  logoUrl: 'https://cdn.activepieces.com/pieces/deepgram.png',
+  logoUrl: 'asset:logos/deepgram.png',
   description:
     'Deepgram is an AI-powered speech recognition platform that provides real-time transcription, text-to-speech, and audio analysis capabilities.',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['Ani-4x', 'kishanprmr', 'Talaljaber'],
+  authors: [],
   auth: deepgramAuth,
   actions: [
     transcribeAudioAction,

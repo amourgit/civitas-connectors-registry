@@ -11,8 +11,8 @@ import { listTransactionsAction } from './lib/actions/list-transactions';
 export const sardis = createConnector({
   displayName: 'Sardis',
   description: 'Policy-controlled payments for AI agents.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/sardis.png',
-  authors: ['EfeDurmaz16', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/sardis.png',
+  authors: [],
   categories: [ConnectorCategory.PAYMENT_PROCESSING],
   auth: sardisAuth,
   actions: [

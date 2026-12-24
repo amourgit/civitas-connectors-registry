@@ -1,7 +1,7 @@
 {
   "Design, build, and launch responsive websites visually": "Design, build, and launch responsive websites visually",
   "Connection": "Connection",
-  "Connect your Webflow account. On the Webflow consent screen, pick every site you want Activepieces to reach; sites you leave out stay invisible to every action and trigger. Connections made before the move to Webflow API v2 need to be reconnected.": "Connect your Webflow account. On the Webflow consent screen, pick every site you want Activepieces to reach; sites you leave out stay invisible to every action and trigger. Connections made before the move to Webflow API v2 need to be reconnected.",
+  "Connect your Webflow account. On the Webflow consent screen, pick every site you want the registry to reach; sites you leave out stay invisible to every action and trigger. Connections made before the move to Webflow API v2 need to be reconnected.": "Connect your Webflow account. On the Webflow consent screen, pick every site you want the registry to reach; sites you leave out stay invisible to every action and trigger. Connections made before the move to Webflow API v2 need to be reconnected.",
   "Create Collection Item": "Create Collection Item",
   "Delete Collection Item": "Delete Collection Item",
   "Update Collection Item": "Update Collection Item",

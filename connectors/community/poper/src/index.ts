@@ -3,13 +3,14 @@ import { newLead } from './lib/triggers/new-lead';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const poper = createConnector({
+  requires: ['public-url'],
   displayName: 'Poper',
   auth: ConnectorAuth.None(),
   categories: [ConnectorCategory.MARKETING],
   description:
     'AI popup builder that turns website visitors into leads and customers.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/poper.png',
-  authors: ['thirstycode'],
+  logoUrl: 'asset:logos/poper.png',
+  authors: [],
   actions: [],
   triggers: [newLead],
 });

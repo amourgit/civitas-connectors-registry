@@ -18,8 +18,8 @@ import { BASE_URL } from './lib/common/client';
 export const writesonicBulk = createConnector({
   displayName: 'Writesonic',
   auth: writesonicBulkAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/writesonic-bulk.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/writesonic-bulk.png',
+  authors: [],
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
     ConnectorCategory.CONTENT_AND_FILES,

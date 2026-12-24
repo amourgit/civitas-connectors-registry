@@ -1,8 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-  Property,
-} from '@civitas/connector-sdk';
+  Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { oktaAuth, makeOktaRequest } from '../common/common';
 import { HttpMethod } from '@civitas/connector-common';
 import { WebhookHandshakeStrategy, tryCatch } from '@civitas/connector-sdk';
@@ -45,7 +44,7 @@ export const newEventTrigger = createTrigger({
       displayName: 'Hook Name',
       description: 'Name for the Okta Event Hook (optional)',
       required: false,
-      defaultValue: 'Activepieces Webhook',
+      defaultValue: `${CLIENT_NAME} Webhook`,
     }),
   },
   handshakeConfiguration: {

@@ -46,10 +46,10 @@ import { newRowCreatedTrigger } from './lib/triggers/new-row-created';
 
 export const coda = createConnector({
 	displayName: 'Coda',
-	logoUrl: 'https://cdn.activepieces.com/pieces/coda.png',
+	logoUrl: 'asset:logos/coda.png',
 	categories: [ConnectorCategory.PRODUCTIVITY],
 	auth: codaAuth,
-	authors: ['onyedikachi-david', 'kishanprmr', 'rimjhimyadav', 'Talaljaber'],
+	authors: [],
 	actions: [
 		createRowAction,
 		updateRowAction,

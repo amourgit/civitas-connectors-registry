@@ -46,7 +46,7 @@ function storedFileFields(): OutputSchema['fields'] {
             key: 'file',
             label: 'File',
             format: 'url',
-            description: 'The converted file, stored in Activepieces. Pass this to any step that takes a file input.',
+            description: 'The converted file, stored in the registry. Pass this to any step that takes a file input.',
         },
         {
             key: 'file_name',

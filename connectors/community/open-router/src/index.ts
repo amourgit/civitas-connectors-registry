@@ -17,9 +17,9 @@ export const openRouter = createConnector({
   auth: openRouterAuth,
 
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/open-router.png',
+  logoUrl: 'asset:logos/open-router.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["Salem-Alaa","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     askOpenRouterAction,
     listModelsAction,

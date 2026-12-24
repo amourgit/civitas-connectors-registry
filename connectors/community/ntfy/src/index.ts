@@ -20,13 +20,14 @@ import { newMessage } from './lib/triggers/new-message';
 export { ntfyAuth };
 
 export const ntfy = createConnector({
+  requires: ['kv'],
   displayName: 'ntfy',
   description: 'Send and manage push notifications on ntfy.',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/ntfy.png',
+  logoUrl: 'asset:logos/ntfy.png',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: ntfyAuth,
-  authors: ["MyWay","facferreira","la3rence","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   actions: [
     sendNotification,
     sendFile,

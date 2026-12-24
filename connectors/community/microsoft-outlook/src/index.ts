@@ -63,11 +63,12 @@ import { outlookUpdateMailFolderAction } from './lib/actions/outlook-update-mail
 import { outlookUpdateMessageAction } from './lib/actions/outlook-update-message';
 
 export const microsoftOutlook = createConnector({
+  requires: ['kv', 'files'],
 	displayName: 'Microsoft Outlook',
 	auth: microsoftOutlookAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-outlook.png',
+	logoUrl: 'asset:logos/microsoft-outlook.png',
 	categories: [ConnectorCategory.PRODUCTIVITY],
-	authors: ['lucaslimasouza', 'kishanprmr', 'sanket-a11y'],
+	authors: [],
 	actions: [
 		sendEmailAction,
 		downloadAttachmentAction,

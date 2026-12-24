@@ -33,11 +33,12 @@ import { updateEventTypeAvailabilityAction } from './lib/actions/update-event-ty
 import { updateEventTypeAction } from './lib/actions/update-event-type';
 
 export const calendly = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Calendly',
   description: 'Simple, modern scheduling',
-  logoUrl: 'https://cdn.activepieces.com/pieces/calendly.png',
+  logoUrl: 'asset:logos/calendly.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: [],
   auth: calendlyAuth,
   actions: [
     cancelScheduledEventAction,

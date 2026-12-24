@@ -91,9 +91,9 @@ export const huggingface = createConnector({
   description:
     'Run inference on 100,000+ open ML models for NLP, vision, and audio tasks',
   auth: huggingFaceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/huggingface.svg',
+  logoUrl: 'asset:logos/huggingface.svg',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['Ani-4x'],
+  authors: [],
   actions: [
     documentQuestionAnswering,
     languageTranslation,

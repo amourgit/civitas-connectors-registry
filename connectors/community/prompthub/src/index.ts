@@ -40,8 +40,8 @@ export const prompthub = createConnector({
   description:
     'Integrate with PromptHub projects, retrieve heads, and run prompts.',
   auth: prompthubAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/prompthub.png',
-  authors: ['sparkybug'],
+  logoUrl: 'asset:logos/prompthub.png',
+  authors: [],
   actions: [
     listProjects,
     getProjectHead,

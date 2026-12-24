@@ -15,9 +15,9 @@ export const omnisend = createConnector({
   description:
     'All-in-one ecommerce marketing platform for email, SMS, and push notification campaigns with powerful automation and segmentation.',
   auth: omnisendAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/omnisend.png',
+  logoUrl: 'asset:logos/omnisend.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
-  authors: ['Harmatta'],
+  authors: [],
   actions: [
     createOrUpdateContactAction,
     getContactAction,

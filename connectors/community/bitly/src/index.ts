@@ -11,11 +11,12 @@ import { getBitlinkDetailsAction } from './lib/actions/get-bitlink-details';
 import { updateBitlinkAction } from './lib/actions/update-bitlink';
 
 export const bitly = createConnector({
+  requires: ['kv'],
   displayName: 'Bitly',
   description: 'URL shortening and link management platform with analytics.',
   auth: bitlyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bitly.png',
-  authors: ['aryel780'],
+  logoUrl: 'asset:logos/bitly.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   actions: [
     archiveBitlinkAction,

@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { createConnector, ConnectorAuth } from "@civitas/connector-sdk";
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
@@ -10,8 +11,8 @@ export const callRoundedAuth = ConnectorAuth.SecretText({
 export const callRounded = createConnector({
   displayName: "Call-rounded",
   auth: callRoundedAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/call-rounded.png",
-  authors: ["perrine-pullicino-alan"],
+  logoUrl: "asset:logos/call-rounded.png",
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => {
@@ -19,7 +20,7 @@ export const callRounded = createConnector({
       },
       auth: callRoundedAuth,
       authMapping: async (auth) => ({
-        'x-app': 'activepieces',
+        'x-app': CLIENT_NAME,
         'x-api-key': auth.secret_text,
       }),
     })

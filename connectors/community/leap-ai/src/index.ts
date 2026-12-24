@@ -7,11 +7,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const leapAi = createConnector({
   displayName: 'Leap AI',
   auth: leapAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/leap-ai.png',
+  logoUrl: 'asset:logos/leap-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     'Automate any workflow with AI. Build custom AI automations to scale your marketing, sales, and operations.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [getAWorkflowRun, runAWorkflow],
   triggers: [],
 });

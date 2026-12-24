@@ -22,9 +22,9 @@ export const jinaAi = createConnector({
   displayName: 'Jina AI',
   description: 'AI-powered web content extraction, search, and classification',
   auth: jinaAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/jinaai.jpeg',
+  logoUrl: 'asset:logos/jinaai.jpeg',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['denieler'],
+  authors: [],
   actions: [
     extractWebpageContentAction,
     webSearchSummarizationAction,

@@ -17,12 +17,13 @@ import { newActivityWebhookTrigger } from './lib/triggers/new-activity-webhook';
 import { policyFailingHostTrigger } from './lib/triggers/policy-failed';
 
 export const fleet = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Fleet',
   description: 'Open-source device management (fleetdm.com) for macOS, Windows, Linux and mobile devices.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/fleet.png',
+  logoUrl: 'asset:logos/fleet.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: fleetAuth,
-  authors: ['OdaiAhmed99'],
+  authors: [],
   actions: [
     listHostsAction,
     getHostAction,

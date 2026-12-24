@@ -15,9 +15,9 @@ export const beebole = createConnector({
   description:
     'Time tracking and project management. Create companies, projects, people, and log time entries.',
   auth: beeboleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/beebole.png',
+  logoUrl: 'asset:logos/beebole.png',
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.HUMAN_RESOURCES],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createPersonAction,
     createCompanyAction,

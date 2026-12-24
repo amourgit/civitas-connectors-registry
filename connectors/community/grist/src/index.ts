@@ -33,12 +33,13 @@ import { gristAuth } from './lib/auth';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const grist = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Grist',
   auth: gristAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/grist.png',
+  logoUrl: 'asset:logos/grist.png',
   description: 'open source spreadsheet',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['kishanprmr'],
+  authors: [],
   actions: [
     gristCreateRecordAction,
     gristSearchRecordAction,

@@ -11,10 +11,11 @@ import { linkCreated } from './lib/triggers/link-created';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const dub = createConnector({
+  requires: ['public-url'],
   displayName: 'Dub',
   description:
     'Dub is the modern link attribution platform for creating, managing, and analysing short links, tracking conversions, and running affiliate programmes.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/dub.png',
+  logoUrl: 'asset:logos/dub.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.DEVELOPER_TOOLS],
   auth: dubAuth,
   actions: [
@@ -31,6 +32,6 @@ export const dub = createConnector({
       }),
     }),
   ],
-  authors: ['Harmatta'],
+  authors: [],
   triggers: [linkClicked, linkCreated],
 });

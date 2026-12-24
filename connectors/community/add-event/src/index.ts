@@ -19,9 +19,9 @@ export const addEvent = createConnector({
   description:
     'Create and manage calendars, events, and RSVPs with AddEvent — the add-to-calendar service.',
   auth: addEventAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/add-event.png',
+  logoUrl: 'asset:logos/add-event.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     addEventCreateEventAction,
     addEventUpdateEventAction,

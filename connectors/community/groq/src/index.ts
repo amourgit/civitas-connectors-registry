@@ -8,10 +8,11 @@ import { groqAuth } from './lib/auth';
 import { groqClient } from './lib/common/client';
 
 export const groq = createConnector({
+  requires: ['files'],
   displayName: 'Groq',
   description:
     "Use Groq's fast language models and audio processing capabilities.",
-  logoUrl: 'https://cdn.activepieces.com/pieces/groq.png',
+  logoUrl: 'asset:logos/groq.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: groqAuth,
   actions: [
@@ -35,6 +36,6 @@ export const groq = createConnector({
       },
     }),
   ],
-  authors: ['abuaboud'],
+  authors: [],
   triggers: [],
 });

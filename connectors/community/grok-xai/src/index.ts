@@ -12,10 +12,10 @@ export const grokXai = createConnector({
   displayName: 'Grok by xAI',
   description: 'AI chatbot by xAI that answers questions, generates text, extracts data, and provides real-time insights.',
   auth: grokAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/grok-xai.png',
+  logoUrl: 'asset:logos/grok-xai.png',
   categories: [
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sparkybug'],
+  authors: [],
   actions: [
     askGrok,
     extractDataFromText,

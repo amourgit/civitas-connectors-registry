@@ -45,18 +45,10 @@ export const youtube = createConnector({
   displayName: 'YouTube',
   description:
     'Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube',
-  logoUrl: 'https://cdn.activepieces.com/pieces/youtube.png',
+  logoUrl: 'asset:logos/youtube.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   auth: youtubeAuth,
-  authors: [
-    'abaza738',
-    'kishanprmr',
-    'khaledmashaly',
-    'abuaboud',
-    'hugh-codes',
-    'sanket-a11y',
-    'OdaiAhmed99',
-  ],
+  authors: [],
   actions: [
     youtubeDownloadCaptionAction,
     youtubeListCaptionsAction,

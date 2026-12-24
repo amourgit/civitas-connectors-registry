@@ -11,7 +11,7 @@ export const findCompany = createAction({
   audience: 'both',
   usageHints: {
     description:
-      'Looks up one company by exactly one of domain (bare domain such as "activepieces.com") or company_name, and returns li_company_url and li_company_id. Costs 2 credits per call. When no company matches, the step fails with a Captain Data error (424 STATUS_404) rather than returning an empty result. Pass li_company_id to Find Company Employees as company_id, or li_company_url to Enrich Company.',
+      'Looks up one company by exactly one of domain (bare domain such as "example.com") or company_name, and returns li_company_url and li_company_id. Costs 2 credits per call. When no company matches, the step fails with a Captain Data error (424 STATUS_404) rather than returning an empty result. Pass li_company_id to Find Company Employees as company_id, or li_company_url to Enrich Company.',
     idempotent: true,
   },
   auth: captainDataAuth,
@@ -19,7 +19,7 @@ export const findCompany = createAction({
     domain: Property.ShortText({
       displayName: 'Domain',
       description:
-        'Company website domain without scheme, e.g. "activepieces.com".',
+        'Company website domain without scheme, e.g. "example.com".',
       required: false,
     }),
     company_name: Property.ShortText({

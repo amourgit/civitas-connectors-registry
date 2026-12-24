@@ -33,9 +33,9 @@ export const brilliantDirectories = createConnector({
   description: 'All-in-one membership software',
 
   auth: brilliantDirectoriesAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/brilliant-directories.png',
+  logoUrl: 'asset:logos/brilliant-directories.png',
   categories: [],
-  authors: ["ShayPunter","dennisrongo","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createNewUser,
     createCustomApiCallAction({

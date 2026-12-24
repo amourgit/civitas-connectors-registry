@@ -43,12 +43,13 @@ import { newProjectTrigger } from './lib/triggers/new-project';
 import { newTaskTrigger } from './lib/triggers/new-task';
 
 export const flowlu = createConnector({
+  requires: ['kv'],
   displayName: 'Flowlu',
   description: 'Business management software',
   auth: flowluAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/flowlu.png',
+  logoUrl: 'asset:logos/flowlu.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['kishanprmr', 'abuaboud', 'Talaljaber'],
+  authors: [],
   actions: [
     createContactAction,
     updateContactAction,

@@ -17,13 +17,14 @@ import { emailOpenedTrigger } from './lib/triggers/email-opened';
 import { emailClickedTrigger } from './lib/triggers/email-clicked';
 
 export const useinbox = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Inbox',
   description:
     'Email marketing and transactional email automation with INBOX (useinbox.com). Manage contacts, lists, campaigns, and react to delivery events.',
   auth: useinboxAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/useinbox.png',
+  logoUrl: 'asset:logos/useinbox.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     addContactToListAction,
     createContactListAction,

@@ -6,12 +6,13 @@ import { opnformClient } from './lib/common/client';
 import { newSubmissionTrigger } from './lib/triggers/new-submission';
 
 export const opnform = createConnector({
+  requires: ['kv', 'public-url'],
     displayName: 'Opnform',
     description: 'Create beautiful online forms and surveys with unlimited fields and submissions',
     auth: opnformAuth,
-    logoUrl: 'https://cdn.activepieces.com/pieces/opnform.png',
+    logoUrl: 'asset:logos/opnform.png',
     categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-    authors: ['JhumanJ', 'chiragchhatrala'],
+    authors: [],
     actions: [
         ...opnformAiActions,
         createCustomApiCallAction({

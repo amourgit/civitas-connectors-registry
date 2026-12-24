@@ -19,7 +19,7 @@ import { PUB, SUBSCRIPTION, actionContext, stubBeehiiv } from './helpers';
 
 afterEach(() => vi.restoreAllMocks());
 
-const ENCODED_EMAIL = 'odai%2Bbhtest1%40activepieces.com';
+const ENCODED_EMAIL = 'odai%2Bbhtest1%40example.com';
 
 describe('AI atomics metadata', () => {
   test('every AI atomic is ai-only, has metadata, a schema, and no checkbox or dynamic dropdown props', () => {

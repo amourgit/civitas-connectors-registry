@@ -426,7 +426,7 @@
   "Fires when a short link is created on the selected domain.": "Fires when a short link is created on the selected domain.",
   "Polling Interval": "Polling Interval",
   "New links on this domain fire the trigger.": "New links on this domain fire the trigger.",
-  "Not used. Activepieces sets how often this trigger checks.": "Not used. Activepieces sets how often this trigger checks.",
+  "Not used. the registry sets how often this trigger checks.": "Not used. the registry sets how often this trigger checks.",
   "Every 1 minute": "Every 1 minute",
   "Every 5 minutes": "Every 5 minutes",
   "Every 15 minutes": "Every 15 minutes",

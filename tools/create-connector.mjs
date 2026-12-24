@@ -104,7 +104,7 @@ export const ${camel} = createConnector({
   displayName: '${display}',
   description: 'Connecteur ${display}.',
   auth: ${camel}Auth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/${name}.png',
+  logoUrl: 'asset:logos/${name}.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   authors: [],
   actions: [ping],

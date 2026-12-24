@@ -5,11 +5,12 @@ import { pastefyCustomApiCallAction } from './lib/actions/custom-api-call';
 import triggers from './lib/triggers';
 
 export const pastefy = createConnector({
+  requires: ['files'],
   displayName: 'Pastefy',
   description: 'Sharing code snippets platform',
-  logoUrl: 'https://cdn.activepieces.com/pieces/pastefy.png',
+  logoUrl: 'asset:logos/pastefy.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['JanHolger', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
+  authors: [],
   auth: pastefyAuth,
   actions: [
     ...actions,

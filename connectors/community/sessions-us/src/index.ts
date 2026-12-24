@@ -50,11 +50,12 @@ export const sessionAuth = ConnectorAuth.SecretText({
 });
 
 export const sessionsUs = createConnector({
+  requires: ['public-url'],
   displayName: 'Sessions.us',
   description: 'Video conferencing platform for businesses and professionals',
   auth: sessionAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sessions-us.png',
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  logoUrl: 'asset:logos/sessions-us.png',
+  authors: [],
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   actions: [
     createSession,

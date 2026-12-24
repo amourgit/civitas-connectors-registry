@@ -27,8 +27,8 @@ export const cyberark = createConnector({
   displayName: 'CyberArk',
   description: 'Manage users, groups, and access controls in CyberArk Privileged Access Management',
   auth: cyberarkAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/cyberark.png',
-  authors: ['fortunamide', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/cyberark.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createUser,

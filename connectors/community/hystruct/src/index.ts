@@ -5,12 +5,13 @@ import { workflowEvent } from './lib/triggers/workflow-event';
 import { hystructAuth } from './lib/auth';
 
 export const hystruct = createConnector({
+  requires: ['public-url'],
   displayName: 'Hystruct',
   description: 'AI-powered document structuring and data extraction',
   auth: hystructAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/hystruct.png',
+  logoUrl: 'asset:logos/hystruct.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [createJob],
   triggers: [workflowEvent],
 });

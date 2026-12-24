@@ -56,12 +56,13 @@ import { newDirectMessageTrigger } from './lib/triggers/new-direct-message';
 export { heartbeatAuth } from './lib/auth';
 
 export const Heartbeat = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Heartbeat',
   description: 'Community platform for members, groups, channels, threads, events and courses',
   auth: heartbeatAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/heartbeat.png',
+  logoUrl: 'asset:logos/heartbeat.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['kanarelo', 'kishanprmr', 'abuaboud', 'Talaljaber'],
+  authors: [],
   actions: [
     heartBeatCreateUser,
     createMemberAction,

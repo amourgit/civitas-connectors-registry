@@ -168,7 +168,7 @@ describe('human outputSchemas against the live raw bodies', () => {
     expect(Object.keys(CAPTURED_HUMAN_OUTPUTS)).toHaveLength(14);
     expect(Object.keys(CAPTURED_HUMAN_OUTPUTS)).toEqual(expect.arrayContaining(['add_contact_to_account', 'create_deal_human', 'update_deal_human', 'add_contact_to_automation_human']));
     const text = JSON.stringify(CAPTURED_HUMAN_OUTPUTS);
-    expect(text).not.toContain('activepieces95886');
+    expect(text).not.toContain('example95886');
     expect(CAPTURED_HUMAN_OUTPUTS['create_deal_human'].output).toMatchObject({ dealGroups: [{ title: 'Sales Pipeline' }] });
     expect(text).not.toMatch(/@(?!example\.com)[a-z0-9.-]+\.[a-z]+/i);
   });

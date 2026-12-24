@@ -16,12 +16,13 @@ import { exaCustomApiCallAction } from './lib/actions/custom-api-call';
 import { exaAuth } from './lib/auth';
 
 export const exa = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Exa',
   description: 'AI-powered search and content extraction from the web.',
   auth: exaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/exa.png',
+  logoUrl: 'asset:logos/exa.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE,ConnectorCategory.PRODUCTIVITY],
-  authors: ['krushnarout','kishanprmr'],
+  authors: [],
   actions: [
     getContentsAction,
     generateAnswerAction,

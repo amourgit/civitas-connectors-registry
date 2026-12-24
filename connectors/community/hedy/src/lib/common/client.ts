@@ -1,3 +1,4 @@
+import { clientUserAgent } from '@civitas/connector-sdk';
 import {
   AuthenticationType,
   httpClient,
@@ -111,7 +112,7 @@ export class HedyApiClient {
         token: this.apiKey,
       },
       headers: {
-        'User-Agent': 'activepieces-hedy/1.0.0',
+        'User-Agent': clientUserAgent('1.0.0'),
         'Content-Type': 'application/json',
       },
       body,

@@ -16,11 +16,12 @@ import { documentGroupCompletedTrigger } from './lib/triggers/document-group-com
 import { documentUpdatedTrigger } from './lib/triggers/document-updated';
 
 export const signNow = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'SignNow',
   description:
     'eSignature platform for sending, signing, and managing documents.',
   auth: signNowAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sign-now.png',
+  logoUrl: 'asset:logos/sign-now.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   authors: [],
   actions: [

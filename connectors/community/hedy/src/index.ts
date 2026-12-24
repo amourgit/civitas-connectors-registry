@@ -31,12 +31,13 @@ import {
 } from './lib/triggers';
 
 export const hedy = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Hedy',
   description: 'AI-powered meeting intelligence – be the brightest person in the room.',
   auth: hedyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/hedy.png',
+  logoUrl: 'asset:logos/hedy.png',
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['HedyAI'],
+  authors: [],
   actions: [
     getSession,
     listSessions,

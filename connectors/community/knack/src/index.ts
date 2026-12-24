@@ -15,9 +15,9 @@ import { updateRecordAiAction } from './lib/actions/update-record-ai';
 export const knack = createConnector({
   displayName: 'Knack',
   auth: knackAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/knack.png',
+  logoUrl: 'asset:logos/knack.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['aryel780', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createRecordAction,
     deleteRecordAction,

@@ -13,13 +13,14 @@ export type krispcallAuth = {
 };
 
 export const KrispCall = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'KrispCall',
   description:
     'KrispCall is a cloud telephony system for modern businesses, offering advanced features for high-growth startups and modern enterprises.',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: krispcallAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/krispcall.svg',
-  authors: ['deependra321'],
+  logoUrl: 'asset:logos/krispcall.svg',
+  authors: [],
   actions: [addContact, deleteContacts, sendSms, sendMms],
   triggers: triggers,
 });

@@ -49,12 +49,13 @@ export const smAuth = ConnectorAuth.OAuth2({
 });
 
 export const surveymonkey = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'SurveyMonkey',
   description: 'Receive survey responses from SurveyMonkey',
   auth: smAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/surveymonkey.png',
+  logoUrl: 'asset:logos/surveymonkey.png',
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => 'https://api.surveymonkey.com/v3',

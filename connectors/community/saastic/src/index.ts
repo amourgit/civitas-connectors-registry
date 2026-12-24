@@ -43,9 +43,9 @@ export const saastic = createConnector({
   description: 'Revenue and churn analytics for Stripe',
 
   auth: saasticAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/saastic.png',
+  logoUrl: 'asset:logos/saastic.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["joselupianez","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createCustomer,
     createCharge,

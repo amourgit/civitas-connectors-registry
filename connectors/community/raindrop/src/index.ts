@@ -12,13 +12,14 @@ import { raindropAiActions } from './lib/actions/ai';
 export { raindropAuth };
 
 export const raindrop = createConnector({
+  requires: ['files'],
   displayName: 'Raindrop',
   description:
     'Bookmark manager to save, search, and organize content from the web',
-  logoUrl: 'https://cdn.activepieces.com/pieces/raindrop.png',
+  logoUrl: 'asset:logos/raindrop.png',
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.CONTENT_AND_FILES],
   auth: raindropAuth,
-  authors: ['bs1tn'],
+  authors: [],
   actions: [
     createRaindropAction,
     getRaindropAction,

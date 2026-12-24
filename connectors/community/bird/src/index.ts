@@ -24,9 +24,9 @@ export const bird = createConnector({
   description:
     'Send email, SMS and WhatsApp messages, check their delivery, and send and check verification codes with Bird.',
   auth: birdAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bird.png',
+  logoUrl: 'asset:logos/bird.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.COMMUNICATION],
-  authors: ['michsk', 'kishanprmr'],
+  authors: [],
   actions: [
     getEmailAction,
     listSentEmailsAction,

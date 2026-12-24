@@ -7,11 +7,12 @@ import { triggers } from './lib/triggers';
 export { calcomAuth };
 
 export const calcom = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Cal.com',
   description: 'Open-source alternative to Calendly',
-  logoUrl: 'https://cdn.activepieces.com/pieces/cal.com.png',
+  logoUrl: 'asset:logos/cal.com.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: [],
   auth: calcomAuth,
   actions,
   triggers,

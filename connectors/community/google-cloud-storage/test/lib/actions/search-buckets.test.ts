@@ -10,9 +10,9 @@ const fetchMock = vi.fn();
 
 const mintOidcToken = vi.fn(async () => 'host-oidc-jwt');
 const SERVER = { publicUrl: 'http://public.local/', mintOidcToken };
-const OIDC_PROPS = { projectNumber: '123456789012', poolId: 'activepieces', providerId: 'activepieces-oidc' };
+const OIDC_PROPS = { projectNumber: '123456789012', poolId: 'registry', providerId: 'registry-oidc' };
 const AUDIENCE =
-  '//iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/activepieces/providers/activepieces-oidc';
+  '//iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/registry/providers/registry-oidc';
 const SERVICE_ACCOUNT = 'gcs-bot@my-project.iam.gserviceaccount.com';
 
 const oauth2 = { type: CredentialType.OAUTH2, access_token: 'oauth-token' };

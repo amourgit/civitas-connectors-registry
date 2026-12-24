@@ -186,10 +186,11 @@ export const backBlazeS3Auth = ConnectorAuth.CustomAuth({
 });
 
 export const backblaze = createConnector({
+  requires: ['files'],
   displayName: 'Backblaze',
   description: 'Scalable storage in the cloud',
-  logoUrl: 'https://cdn.activepieces.com/pieces/backblaze.png',
-  authors: ["nhnansari","kishanprmr"],
+  logoUrl: 'asset:logos/backblaze.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: backBlazeS3Auth,
   actions: [backBlazes3UploadFileAction, readBackBlazeFileAction],

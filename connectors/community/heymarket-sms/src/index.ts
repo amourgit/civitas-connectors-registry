@@ -10,10 +10,11 @@ import { chatStarted } from './lib/triggers/chat-started-';
 import { newOrUpdatedContact } from './lib/triggers/new-or-updated-contact';
 
 export const heymarketSms = createConnector({
+  requires: ['public-url'],
   displayName: 'Heymarket SMS',
   auth: heymarketSmsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/heymarket-sms.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/heymarket-sms.png',
+  authors: [],
   description:
     'Heymarket is a business texting platform that gives you the power to engage with people using shared inboxes. ',
   categories: [ConnectorCategory.COMMERCE],

@@ -8,12 +8,13 @@ import { newShopOrder } from './lib/triggers/new-shop-order';
 import { newSubscription } from './lib/triggers/new-subscription';
 
 export const koFi = createConnector({
+  requires: ['public-url'],
   displayName: 'Ko-fi',
   description:
     'Receive triggers for donations, subscriptions, commissions, and shop orders from Ko-fi.',
   auth: koFiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/ko-fi.png',
-  authors: ['zeiyre', 'sanket-a11y'],
+  logoUrl: 'asset:logos/ko-fi.png',
+  authors: [],
   categories: [ConnectorCategory.PAYMENT_PROCESSING],
   actions: [],
   triggers: [newDonation, newSubscription, newCommission, newShopOrder],

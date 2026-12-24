@@ -34,13 +34,14 @@ import { refundRequested } from './lib/triggers/refund-requested';
 export { qawafelAuth } from './lib/common/auth';
 
 export const qawafel = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Qawafel',
   description:
     "B2B marketplace and ZATCA-compliant document platform — sync products, orders, merchants and invoices with Saudi Arabia's leading wholesale network.",
   auth: qawafelAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/qawafel.jpg',
+  logoUrl: 'asset:logos/qawafel.jpg',
   categories: [ConnectorCategory.COMMERCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createProduct,
     updateProduct,

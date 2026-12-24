@@ -12,10 +12,11 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
 export const ninox = createConnector({
+  requires: ['files'],
 	displayName: 'Ninox',
 	auth: NinoxAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/ninox.png',
-	authors: ['Sanket6652'],
+	logoUrl: 'asset:logos/ninox.png',
+	authors: [],
 	actions: [
 		createRecord,
 		updateRecord,

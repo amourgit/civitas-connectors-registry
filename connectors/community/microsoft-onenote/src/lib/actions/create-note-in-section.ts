@@ -52,7 +52,7 @@ export const createNoteInSectionAction = createAction({
 </head>
 <body>
 	<h1>${title}</h1>
-	${content || '<p>New note created via Activepieces</p>'}
+	${content || '<p>New note created via the connector registry</p>'}
 </body>
 </html>`;
 

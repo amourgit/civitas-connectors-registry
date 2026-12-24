@@ -19,8 +19,8 @@ export const pushbullet = createConnector({
   description: 'Cross-device notification service',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: bushbulletAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pushbullet.png',
-  authors: ['sanket-a11y', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/pushbullet.png',
+  authors: [],
   actions: [
     sendALink,
     sendANote,

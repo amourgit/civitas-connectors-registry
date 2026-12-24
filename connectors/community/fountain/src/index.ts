@@ -18,11 +18,12 @@ import { fountainAuth } from './lib/auth';
 export const API_BASE_URL_DEFAULT = 'https://api.fountain.com';
 
 export const fountain = createConnector({
+  requires: ['public-url'],
   displayName: "Fountain",
   description: "Automate your complete HR hiring and onboarding workflow. Manage applicants, job openings, interview scheduling, and track progress through hiring stages with real-time webhooks.",
   auth: fountainAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/fountain.png",
-  authors: ["onyedikachi-david"],
+  logoUrl: "asset:logos/fountain.png",
+  authors: [],
   actions: [fountainCreateApplicant, fountainDeleteApplicant, fountainGetApplicantDetails, fountainGetInterviewSessions, fountainGetOpening, fountainGetStage, fountainListApplicants, fountainListOpenings, fountainListStages, fountainUpdateApplicant],
   triggers: [fountainApplicantWebhook, fountainWorkerWebhook, fountainCustomAttributeWebhook, fountainUniversalTasksWebhook],
 });

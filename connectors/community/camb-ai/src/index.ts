@@ -9,10 +9,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { cambaiAuth } from './lib/auth';
 
 export const cambAi = createConnector({
+  requires: ['files'],
     displayName: "Camb.AI",
     auth: cambaiAuth,
-    logoUrl: "https://cdn.activepieces.com/pieces/camb-ai.png",
-    authors: ['david-oluwaseun420','sanket-a11y'], 
+    logoUrl: "asset:logos/camb-ai.png",
+    authors: [], 
     categories:[ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
     actions: [
         createTextToSound,

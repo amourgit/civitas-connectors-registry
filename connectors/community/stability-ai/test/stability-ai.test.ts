@@ -133,7 +133,7 @@ function expectMultipartImageRequest({ index, path }: { index: number; path: str
   expect(request.url).toBe(`https://api.stability.ai${path}`);
   expect(request.headers).toEqual({
     Authorization: `Bearer ${API_KEY}`,
-    'stability-client-id': 'activepieces',
+    'stability-client-id': 'connector-registry',
     Accept: 'image/*',
   });
   expect(request.responseType).toBe('arraybuffer');
@@ -613,13 +613,13 @@ describe('Upscale Image', () => {
     expect(sendRequest).toHaveBeenCalledTimes(1);
   });
 
-  it('explains an image over the Activepieces file limit using the limit from the engine error', async () => {
+  it('explains an image over the the registry file limit using the limit from the engine error', async () => {
     respondPng();
     write.mockRejectedValueOnce(
       fileSizeError('{"message":"File size is larger than maximum supported size","currentFileSize":"25.7 MB","maximumSupportSize":"25 MB"}'),
     );
     await expect(runAction({ action: upscaleImage, propsValue: { mode: 'fast', image: PHOTO, output_format: 'png' } })).rejects.toThrow(
-      /generated the image and charged the credits, but the .* MB file is larger than the Activepieces file size limit \(25 MB\)\. Run the step again with Output Format set to WebP or JPEG\./,
+      /generated the image and charged the credits, but the .* MB file is larger than the the registry file size limit \(25 MB\)\. Run the step again with Output Format set to WebP or JPEG\./,
     );
   });
 
@@ -629,7 +629,7 @@ describe('Upscale Image', () => {
       fileSizeError('{"message":"File size is larger than maximum supported size","currentFileSize":"12 MB","maximumSupportSize":"10 MB"}'),
     );
     await expect(runAction({ action: upscaleImage, propsValue: { mode: 'fast', image: PHOTO } })).rejects.toThrow(
-      'larger than the Activepieces file size limit (10 MB).',
+      'larger than the the registry file size limit (10 MB).',
     );
   });
 
@@ -637,7 +637,7 @@ describe('Upscale Image', () => {
     respondPng();
     write.mockRejectedValueOnce(fileSizeError('File size is larger than maximum supported size'));
     const error = await runAction({ action: upscaleImage, propsValue: { mode: 'fast', image: PHOTO } }).catch((caught: unknown) => caught);
-    expect(error).toMatchObject({ message: expect.stringContaining('larger than the Activepieces file size limit. Run the step again') });
+    expect(error).toMatchObject({ message: expect.stringContaining('larger than the the registry file size limit. Run the step again') });
   });
 
   it('rethrows other storage errors unchanged', async () => {
@@ -749,7 +749,7 @@ describe('Creative Upscale (async)', () => {
     const error = await pending;
     expect(sendRequest).toHaveBeenCalledTimes(2);
     expect(error).toMatchObject({
-      message: expect.stringMatching(/larger than the Activepieces file size limit \(10 MB\)\. Run the step again with Output Format set to WebP or JPEG\.$/),
+      message: expect.stringMatching(/larger than the the registry file size limit \(10 MB\)\. Run the step again with Output Format set to WebP or JPEG\.$/),
     });
     expect(error).not.toMatchObject({ message: expect.stringContaining('Get Generation Result') });
   });

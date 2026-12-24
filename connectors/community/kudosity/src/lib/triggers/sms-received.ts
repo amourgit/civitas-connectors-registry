@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { kudosityAuth } from '../common/auth';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 export const smsReceived = createTrigger({
@@ -47,7 +47,7 @@ export const smsReceived = createTrigger({
         'Content-Type': 'application/json',
       },
       body: {
-        name: 'ActivePieces SMS Inbound Webhook',
+        name: `${CLIENT_NAME} SMS Inbound Webhook`,
         filter: {
           event_type: ['SMS_INBOUND'],
         },

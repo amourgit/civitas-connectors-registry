@@ -20,12 +20,13 @@ import { jumpcloudApi } from './lib/common/client';
 import { newObjectTrigger } from './lib/triggers/new-object';
 
 export const jumpcloud = createConnector({
+  requires: ['kv'],
     displayName: 'JumpCloud',
     description: 'Manage JumpCloud users, devices, groups and applications.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/jumpcloud.png',
+    logoUrl: 'asset:logos/jumpcloud.png',
     categories: [ConnectorCategory.DEVELOPER_TOOLS],
     auth: jumpcloudAuth,
-    authors: ['eliseukadesh67'],
+    authors: [],
     actions: [
         createObjectAction,
         updateObjectAction,

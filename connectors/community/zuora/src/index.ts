@@ -15,12 +15,12 @@ export const zuora = createConnector({
   auth: zuoraAuth,
   description:
     'Cloud-based subscription management platform that enables businesses to launch and monetize subscription services.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/zuora.png',
+  logoUrl: 'asset:logos/zuora.png',
   categories: [
     ConnectorCategory.SALES_AND_CRM,
     ConnectorCategory.PAYMENT_PROCESSING,
   ],
-  authors: ['kishanprmr'],
+  authors: [],
   actions: [
     createInvoiceAction,
     findAccountAction,

@@ -8,8 +8,8 @@ export const rapidtextAi = createConnector({
   displayName: 'RapidText AI',
   auth: rapidTextAiAuth,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/rapidtext-ai.png',
-  authors: ['kishanprmr'],
+  logoUrl: 'asset:logos/rapidtext-ai.png',
+  authors: [],
   actions: [generateArticleAction, sendPromptAction],
   triggers: [],
 });

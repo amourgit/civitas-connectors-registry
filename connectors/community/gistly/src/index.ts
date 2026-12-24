@@ -36,8 +36,8 @@ export const gistlyAuth = ConnectorAuth.SecretText({
 export const gistly = createConnector({
   displayName: 'Gistly',
   auth: gistlyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/gistly.svg',
-  authors: ['rafalzawadzki'],
+  logoUrl: 'asset:logos/gistly.svg',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.CONTENT_AND_FILES],
   description: 'The Gistly API now lives at Supadata. Use the Supadata piece instead.',
   deprecated: true,

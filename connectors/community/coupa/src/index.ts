@@ -22,9 +22,9 @@ export const coupa = createConnector({
   displayName: 'Coupa',
   description:
     'Business spend management — automate procurement, approvals, purchase orders, and ERP integrations with the Coupa Core API.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/coupa.png',
+  logoUrl: 'asset:logos/coupa.png',
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ['maurivan'],
+  authors: [],
   auth: coupaAuth,
   actions: [
     createObject,

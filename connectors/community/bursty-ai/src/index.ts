@@ -6,11 +6,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const burstyAi = createConnector({
   displayName: 'BurstyAI',
   auth: burstyAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bursty-ai.png',
+  logoUrl: 'asset:logos/bursty-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     "Automate content creation, SEO optimization, email outreach, and influencer partnerships with BurstyAI's no-code AI workflows.",
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [runWorkflow],
   triggers: [],
 });

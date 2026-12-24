@@ -16,12 +16,13 @@ import { bannerbearAuth } from './lib/auth';
 import { bannerbearClient } from './lib/common/client';
 
 export const bannerbear = createConnector({
+  requires: ['kv'],
   displayName: 'Bannerbear',
   description: 'Automate image generation',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/bannerbear.png',
+  logoUrl: 'asset:logos/bannerbear.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","OdaiAhmed99"],
+  authors: [],
   auth: bannerbearAuth,
   actions: [
     bannerbearCreateImageAction,

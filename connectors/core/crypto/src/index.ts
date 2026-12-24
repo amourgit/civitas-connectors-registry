@@ -9,12 +9,13 @@ import { base64Encode } from './lib/actions/base64-encode';
 import { openpgpEncrypt } from './lib/actions/openpgp-encrypt';
 
 export const Crypto = createConnector({
+  requires: ['files'],
   displayName: 'Crypto',
   description: 'Hash, sign and encode text, encrypt files and generate passwords',
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/crypto.svg',
+  logoUrl: 'asset:logos/new-core/crypto.svg',
   categories: [ConnectorCategory.CORE],
-  authors: ['AbdullahBitar', 'kishanprmr', 'abuaboud', 'matthieu-lombard', 'antonyvigouret', 'danielpoonwj', 'prasanna2000-max'],
+  authors: [],
   actions: [hashText, hmacSignature, rsaSignature, generatePassword, base64Decode, base64Encode, openpgpEncrypt],
   triggers: [],
 });

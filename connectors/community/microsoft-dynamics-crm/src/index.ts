@@ -48,12 +48,13 @@ import { dynamicsCRMAuth } from './lib/auth';
 import { dynamicsHostUrl } from './lib/common/host-url';
 
 export const microsoftDynamicsCrm = createConnector({
+  requires: ['kv'],
   displayName: 'Microsoft Dynamics CRM',
   auth: dynamicsCRMAuth,
   description:
     'Customer relationship management software package developed by Microsoft.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-dynamics-crm.png',
-  authors: ['kishanprmr'],
+  logoUrl: 'asset:logos/microsoft-dynamics-crm.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addNoteAction,

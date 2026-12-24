@@ -11,12 +11,13 @@ import { findMember } from './lib/actions/find-member';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const googlechat = createConnector({
+  requires: ['public-url'],
   displayName: 'Google Chat',
   auth: googleChatApiAuth,
   description: 'Google Chat is a messaging app that allows you to send and receive messages, create spaces, and more.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/googlechat.png',
+  logoUrl: 'asset:logos/googlechat.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ["gs03-dev", "onyedikachi-david"],
+  authors: [],
   actions: [
     sendAMessage,
     getDirectMessageDetails,

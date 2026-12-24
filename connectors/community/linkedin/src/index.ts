@@ -36,9 +36,9 @@ export const linkedin = createConnector({
   displayName: 'LinkedIn',
   description: 'Post to LinkedIn profiles and Company Pages',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/linkedin.png',
+  logoUrl: 'asset:logos/linkedin.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["aasimsani","kishanprmr","MoShizzle","khaledmashaly","abuaboud", "izdrail"],
+  authors: [],
   auth: linkedinAuth,
   actions: [
     createShareUpdate,

@@ -4,7 +4,7 @@
   "Connection": "Connection",
   "API Key": "API Key",
   "Your Alai API key.": "Your Alai API key.",
-  "\nTo get your Alai API key:\n\n1. Sign in at [app.getalai.com](https://app.getalai.com).\n2. Open the account menu and choose **API**.\n3. Click **Add new API key**, name it (for example \"Activepieces\") and copy the key.\n4. Paste it below.\n\nAPI calls use the same AI credits as the Alai app.\n": "\nTo get your Alai API key:\n\n1. Sign in at [app.getalai.com](https://app.getalai.com).\n2. Open the account menu and choose **API**.\n3. Click **Add new API key**, name it (for example \"Activepieces\") and copy the key.\n4. Paste it below.\n\nAPI calls use the same AI credits as the Alai app.\n",
+  "\nTo get your Alai API key:\n\n1. Sign in at [app.getalai.com](https://app.getalai.com).\n2. Open the account menu and choose **API**.\n3. Click **Add new API key**, name it (for example \"the registry\") and copy the key.\n4. Paste it below.\n\nAPI calls use the same AI credits as the Alai app.\n": "\nTo get your Alai API key:\n\n1. Sign in at [app.getalai.com](https://app.getalai.com).\n2. Open the account menu and choose **API**.\n3. Click **Add new API key**, name it (for example \"the registry\") and copy the key.\n4. Paste it below.\n\nAPI calls use the same AI credits as the Alai app.\n",
   "Generate Presentation": "Generate Presentation",
   "Generate Presentation (Agent)": "Generate Presentation (Agent)",
   "Add Slide (Agent)": "Add Slide (Agent)",

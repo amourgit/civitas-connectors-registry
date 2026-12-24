@@ -57,8 +57,8 @@ import { getAdSchedule } from './lib/actions/get-ad-schedule';
 export const twitch = createConnector({
   displayName: 'Twitch',
   auth: twitchAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/twitch.png',
-  authors: ['arinmakk', 'sanket-a11y', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/twitch.png',
+  authors: [],
   description:
     "Twitch is the world's leading live streaming platform for gamers and the things we love!",
   actions: [

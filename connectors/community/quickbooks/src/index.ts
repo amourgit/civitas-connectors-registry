@@ -26,8 +26,8 @@ import { quickbooksAuth } from './lib/auth';
 export const quickbooks = createConnector({
   displayName: "QuickBooks Online",
   auth: quickbooksAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/quickbooks.png",
-  authors: ['onyedikachi-david', 'sanket-a11y', 'Talaljaber'],
+  logoUrl: "asset:logos/quickbooks.png",
+  authors: [],
   actions: [
     findInvoiceAction,
     findCustomerAction,

@@ -41,8 +41,8 @@ export const mySendingBoxPieceAuth = ConnectorAuth.CustomAuth({
 export const mysendingbox = createConnector({
   displayName: 'Mysendingbox',
   auth: mySendingBoxPieceAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mysendingbox.png',
-  authors: ['Blightwidow'],
+  logoUrl: 'asset:logos/mysendingbox.png',
+  authors: [],
   actions: [
     createCustomApiCallAction({
       baseUrl: () => {

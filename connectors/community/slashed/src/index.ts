@@ -20,9 +20,9 @@ export const slashed = createConnector({
   displayName: 'SlashedCloud',
   description: 'AV1 video encoding and transcoding via slashed.cloud.',
   auth: slashedAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/slashed.png',
+  logoUrl: 'asset:logos/slashed.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     encodeVideoAction,
     createCustomApiCallAction({

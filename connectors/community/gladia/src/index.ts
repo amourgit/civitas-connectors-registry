@@ -8,9 +8,9 @@ import { gladiaAuth } from './lib/common/auth';
 export const gladia = createConnector({
   displayName: 'Gladia',
   auth: gladiaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/gladia.png',
+  logoUrl: 'asset:logos/gladia.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createTranscription,
     uploadAFile,

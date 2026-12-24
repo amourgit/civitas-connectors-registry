@@ -10,12 +10,13 @@ import { newMergedDocument } from './lib/triggers/new-merged-document';
 import { newMergedRoute } from './lib/triggers/new-merged-route';
 
 export const documerge = createConnector({
+  requires: ['files', 'public-url'],
   displayName: 'DocuMerge',
   description: 'Merge and generate documents with dynamic data',
   auth: documergeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/documerge.png',
+  logoUrl: 'asset:logos/documerge.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [combineFiles, convertFileToPdf, createDataRouteMerge, createDocumentMerge, splitPdf],
   triggers: [newMergedDocument, newMergedRoute],
 });

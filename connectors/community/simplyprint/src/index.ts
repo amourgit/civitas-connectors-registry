@@ -86,13 +86,14 @@ import { customApiCallAction } from './lib/actions/custom-api-call';
 import { allTriggers } from './lib/trigger/catalog';
 
 export const simplyprint = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'SimplyPrint',
   description:
     '3D printer fleet management: monitor printers, manage the print queue, track filament, and automate print jobs.',
   auth: simplyprintAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/simplyprint.png',
+  logoUrl: 'asset:logos/simplyprint.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['SimplyPrint'],
+  authors: [],
   actions: [
     listPrintersAction,
     getFarmOverviewAction,

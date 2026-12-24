@@ -19,9 +19,9 @@ export const twenty = createConnector({
   displayName: 'Twenty',
   description: 'Open-source CRM platform.',
   auth: twentyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/twenty.png',
+  logoUrl: 'asset:logos/twenty.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['Akash5908'],
+  authors: [],
   actions: [
     createContactAction,
     createCompanyAction,

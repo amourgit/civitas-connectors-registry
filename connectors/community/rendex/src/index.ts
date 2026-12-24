@@ -20,13 +20,14 @@ import { listWatchRuns } from './lib/actions/list-watch-runs';
 import { newWatchChange } from './lib/triggers/new-watch-change';
 
 export const rendex = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Rendex',
   description:
     'Render HTML, a URL or Markdown to an image or PDF, extract page content, create render links and branded documents, and watch web pages for changes.',
   auth: rendexAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/rendex.png',
+  logoUrl: 'asset:logos/rendex.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['Dan425953'],
+  authors: [],
   actions: [
     renderToImage,
     renderScreenshot,

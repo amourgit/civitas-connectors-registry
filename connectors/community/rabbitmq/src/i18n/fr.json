@@ -42,7 +42,6 @@
   "The data to send": "Les données à envoyer",
   "Ask the broker to write the message to disk so it survives a broker restart (only on durable queues).": "Demande au broker d'écrire le message sur le disque afin qu'il survive à un redémarrage du broker (uniquement sur les files d'attente durables).",
   "MIME type set on the message. Defaults to application/json, or text/plain when the data is plain text.": "Type MIME défini sur le message. Par défaut application/json, ou text/plain lorsque les données sont du texte brut.",
-  "Optional message headers as a JSON object, for example {\"source\": \"activepieces\"}.": "En-têtes de message facultatifs sous forme d'objet JSON, par exemple {\"source\": \"activepieces\"}.",
   "The name of the queue to send the message to. It must already exist.": "Le nom de la file d'attente à laquelle envoyer le message. Elle doit déjà exister.",
   "Exact name of an existing queue.": "Nom exact d'une file d'attente existante.",
   "Message body. A valid JSON string is sent as application/json, anything else as text/plain.": "Corps du message. Une chaîne JSON valide est envoyée comme application/json, tout autre contenu comme text/plain.",

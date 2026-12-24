@@ -6,8 +6,7 @@ import {
 import {
   Property,
   TriggerStrategy,
-  createTrigger,
-} from '@civitas/connector-sdk';
+  createTrigger, CLIENT_NAME } from '@civitas/connector-sdk';
 import { endpoint, kizeoFormsCommon } from '../common';
 import { kizeoFormsAuth } from '../..';
 
@@ -81,7 +80,7 @@ export const eventOnDataUpdated = createTrigger({
         url: webhookUrl,
         http_verb: 'POST',
         body_content_choice: 'json_v4',
-        third_party: 'ActivePieces ',
+        third_party: `${CLIENT_NAME} `,
         third_party_id: workflowId,
       },
       headers: {

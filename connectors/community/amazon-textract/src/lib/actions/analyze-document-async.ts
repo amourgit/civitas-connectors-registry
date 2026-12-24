@@ -31,7 +31,7 @@ export const analyzeDocumentAsync = createAction({
   audience: 'both',
   usageHints: {
     description:
-      'Analyze a multi-page or single-page PDF, TIFF, JPEG or PNG with AWS Textract and return its text, forms, tables, signatures and answers to optional questions: one queryResults row per question with the answer from the first page that has one, and the answer from every page, with its confidence, in its answers list. Use it for multi-page documents, which the synchronous Analyze Document action cannot handle. Set source to "file" and pass the file, or to "s3" and pass the path of an object already in the bucket. With a file, the step uploads a temporary copy to the bucket under activepieces-textract-uploads/, analyzes it, then deletes the copy; if the delete fails, the copy stays and warnings names it. It waits up to 5 minutes for the job. Safe to retry. For an S3 file, the same deduplication token with the same inputs within 7 days returns the first job; the token cannot be combined with a file upload.',
+      'Analyze a multi-page or single-page PDF, TIFF, JPEG or PNG with AWS Textract and return its text, forms, tables, signatures and answers to optional questions: one queryResults row per question with the answer from the first page that has one, and the answer from every page, with its confidence, in its answers list. Use it for multi-page documents, which the synchronous Analyze Document action cannot handle. Set source to "file" and pass the file, or to "s3" and pass the path of an object already in the bucket. With a file, the step uploads a temporary copy to the bucket under connector-textract-uploads/, analyzes it, then deletes the copy; if the delete fails, the copy stays and warnings names it. It waits up to 5 minutes for the job. Safe to retry. For an S3 file, the same deduplication token with the same inputs within 7 days returns the first job; the token cannot be combined with a file upload.',
     idempotent: true,
   },
   props: {
@@ -512,7 +512,7 @@ const MIN_JOB_WAIT_MS = 60 * 1000;
 const SLOW_UPLOAD_MESSAGE =
   'Uploading the file took over 6 minutes, so this step has too little time left to wait for the analysis. Upload it to S3 first and set Document Source to "File already in S3", or use a smaller file.';
 const STEP_RESULTS_WAIT_MS = 8 * 60 * 1000;
-const UPLOAD_KEY_PREFIX = 'activepieces-textract-uploads';
+const UPLOAD_KEY_PREFIX = 'connector-textract-uploads';
 const UPLOAD_PART_SIZE = 5 * 1024 * 1024;
 const UPLOAD_READ_SIZE = 1024 * 1024;
 const BUCKET_NAME_REGEX = /^[a-zA-Z0-9._-]{3,255}$/;

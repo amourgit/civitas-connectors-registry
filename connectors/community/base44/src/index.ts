@@ -14,9 +14,9 @@ export const base44 = createConnector({
   displayName: "Base44",
   description: "Build and manage custom apps with databases and entities",
   auth: base44Auth,
-  logoUrl: "https://cdn.activepieces.com/pieces/base44.png",
+  logoUrl: "asset:logos/base44.png",
   categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.PRODUCTIVITY],
-  authors: ["onyedikachi-david", "OdaiAhmed99"],
+  authors: [],
   actions: [
     createEntity,
     findEntity,

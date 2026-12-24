@@ -9,9 +9,9 @@ export const cometapi = createConnector({
   description:
     'Access multiple AI models through CometAPI - unified interface for GPT, Claude, Gemini, and more.',
   auth: cometApiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/cometapi.png',
+  logoUrl: 'asset:logos/cometapi.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['TensorNull'],
+  authors: [],
   actions: [
     askCometApiAction,
     createCustomApiCallAction({

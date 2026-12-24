@@ -8,9 +8,9 @@ export const clearout = createConnector({
   displayName: 'Clearout',
   description: 'Bulk email validation and verification',
   auth: clearoutAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/clearout.png',
+  logoUrl: 'asset:logos/clearout.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ["joeworkman","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     instantVerifyAction,
     createCustomApiCallAction({

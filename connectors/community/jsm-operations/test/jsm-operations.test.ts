@@ -446,7 +446,7 @@ describe('Create Alert', () => {
                         { type: 'user', name: 'jane@acme.com' },
                     ],
                     extraProperties: { region: 'eu' },
-                    user: 'Activepieces',
+                    user: 'Example',
                 },
             }),
         );
@@ -456,7 +456,7 @@ describe('Create Alert', () => {
         expect(create.body).toEqual({
             message: 'CPU high',
             priority: 'P3',
-            user: 'Activepieces',
+            user: 'Example',
             responders: [
                 { name: 'Ops', type: 'team' },
                 { username: 'jane@acme.com', type: 'user' },

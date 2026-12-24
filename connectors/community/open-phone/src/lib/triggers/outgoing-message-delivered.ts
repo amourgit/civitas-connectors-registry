@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { openPhoneAuth } from '../auth';
 import {
@@ -47,7 +47,7 @@ export const outgoingMessageDelivered = createTrigger({
       url: context.webhookUrl,
       events: ['message.delivered'],
       resourceIds: phoneNumbers ? [phoneNumbers as string] : ['*'],
-      label: 'Activepieces Outgoing Message Delivered Trigger',
+      label: `${CLIENT_NAME} Outgoing Message Delivered Trigger`,
       status: 'enabled',
     };
 

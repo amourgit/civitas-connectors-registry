@@ -9,9 +9,9 @@ export const giftbit = createConnector({
   displayName: "Giftbit",
   description: "Send digital gift cards and rewards to recipients via email.",
   auth: giftbitAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/giftbit.png",
+  logoUrl: "asset:logos/giftbit.png",
   categories: [ConnectorCategory.MARKETING],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [sendReward],
   triggers: [],
 });

@@ -12,11 +12,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const paywhirl = createConnector({
   displayName: 'Paywhirl',
   auth: paywhirlAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/paywhirl.png',
+  logoUrl: 'asset:logos/paywhirl.png',
   description:
     'PayWhirls intuitive tools make recurring billing easy. Sell subscriptions, pre-orders, payment plans, or whatever billing arrangements you can dream up.',
   categories: [ConnectorCategory.ACCOUNTING, ConnectorCategory.PAYMENT_PROCESSING],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     cancelSubscription,
     createCustomer,

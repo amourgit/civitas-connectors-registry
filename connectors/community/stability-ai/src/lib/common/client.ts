@@ -5,7 +5,7 @@ import {
   HttpRequest,
   HttpResponse,
 } from '@civitas/connector-common';
-import { FilesService } from '@civitas/connector-sdk';
+import { FilesService, CLIENT_NAME } from '@civitas/connector-sdk';
 
 class StabilityAiError extends Error {
   readonly status: number | undefined;
@@ -329,7 +329,7 @@ async function saveFile({ files, fileName, data }: SaveFileParams): Promise<stri
     if (error instanceof Error && isFileSizeError(error)) {
       const sizeMb = Math.ceil((data.length / BYTES_PER_MB) * 100) / 100;
       const maximum = readMaximumFileSize(error);
-      const limit = maximum === null ? 'the Activepieces file size limit' : `the Activepieces file size limit (${maximum})`;
+      const limit = maximum === null ? 'the the registry file size limit' : `the the registry file size limit (${maximum})`;
       throw new StabilityResultTooLargeError({
         message: `Stability AI generated the image and charged the credits, but the ${sizeMb} MB file is larger than ${limit}. Run the step again with Output Format set to WebP or JPEG.`,
       });
@@ -443,7 +443,7 @@ async function startAndMaybeWait({ apiKey, path, fields, files, fileNamePrefix, 
 }
 
 const API_BASE_URL = 'https://api.stability.ai';
-const CLIENT_ID = 'activepieces';
+const CLIENT_ID = CLIENT_NAME;
 const JSON_TIMEOUT_MS = 60_000;
 const IMAGE_TIMEOUT_MS = 150_000;
 const POLL_INTERVAL_MS = 10_000;

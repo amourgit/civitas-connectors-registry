@@ -66,7 +66,7 @@ export const newConversation = createTrigger({
         queryParams: { api_key: apiKey },
         body: {
           endpoint: webhookUrl,
-          name: 'Activepieces Conversation Webhook',
+          name: 'Example Conversation Webhook',
           enabled: true,
         },
         headers: {

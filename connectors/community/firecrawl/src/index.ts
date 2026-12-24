@@ -26,11 +26,12 @@ import { firecrawlAuth } from './lib/auth';
 
 
 export const firecrawl = createConnector({
+  requires: ['files', 'public-url'],
   displayName: 'Firecrawl',
   description: 'The context API to search, scrape, and interact with the web at scale.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/firecrawl.png',
+  logoUrl: 'asset:logos/firecrawl.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["geekyme-fsmk", "geekyme", "arinmakk"],
+  authors: [],
   auth: firecrawlAuth,
   actions: [
     scrape,

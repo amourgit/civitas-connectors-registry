@@ -74,12 +74,13 @@ async function buildCustomApiAuthHeader(auth: BaserowAuthValue): Promise<{ Autho
 }
 
 export const baserow = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Baserow',
   description: 'Open-source online database tool, alternative to Airtable',
   auth: baserowAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/baserow.png',
+  logoUrl: 'asset:logos/baserow.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["kishanprmr", "MoShizzle", "abuaboud", 'bst1n', 'sanket-a11y', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createRowAction,
     getRowAction,

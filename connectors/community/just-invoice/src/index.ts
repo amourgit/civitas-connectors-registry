@@ -7,8 +7,8 @@ export const justInvoice = createConnector({
   displayName: "JustInvoice",
   description: "Create and manage invoices with JustInvoice API",
   auth: justInvoiceAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/just-invoice.png",
-  authors: ['onyedikachi-david'],
+  logoUrl: "asset:logos/just-invoice.png",
+  authors: [],
   actions: [actions.createInvoice, actions.getInvoice, actions.markInvoiceFinal, actions.markInvoiceCancelled, actions.markInvoicePaid, actions.deleteInvoice],
   triggers: [],
 });

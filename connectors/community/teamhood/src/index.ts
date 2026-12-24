@@ -20,9 +20,9 @@ export const teamhood = createConnector({
   description:
     'Visual project management for boards, tasks, and timelogs in Teamhood.',
   auth: teamhoodAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/teamhood.png',
+  logoUrl: 'asset:logos/teamhood.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createItemAction,
     updateItemAction,

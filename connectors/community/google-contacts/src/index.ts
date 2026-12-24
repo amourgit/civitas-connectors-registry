@@ -28,7 +28,7 @@ import { googleContactNewOrUpdatedContact } from './lib/trigger/new-contact';
 import { googleContactsAuth } from './lib/auth';
 
 export const googleContacts = createConnector({
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-contacts.png',
+  logoUrl: 'asset:logos/google-contacts.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     googleContactsAddContactAction,
@@ -70,15 +70,7 @@ export const googleContacts = createConnector({
   displayName: 'Google Contacts',
   description: 'Stay connected and organized',
 
-  authors: [
-    'Abdallah-Alwarawreh',
-    'Salem-Alaa',
-    'kishanprmr',
-    'MoShizzle',
-    'khaledmashaly',
-    'abuaboud',
-    'ikus060',
-  ],
+  authors: [],
   triggers: [googleContactNewOrUpdatedContact],
   auth: googleContactsAuth,
 });

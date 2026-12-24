@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod } from '@civitas/connector-common';
 import { openPhoneAuth } from '../auth';
 import {
@@ -51,7 +51,7 @@ export const incomingCallCompleted = createTrigger({
       url: context.webhookUrl,
       events: ['call.completed'],
       resourceIds: phoneNumbers ? [phoneNumbers as string] : ['*'],
-      label: 'Activepieces Incoming Call Completed Trigger',
+      label: `${CLIENT_NAME} Incoming Call Completed Trigger`,
       status: 'enabled',
     };
 

@@ -18,13 +18,14 @@ export const joggAiAuth = ConnectorAuth.SecretText({
 });
 
 export const joggAi = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'JoggAI',
   description:
     'AI-powered content creation platform for generating avatar photos, videos, and product content using advanced AI technology.',
   auth: joggAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/jogg-ai.png',
+  logoUrl: 'asset:logos/jogg-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.MARKETING],
-  authors: ['fortunamide', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createAiAvatarPhoto,
     createAvatarVideo,

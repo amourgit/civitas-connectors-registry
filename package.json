@@ -2,7 +2,7 @@
   "name": "civitas-connectors-registry",
   "version": "1.0.0",
   "private": true,
-  "description": "Registre de connecteurs autonome (SDK, 764 connecteurs, runtime et API HTTP) extrait d'Activepieces",
+  "description": "Registre de connecteurs autonome : SDK, 764 connecteurs, runtime et API HTTP (dérivé d'un projet open source MIT, voir NOTICE.md)",
   "license": "MIT",
   "workspaces": [
     "packages/*",
@@ -23,7 +23,9 @@
     "new:connector": "node tools/create-connector.mjs",
     "sync:paths": "node tools/sync-paths.mjs",
     "serve": "node packages/registry/dist/src/cli.js serve",
-    "list": "node packages/registry/dist/src/cli.js list"
+    "list": "node packages/registry/dist/src/cli.js list",
+    "check:brand": "tools/check-denylist.sh",
+    "fetch:logos": "node tools/fetch-logos.mjs"
   },
   "devDependencies": {
     "@types/node": "24.11.0",

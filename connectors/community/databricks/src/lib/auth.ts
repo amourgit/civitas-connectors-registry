@@ -8,7 +8,7 @@ import { databricksApi } from './common/api';
 
 export const databricksAuth = ConnectorAuth.CustomAuth({
   displayName: 'Service Principal',
-  description: `Connect with a Databricks service principal (OAuth machine-to-machine). Activepieces exchanges the client ID and secret for short-lived access tokens automatically.
+  description: `Connect with a Databricks service principal (OAuth machine-to-machine). The registry exchanges the client ID and secret for short-lived access tokens automatically.
 
 1. In your Databricks workspace, open **Settings → Identity and access → Service principals** and add (or pick) a service principal.
 2. On the service principal's **Secrets** tab, click **Generate secret** and copy the **Client ID** and **Secret**.

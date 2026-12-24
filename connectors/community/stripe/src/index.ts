@@ -144,22 +144,12 @@ export const stripeAuth = ConnectorAuth.SecretText({
 });
 
 export const stripe = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Stripe',
   description: 'Online payment processing for internet businesses',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/stripe.png',
-  authors: [
-    'lldiegon',
-    'doskyft',
-    'kishanprmr',
-    'MoShizzle',
-    'AbdulTheActivePiecer',
-    'khaledmashaly',
-    'abuaboud',
-    'Prabhukiran161',
-    'sanket-a11y',
-    'ibrahim-abuznaid',
-  ],
+  logoUrl: 'asset:logos/stripe.png',
+  authors: [],
   categories: [ConnectorCategory.COMMERCE, ConnectorCategory.PAYMENT_PROCESSING],
   auth: stripeAuth,
   actions: [

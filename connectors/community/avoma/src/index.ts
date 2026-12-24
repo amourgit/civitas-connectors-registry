@@ -10,12 +10,13 @@ import { meetingCancelled } from "./lib/triggers/meeting-cancelled";
 import { avomaCommon } from "./lib/common";
 
     export const avoma = createConnector({
+  requires: ['public-url'],
       displayName: 'Avoma',
       description:
         'Avoma is an AI Meeting Assistant that automatically records, transcribes, and summarizes your meetings.',
       auth: avomaCommon.avomaAuth,
-      logoUrl: 'https://cdn.activepieces.com/pieces/avoma.png',
-      authors: ["fortunamide", "onyedikachi-david"],
+      logoUrl: 'asset:logos/avoma.png',
+      authors: [],
       actions: [createCall, getMeetingRecording, getMeetingTranscription],
       triggers: [newNote, newMeetingScheduled, meetingRescheduled, meetingCancelled]
     });

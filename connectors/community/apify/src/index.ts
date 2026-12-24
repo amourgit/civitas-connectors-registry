@@ -76,12 +76,13 @@ export const apifyAuth = ConnectorAuth.CustomAuth({
 });
 
 export const apify = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Apify',
   description: 'Access Apify tools for web scraping, data extraction, and automation.',
   auth: apifyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/apify.png',
+  logoUrl: 'asset:logos/apify.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['buttonsbond'],
+  authors: [],
   actions: [getDatasetItems, runActor, runTask, getKeyValueStoreRecord, scrapeSingleUrl,
     // audience:'ai' atomics
     apifyRunActor,

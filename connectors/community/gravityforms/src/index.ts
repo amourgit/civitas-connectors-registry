@@ -6,12 +6,13 @@ import { gravityFormsClient } from './lib/common/client';
 import { newSubmissionTrigger } from './lib/triggers/new-submission';
 
 export const gravityforms = createConnector({
+  requires: ['public-url'],
   displayName: 'Gravity Forms',
   description: 'Build and publish your WordPress forms',
 
   auth: gravityFormsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/gravityforms.svg',
-  authors: ["Abdallah-Alwarawreh","kishanprmr","MoShizzle","abuaboud"],
+  logoUrl: 'asset:logos/gravityforms.svg',
+  authors: [],
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     ...gravityFormsAiActions,

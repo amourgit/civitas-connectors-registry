@@ -2,7 +2,7 @@ import {
 	httpClient,
 	HttpMethod,
 } from '@civitas/connector-common';
-import { FilesService } from '@civitas/connector-sdk';
+import { FilesService, CLIENT_NAME } from '@civitas/connector-sdk';
 import Ajv from 'ajv';
 import { randomUUID } from 'crypto';
 
@@ -188,7 +188,7 @@ const JOB_NAMES: Record<'extract' | 'crawl', string> = {
   crawl: 'Crawl',
 };
 
-export const FIRECRAWL_ORIGIN = 'activepieces';
+export const FIRECRAWL_ORIGIN = CLIENT_NAME;
 
 export type CrawlStatusPage = {
   data?: Record<string, unknown>[];

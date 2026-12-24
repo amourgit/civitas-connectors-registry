@@ -117,11 +117,12 @@ export const xeroAuth = ConnectorAuth.OAuth2({
 });
 
 export const xero = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Xero',
   description: 'Beautiful accounting software',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/xero.png',
-  authors: ['kanarelo', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'thejaachi', 'Talaljaber'],
+  logoUrl: 'asset:logos/xero.png',
+  authors: [],
   categories: [ConnectorCategory.ACCOUNTING],
   auth: xeroAuth,
   actions: [

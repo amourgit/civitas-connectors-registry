@@ -9,9 +9,9 @@ export const flowParser = createConnector({
   displayName: 'FlowParser',
   description: 'Upload, process, and manage documents programmatically with FlowParser\'s REST API.',
   auth: flowParserAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/flow-parser.png',
+  logoUrl: 'asset:logos/flow-parser.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [uploadDocument],
   triggers: [newParsedDocumentByTemplate, newParsedDocumentFound],
 });

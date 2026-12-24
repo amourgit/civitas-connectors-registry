@@ -11,11 +11,12 @@ export type StableDiffusionAuthType = {
 };
 
 export const stableDiffusion = createConnector({
+  requires: ['files'],
   displayName: 'Stable Dffusion web UI',
   description: 'A web interface for Stable Diffusion',
   auth: stableDiffusionAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/stable-diffusion-webui.png',
-  authors: ['AdamSelene', 'abuaboud'],
+  logoUrl: 'asset:logos/stable-diffusion-webui.png',
+  authors: [],
   actions: [textToImage],
   triggers: [],
 });

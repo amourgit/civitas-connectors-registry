@@ -17,13 +17,14 @@ import { jsmClient } from './lib/common/client';
 import { newRequestTrigger } from './lib/triggers/new-request';
 
 export const jiraServiceManagement = createConnector({
+  requires: ['kv'],
 	displayName: 'Jira Service Management',
 	description:
 		'Service desk for IT and support teams: customer requests, comments, approvals, customers and queues. Works with Jira Cloud and Jira Data Center. For alerts and on-call, use Jira Service Management Operations.',
-	logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
+	logoUrl: 'asset:logos/jira.png',
 	categories: [ConnectorCategory.CUSTOMER_SUPPORT],
 	auth: jsmAuth,
-	authors: ['ibrahim-abuznaid'],
+	authors: [],
 	actions: [
 		createRequestAction,
 		getRequestAction,

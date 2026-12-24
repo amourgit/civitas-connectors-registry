@@ -57,12 +57,13 @@ export const connectucAuth = ConnectorAuth.OAuth2({
 });
 
 export const connectuc = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "ConnectUC",
   description: 'Business phone system for calls, texts and contacts.',
   categories: [ConnectorCategory.COMMUNICATION],
   auth: connectucAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/connectuc.png",
-  authors: ['dranes'],
+  logoUrl: "asset:logos/connectuc.png",
+  authors: [],
   actions: [createContactAction, doNotDisturbAction, findCdrAction, initiateCallAction, sendSmsAction, updateCdrAction],
   triggers: [newRecording, newCallTranscription, newCallSummary, newCdr, newIncomingCall, newOutgoingCall, newVoicemail, newSms],
 });

@@ -15,11 +15,12 @@ import { getFunnel } from './lib/actions/get-funnel';
 import { lightfunnelsAuth } from './lib/auth';
 
 export const lightfunnels = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Lightfunnels',
   auth: lightfunnelsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/lightfunnels.png',
+  logoUrl: 'asset:logos/lightfunnels.png',
   categories: [ConnectorCategory.SALES_AND_CRM, ConnectorCategory.COMMERCE],
-  authors: ['aminefrira','sanket-a11y'],
+  authors: [],
   actions: [
     listProducts,
     getProduct,

@@ -10,11 +10,11 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const lofty = createConnector({
   displayName: 'Lofty',
   auth: loftyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/lofty.png',
+  logoUrl: 'asset:logos/lofty.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
   description:
     'Lofty is a product of the technology company Lofty Inc, which offers a complete tech solution for real estate agents.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createLead,
     createTransaction,

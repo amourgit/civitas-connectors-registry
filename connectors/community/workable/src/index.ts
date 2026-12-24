@@ -71,11 +71,12 @@ export const workableCustomApiCall = createAction({
 });
 
 export const workable = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Workable',
   auth: workableAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/workable.png',
+  logoUrl: 'asset:logos/workable.png',
   categories: [ConnectorCategory.HUMAN_RESOURCES],
-  authors: ['Cloudieunnie', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     getCandidate,
     getMembers,

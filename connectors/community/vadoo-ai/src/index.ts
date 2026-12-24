@@ -9,9 +9,9 @@ import { vadooAiAuth } from './lib/auth';
 export const vadooAi = createConnector({
   displayName: 'Vadoo AI',
   auth: vadooAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/vadoo-ai.png',
+  logoUrl: 'asset:logos/vadoo-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['fortunamide'],
+  authors: [],
   actions: [
     generateVideo,
     generatePodcast,

@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
 function cleanQueryParams(
@@ -63,7 +64,7 @@ export const xquikCommon = {
   config: {
     apiContract: '2026-04-29',
     baseUrl: 'https://xquik.com/api/v1',
-    userAgent: 'activepieces-xquik/0.0.1',
+    userAgent: `${CLIENT_NAME}-xquik/0.0.1`,
   },
   utils: {
     cleanQueryParams,

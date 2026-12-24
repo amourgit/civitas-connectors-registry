@@ -30,11 +30,12 @@ export const twilioAuth = ConnectorAuth.BasicAuth({
 });
 
 export const twilio = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Twilio',
   description:
     'Cloud communications platform for building SMS, Voice & Messaging applications',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/twilio.png',
+  logoUrl: 'asset:logos/twilio.png',
   auth: twilioAuth,
   categories: [ConnectorCategory.COMMUNICATION],
   actions: [
@@ -55,7 +56,7 @@ export const twilio = createConnector({
       }),
     }),
   ],
-  authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   triggers: [twilioNewIncomingSms,
     twilioNewPhoneNumber,
     twilioNewRecording,

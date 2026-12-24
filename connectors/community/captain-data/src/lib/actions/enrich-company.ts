@@ -18,7 +18,7 @@ export const enrichCompany = createAction({
   props: {
     li_company_url: Property.ShortText({
       displayName: 'LinkedIn Company URL',
-      description: 'e.g. https://www.linkedin.com/company/activepieces',
+      description: 'e.g. https://www.linkedin.com/company/example-company',
       required: true,
     }),
   },

@@ -98,10 +98,11 @@ for the list of available endpoints.
 `
 
 export const elevenlabs = createConnector({
+  requires: ['files'],
   displayName: 'ElevenLabs',
   auth: elevenlabsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/elevenlabs.png',
-  authors: ['pfernandez98'],
+  logoUrl: 'asset:logos/elevenlabs.png',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description: 'AI Voice Generator & Text to Speech',
   actions: [

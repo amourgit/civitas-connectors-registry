@@ -8,10 +8,10 @@ export const xml = createConnector({
   displayName: 'XML',
   description: 'Extensible Markup Language for storing and transporting data',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/xml.png',
+  logoUrl: 'asset:logos/xml.png',
   categories: [ConnectorCategory.CORE],
   auth: ConnectorAuth.None(),
-  authors: ["Willianwg","kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: [],
   actions: [convertJsonToXml, convertXmlToJson, createXml],
   triggers: [],
 });

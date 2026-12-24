@@ -138,7 +138,7 @@ function idempotencyKey({ override, runId, stepName, operation, input }: { overr
     return custom.slice(0, MAX_IDEMPOTENCY_KEY);
   }
   const digest = crypto.createHash('sha256').update(`${runId}|${stepName}|${operation}|${canonical(input)}`).digest('hex').slice(0, 40);
-  return `activepieces:${operation}:${digest}`.slice(0, MAX_IDEMPOTENCY_KEY);
+  return `connector:${operation}:${digest}`.slice(0, MAX_IDEMPOTENCY_KEY);
 }
 
 function futureIso({ value, now = Date.now() }: { value: unknown; now?: number }): string {

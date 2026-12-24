@@ -53,8 +53,8 @@ export const couchbasePiece = createConnector({
   displayName: 'Couchbase',
   description: 'NoSQL document database for modern applications',
   auth: couchbaseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/couchbase.png',
-  authors: ['chedim', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/couchbase.png',
+  authors: [],
   actions,
   triggers: [],
 });

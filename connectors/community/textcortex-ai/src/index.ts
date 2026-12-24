@@ -17,9 +17,9 @@ export const textcortexAi = createConnector({
   displayName: 'TextCortex AI',
   description: 'AI-powered writing assistant for content creation, code generation, translations, and more using multiple AI models.',
   auth: textcortexAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/textcortex-ai.png',
+  logoUrl: 'asset:logos/textcortex-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['owuzo', 'onyedikachi-david'],
+  authors: [],
   actions: [
     sendPrompt,
     createParaphrase,

@@ -15,8 +15,8 @@ export const splitwise = createConnector({
   auth: splitwiseAuth,
   description: "Splitwise is a expense splitting app that helps you track and settle bills with friends, family, and roommates.",
   categories: [ConnectorCategory.ACCOUNTING],
-  logoUrl: "https://cdn.activepieces.com/pieces/splitwise.png",
-  authors: ["onyedikachi-david"],
+  logoUrl: "asset:logos/splitwise.png",
+  authors: [],
   actions: [createExpenseAction],
   triggers: [newExpenseTrigger],
 });

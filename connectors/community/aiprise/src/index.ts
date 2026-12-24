@@ -24,10 +24,10 @@ export const aiprise = createConnector({
   displayName: 'AiPrise',
   description:
     'KYC, KYB, and fraud prevention platform — verify user identities, onboard businesses, run AML/sanctions checks, and detect fraud signals.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/aiprise.png',
+  logoUrl: 'asset:logos/aiprise.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: aipriseAuth,
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     runUserVerificationProfileAction,
     getVerificationUrlAction,

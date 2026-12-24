@@ -13,9 +13,9 @@ export const oracleDatabase = createConnector({
   displayName: 'Oracle Database',
   description: 'Enterprise-grade relational database',
   auth: oracleDbAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/oracle-database.png',
+  logoUrl: 'asset:logos/oracle-database.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['Prabhukiran161', 'onyedikachi-david', 'sanket-a11y'],
+  authors: [],
   actions: [
     insertRowAction,
     insertRowsAction,

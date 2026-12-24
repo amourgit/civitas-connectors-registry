@@ -10,9 +10,9 @@ export const robolly = createConnector({
   description: 'Robolly is the all‑in‑one service for personalized image, video & PDF generation with API',
 
   auth: robollyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/robolly.png',
+  logoUrl: 'asset:logos/robolly.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['pfernandez98', 'kishanprmr', 'MoShizzle', 'abuaboud'],
+  authors: [],
   actions: [
     generateImageAction,
     ...robollyAiActions,

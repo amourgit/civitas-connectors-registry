@@ -119,13 +119,14 @@ import { gitlabAuth } from './lib/auth';
 import { GITLAB_API_BASE } from './lib/common/constants';
 
 export const gitlab = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'GitLab',
   description: 'Collaboration tool for developers',
 
   auth: gitlabAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/gitlab.png',
+  logoUrl: 'asset:logos/gitlab.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud'],
+  authors: [],
   actions: [
     createIssueAction,
     addIssueSpentTimeAction,

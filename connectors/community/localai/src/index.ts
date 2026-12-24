@@ -10,10 +10,11 @@ import { localaiAuth } from './lib/auth';
 import { localaiCommon } from './lib/common';
 
 export const openai = createConnector({
+  requires: ['files'],
   displayName: 'LocalAI',
   description:
     'The free, Self-hosted, community-driven and local-first. Drop-in replacement for OpenAI running on consumer-grade hardware. No GPU required.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/localai.jpeg',
+  logoUrl: 'asset:logos/localai.jpeg',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: localaiAuth,
   actions: [
@@ -34,7 +35,7 @@ export const openai = createConnector({
       },
     }),
   ],
-  authors: ["hkboujrida","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   triggers: [],
 });
 

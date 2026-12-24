@@ -14,11 +14,12 @@ import { archiveFile } from './lib/actions/archive-file';
 import { optimizeFile } from './lib/actions/optimize-file';
 
 export const cloudconvert = createConnector({
+  requires: ['files', 'public-url'],
     displayName: 'CloudConvert',
     description: 'File conversion and processing platform supporting 200+ formats',
-    logoUrl: 'https://cdn.activepieces.com/pieces/cloudconvert.png',
+    logoUrl: 'asset:logos/cloudconvert.png',
     categories: [ConnectorCategory.DEVELOPER_TOOLS, ConnectorCategory.CONTENT_AND_FILES],
-    authors: ['owuzo'],
+    authors: [],
     auth: cloudconvertAuth,
     actions: [
         convertFile,

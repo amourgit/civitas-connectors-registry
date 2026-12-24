@@ -19,7 +19,8 @@ import { newTaskTrigger } from './lib/triggers/new-task';
 import { googleTasksAuth } from './lib/auth';
 
 export const googleTasks = createConnector({
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-tasks.png',
+  requires: ['kv'],
+  logoUrl: 'asset:logos/google-tasks.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     googleTasksAddNewTaskAction,
@@ -49,7 +50,7 @@ export const googleTasks = createConnector({
   displayName: 'Google Tasks',
   description: 'Task list management application',
 
-  authors: ["Salem-Alaa","kishanprmr","MoShizzle","khaledmashaly","abuaboud","OdaiAhmed99"],
+  authors: [],
   triggers: [newTaskTrigger],
   auth: googleTasksAuth,
 });

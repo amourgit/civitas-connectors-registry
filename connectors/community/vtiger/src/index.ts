@@ -35,12 +35,13 @@ import { newOrUpdatedRecord } from './lib/triggers/new-or-updated-record';
 import { vtigerCustomApiCall } from './lib/actions/custom-api-call';
 
 export const vtiger = createConnector({
+  requires: ['files'],
   displayName: 'Vtiger',
   description: 'CRM software for sales, marketing, and support teams',
   auth: vtigerAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/vtiger.png',
+  logoUrl: 'asset:logos/vtiger.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['kanarelo', 'kishanprmr', 'abuaboud', 'privatestefans', 'Talaljaber'],
+  authors: [],
   actions: [
     createRecord,
     getRecord,

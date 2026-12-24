@@ -8,7 +8,7 @@ const { gcsWorkloadIdentity } = await import('../../src/lib/common/workload-iden
 const fetchMock = vi.fn();
 const mintOidcToken = vi.fn();
 const SERVER = { apiUrl: 'http://api.local/', publicUrl: 'http://public.local/', mintOidcToken };
-const PROPS = { projectNumber: '123456789012', poolId: 'activepieces', providerId: 'activepieces-oidc' };
+const PROPS = { projectNumber: '123456789012', poolId: 'registry', providerId: 'registry-oidc' };
 
 beforeEach(() => {
   gcsWorkloadIdentity.clearCache();
@@ -27,19 +27,19 @@ describe('googleCloudStorage auth', () => {
 
 describe('googleCloudStorageOidcAuth.validate', () => {
   it('should be valid when the token minted for validation is accepted by Google STS', async () => {
-    mintOidcToken.mockResolvedValue('activepieces-oidc-jwt');
+    mintOidcToken.mockResolvedValue('registry-oidc-jwt');
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ access_token: 'federated-token', expires_in: 3599 }), { status: 200 }));
 
     const result = await googleCloudStorageOidcAuth.validate?.({ auth: PROPS, server: SERVER } as never);
 
     expect(mintOidcToken).toHaveBeenCalledWith({
-      audience: '//iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/activepieces/providers/activepieces-oidc',
+      audience: '//iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/registry/providers/registry-oidc',
     });
     expect(result).toEqual({ valid: true });
   });
 
   it('should return a readable error when Google STS rejects the provider', async () => {
-    mintOidcToken.mockResolvedValue('activepieces-oidc-jwt');
+    mintOidcToken.mockResolvedValue('registry-oidc-jwt');
     fetchMock.mockResolvedValueOnce(
       new Response(JSON.stringify({ error: 'invalid_target', error_description: 'The target service indicated by the "audience" parameters is invalid.' }), { status: 400 }),
     );

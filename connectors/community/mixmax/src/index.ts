@@ -16,9 +16,9 @@ export const mixmax = createConnector({
   description:
     'Email productivity and automation platform for Gmail — sequences, tracking, templates, and integrations',
   auth: mixmaxAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/mixmax.png',
+  logoUrl: 'asset:logos/mixmax.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['tarai-dl', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createContact,
     findContact,

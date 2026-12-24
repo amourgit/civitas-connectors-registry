@@ -8,8 +8,8 @@ import { millionVerifierAiActions } from './lib/actions/ai';
 export const millionverifier = createConnector({
   displayName: 'MillionVerifier',
   auth: millionVerifierAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/millionverifier.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/millionverifier.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION],
   description: 'MillionVerifier is an email verifier service and API',
   actions: [

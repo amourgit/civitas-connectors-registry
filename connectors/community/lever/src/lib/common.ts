@@ -13,7 +13,7 @@ export type LeverFieldType = {
 export const LeverFieldMapping: Record<
   string,
   {
-    buildActivepieceType: (
+    buildConnectorType: (
       fields: DynamicPropsValue,
       field: LeverFieldType
     ) => void;
@@ -32,7 +32,7 @@ export const LeverFieldMapping: Record<
   }
 > = {
   default: {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       (fields[field.id] = Property.ShortText({
         displayName: field.text,
         description: field.description,
@@ -44,7 +44,7 @@ export const LeverFieldMapping: Record<
     }),
   },
   textarea: {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       (fields[field.id] = Property.LongText({
         displayName: field.text,
         description: field.description,
@@ -56,7 +56,7 @@ export const LeverFieldMapping: Record<
     }),
   },
   'yes-no': {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       (fields[field.id] = Property.Checkbox({
         displayName: field.text,
         description: field.description,
@@ -71,7 +71,7 @@ export const LeverFieldMapping: Record<
     },
   },
   dropdown: {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       (fields[field.id] = Property.StaticDropdown({
         displayName: field.text,
         description: field.description,
@@ -90,7 +90,7 @@ export const LeverFieldMapping: Record<
     }),
   },
   'multiple-choice': {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       (fields[field.id] = Property.StaticDropdown({
         displayName: field.text,
         description: field.description,
@@ -109,7 +109,7 @@ export const LeverFieldMapping: Record<
     }),
   },
   'multiple-select': {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       (fields[field.id] = Property.StaticMultiSelectDropdown({
         displayName: field.text,
         description: field.description,
@@ -128,7 +128,7 @@ export const LeverFieldMapping: Record<
     }),
   },
   'score-system': {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       (fields[field.id] = Property.StaticDropdown({
         displayName: field.text,
         description: field.description,
@@ -146,7 +146,7 @@ export const LeverFieldMapping: Record<
     }),
   },
   scorecard: {
-    buildActivepieceType: (fields, field) =>
+    buildConnectorType: (fields, field) =>
       field.scores?.map((score, index) => {
         fields[`${field.id}-${index}`] = Property.StaticDropdown({
           displayName: score.text,

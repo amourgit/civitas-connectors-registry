@@ -1,7 +1,6 @@
 {
   "Transcribe and extract data from audio using AssemblyAI's Speech AI.": "Transcrire et extraire des données audio à l'aide de l'IO vocal d'AssemblyAI.",
   "API Key": "Clé API",
-  "You can retrieve your AssemblyAI API key within your AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=activepieces).": "Vous pouvez récupérer votre clé API AssemblyAI dans votre AssemblyAI [Paramètres du compte](https://www.assemblyai.com/app/account?utm_source=activepieces).",
   "Upload File": "Charger un fichier",
   "Transcribe": "Transcrire",
   "Get Transcript": "Get Transcript",

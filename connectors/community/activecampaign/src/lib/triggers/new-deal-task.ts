@@ -26,7 +26,7 @@ export const newDealTaskTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces New Deal Task Hook',
+			hookName: 'Example New Deal Task Hook',
 			events: ['deal_task_add'],
 		});
 	},

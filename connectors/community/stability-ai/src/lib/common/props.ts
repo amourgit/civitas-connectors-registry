@@ -45,7 +45,7 @@ function upscaledOutputFormat() {
   return Property.StaticDropdown<string, false>({
     displayName: 'Output Format',
     description:
-      'File type of the upscaled image. Defaults to WebP: a 4x PNG can exceed the Activepieces file size limit (10 MB on Cloud), in which case the credits are charged but the file cannot be saved.',
+      'File type of the upscaled image. Defaults to WebP: a 4x PNG can exceed the the registry file size limit (10 MB on Cloud), in which case the credits are charged but the file cannot be saved.',
     required: false,
     defaultValue: 'webp',
     options: {

@@ -48,9 +48,9 @@ export const pushover = createConnector({
   displayName: 'Pushover',
   description: 'Simple push notification service',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/pushover.png',
+  logoUrl: 'asset:logos/pushover.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ["MyWay","Vitalini","kishanprmr","khaledmashaly","abuaboud"],
+  authors: [],
   auth: pushoverAuth,
   actions: [
     sendNotification,

@@ -11,12 +11,13 @@ import { updatedFeature } from "./lib/triggers/updated-feature";
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const productboard = createConnector({
+  requires: ['kv', 'public-url'],
     displayName: "Productboard",
     auth: productboardAuth,
     description: "Productboard is a product management tool that helps you manage your product roadmap and features.",
     categories: [ConnectorCategory.PRODUCTIVITY],
-    logoUrl: "https://cdn.activepieces.com/pieces/productboard.png",
-    authors: ["owuzo", "onyedikachi-david"],
+    logoUrl: "asset:logos/productboard.png",
+    authors: [],
     actions: [
         createFeature,
         createNote,

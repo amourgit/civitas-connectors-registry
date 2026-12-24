@@ -61,7 +61,7 @@
   "Campaign ID": "Campaign ID",
   "Action ID": "Action ID",
   "Recipient Domain": "Recipient Domain",
-  "Activepieces creates the reporting webhook in Customer.io for you, and deletes it when the flow is turned off.": "Activepieces creates the reporting webhook in Customer.io for you, and deletes it when the flow is turned off.",
+  "the registry creates the reporting webhook in Customer.io for you, and deletes it when the flow is turned off.": "the registry creates the reporting webhook in Customer.io for you, and deletes it when the flow is turned off.",
   "Which reporting events Customer.io should send.": "Which reporting events Customer.io should send.",
   "Only events from this campaign. The ID is in the campaign's URL.": "Only events from this campaign. The ID is in the campaign's URL.",
   "Only events from this one campaign message (action).": "Only events from this one campaign message (action).",

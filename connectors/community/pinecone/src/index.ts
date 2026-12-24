@@ -17,8 +17,8 @@ export const pinecone = createConnector({
   description: 'Manage vector databases, store embeddings, and perform similarity searches',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   auth: pineconeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pinecone.png',
-  authors: ['fortunamide', 'onyedikachi-david', 'Talaljaber'],
+  logoUrl: 'asset:logos/pinecone.png',
+  authors: [],
   actions: [
     createIndexAction,
     upsertVectorAction,

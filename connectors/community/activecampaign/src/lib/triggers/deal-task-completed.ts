@@ -26,7 +26,7 @@ export const dealTaskCompletedTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces Deal Task Completed Hook',
+			hookName: 'Example Deal Task Completed Hook',
 			events: ['deal_task_complete'],
 		});
 	},

@@ -15,7 +15,7 @@ function fakeTiming(): DatalabTiming {
 }
 
 function fakeFiles() {
-  return { write: vi.fn(async () => 'https://cloud.activepieces.com/api/v1/files/x'), upload: vi.fn() };
+  return { write: vi.fn(async () => 'https://registry.example.com/files/x'), upload: vi.fn() };
 }
 
 function ok(body: unknown) {

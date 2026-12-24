@@ -8,12 +8,13 @@ import { getTaskDetails } from "./lib/actions/get-task-details";
 import { cancelOrDeleteTask } from "./lib/actions/cancel-or-delete-task";
 
 export const runway = createConnector({
+  requires: ['files'],
   displayName: "Runway",
   description: "AI-powered content generation platform for creating high-quality images and videos using text prompts",
   auth: runwayAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/runway.png",
+  logoUrl: "asset:logos/runway.png",
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["sparkybug"],
+  authors: [],
   actions: [generateImageFromText, generateVideoFromImage, getTaskDetails, cancelOrDeleteTask],
   triggers: [],
 });

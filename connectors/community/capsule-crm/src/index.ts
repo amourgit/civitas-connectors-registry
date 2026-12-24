@@ -37,10 +37,11 @@ import { newTaskTrigger } from './lib/triggers/new-task';
 import { newProjectTrigger } from './lib/triggers/new-project';
 
 export const capsuleCrm = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Capsule CRM',
   auth: capsuleCrmAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/capsule-crm.png',
-  authors: ['Prabhukiran161', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/capsule-crm.png',
+  authors: [],
   actions: [
     createContactAction,
     updateContactAction,

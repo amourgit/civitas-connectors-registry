@@ -15,8 +15,8 @@ export const agentx = createConnector({
   displayName: "AgentX",
   auth: AgentXAuth,
   categories:[ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: "https://cdn.activepieces.com/pieces/agentx.png",
-  authors: ['Niket2035','sanket-a11y','Talaljaber'],
+  logoUrl: "asset:logos/agentx.png",
+  authors: [],
   actions: [createConversationWithSingleAgent, sendMessageToExistingConversation, findMessage, searchAgents,findConversation],
   triggers: [newAgent,newConversation],
 });

@@ -9,12 +9,13 @@ import { findContactAction } from './lib/actions/find-contact';
 import { zohoDeskAiActions } from './lib/actions/ai';
 
 export const piecesZohoDesk = createConnector({
+  requires: ['files'],
 	displayName: 'Zoho Desk',
 	description: 'Helpdesk management software',
 	auth: zohoDeskAuth,
 	categories: [ConnectorCategory.CUSTOMER_SUPPORT],
-	logoUrl: 'https://cdn.activepieces.com/pieces/zoho-desk.png',
-	authors: ['volubile', 'kishanprmr'],
+	logoUrl: 'asset:logos/zoho-desk.png',
+	authors: [],
 	actions: [
 		listTicketsAction,
 		createTicketAction,

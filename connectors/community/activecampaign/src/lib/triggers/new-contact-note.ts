@@ -26,7 +26,7 @@ export const newContactNoteTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces New Contact Note Hook',
+			hookName: 'Example New Contact Note Hook',
 			events: ['subscriber_note'],
 		});
 	},

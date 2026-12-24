@@ -41,8 +41,8 @@ export const blockscout = createConnector({
   displayName: "Blockscout",
   description: "Blockscout is a tool for inspecting and analyzing EVM chains.",
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/blockscout.png',
-  authors: ['reemayoush'],
+  logoUrl: 'asset:logos/blockscout.png',
+  authors: [],
   actions: [
     search,
     checkRedirect,

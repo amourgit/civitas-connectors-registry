@@ -13,10 +13,11 @@ import { BASE_URL } from './lib/common/client';
 import { instantlyAiAuth } from './lib/auth';
 
 export const instantlyAi = createConnector({
+  requires: ['public-url'],
   displayName: 'Instantly.ai',
   description: 'Powerful cold email outreach and lead engagement platform.',
   auth: instantlyAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/instantly-ai.png',
+  logoUrl: 'asset:logos/instantly-ai.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.SALES_AND_CRM],
   authors: [],
   actions: [

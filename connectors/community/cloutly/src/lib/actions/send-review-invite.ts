@@ -1,5 +1,5 @@
 import { cloutlyAuth } from '../auth';
-import { createAction, Property } from '@civitas/connector-sdk';
+import { createAction, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 
 export const sendReviewInvite = createAction({
@@ -75,7 +75,7 @@ export const sendReviewInvite = createAction({
       body: data,
       headers: {
         'Content-Type': 'application/json',
-        'x-app': 'activepieces',
+        'x-app': CLIENT_NAME,
         'x-api-key': apiKey
       }
     })

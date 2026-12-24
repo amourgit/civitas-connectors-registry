@@ -18,11 +18,12 @@ import { entryUpdatedTrigger } from './lib/triggers/entry-updated';
 import { newEntryTrigger } from './lib/triggers/new-entry-submitted';
 
 export const cognitoForms = createConnector({
+  requires: ['files', 'public-url'],
   displayName: 'Cognito Forms',
   description: 'Online form builder for collecting and managing submissions.',
   auth: cognitoFormsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/cognito-forms.png',
-  authors: ['krushnarout', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/cognito-forms.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     createEntryAction,

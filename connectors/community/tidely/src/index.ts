@@ -8,8 +8,8 @@ import { createAPlan } from './lib/actions/create-a-plan';
 export const tidely = createConnector({
   displayName: 'Tidely',
   auth: tidelyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/tidely.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/tidely.png',
+  authors: [],
   actions: [
     importInvoice,
     createAPlan,

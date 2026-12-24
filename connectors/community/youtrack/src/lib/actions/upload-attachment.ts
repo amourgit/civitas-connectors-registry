@@ -71,7 +71,7 @@ export const uploadAttachmentAction = createAction({
       if (data === undefined) {
         throw new Error(`File ${index + 1} ("${fileName}") has no content. Pass a URL, a file from an earlier step, or a base64 data URL.`);
       }
-      const boundary = '----ActivepiecesBoundary' + randomUUID().replace(/-/g, '');
+      const boundary = '----ConnectorBoundary' + randomUUID().replace(/-/g, '');
       const storedName = fileName.replace(/\\/g, '_');
       const safeName = asciiFileName(storedName);
       const body = Buffer.concat([

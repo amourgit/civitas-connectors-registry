@@ -32,9 +32,9 @@ export const llmrails = createConnector({
   displayName: 'LLMRails',
   description: 'LLM Rails Platform',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/llmrails.png',
+  logoUrl: 'asset:logos/llmrails.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["w95","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   auth: llmrailsAuth,
   actions: [
     datastoreSearch,

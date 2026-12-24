@@ -20,12 +20,13 @@ import { orderCreatedTrigger } from './lib/triggers/order-created';
 import { quickzuAuth } from './lib/auth';
 
 export const quickzu = createConnector({
+  requires: ['public-url'],
   displayName: 'Quickzu',
   description: 'Streamline ordering from whatsapp',
 
   auth: quickzuAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/quickzu.png',
-  authors: ["kishanprmr","abuaboud","OdaiAhmed99"],
+  logoUrl: 'asset:logos/quickzu.png',
+  authors: [],
   actions: [
     addProductAction,
     updateProductAction,

@@ -5,10 +5,11 @@ import { newLead } from './lib/triggers/new-lead';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const orimon = createConnector({
+  requires: ['public-url'],
   displayName: 'Orimon',
   auth: orimonAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/orimon.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/orimon.png',
+  authors: [],
   actions: [
     sendMessage,
     createCustomApiCallAction({

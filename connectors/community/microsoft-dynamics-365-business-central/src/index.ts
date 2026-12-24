@@ -18,8 +18,8 @@ export const microsoftDynamics365BusinessCentral = createConnector({
   description: 'All-in-one business management solution by Microsoft.',
   categories: [ConnectorCategory.SALES_AND_CRM],
   logoUrl:
-    'https://cdn.activepieces.com/pieces/microsoft-dynamics-365-business-central.png',
-  authors: ['kishanprmr'],
+    'asset:logos/microsoft-dynamics-365-business-central.png',
+  authors: [],
   actions: [
     createRecordAction,
     deleteRecordAction,

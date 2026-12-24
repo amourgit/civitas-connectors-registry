@@ -42,9 +42,9 @@ export const vidnoz = createConnector({
   displayName: "Vidnoz",
   description: "AI video generation platform",
   auth: vidnozAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/vidnoz.png",
+  logoUrl: "asset:logos/vidnoz.png",
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['onyedikaci-david'],
+  authors: [],
   actions: [generateVideoWithAvatar, generateVideoWithTemplate],
   triggers: [newGeneratedVideo],
 });

@@ -23,7 +23,7 @@ import { startWorkflowAction } from '../src/lib/actions/start-workflow.action';
 import { run, stubFetch } from './helpers';
 
 const A = '4617837';
-const SUB = { id: 'z1tog', email: 'odai+aptest-1@activepieces.com', tags: ['Customer'] };
+const SUB = { id: 'z1tog', email: 'odai+aptest-1@example.com', tags: ['Customer'] };
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -98,7 +98,7 @@ describe('tags', () => {
     const seen = stubFetch((request) => (request.method === 'GET' ? { body: { subscribers: [SUB] } } : { status: 204 }));
     await expect(run(removeTagAction)({ accountId: A, subscriber: SUB.email, tag: 'customer' })).resolves.toEqual({ subscriberId: 'z1tog', email: SUB.email, tag: 'customer', wasApplied: true, removed: true });
     expect(seen[1].method).toBe('DELETE');
-    expect(seen[1].path).toBe(`/${A}/subscribers/odai%2Baptest-1%40activepieces.com/tags/customer`);
+    expect(seen[1].path).toBe(`/${A}/subscribers/odai%2Baptest-1%40example.com/tags/customer`);
     await run(removeTagAction)({ accountId: A, subscriber: SUB.email, tag: 'Big / Spender' });
     expect(seen[3].url).toContain('/tags/Big%20%2F%20Spender');
   });
@@ -129,7 +129,7 @@ describe('email series and workflows', () => {
     expect(seen[0].body).toEqual({ subscribers: [{ email: SUB.email, first_name: 'O', tags: ['x'] }] });
     await expect(run(removeFromWorkflowAction)({ accountId: A, workflowId: '77', subscriber: SUB.email })).resolves.toEqual({ workflowId: '77', subscriber: SUB.email, removed: true });
     expect(seen[1].method).toBe('DELETE');
-    expect(seen[1].path).toBe(`/${A}/workflows/77/subscribers/odai%2Baptest-1%40activepieces.com`);
+    expect(seen[1].path).toBe(`/${A}/workflows/77/subscribers/odai%2Baptest-1%40example.com`);
   });
   test('start_workflow returns subscriber null when Drip returns none', async () => {
     stubFetch(() => ({ body: { subscribers: [] } }));

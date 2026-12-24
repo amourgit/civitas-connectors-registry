@@ -21,8 +21,8 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const lokalise = createConnector({
   displayName: 'Lokalise',
   auth: lokaliseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/lokalise.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/lokalise.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   description: 'Lokalise is a collaborative translation platform.',
   actions: [

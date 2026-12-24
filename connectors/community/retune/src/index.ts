@@ -11,9 +11,9 @@ export const retune = createConnector({
     'Everything you need to transform your business with AI, from custom chatbots to autonomous agents.',
 
   auth: retuneAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/retune.png',
+  logoUrl: 'asset:logos/retune.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     askChatbot,
     createCustomApiCallAction({

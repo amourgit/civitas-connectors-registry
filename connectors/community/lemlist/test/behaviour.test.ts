@@ -180,7 +180,7 @@ function triggerContext({ store, props = {}, body }: { store: ReturnType<typeof 
     auth: { type: 'SECRET_TEXT', secret_text: API_KEY },
     propsValue: props,
     store,
-    webhookUrl: 'https://cloud.activepieces.com/api/v1/webhooks/flow1',
+    webhookUrl: 'https://registry.example.com/v1/webhooks/flow1',
     payload: { body, headers: {} },
   };
 }
@@ -193,7 +193,7 @@ describe('webhook triggers', () => {
     expect(calls[0].method).toBe('POST');
     expect(calls[0].url.pathname).toBe('/api/hooks');
     const sent = calls[0].body;
-    expect(sent).toHaveProperty('targetUrl', 'https://cloud.activepieces.com/api/v1/webhooks/flow1');
+    expect(sent).toHaveProperty('targetUrl', 'https://registry.example.com/v1/webhooks/flow1');
     expect(sent).not.toHaveProperty('type');
     const stored = store.data.get('lemlist_new_activity_trigger_key');
     expect(stored).toHaveProperty('webhookId', 'hoo_1');
@@ -202,7 +202,7 @@ describe('webhook triggers', () => {
   });
 
   it('onEnable on 409 deletes the leftover hook with the same URL and recreates it', async () => {
-    const url = 'https://cloud.activepieces.com/api/v1/webhooks/flow1';
+    const url = 'https://registry.example.com/v1/webhooks/flow1';
     const calls = stubFetch([
       { status: 409, body: { error: 'A webhook with this targetUrl already exists' } },
       { body: [{ _id: 'hoo_other', targetUrl: 'https://x' }, { _id: 'hoo_old', targetUrl: url }] },

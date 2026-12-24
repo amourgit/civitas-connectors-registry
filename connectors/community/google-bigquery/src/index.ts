@@ -32,9 +32,9 @@ export const googleBigQuery = createConnector({
   displayName: 'Google BigQuery',
   description:
     'Query, analyze, and stream data into Google BigQuery — the fully managed, serverless data warehouse',
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-bigquery.png',
+  logoUrl: 'asset:logos/google-bigquery.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['AhmadTash', 'Talaljaber'],
+  authors: [],
   auth: bigQueryAuth,
   actions: [
     runQueryAction,

@@ -13,7 +13,7 @@ export const dappierAuth = ConnectorAuth.SecretText({
 
 export const dappier = createConnector({
   displayName: 'Dappier',
-  logoUrl: 'https://cdn.activepieces.com/pieces/dappier.png',
+  logoUrl: 'asset:logos/dappier.png',
   description: 'Enable fast, free real-time web search and access premium data from trusted media brands—news, financial markets, sports, entertainment, weather, and more. Build powerful AI agents with Dappier',
   auth: dappierAuth,
   authors: [],

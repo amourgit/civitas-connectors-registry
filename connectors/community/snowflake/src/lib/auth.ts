@@ -27,17 +27,17 @@ export const snowflakeOAuth2Auth = ConnectorAuth.OAuth2({
 Open a **SQL Worksheet** in your Snowflake console and run:
 
 \`\`\`sql
-CREATE SECURITY INTEGRATION "activepieces"
+CREATE SECURITY INTEGRATION "connector_registry"
   TYPE = OAUTH
   OAUTH_CLIENT = CUSTOM
   OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
-  OAUTH_REDIRECT_URI = 'https://cloud.activepieces.com/redirect'
+  OAUTH_REDIRECT_URI = 'your registry's OAuth redirect URL'
   ENABLED = TRUE
   OAUTH_ISSUE_REFRESH_TOKENS = TRUE
   OAUTH_USE_SECONDARY_ROLES = IMPLICIT;
 \`\`\`
 
-> Replace the redirect URI with the one shown on your Activepieces OAuth connection page.
+> Replace the redirect URI with the one shown on your the registry OAuth connection page.
 >
 > \`OAUTH_USE_SECONDARY_ROLES = IMPLICIT\` lets the access token use any role granted to the user. Without it, the token is bound to the user's default Snowflake role and the **Default Role** field below will be ignored.
 
@@ -48,7 +48,7 @@ CREATE SECURITY INTEGRATION "activepieces"
 Run the following query to get your **Client ID** and **Client Secret**:
 
 \`\`\`sql
-SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('activepieces');
+SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('connector_registry');
 \`\`\`
 
 Copy \`OAUTH_CLIENT_ID\` and \`OAUTH_CLIENT_SECRET\` from the JSON result.
@@ -64,7 +64,7 @@ Copy the **Account Identifier** (e.g. \`xy12345.us-east-1\` or \`orgname-account
 
 ### Step 4 — Connect
 
-Enter the **Client ID** and **Client Secret** in the Activepieces OAuth2 settings for this connection, fill in the **Account Identifier** below, then click **Connect**.`,
+Enter the **Client ID** and **Client Secret** in the the registry OAuth2 settings for this connection, fill in the **Account Identifier** below, then click **Connect**.`,
   authUrl: 'https://{account}.snowflakecomputing.com/oauth/authorize',
   tokenUrl: 'https://{account}.snowflakecomputing.com/oauth/token-request',
   scope: ['refresh_token'],

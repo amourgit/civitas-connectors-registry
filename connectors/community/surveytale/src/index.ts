@@ -5,12 +5,13 @@ import { triggers } from './lib/triggers'
 import { SURVEYTALE_BASE_URL, surveyTaleAuth } from './lib/auth'
 
 export const surveytale = createConnector({
+  requires: ['kv', 'public-url'],
     displayName: 'SurveyTale',
     description: 'Experience management platform for surveys and feedback',
     auth: surveyTaleAuth,
-    logoUrl: 'https://cdn.activepieces.com/pieces/surveytale.png',
+    logoUrl: 'asset:logos/surveytale.png',
     categories: [ConnectorCategory.BUSINESS_INTELLIGENCE,ConnectorCategory.FORMS_AND_SURVEYS],
-    authors: ['nag381'],
+    authors: [],
     actions: [
         createCustomApiCallAction({
             auth: surveyTaleAuth,

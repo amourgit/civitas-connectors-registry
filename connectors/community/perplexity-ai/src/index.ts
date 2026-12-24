@@ -5,12 +5,13 @@ import { perplexityAiAuth } from './lib/auth';
 import { perplexityAiAiActions } from './lib/actions/ai';
 
 export const perplexityAi = createConnector({
+  requires: ['files'],
   displayName: 'Perplexity AI',
   auth: perplexityAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/perplexity-ai.png',
+  logoUrl: 'asset:logos/perplexity-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description: 'AI powered search engine',
-  authors: ['kishanprmr', 'AbdulTheActivePiecer'],
+  authors: [],
   actions: [createChatCompletionAction, ...perplexityAiAiActions],
   triggers: [],
 });

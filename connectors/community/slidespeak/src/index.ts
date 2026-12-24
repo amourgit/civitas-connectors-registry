@@ -14,10 +14,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { slidespeakAuth } from './lib/auth';
 
 export const slidespeak = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'SlideSpeak',
   auth: slidespeakAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/slidespeak.png',
-  authors: ['rimjhimyadav'],
+  logoUrl: 'asset:logos/slidespeak.png',
+  authors: [],
   categories:[ConnectorCategory.CONTENT_AND_FILES,ConnectorCategory.PRODUCTIVITY],
   actions: [
     createPresentationAction,

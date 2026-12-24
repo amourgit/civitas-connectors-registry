@@ -165,7 +165,7 @@ const orderHistoryFields: OutputSchemaField[] = [
   { key: 'id', label: 'History Entry ID', description: 'Text, because the ID is too large to keep exact as a number.' },
   { key: 'status', label: 'Order Status Name' },
   { key: 'note', label: 'Note' },
-  { key: 'created_at_iso', label: 'Created At', format: 'datetime', description: 'Added by Activepieces from the Salla date.' },
+  { key: 'created_at_iso', label: 'Created At', format: 'datetime', description: 'Added by the registry from the Salla date.' },
   { key: 'customized', label: 'Custom Status', children: [{ key: 'id', label: 'ID', format: 'number' }, { key: 'name', label: 'Name' }, { key: 'slug', label: 'Slug' }] },
   sallaDate({ key: 'created_at', label: 'Created At (Salla)' }),
 ];
@@ -302,7 +302,7 @@ const orderStatusEvent: OutputSchema = {
     { key: 'order_reference_id', label: 'Order Reference Number', format: 'number' },
     { key: 'note', label: 'Note' },
     { key: 'customized', label: 'Custom Status', children: [{ key: 'id', label: 'ID', format: 'number' }, { key: 'name', label: 'Name' }] },
-    { key: 'created_at_iso', label: 'Changed At', format: 'datetime', description: 'Added by Activepieces from the Salla date.' },
+    { key: 'created_at_iso', label: 'Changed At', format: 'datetime', description: 'Added by the registry from the Salla date.' },
     { key: 'order', label: 'Order', children: orderFields },
     eventMetaField,
   ],

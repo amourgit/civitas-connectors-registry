@@ -237,7 +237,7 @@ describe('triggers: payloads and filters', () => {
     ok({ body: { id: 'wh_9' }, status: 201 });
     await runHook({ trigger: saleCanceled, hook: 'onEnable', context: { store } });
     expect(request(0).body.subscriptions).toEqual([{ event: 'SALE_CANCELED', schemaVersion: 2 }]);
-    expect(request(0).body.name).toBe('Activepieces Webhook - SALE_CANCELED - abc');
+    expect(request(0).body.name).toBe('connector-registry Webhook - SALE_CANCELED - abc');
     const secret = data.get('sale_canceled_webhook_secret');
     if (typeof secret !== 'string') {
       throw new Error('no secret stored');
@@ -253,8 +253,8 @@ describe('triggers: payloads and filters', () => {
   it('a published enable leaves the flow\'s test webhook alone, and a test enable leaves the published one alone', async () => {
     const clash = { detail: 'name: This value is already used.', violations: [{ propertyPath: 'name', message: 'This value is already used.' }] };
     const hooks = [
-      { id: 'wh_pub', name: 'Activepieces Webhook - CONTACT_CREATED - abc', url: 'https://ap.example.com/v1/webhooks/abc' },
-      { id: 'wh_test', name: 'Activepieces Webhook - CONTACT_CREATED - abc-test', url: 'https://ap.example.com/v1/webhooks/abc/test' },
+      { id: 'wh_pub', name: 'connector-registry Webhook - CONTACT_CREATED - abc', url: 'https://ap.example.com/v1/webhooks/abc' },
+      { id: 'wh_test', name: 'connector-registry Webhook - CONTACT_CREATED - abc-test', url: 'https://ap.example.com/v1/webhooks/abc/test' },
     ];
     fail({ status: 422, body: clash });
     ok({ body: { items: hooks, hasMore: false } });

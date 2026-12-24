@@ -23,11 +23,12 @@ import { paperformCommon } from "./lib/common/client";
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const paperform = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: "Paperform",
   auth: paperformAuth,
   categories:[ConnectorCategory.FORMS_AND_SURVEYS],
-  logoUrl: "https://cdn.activepieces.com/pieces/paperform.png",
-  authors: ['nuvex-dev'],
+  logoUrl: "asset:logos/paperform.png",
+  authors: [],
   actions: [
     deleteFormSubmission,
     deletePartialFormSubmission,

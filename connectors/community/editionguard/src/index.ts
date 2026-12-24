@@ -8,10 +8,10 @@ export const editionguard = createConnector({
   displayName: 'EditionGuard',
   description:
     'Secure eBook DRM and fulfillment — protect and deliver EPUB, MOBI, and PDF files with Adobe DRM, Readium LCP, or Social DRM.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/editionguard.png',
+  logoUrl: 'asset:logos/editionguard.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   auth: editionguardAuth,
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     sendEbookDownloadLinks,
     createCustomApiCallAction({

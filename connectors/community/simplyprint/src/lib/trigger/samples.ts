@@ -2,7 +2,7 @@
 // the PHP webhook formatters (ecosystem/app/Helpers/Webhook/Formatter/*.php)
 // and the entities' `getFormattedData()` output. If you change the backend
 // shape, update here too — these drive the "Load sample data" UX in the
-// Activepieces flow builder.
+// connector editor.
 
 const userSample = {
   id: 7,

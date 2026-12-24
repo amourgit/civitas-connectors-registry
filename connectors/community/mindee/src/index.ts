@@ -19,11 +19,12 @@ import {
 } from './lib/actions/rag-documents';
 
 export const mindee = createConnector({
+  requires: ['files'],
   displayName: 'Mindee',
   description: 'Document automation API',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mindee.png',
+  logoUrl: 'asset:logos/mindee.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE, ConnectorCategory.PRODUCTIVITY],
-  authors: ['kanarelo', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
+  authors: [],
   auth: mindeeAuth,
   actions: [
     extractDocumentAction,

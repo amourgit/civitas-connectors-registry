@@ -52,7 +52,7 @@ export const createPageAction = createAction({
 </head>
 <body>
 	<h1>${title}</h1>
-	${content || '<p>New page created via Activepieces</p>'}
+	${content || '<p>New page created via the connector registry</p>'}
 </body>
 </html>`;
 

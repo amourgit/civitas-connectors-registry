@@ -8,8 +8,8 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const voucheryIo = createConnector({
   displayName: 'Vouchery',
   auth: voucheryIoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/vouchery-io.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/vouchery-io.png',
+  authors: [],
   description:
     'Vouchery is a  voucher and gift card management platform.',
   actions: [

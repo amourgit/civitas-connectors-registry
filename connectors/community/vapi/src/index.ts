@@ -11,9 +11,9 @@ export const vapi = createConnector({
   description:
     'AI voice agent platform. Create outbound calls, manage assistants, and retrieve call details.',
   auth: vapiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/vapi.png',
+  logoUrl: 'asset:logos/vapi.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['Harmatta'],
+  authors: [],
   actions: [
     createCall,
     getCall,

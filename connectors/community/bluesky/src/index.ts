@@ -49,11 +49,12 @@ import { newNotification } from './lib/triggers/new-notification';
 import { newMention } from './lib/triggers/new-mention';
 
 export const bluesky = createConnector({
+  requires: ['kv'],
   displayName: 'Bluesky',
   description: 'Decentralized social network built on the AT Protocol.',
   auth: blueskyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bluesky.png',
-  authors: ['Sanket6652'],
+  logoUrl: 'asset:logos/bluesky.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION],
   actions: [
     createPost,

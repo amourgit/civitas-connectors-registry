@@ -15,8 +15,8 @@ export const xquik = createConnector({
   description:
     'Search public X/Twitter posts, users, timelines, and trends for automation workflows.',
   auth: xquikAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/xquik.png',
-  authors: ['kriptoburak'],
+  logoUrl: 'asset:logos/xquik.png',
+  authors: [],
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE, ConnectorCategory.MARKETING],
   actions: [
     searchTweets,

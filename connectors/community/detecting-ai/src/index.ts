@@ -9,9 +9,9 @@ import { humanizeText } from './lib/actions/humanize-text';
 export const detectingAi = createConnector({
   displayName: 'DETECTING-AI.COM',
   auth: detectingAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/detecting-ai.png',
+  logoUrl: 'asset:logos/detecting-ai.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     detectAiContent,
     checkPlagiarism,

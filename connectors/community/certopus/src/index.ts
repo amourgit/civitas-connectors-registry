@@ -7,9 +7,9 @@ import { certopusAuth } from './lib/auth';
 export const certopus = createConnector({
   displayName: 'Certopus',
   description: 'Your certificates, made simple',
-  logoUrl: 'https://cdn.activepieces.com/pieces/certopus.png',
+  logoUrl: 'asset:logos/certopus.png',
   categories: [],
-  authors: ["VrajGohil","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   auth: certopusAuth,
   actions: [
     createCredential,

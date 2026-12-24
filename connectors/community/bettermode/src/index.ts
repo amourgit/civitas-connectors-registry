@@ -56,13 +56,14 @@ import { newPostTrigger } from './lib/triggers/new-post';
 import { newReplyTrigger } from './lib/triggers/new-reply';
 
 export const bettermode = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Bettermode',
   description:
     'Feature-rich engagement platform. Browse beautifully designed templates, each flexible for precise customization to your needs.',
   auth: bettermodeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/bettermode.png',
+  logoUrl: 'asset:logos/bettermode.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['joeworkman', 'kishanprmr', 'MoShizzle', 'abuaboud'],
+  authors: [],
   actions: [
     createDiscussionAction,
     createQuestionAction,

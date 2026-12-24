@@ -20,13 +20,14 @@ import { newTransaction } from './lib/triggers/new-transaction';
 export { actualBudgetAuth };
 
 export const actualbudget = createConnector({
+  requires: ['kv'],
   displayName: 'Actual Budget',
   description:
     'Open-source personal finance app with envelope budgeting (self-hosted)',
   auth: actualBudgetAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/actualbudget.png',
+  logoUrl: 'asset:logos/actualbudget.png',
   categories: [ConnectorCategory.ACCOUNTING],
-  authors: ['hugh-codes', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     getBudget,
     importTransaction,

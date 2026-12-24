@@ -99,12 +99,13 @@ export const resendAuth = ConnectorAuth.SecretText({
 });
 
 export const resend = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Resend',
   description: 'The email API for developers',
   auth: resendAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/resend.png',
+  logoUrl: 'asset:logos/resend.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['Tosh94'],
+  authors: [],
   actions: [
     sendEmail,
     sendBatchEmails,

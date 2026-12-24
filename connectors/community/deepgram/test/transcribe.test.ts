@@ -134,7 +134,7 @@ describe('transcribe_audio', () => {
         paragraphs: true,
         utterances: true,
         multichannel: true,
-        keyterms: ['Activepieces', ' Deepgram '],
+        keyterms: ['Example', ' Deepgram '],
         redact: ['pci', 'pii'],
         detectEntities: true,
         summarize: true,
@@ -145,7 +145,7 @@ describe('transcribe_audio', () => {
       },
     });
     expect(seen[0].url).toBe(
-      'https://api.deepgram.com/v1/listen?model=nova-3-general&language=en-US&diarize_model=latest&paragraphs=true&utterances=true&multichannel=true&detect_entities=true&summarize=v2&topics=true&intents=true&sentiment=true&keyterm=Activepieces&keyterm=Deepgram&redact=pci&redact=pii&tag=flow-1'
+      'https://api.deepgram.com/v1/listen?model=nova-3-general&language=en-US&diarize_model=latest&paragraphs=true&utterances=true&multichannel=true&detect_entities=true&summarize=v2&topics=true&intents=true&sentiment=true&keyterm=Example&keyterm=Deepgram&redact=pci&redact=pii&tag=flow-1'
     );
   });
 

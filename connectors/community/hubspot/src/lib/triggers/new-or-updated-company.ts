@@ -1,4 +1,4 @@
-import { MarkdownVariant } from '@civitas/connector-sdk';
+import { MarkdownVariant, CLIENT_NAME } from '@civitas/connector-sdk';
 import { hubspotAuth } from '../auth';
 import { createHubspotClient } from '../common/client';
 import { hubspotPolling } from '../common/polling';
@@ -83,7 +83,7 @@ Pick more below.`,
 			country: null,
 			createdate: '2024-12-20T10:08:20.243Z',
 			description: 'Automation',
-			domain: 'www.activepieces.com',
+			domain: 'www.example.com',
 			founded_year: null,
 			hs_createdate: null,
 			hs_lastmodifieddate: '2024-12-25T10:04:47.382Z',
@@ -91,7 +91,7 @@ Pick more below.`,
 			industry: 'COMPUTER_SOFTWARE',
 			is_public: null,
 			lifecyclestage: 'lead',
-			name: 'Activepieces',
+			name: CLIENT_NAME,
 			numberofemployees: '6',
 			owneremail: null,
 			ownername: null,
@@ -102,7 +102,7 @@ Pick more below.`,
 			total_revenue: null,
 			type: 'OTHER',
 			web_technologies: null,
-			website: 'www.activepieces.com',
+			website: 'www.example.com',
 			zip: null,
 		},
 		updatedAt: '2024-12-25T10:04:47.382Z',

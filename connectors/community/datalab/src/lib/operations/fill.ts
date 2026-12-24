@@ -24,7 +24,7 @@ const outputSchema: OutputSchema = {
       key: 'file',
       label: 'Filled Form',
       format: 'url',
-      description: 'The filled form, stored in Activepieces. Pass it to any step that takes a file. A saved file is limited to 10 MB on Activepieces Cloud.',
+      description: 'The filled form, stored in the registry. Pass it to any step that takes a file. A saved file is limited to 10 MB on the registry Cloud.',
     },
     { key: 'file_name', label: 'File Name' },
     { key: 'size', label: 'Size', format: 'filesize' },

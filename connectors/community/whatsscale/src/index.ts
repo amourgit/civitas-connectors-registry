@@ -85,10 +85,11 @@ import { watchSpecificChannelMessagesTrigger } from './lib/triggers/watch-specif
 import { createCustomApiCallAction } from '@civitas/connector-common';
 
 export const whatsscale = createConnector({
+  requires: ['files', 'public-url'],
   displayName: 'WhatsScale',
   auth: whatsscaleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/whatsscale.png',
-  authors: ['whatsscale'],
+  logoUrl: 'asset:logos/whatsscale.png',
+  authors: [],
   description:
     'Send WhatsApp messages, manage contacts, and automate conversations via WAHA',
   categories: [

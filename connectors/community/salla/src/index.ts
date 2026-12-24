@@ -73,12 +73,13 @@ import { newReviewTrigger } from './lib/triggers/new-review';
 import { anyStoreEventTrigger } from './lib/triggers/any-store-event';
 
 export const salla = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Salla',
   description: 'Saudi e-commerce platform for online stores: manage orders, products, stock, customers and coupons, and react to store events.',
   auth: sallaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/salla.png',
+  logoUrl: 'asset:logos/salla.png',
   categories: [ConnectorCategory.COMMERCE],
-  authors: ['ibrahim-abuznaid'],
+  authors: [],
   actions: [
     getOrderAction,
     findOrdersAction,

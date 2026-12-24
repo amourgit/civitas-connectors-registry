@@ -15,12 +15,13 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 import { BASE_URL } from './lib/common/client';
 
 export const webex = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Cisco Webex Meetings',
   auth: webexAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/webex.png',
+  logoUrl: 'asset:logos/webex.png',
   description: '',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     createMessage,
     createRoom,

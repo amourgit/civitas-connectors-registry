@@ -10,10 +10,11 @@ import { newVoiceTrigger } from './lib/triggers/new-voice';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 
 export const humeAi = createConnector({
+  requires: ['kv', 'files'],
   displayName: 'Hume AI',
   auth: humeAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/hume-ai.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/hume-ai.png',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     generateTextToSpeech,

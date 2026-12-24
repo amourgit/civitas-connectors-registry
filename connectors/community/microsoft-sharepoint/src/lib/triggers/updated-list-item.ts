@@ -9,7 +9,7 @@ import { microsoftSharePointCommon } from '../common';
 import { Client } from '@microsoft/microsoft-graph-client';
 import { updatedListItemOutputSchema } from '../output-schemas';
 
-const clientState = 'activepieces_sharepoint_updated_list_item_trigger';
+const clientState = 'connector_sharepoint_updated_list_item_trigger';
 
 export const updatedListItemTrigger = createTrigger({
   auth: microsoftSharePointAuth,

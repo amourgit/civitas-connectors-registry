@@ -29,8 +29,8 @@
     export const razorpay = createConnector({
       displayName: "Razorpay",
       auth: razorpayAuth,
-      logoUrl: "https://cdn.activepieces.com/pieces/razorpay.png",
-      authors: ['drona2938'],
+      logoUrl: "asset:logos/razorpay.png",
+      authors: [],
       actions: [
         createCustomApiCallAction({
           baseUrl: () => razorpayURL.apiURL,

@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { tableauAuth } from '../auth';
 import { createWebhook, deleteWebhook, WebhookData } from '../common';
 
@@ -39,7 +39,7 @@ export const datasourceRefreshEventTrigger = createTrigger({
   async onEnable(context) {
     const eventType = context.propsValue.eventType;
     const webhookData: WebhookData = {
-      name: `ActivePieces_Datasource_Refresh_${eventType}_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
+      name: `${CLIENT_NAME.replace(/-/g, '_')}_Datasource_Refresh_${eventType}_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
       event: eventType,
       destinationUrl: context.webhookUrl,
     };

@@ -14,12 +14,13 @@ import { metabaseAiActions } from './lib/actions/ai';
 export { metabaseAuth };
 
 export const metabase = createConnector({
+  requires: ['files'],
   displayName: 'Metabase',
   description: 'The simplest way to ask questions and learn from data',
 
   auth: metabaseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/metabase.png',
-  authors: ['AdamSelene', 'abuaboud', 'valentin-mourtialon', 'Kevinyu-alan'],
+  logoUrl: 'asset:logos/metabase.png',
+  authors: [],
   actions: [
     getQuestion,
     getQuestionPngPreview,

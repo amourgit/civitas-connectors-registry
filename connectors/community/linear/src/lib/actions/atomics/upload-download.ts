@@ -13,7 +13,7 @@ export const linearUploadDownloadAtomic = createAction({
   audience: 'ai',
   usageHints: {
     description:
-      'Downloads a private file uploaded to Linear, such as an image or log embedded in an issue description or comment, from its https://uploads.linear.app/... link and returns it as a flow file. Only uploads.linear.app links are accepted, because the API key is sent with the request, and redirects are followed only to Linear file hosts. The file size limit of this Activepieces deployment applies. Read-only and idempotent: the same link returns the same file.',
+      'Downloads a private file uploaded to Linear, such as an image or log embedded in an issue description or comment, from its https://uploads.linear.app/... link and returns it as a flow file. Only uploads.linear.app links are accepted, because the API key is sent with the request, and redirects are followed only to Linear file hosts. The file size limit of this the registry deployment applies. Read-only and idempotent: the same link returns the same file.',
     idempotent: true,
   },
   props: {

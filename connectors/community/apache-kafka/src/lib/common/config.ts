@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import type { KafkaConfig, SASLOptions } from 'kafkajs'
 
 const KAFKAJS_LOG_NOTHING = 0
@@ -51,7 +52,7 @@ function build(input: KafkaAuthInput): KafkaConfig {
   }
   const caCertificate = input.caCertificate?.trim() ?? ''
   return {
-    clientId: 'activepieces',
+    clientId: CLIENT_NAME,
     brokers: parseBrokers(input.brokers),
     ssl: usesSsl(securityProtocol)
       ? {

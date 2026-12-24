@@ -1,7 +1,6 @@
 import {
   ActionContext,
-  SecretTextProperty,
-} from '@civitas/connector-sdk';
+  SecretTextProperty, CLIENT_NAME } from '@civitas/connector-sdk';
 import { AssemblyAI } from 'assemblyai';
 import packageJson from '../../package.json';
 
@@ -17,7 +16,7 @@ export const getAssemblyAIClient = (
     apiKey: context.auth.secret_text,
     userAgent: {
       integration: {
-        name: 'Activepieces',
+        name: CLIENT_NAME,
         version: packageJson.version,
       },
     },

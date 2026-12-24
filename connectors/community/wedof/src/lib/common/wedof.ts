@@ -1,4 +1,4 @@
-import { Property } from '@civitas/connector-sdk';
+import { Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { HttpMethod, httpClient } from '@civitas/connector-common';
 
 export const wedofCommon = {
@@ -17,7 +17,7 @@ export const wedofCommon = {
       headers: {
         'Content-Type': 'application/json',
         'X-Api-Key': apiKey,
-        'User-Agent': 'activepieces',
+        'User-Agent': CLIENT_NAME,
       },
       body: {
         url: webhookUrl,
@@ -84,7 +84,7 @@ export const wedofCommon = {
       headers: {
         'Content-Type': 'application/json',
         'X-Api-Key': apiKey,
-        'User-Agent': 'activepieces',
+        'User-Agent': CLIENT_NAME,
       },
     };
     return await httpClient.sendRequest(request);

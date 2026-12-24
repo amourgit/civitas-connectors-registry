@@ -2,7 +2,7 @@ import { ConnectorAuth } from '@civitas/connector-sdk';
 
 export const webflowAuth = ConnectorAuth.OAuth2({
 	description:
-		'Connect your Webflow account. On the Webflow consent screen, pick every site you want Activepieces to reach; sites you leave out stay invisible to every action and trigger. Connections made before the move to Webflow API v2 need to be reconnected.',
+		'Connect your Webflow account. On the Webflow consent screen, pick every site you want the registry to reach; sites you leave out stay invisible to every action and trigger. Connections made before the move to Webflow API v2 need to be reconnected.',
 	authUrl: 'https://webflow.com/oauth/authorize',
 	tokenUrl: 'https://api.webflow.com/oauth/access_token',
 	required: true,

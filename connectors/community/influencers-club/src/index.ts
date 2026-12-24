@@ -9,9 +9,9 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const influencersClub = createConnector({
   displayName: 'Influencers.club',
   auth: influencersClubAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/influencers-club.png',
+  logoUrl: 'asset:logos/influencers-club.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['sanket-a11y'],
+  authors: [],
   description:
     'Connect to Influencers.club to enrich and find influencers for your marketing campaigns.',
   actions: [

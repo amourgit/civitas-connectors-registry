@@ -68,13 +68,14 @@ export const onfleetAuth = ConnectorAuth.SecretText({
 });
 
 export const onfleet = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Onfleet',
   description: 'Last mile delivery software',
 
   auth: onfleetAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/onfleet.png',
+  logoUrl: 'asset:logos/onfleet.png',
   categories: [],
-  authors: ["kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   actions: [
     createRecipient,
     updateRecipient,

@@ -80,9 +80,9 @@ export const leadConnector = createConnector({
   displayName: 'LeadConnector',
   description: 'Lead Connector - Go High Level',
   auth: leadConnectorAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/lead-connector.png',
+  logoUrl: 'asset:logos/lead-connector.png',
   categories: [ConnectorCategory.SALES_AND_CRM],
-  authors: ['kishanprmr', 'MoShizzle', 'abuaboud'],
+  authors: [],
   actions: [
     createContact,
     updateContactAction,

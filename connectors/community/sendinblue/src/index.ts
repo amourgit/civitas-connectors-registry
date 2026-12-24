@@ -51,11 +51,12 @@ import { emailDelivered } from './lib/triggers/email-delivered';
 import { emailOpened } from './lib/triggers/email-opened';
 
 export const sendinblue = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Brevo',
   description:
     'Email, SMS and contact marketing platform, formerly Sendinblue.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/brevo.png',
-  authors: ["kanarelo","BLaidzX","Salem-Alaa","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  logoUrl: 'asset:logos/brevo.png',
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   auth: sendinblueAuth,
   actions: [

@@ -11,10 +11,11 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { BASE_URL } from './lib/common/client';
 
 export const openmicAi = createConnector({
+  requires: ['public-url'],
   displayName: 'OpenMic AI',
   auth: openmicAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/openmic-ai.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/openmic-ai.png',
+  authors: [],
   description:
     'An AI-powered platform that automates phone calls using advanced language models.',
   categories: [ConnectorCategory.COMMUNICATION],

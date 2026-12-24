@@ -9,9 +9,9 @@ export const metatext = createConnector({
   displayName: 'Metatext',
   description: 'AI content moderation and safety guard API',
   auth: metatextAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/metatext.png',
+  logoUrl: 'asset:logos/metatext.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [extractText, classifyText, finetuneModel],
   triggers: [],
 });

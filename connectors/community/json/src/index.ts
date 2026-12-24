@@ -15,8 +15,8 @@ export const json = createConnector({
   displayName: "JSON",
   description: "Parse, stringify, query and merge JSON data",
   auth: ConnectorAuth.None(),
-  logoUrl: "https://cdn.activepieces.com/pieces/new-core/json-helper.svg",
-  authors: ["leenmashni","abuaboud","bertrandong", 'sanket-a11y'],
+  logoUrl: "asset:logos/new-core/json-helper.svg",
+  authors: [],
   actions: [convertJsonToText, convertTextToJson, runJsonataQuery, mergeJson],
   triggers: [],
 });

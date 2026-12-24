@@ -27,10 +27,11 @@ import { meetingSummarizedTrigger } from './lib/triggers/meeting-summarized';
 import { firefliesAiAuth } from './lib/auth';
 
 export const firefliesAi = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Fireflies.ai',
   description: 'Meeting assistant that automatically records, transcribes, and analyzes conversations',
-  logoUrl: 'https://cdn.activepieces.com/pieces/fireflies-ai.png',
-  authors: ['AnkitSharmaOnGithub', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/fireflies-ai.png',
+  authors: [],
   auth: firefliesAiAuth,
   actions: [
     findMeetingByIdAction,

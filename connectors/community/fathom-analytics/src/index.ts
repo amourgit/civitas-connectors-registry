@@ -27,7 +27,7 @@ export const fathomAnalytics = createConnector({
   displayName: 'Fathom Analytics',
   description:
     'Privacy-focused website analytics. Query your site traffic, manage sites, events and milestones, and generate custom reports.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/fathom-analytics.png',
+  logoUrl: 'asset:logos/fathom-analytics.png',
   categories: [ConnectorCategory.MARKETING, ConnectorCategory.BUSINESS_INTELLIGENCE],
   auth: fathomAuth,
   actions: [
@@ -56,6 +56,6 @@ export const fathomAnalytics = createConnector({
       }),
     }),
   ],
-  authors: ['Harmatta', 'sanket-a11y', 'OdaiAhmed99'],
+  authors: [],
   triggers: [newSite, newEventName],
 });

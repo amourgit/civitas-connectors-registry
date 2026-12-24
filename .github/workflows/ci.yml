@@ -16,6 +16,8 @@ jobs:
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run build:base
       - run: bun run lint
+      - name: Porte de marque (aucune mention du projet d origine)
+        run: bun run check:brand
       - run: bun run test
   shards:
     needs: base

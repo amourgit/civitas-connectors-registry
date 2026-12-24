@@ -7,9 +7,9 @@ import { instasentAuth } from './lib/auth';
 
 export const instasent = createConnector({
     displayName: "Instasent",
-    logoUrl: "https://cdn.activepieces.com/pieces/instasent.jpg",
+    logoUrl: "asset:logos/instasent.jpg",
     categories:[ConnectorCategory.MARKETING],
-    authors: ["dev-instasent", "https://github.com/dev-instasent"],
+    authors: [],
     auth: instasentAuth,
     actions: [addOrUpdateContact, deleteContact, createEvent],
     triggers: [],

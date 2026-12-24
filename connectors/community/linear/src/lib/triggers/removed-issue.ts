@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, CLIENT_NAME } from '@civitas/connector-sdk';
 import { linearAuth } from '../..';
 import { linearWebhook } from '../common/webhook';
 import { issueWebhookOutputSchema } from '../output-schemas';
@@ -26,7 +26,7 @@ export const linearRemovedIssue = createTrigger({
       store: context.store,
       storeKey: '_removed_issue_trigger',
       input: {
-        label: 'ActivePieces Removed Issue',
+        label: `${CLIENT_NAME} Removed Issue`,
         url: context.webhookUrl,
         teamId: context.propsValue['team_id'],
         resourceTypes: ['Issue'],

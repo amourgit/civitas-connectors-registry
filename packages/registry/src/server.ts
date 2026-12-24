@@ -1,14 +1,32 @@
+import { createReadStream, existsSync, statSync } from 'node:fs'
+import { extname, join, normalize, resolve } from 'node:path'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { timingSafeEqual } from 'node:crypto'
 import { RegistryError } from './errors'
 import type { ConnectorRuntime } from './runtime'
 
 export type ServerOptions = {
+  /** Dossier des actifs (logos). Par défaut : `<racine>/assets`. */
+  assetsDir?: string
   port?: number
   host?: string
   /** Si défini, chaque requête (hors /health) doit porter l'en-tête `x-api-key` correspondant. */
   apiKey?: string
   maxBodyBytes?: number
+}
+
+const MIME: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' }
+
+/** Sert un fichier du dossier d'actifs ; icône par défaut si le logo n'existe pas. Aucun accès hors du dossier. */
+function sendAsset(res: ServerResponse, assetsDir: string, relative: string): boolean {
+  const root = resolve(assetsDir)
+  const target = resolve(join(root, normalize(relative)))
+  if (!target.startsWith(root + '/')) return false
+  const file = existsSync(target) && statSync(target).isFile() ? target : join(root, 'logos', '_default.svg')
+  if (!existsSync(file)) return false
+  res.writeHead(200, { 'content-type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream', 'cache-control': 'public, max-age=86400' })
+  createReadStream(file).pipe(res)
+  return true
 }
 
 const send = (res: ServerResponse, status: number, body: unknown) => {
@@ -60,6 +78,10 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
       const url = new URL(req.url ?? '/', 'http://localhost')
       const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent)
       const method = req.method ?? 'GET'
+      if (method === 'GET' && parts[0] === 'assets' && parts.length > 1) {
+        if (sendAsset(res, options.assetsDir ?? join(process.cwd(), 'assets'), parts.slice(1).join('/'))) return
+        throw new RegistryError('NOT_FOUND', 'Actif introuvable')
+      }
       if (method === 'GET' && url.pathname === '/health') return send(res, 200, { status: 'ok', connectors: registry.size })
       if (!authorized(req, options.apiKey)) throw new RegistryError('UNAUTHORIZED', 'Clé API invalide ou absente')
 

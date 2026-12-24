@@ -39,12 +39,13 @@ import { documentDeleted } from './lib/triggers/document-deleted';
 import { documentCreationFailed } from './lib/triggers/document-creation-failed';
 
 export const pandadoc = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'PandaDoc',
   description: 'Create, send and track documents, proposals and e-signatures.',
   auth: pandadocAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pandadoc.png',
+  logoUrl: 'asset:logos/pandadoc.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
-  authors: ['onyedikachi-david', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     createDocumentFromTemplate,
     createAttachment,

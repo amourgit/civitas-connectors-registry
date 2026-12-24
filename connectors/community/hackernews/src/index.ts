@@ -9,10 +9,10 @@ export const hackernews = createConnector({
 	displayName: 'Hacker News',
 	description: 'A social news website',
 
-	logoUrl: 'https://cdn.activepieces.com/pieces/hackernews.png',
+	logoUrl: 'asset:logos/hackernews.png',
 	auth: ConnectorAuth.None(),
 	categories: [],
-	authors: ['kishanprmr', 'AbdulTheActivePiecer', 'khaledmashaly', 'abuaboud'],
+	authors: [],
 	actions: [
 		fetchTopStoriesAction,
 		...hackernewsAiActions,

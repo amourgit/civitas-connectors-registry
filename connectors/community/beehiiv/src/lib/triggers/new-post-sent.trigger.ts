@@ -27,7 +27,7 @@ export const newPostSentTrigger = createTrigger({
 			publicationId: context.propsValue.publicationId,
 			webhookUrl: context.webhookUrl,
 			eventTypes: ['post.sent'],
-			description: 'Activepieces trigger: New Post Sent',
+			description: 'The registry trigger: New Post Sent',
 			store: context.store,
 			storeKey: TRIGGER_KEY,
 		});

@@ -113,7 +113,7 @@ describe('Change Product Status keeps the sales channels', () => {
     expect(salla.calls).not.toContain('POST /products/actions');
   });
 
-  it('leaves a product hidden outside Activepieces on the web store only, as Salla does', async () => {
+  it('leaves a product hidden outside the registry on the web store only, as Salla does', async () => {
     const salla = fakeSalla({ status: 'hidden', channels: [] });
     await sallaProducts.changeProductStatus({ auth, productId: 9, status: 'sale', store: memoryStore() });
     expect(salla.product).toEqual({ status: 'sale', channels: ['web'] });

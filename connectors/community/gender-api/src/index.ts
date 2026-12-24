@@ -11,8 +11,8 @@ import { createCustomApiCallAction } from '@civitas/connector-common';
 export const genderApi = createConnector({
   displayName: 'Gender API',
   auth: genderApiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/gender-api.png',
-  authors: ['sanket-a11y', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/gender-api.png',
+  authors: [],
   description: 'Predict gender from a first name, full name or email, and find the likely country of origin of a name, using Gender API.',
   actions: [
     getGenderByFirstName,

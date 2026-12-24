@@ -14,12 +14,13 @@ import { createComment } from './lib/actions/create-comment';
 import { updateRepoSync } from './lib/actions/update-repo';
 
 export const gitea = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Gitea',
   description: 'Self-hosted Git service',
   auth: giteaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/gitea.png',
+  logoUrl: 'asset:logos/gitea.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['Anmol202005'],
+  authors: [],
   actions: [
     createIssue,
     createComment,

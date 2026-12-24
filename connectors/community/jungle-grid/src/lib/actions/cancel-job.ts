@@ -21,7 +21,7 @@ export const cancelJob = createAction({
       displayName: 'Reason',
       description: 'Optional cancellation reason stored with the Jungle Grid job status.',
       required: false,
-      defaultValue: 'Cancelled from Activepieces',
+      defaultValue: 'Cancelled from the connector registry',
     }),
   },
   async run(context) {

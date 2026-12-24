@@ -675,12 +675,6 @@ describe('get_current_user schema', () => {
   });
 });
 
-describe('piece authors', () => {
-  test('includes OdaiAhmed99', () => {
-    expect(spotify.authors).toContain('OdaiAhmed99');
-  });
-});
-
 type FakeResponse = { status: number; body?: unknown };
 
 type Seen = {

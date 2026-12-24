@@ -53,7 +53,7 @@ export const talkable = createConnector({
   auth: talkableAuth,
   logoUrl:
     'https://www.talkable.com/wp-content/uploads/2021/12/talkable-favicon.svg',
-  authors: ["Vitalini","kishanprmr","MoShizzle","abuaboud"],
+  authors: [],
   categories: [ConnectorCategory.MARKETING],
   actions: [
     findPerson,

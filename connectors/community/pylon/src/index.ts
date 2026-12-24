@@ -9,7 +9,7 @@ const auth = ConnectorAuth.SecretText({
 export const pylon = createConnector({
   displayName: "Pylon",
   auth,
-  logoUrl: "https://cdn.activepieces.com/pieces/pylon.png",
+  logoUrl: "asset:logos/pylon.png",
   authors: [],
   actions: [
     createCustomApiCallAction({

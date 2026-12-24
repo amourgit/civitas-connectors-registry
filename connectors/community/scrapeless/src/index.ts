@@ -15,9 +15,9 @@ export const scrapeless = createConnector({
   description:
     'Scrapeless is an all-in-one and highly scalable web scraping toolkit for enterprises and developers.',
   auth: scrapelessApiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/scrapeless.png',
+  logoUrl: 'asset:logos/scrapeless.png',
   categories:[ConnectorCategory.PRODUCTIVITY],
-  authors: ['sunorains'],
+  authors: [],
   actions: [
     googleSearchApi,
     crawlScrapeApi,

@@ -13,10 +13,10 @@ import {
 export const vercel = createConnector({
   displayName: 'Vercel',
   auth: vercelAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/vercel.png',
+  logoUrl: 'asset:logos/vercel.png',
   description: 'Deploy projects and manage environment variables on Vercel.',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['atlas-hunter'],
+  authors: [],
   actions: [
     listProjects,
     createDeployment,

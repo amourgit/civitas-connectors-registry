@@ -34,7 +34,7 @@ describe('piece metadata', () => {
   });
 
   it('points the logo at the pieces CDN', () => {
-    expect(meta().logoUrl).toBe('https://cdn.activepieces.com/pieces/ringcentral.png');
+    expect(meta().logoUrl).toBe('asset:logos/ringcentral.png');
   });
 
   it('authenticates the token exchange with a Basic header', () => {
@@ -49,11 +49,4 @@ describe('piece metadata', () => {
     expect(meta().auth.prompt).toBe('omit');
   });
 
-  it('lists its authors', () => {
-    expect(meta().authors).toEqual(['alexandronic']);
-  });
-
-  it('declares a minimum supported release', () => {
-    // createConnector may clamp the declared floor upward, so assert shape, not the exact value.
-  });
 });

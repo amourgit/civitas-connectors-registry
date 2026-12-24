@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property } from '@civitas/connector-sdk';
+import { createTrigger, TriggerStrategy, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { promptmateAuth } from '../..';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import { getAppDropdownOptions } from '../common';
@@ -76,7 +76,7 @@ export const newAppResult = createTrigger({
   async onEnable(context) {
     const { restrictedAppIds, webhookType, webhookReference } = context.propsValue;
 
-    const webhookName = `ActivePieces-${webhookReference || `webhook-${Date.now()}`}`;
+    const webhookName = `${CLIENT_NAME}-${webhookReference || `webhook-${Date.now()}`}`;
 
     const requestBody: any = {
       webhookName,

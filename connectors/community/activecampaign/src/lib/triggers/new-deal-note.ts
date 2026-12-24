@@ -26,7 +26,7 @@ export const newDealNoteTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces New Deal Note Hook',
+			hookName: 'Example New Deal Note Hook',
 			events: ['deal_note_add'],
 		});
 	},

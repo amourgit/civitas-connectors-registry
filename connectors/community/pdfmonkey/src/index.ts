@@ -16,11 +16,12 @@ import { getCurrentUserAction } from './lib/actions/get-current-user';
 import { documentGeneratedTrigger } from './lib/triggers/document-generated';
 
 export const pdfmonkey = createConnector({
+  requires: ['files'],
   displayName: 'PDFMonkey',
   description: 'Generate PDF documents from templates and JSON data.',
   auth: pdfmonkeyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pdfmonkey.png',
-  authors: ['Sanket6652'],
+  logoUrl: 'asset:logos/pdfmonkey.png',
+  authors: [],
   categories: [ConnectorCategory.CONTENT_AND_FILES],
   actions: [
     generateDocumentAction,

@@ -25,13 +25,13 @@ export const flowluAiProps = {
     plan_start_date: Property.DateTime({
       displayName: 'Start Date',
       description:
-        'Planned start, ISO 8601 such as "2026-10-01T09:00:00Z". Sent as "YYYY-MM-DD HH:mm:ss" in the Activepieces server time (UTC on Activepieces Cloud); Flowlu reads it in the portal timezone.',
+        'Planned start, ISO 8601 such as "2026-10-01T09:00:00Z". Sent as "YYYY-MM-DD HH:mm:ss" in the the registry server time (UTC on the registry Cloud); Flowlu reads it in the portal timezone.',
       required: false,
     }),
     deadline: Property.DateTime({
       displayName: 'Deadline',
       description:
-        'End date, ISO 8601 such as "2026-10-05T17:00:00Z". Sent as "YYYY-MM-DD HH:mm:ss" in the Activepieces server time (UTC on Activepieces Cloud); Flowlu reads it in the portal timezone.',
+        'End date, ISO 8601 such as "2026-10-05T17:00:00Z". Sent as "YYYY-MM-DD HH:mm:ss" in the the registry server time (UTC on the registry Cloud); Flowlu reads it in the portal timezone.',
       required: false,
     }),
     responsible_id: id({

@@ -11,9 +11,9 @@ export const pendo = createConnector({
   displayName: 'Pendo',
   description: 'Product analytics and digital adoption platform',
   auth: pendoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pendo.png',
+  logoUrl: 'asset:logos/pendo.png',
   categories: [ConnectorCategory.BUSINESS_INTELLIGENCE],
-  authors: ['Harmatta'],
+  authors: [],
   actions: [
     trackEvent,
     getVisitor,

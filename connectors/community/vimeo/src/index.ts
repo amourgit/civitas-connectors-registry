@@ -14,9 +14,9 @@ import { createCustomApiCallAction } from "@civitas/connector-common";
 export const vimeo = createConnector({
   displayName: "Vimeo",
   auth: vimeoAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/vimeo.png",
+  logoUrl: "asset:logos/vimeo.png",
   categories: [ConnectorCategory.CONTENT_AND_FILES],
-  authors: ['privatestefans','sanket-a11y'],
+  authors: [],
   actions: [
     uploadVideo,
     deleteVideo,

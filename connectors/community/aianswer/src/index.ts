@@ -16,13 +16,13 @@ import { aiAnswerAuth } from './lib/auth';
 export const aianswer = createConnector({
   displayName: 'AI Answer',
   auth: aiAnswerAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/aianswer.png',
+  logoUrl: 'asset:logos/aianswer.png',
   categories: [
     ConnectorCategory.COMMUNICATION,
     ConnectorCategory.CUSTOMER_SUPPORT,
     ConnectorCategory.ARTIFICIAL_INTELLIGENCE,
   ],
-  authors: ['drona2938'],
+  authors: [],
   actions: [
     gmailGetListOfAgents,
     createPhoneCall,

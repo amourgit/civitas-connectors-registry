@@ -27,8 +27,8 @@ export const serviceNow = createConnector({
   description:
     'Enterprise IT service management platform for incident, change, and service request management',
   auth: servicenowAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/service-now.png',
-  authors: ['sparkybug'],
+  logoUrl: 'asset:logos/service-now.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     createRecordAction,

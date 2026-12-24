@@ -35,11 +35,11 @@ Follow these instructions to get your Straico API Key:
 export const straico = createConnector({
   displayName: 'Straico',
   auth: straicoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/straico.png',
+  logoUrl: 'asset:logos/straico.png',
   deprecated: true,
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   description: 'All-in-one generative AI platform',
-  authors: ['dennisrongo'],
+  authors: [],
   actions: [
     promptCompletion,
     imageGeneration,

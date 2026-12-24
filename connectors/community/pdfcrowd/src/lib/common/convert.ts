@@ -1,4 +1,4 @@
-import { CredentialValueForAuthProperty, OutputSchema } from '@civitas/connector-sdk';
+import { CredentialValueForAuthProperty, OutputSchema, CLIENT_NAME } from '@civitas/connector-sdk';
 import { httpClient, HttpError, HttpMethod } from '@civitas/connector-common';
 import FormData from 'form-data';
 import { pdfcrowdAuth } from './auth';
@@ -36,7 +36,7 @@ export async function pdfcrowdConvertWithData({
         url: getConvertUrl(converterVersion),
         headers: {
           Authorization: getAuthHeader(auth),
-          'User-Agent': 'pdfcrowd-activepieces/1.1.0',
+          'User-Agent': `pdfcrowd-${CLIENT_NAME}/1.1.0`,
           ...formData.getHeaders(),
         },
         body: formData.getBuffer(),

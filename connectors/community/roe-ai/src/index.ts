@@ -8,8 +8,8 @@ import { auth } from '@modelcontextprotocol/sdk/client/auth';
 export const roeAi = createConnector({
   displayName: 'Roe AI',
   auth: roeAiAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/roe-ai.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/roe-ai.png',
+  authors: [],
   actions: [
     runAgent,
     runQuery,

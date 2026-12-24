@@ -17,11 +17,12 @@ import { heygenAuth } from './lib/common/auth';
 import { BASE_URL_V1 } from './lib/common/client';
 
 export const heygen = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'HeyGen',
   description: 'Generate and manage AI avatar videos using HeyGen.',
   auth: heygenAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/heygen.jpg',
-  authors: ['krushnarout', 'Angelebeats'],
+  logoUrl: 'asset:logos/heygen.jpg',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     createVideoFromTemplateAction,

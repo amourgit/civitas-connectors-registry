@@ -13,12 +13,13 @@ import { incidentResolved } from './lib/triggers/incident-resolved';
 import { newIncident } from './lib/triggers/new-incident';
 
 export const pagerduty = createConnector({
+  requires: ['public-url'],
   displayName: 'PagerDuty',
   description: 'Incident management workflows for PagerDuty REST API v2.',
   auth: pagerDutyAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/pagerduty.png',
+  logoUrl: 'asset:logos/pagerduty.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ['Harmatta', 'sanket-a11y'],
+  authors: [],
   actions: [
     createIncident,
     listIncidents,

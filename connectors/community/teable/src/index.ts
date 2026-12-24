@@ -30,9 +30,9 @@ export const teable = createConnector({
   displayName: 'Teable',
   auth: TeableAuth,
   description: 'No-code database built on PostgreSQL',
-  logoUrl: 'https://cdn.activepieces.com/pieces/teable.png',
+  logoUrl: 'asset:logos/teable.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['codegino', 'onyedikachi-david'],
+  authors: [],
   actions: [
     createRecordAction,
     createRecordsAction,

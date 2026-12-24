@@ -43,4 +43,4 @@ export async function validateMagicalApiKey({
 }
 
 const VALIDATION_PATH = '/resume-parser';
-const VALIDATION_REQUEST_ID = 'activepieces-connection-check';
+const VALIDATION_REQUEST_ID = 'connection-check';

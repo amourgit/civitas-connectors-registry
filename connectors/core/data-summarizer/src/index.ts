@@ -8,8 +8,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const dataSummarizer = createConnector({
   displayName: 'Data Summarizer',
   auth: ConnectorAuth.None(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/data-summarizer.svg',
-  authors: ['tahboubali'],
+  logoUrl: 'asset:logos/data-summarizer.svg',
+  authors: [],
   actions: [calculateAverage, calculateSum, countUniques, getMinMax],
   triggers: [],
   categories: [ConnectorCategory.CORE]

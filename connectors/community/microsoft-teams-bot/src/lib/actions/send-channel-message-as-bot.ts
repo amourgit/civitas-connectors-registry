@@ -7,10 +7,10 @@ export const sendChannelMessageAsBotAction = createAction({
   auth: microsoftTeamsBotAuth,
   name: 'microsoft_teams_send_channel_message_as_bot',
   displayName: 'Send Channel Message as Bot',
-  description: 'Sends a message to a channel from the Activepieces Bot. The bot must be installed in the team first.',
+  description: 'Sends a message to a channel from the registry bot. The bot must be installed in the team first.',
   audience: 'both',
   usageHints: {
-    description: 'Sends a message to a Teams channel as the Activepieces Bot, instead of as the connected user. Requires the bot to already be installed in the target team (via the Teams app store or a sideloaded package). Each call posts a new message, so retries duplicate.',
+    description: 'Sends a message to a Teams channel as the registry bot, instead of as the connected user. Requires the bot to already be installed in the target team (via the Teams app store or a sideloaded package). Each call posts a new message, so retries duplicate.',
     idempotent: false,
   },
   props: {

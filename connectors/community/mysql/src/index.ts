@@ -9,9 +9,9 @@ export const mysql = createConnector({
   displayName: 'MySQL',
   description: "The world's most popular open-source database",
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/mysql.png',
+  logoUrl: 'asset:logos/mysql.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ["JanHolger","kishanprmr","khaledmashaly","abuaboud"],
+  authors: [],
   auth: mysqlAuth,
   actions: [...actions, ...mysqlAiActions],
   triggers: [],

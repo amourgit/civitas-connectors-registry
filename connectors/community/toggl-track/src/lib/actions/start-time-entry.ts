@@ -1,4 +1,4 @@
-import { createAction, Property } from '@civitas/connector-sdk';
+import { createAction, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { togglTrackAuth } from '../auth';
 import { togglCommon } from '../common';
 import { togglApi } from '../common/client';
@@ -91,7 +91,7 @@ export const startTimeEntry = createAction({
         description,
         start,
         duration: -1,
-        created_with: 'Activepieces',
+        created_with: CLIENT_NAME,
         billable,
         ...(projectId ? { project_id: projectId } : {}),
         ...(taskId ? { task_id: taskId } : {}),

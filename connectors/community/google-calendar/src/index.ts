@@ -39,26 +39,13 @@ import { newCalendar } from './lib/triggers/new-calendar';
 export { googleCalendarAuth, getAccessToken, GoogleCalendarAuthValue, createGoogleClient } from './lib/common';
 
 export const googleCalendar = createConnector({
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-calendar.png',
+  requires: ['kv', 'public-url'],
+  logoUrl: 'asset:logos/google-calendar.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
   displayName: 'Google Calendar',
   description: 'Get organized and stay on schedule',
 
-  authors: [
-    'OsamaHaikal',
-    'bibhuty-did-this',
-    'Vitalini',
-    'pfernandez98',
-    'kishanprmr',
-    'MoShizzle',
-    'khaledmashaly',
-    'abuaboud',
-    'ikus060',
-    'Cloudieunnie',
-    'sanket-a11y',
-    'geekyme',
-    'OdaiAhmed99',
-  ],
+  authors: [],
   auth: googleCalendarAuth,
   actions: [
     addAttendeesToEventAction,

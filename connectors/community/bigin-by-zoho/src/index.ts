@@ -48,13 +48,14 @@ import { biginLogCallAi } from './lib/actions/ai/log-call';
 
 
 export const biginByZoho = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Bigin by Zoho CRM',
   description:
     'Bigin by Zoho CRM is a lightweight CRM designed for small businesses to manage contacts, companies, deals (pipeline records), tasks, calls, and events.',
   auth: biginAuth,
   categories: [ConnectorCategory.SALES_AND_CRM],
-  logoUrl: 'https://cdn.activepieces.com/pieces/bigin-by-zoho.png',
-  authors: ['gs03dev', 'OdaiAhmed99'],
+  logoUrl: 'asset:logos/bigin-by-zoho.png',
+  authors: [],
   actions: [
     createCompany,
     updateCompany,

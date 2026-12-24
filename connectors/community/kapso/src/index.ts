@@ -20,12 +20,13 @@ import { newMessage } from './lib/triggers/new-message';
 import { messageStatusUpdate } from './lib/triggers/message-status-update';
 
 export const kapso = createConnector({
+  requires: ['public-url'],
   displayName: 'Kapso',
   description: 'Send and receive WhatsApp messages, media, templates, and more using the Kapso WhatsApp API.',
   auth: kapsoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/kapso.png',
+  logoUrl: 'asset:logos/kapso.png',
   categories: [ConnectorCategory.COMMUNICATION],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     sendTextMessage,
     sendButtons,

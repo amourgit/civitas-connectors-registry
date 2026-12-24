@@ -101,7 +101,7 @@ async function findCustomer({
   const match = items.filter(sallaApi.isRecord).find(matches);
   if (match === undefined && truncated) {
     throw new Error(
-      `Salla has more customers matching ${keyword} than Activepieces could read (it checked ${items.length}), so it could not check them all for the same mobile or email. Nothing was sent. Check in Salla that no customer has it, then add the customer there.`,
+      `Salla has more customers matching ${keyword} than the registry could read (it checked ${items.length}), so it could not check them all for the same mobile or email. Nothing was sent. Check in Salla that no customer has it, then add the customer there.`,
     );
   }
   return match;

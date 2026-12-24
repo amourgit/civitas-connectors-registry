@@ -23,12 +23,13 @@ const markdownDescription = `
 `;
 
 export const upgradechat = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Upgrade.chat',
   description:
     'Supercharge your Discord or Telegram communities with subscription payments and membership tools.',
   auth: upgradechatAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/upgradechat.png',
-  authors: ['Trayshmhirk', 'OmarSayed'],
+  logoUrl: 'asset:logos/upgradechat.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addOrUpdateContact,

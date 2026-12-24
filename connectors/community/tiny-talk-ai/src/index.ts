@@ -6,8 +6,8 @@ import { askBotAction } from "./lib/actions/ask-bot";
 export const tinyTalkAi = createConnector({
   displayName: "Tiny Talk AI",
   auth: tinyTalkAiAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/tiny-talk-ai.png",
-  authors: ['kishanprmr'],
+  logoUrl: "asset:logos/tiny-talk-ai.png",
+  authors: [],
   actions: [askBotAction],
   triggers: [],
 });

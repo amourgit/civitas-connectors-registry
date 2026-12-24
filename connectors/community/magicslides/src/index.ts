@@ -8,8 +8,8 @@ export const magicslides = createConnector({
   displayName: 'MagicSlides',
   auth: MagicSlidesAuth,
   description: 'Create PowerPoint presentations from topics, summaries, or YouTube videos using AI.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/magicslides.png',
-  authors: ['Niket2035'],
+  logoUrl: 'asset:logos/magicslides.png',
+  authors: [],
   actions: [
     createPptFromTopic,
     createPptFromSummary,

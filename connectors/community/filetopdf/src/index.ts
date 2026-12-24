@@ -7,13 +7,14 @@ import { getAccountAction } from './lib/actions/get-account';
 import { filetopdfAiActions } from './lib/actions/ai';
 
 export const filetopdf = createConnector({
+  requires: ['files'],
   displayName: 'FileToPDF',
   description:
     'Convert files, HTML, and Markdown to PDF. Office documents (DOCX, XLSX, PPTX), images, web pages, and Markdown become clean PDFs over a simple API.',
   auth: filetopdfAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/filetopdf.png',
+  logoUrl: 'asset:logos/filetopdf.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.PRODUCTIVITY],
-  authors: ['FileToPDF'],
+  authors: [],
   actions: [
     convertFileAction,
     convertHtmlAction,

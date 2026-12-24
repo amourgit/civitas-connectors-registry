@@ -1,4 +1,4 @@
-# Dittofeed Piece for ActivePieces
+# Dittofeed Piece for the registry
 
 ## Building
 

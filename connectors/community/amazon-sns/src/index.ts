@@ -15,8 +15,8 @@ export const amazonSns = createConnector({
   displayName: 'Amazon SNS',
   description: 'Publish messages and SMS, and manage topics and subscriptions in Amazon Simple Notification Service.',
   auth: amazonSnsAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-sns.png',
-  authors: ['coat'],
+  logoUrl: 'asset:logos/amazon-sns.png',
+  authors: [],
   actions: [
     sendMessageAction,
     sendSmsAction,

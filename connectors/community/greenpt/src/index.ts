@@ -12,8 +12,8 @@ export const greenpt = createConnector({
   description:
     'GreenPT is a green AI and privacy friendly GPT-powered chat platform',
   auth: greenptAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/greenpt.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/greenpt.png',
+  authors: [],
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [
     chatCompletion,

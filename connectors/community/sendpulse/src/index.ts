@@ -15,10 +15,11 @@ import { unsubscribeUserAction } from './lib/actions/unsubscribe-user';
 import { updateSubscriberAction } from './lib/actions/update-subscriber';
 
 export const sendpulse = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'SendPulse',
   auth: sendpulseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/sendpulse.png',
-  authors: ['aryel780', 'onyedikachi-david'],
+  logoUrl: 'asset:logos/sendpulse.png',
+  authors: [],
   actions: [
     addSubscriberAction,
     changeVariableForSubscriberAction,

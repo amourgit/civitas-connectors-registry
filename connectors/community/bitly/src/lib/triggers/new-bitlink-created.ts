@@ -20,7 +20,7 @@ export const newBitlinkCreatedTrigger = createTrigger({
   props: {
     pollingInterval: Property.StaticDropdown({
       displayName: 'Polling Interval',
-      description: 'Not used. Activepieces sets how often Bitly is checked.',
+      description: 'Not used. The caller sets how often Bitly is checked.',
       advanced: true,
       required: false,
       defaultValue: '5',

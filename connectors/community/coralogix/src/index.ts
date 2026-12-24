@@ -14,10 +14,11 @@ import { newAlertEvent } from './lib/triggers/new-alert-event';
 import { newIncident } from './lib/triggers/new-incident';
 
 export const coralogix = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Coralogix',
   auth: coralogixAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/coralogix.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/coralogix.png',
+  authors: [],
   actions: [
     sendLogs,
     listIncidents,

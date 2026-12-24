@@ -7,12 +7,13 @@ import { sendRowToTableAction } from './lib/actions/send-row-to-table';
 import { rowReceivedTrigger } from './lib/triggers/row-received';
 
 export const clay = createConnector({
+  requires: ['public-url'],
     displayName: 'Clay',
     description: 'Search Clay\'s GTM database, and move table rows in and out of Clay.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/clay.png',
+    logoUrl: 'asset:logos/clay.png',
     categories: [ConnectorCategory.SALES_AND_CRM],
     auth: clayAuth,
-    authors: ['kishanprmr', 'OdaiAhmed99'],
+    authors: [],
     actions: [
         searchCompaniesAction,
         searchPeopleAction,

@@ -24,11 +24,12 @@ import { verifyEmailAddressAction } from './lib/actions/verify-email-address';
 import { emailitAuth } from './lib/auth';
 
 export const emailit = createConnector({
+  requires: ['files'],
   displayName: 'Emailit',
   description: 'Send transactional emails with Emailit',
-  logoUrl: 'https://cdn.activepieces.com/pieces/emailit.svg',
+  logoUrl: 'asset:logos/emailit.svg',
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.PRODUCTIVITY],
-  authors: ['dennisklappe', 'onyedikachi-david'],
+  authors: [],
   auth: emailitAuth,
   actions: [
     sendEmailAction,

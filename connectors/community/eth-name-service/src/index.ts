@@ -7,8 +7,8 @@ export const ethNameService = createConnector({
   displayName: 'Ethereum Name Service (ENS)',
   description: 'Ethereum Name Service (ENS) is a decentralized naming system on the Ethereum blockchain.',
   auth: ensCommon.auth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/eth-name-service.png',
-  authors: ['reemayoush'],
+  logoUrl: 'asset:logos/eth-name-service.png',
+  authors: [],
   actions: [listEnsDomains],
   triggers: [],
 });

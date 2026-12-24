@@ -6,12 +6,13 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 import { lucidyaAuth } from './lib/auth';
 
 export const lucidya = createConnector({
+  requires: ['public-url'],
   displayName: 'Lucidya',
   description: 'AI-powered social media analytics and customer experience management',
   auth: lucidyaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/lucidya.png',
+  logoUrl: 'asset:logos/lucidya.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [],
   triggers: [newAlertTrigger],
 });

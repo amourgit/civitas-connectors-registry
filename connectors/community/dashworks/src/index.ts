@@ -9,8 +9,8 @@ export const dashworks = createConnector({
   displayName: "Dashworks",
   categories: [ConnectorCategory.PRODUCTIVITY],
   auth: dashworksAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/dashworks.png",
-  authors: ["kishanprmr"],
+  logoUrl: "asset:logos/dashworks.png",
+  authors: [],
   actions: [generateAnswerAction,
     createCustomApiCallAction({
       auth: dashworksAuth,

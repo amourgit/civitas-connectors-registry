@@ -15,8 +15,8 @@ export const zerobounce = createConnector({
   displayName: "ZeroBounce",
   auth: zerobounceAuth,
   description: "Validate email addresses to reduce bounces and improve deliverability.",
-  logoUrl: "https://cdn.activepieces.com/pieces/zerobounce.png",
-  authors: ["abuaboud"],
+  logoUrl: "asset:logos/zerobounce.png",
+  authors: [],
   actions: [validateEmail],
   triggers: [],
 });

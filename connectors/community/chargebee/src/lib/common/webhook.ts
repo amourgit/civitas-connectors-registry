@@ -1,6 +1,6 @@
 import { randomBytes, timingSafeEqual } from 'crypto';
 import { HttpMethod } from '@civitas/connector-common';
-import { DEDUPE_KEY_PROPERTY, Store } from '@civitas/connector-sdk';
+import { DEDUPE_KEY_PROPERTY, Store, CLIENT_NAME } from '@civitas/connector-sdk';
 
 import {
   ChargebeeApiError,
@@ -297,7 +297,7 @@ function buildWebhookEndpointBody({
   password: string;
 }): Record<string, string> {
   return {
-    name: `Activepieces ${eventType} ${randomBytes(4).toString('hex')}`.slice(0, 50),
+    name: `${CLIENT_NAME} ${eventType} ${randomBytes(4).toString('hex')}`.slice(0, 50),
     url: webhookUrl,
     api_version: 'v2',
     'enabled_events[0]': eventType,

@@ -15,11 +15,12 @@ import { eventsById } from './lib/actions/get-events-by-id';
 import { weblingAuth } from './lib/auth';
 
 export const webling = createConnector({
+  requires: ['kv'],
   displayName: 'Webling',
   auth: weblingAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/webling.png',
+  logoUrl: 'asset:logos/webling.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ['felifluid', 'OdaiAhmed99'],
+  authors: [],
   actions: [eventsById],
   triggers: [onEventChanged, onChangedData],
 });

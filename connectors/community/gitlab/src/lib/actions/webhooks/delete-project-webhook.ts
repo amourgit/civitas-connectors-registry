@@ -13,7 +13,7 @@ export const deleteProjectWebhookAction = createAction({
   audience: 'ai',
   classification: 'DESTRUCTIVE',
   usageHints: {
-    description: 'Permanently deletes a GitLab project webhook so its URL stops receiving events; it cannot be restored. Deleting a webhook created by an Activepieces trigger breaks that trigger until it is re-enabled, so check the URL with Get Project Webhook first. A second call fails with not found. Requires Maintainer role.',
+    description: 'Permanently deletes a GitLab project webhook so its URL stops receiving events; it cannot be restored. Deleting a webhook created by an the registry trigger breaks that trigger until it is re-enabled, so check the URL with Get Project Webhook first. A second call fails with not found. Requires Maintainer role.',
     idempotent: false,
   },
   props: {

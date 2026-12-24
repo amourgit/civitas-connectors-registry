@@ -7,8 +7,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const smsmode = createConnector({
   displayName: 'smsmode',
   auth: smsmodeAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/smsmode.png',
-  authors: ['sanket-a11y'],
+  logoUrl: 'asset:logos/smsmode.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION],
   description:
     'smsmode is an SMS messaging platform that allows you to send and receive SMS messages easily.',

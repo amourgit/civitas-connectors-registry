@@ -6,10 +6,11 @@ import { newTargetAccountVisitTrigger } from './lib/triggers/new-target-account-
 import { digitalPilotAuth } from './lib/auth';
 
 export const digitalPilot = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'DigitalPilot',
   auth: digitalPilotAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/digital-pilot.png',
-  authors: ["onyedikachi-david"],
+  logoUrl: 'asset:logos/digital-pilot.png',
+  authors: [],
   actions: [addTargetAccountAction, removeTargetAccountAction],
   triggers: [newHighIntentVisitTrigger, newTargetAccountVisitTrigger],
 });

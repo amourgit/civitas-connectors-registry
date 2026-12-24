@@ -12,9 +12,9 @@ export const azureCommunicationServices = createConnector({
   description: 'Communication services from Microsoft Azure',
   auth: azureCommunicationServiceAuth,
   logoUrl:
-    'https://cdn.activepieces.com/pieces/azure-communication-services.png',
+    'asset:logos/azure-communication-services.png',
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
-  authors: ['matthieu-lombard'],
+  authors: [],
   actions: [sendEmail],
   triggers: [],
 });

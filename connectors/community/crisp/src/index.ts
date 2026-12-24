@@ -15,8 +15,8 @@ import { ConnectorCategory } from '@civitas/connector-sdk';
 export const crisp = createConnector({
 	displayName: 'Crisp',
 	auth: crispAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/crisp.png',
-	authors: ['kishanprmr','Ani-4x'],
+	logoUrl: 'asset:logos/crisp.png',
+	authors: [],
 	categories:[ConnectorCategory.CUSTOMER_SUPPORT],
 	actions: [
 		addNoteToConversationAction,

@@ -13,9 +13,9 @@ import { tavilyAuth } from './lib/auth';
 export const tavily = createConnector({
 	displayName: 'Tavily',
 	description: 'Search engine tailored for AI agents.',
-	logoUrl: 'https://cdn.activepieces.com/pieces/tavily.jpg',
+	logoUrl: 'asset:logos/tavily.jpg',
 	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-	authors: ['OsamaHaikal'],
+	authors: [],
 	auth: tavilyAuth,
 	actions: [
 		searchAction,

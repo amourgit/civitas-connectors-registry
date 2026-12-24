@@ -12,7 +12,7 @@ export const cmsAuth = ConnectorAuth.CustomAuth({
 
 1. Sign in to your Total CMS admin.
 2. Go to **Utilities → API Keys** (or open \`/admin/utils/api-keys\`).
-3. Click **Create New API Key**, give it a name, choose the HTTP methods and endpoints Activepieces may use (all endpoints is simplest), and copy the key. It is shown only once.
+3. Click **Create New API Key**, give it a name, choose the HTTP methods and endpoints the registry may use (all endpoints is simplest), and copy the key. It is shown only once.
 4. Paste your site address and the key below.
 
 API keys need the Pro edition of Total CMS (local development domains such as localhost include it).`,

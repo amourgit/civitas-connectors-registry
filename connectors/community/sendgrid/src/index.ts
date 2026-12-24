@@ -23,8 +23,8 @@ export const sendgrid = createConnector({
   description:
     'Email delivery service for sending transactional and marketing emails',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/sendgrid.png',
-  authors: ['ashrafsamhouri', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'Thijs-Attenza', 'sanket-a11y'],
+  logoUrl: 'asset:logos/sendgrid.png',
+  authors: [],
   categories: [ConnectorCategory.COMMUNICATION, ConnectorCategory.MARKETING],
   auth: sendgridAuth,
   actions: [

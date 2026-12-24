@@ -68,7 +68,7 @@ export const PUB = 'pub_9f5d85d8-eb5f-49a7-9c6c-9b6a98b1dab3';
 
 export const SUBSCRIPTION = {
   id: 'sub_b6089911-71eb-4e8c-b791-64278b952eed',
-  email: 'odai+bhtest1@activepieces.com',
+  email: 'odai+bhtest1@example.com',
   status: 'active',
   created: 1794291567,
 };

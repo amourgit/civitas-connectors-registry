@@ -13,13 +13,14 @@ import { newSubmission } from './lib/triggers/new-submission';
 import { updatedSubmission } from './lib/triggers/updated-submission';
 
 export const formio = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Form.io',
   description:
     'Build and manage forms and their submissions on Form.io, hosted or self-hosted',
   auth: formioAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/formio.png',
+  logoUrl: 'asset:logos/formio.png',
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
-  authors: ['odaithalji'],
+  authors: [],
   actions: [
     createSubmission,
     getSubmission,

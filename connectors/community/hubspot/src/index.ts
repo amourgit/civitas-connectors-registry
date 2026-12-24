@@ -81,10 +81,11 @@ import { deletePageAction } from './lib/actions/delete-page';
 import { getHubspotAccessToken, hubspotAuth } from './lib/auth';
 
 export const hubspot = createConnector({
+  requires: ['kv'],
 	displayName: 'HubSpot',
 	description: 'Powerful CRM that offers tools for sales, customer service, and marketing automation.',
-	logoUrl: 'https://cdn.activepieces.com/pieces/hubspot.png',
-	authors: ['Salem-Alaa', 'kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'OdaiAhmed99'],
+	logoUrl: 'asset:logos/hubspot.png',
+	authors: [],
 	categories: [ConnectorCategory.SALES_AND_CRM],
 	auth: hubspotAuth,
 	actions: [

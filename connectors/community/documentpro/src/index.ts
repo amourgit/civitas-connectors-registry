@@ -6,13 +6,14 @@ import { newDocument } from './lib/triggers/new-document';
 import { ConnectorCategory } from '@civitas/connector-sdk';
 import { createCustomApiCallAction } from '@civitas/connector-common';
 export const documentpro = createConnector({
+  requires: ['public-url'],
   displayName: 'DocumentPro',
   auth: documentproAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/documentpro.png',
+  logoUrl: 'asset:logos/documentpro.png',
   description:
     'DocumentPro is an AI-powered document processing platform that automates data extraction from various document types using advanced machine learning algorithms.',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [
     uploaddocument,
     runExtract,

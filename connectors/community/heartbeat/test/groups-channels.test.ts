@@ -15,7 +15,7 @@ import { updateChannelAction } from '../src/lib/actions/update-channel';
 import { deleteChannelAction } from '../src/lib/actions/delete-channel';
 import { IDS, replies, run, stubFetch } from './helpers';
 
-const group = { id: IDS.group, name: 'AP-TEST group', archived: false, parentGroupID: null, users: [{ id: IDS.user, name: 'A', email: 'odai+aptest-1@activepieces.com' }] };
+const group = { id: IDS.group, name: 'AP-TEST group', archived: false, parentGroupID: null, users: [{ id: IDS.user, name: 'A', email: 'odai+aptest-1@example.com' }] };
 const channels = [
 	{ id: IDS.channel, name: 'AP-TEST posts', emoji: 'x', type: 'POSTS' },
 	{ id: IDS.thread, name: 'AP-TEST chat', emoji: 'y', type: 'CHAT' },
@@ -50,9 +50,9 @@ describe('roles and groups', () => {
 	});
 	test('create group PUTs and re-reads by the returned groupID', async () => {
 		const seen = stubFetch(replies([{ body: { success: true, groupID: IDS.group } }, { body: group }]));
-		expect(await run({ action: createGroupAction, propsValue: { name: 'AP-TEST group', memberEmails: ['odai+aptest-1@activepieces.com'], parentGroupId: IDS.admin } })).toEqual({ ...group, lookupError: null });
+		expect(await run({ action: createGroupAction, propsValue: { name: 'AP-TEST group', memberEmails: ['odai+aptest-1@example.com'], parentGroupId: IDS.admin } })).toEqual({ ...group, lookupError: null });
 		expect(seen[0].method).toBe('PUT');
-		expect(seen[0].body).toEqual({ name: 'AP-TEST group', members: ['odai+aptest-1@activepieces.com'], parentGroupID: IDS.admin });
+		expect(seen[0].body).toEqual({ name: 'AP-TEST group', members: ['odai+aptest-1@example.com'], parentGroupID: IDS.admin });
 	});
 	test('create group keeps the new ID when the read-back fails', async () => {
 		stubFetch(replies([{ body: { success: true, groupID: IDS.group } }, { status: 500, body: { message: 'down' } }]));
@@ -94,11 +94,11 @@ describe('roles and groups', () => {
 	});
 	test('add members PUTs memberships and reports ignored emails', async () => {
 		const seen = stubFetch(replies([{ body: { success: true } }, { body: group }]));
-		const result = await run({ action: addUsersToGroupAction, propsValue: { groupId: IDS.group, emails: ['ODAI+aptest-1@activepieces.com', 'nobody@x.io'], removeFromSiblingGroups: true } });
+		const result = await run({ action: addUsersToGroupAction, propsValue: { groupId: IDS.group, emails: ['ODAI+aptest-1@example.com', 'nobody@x.io'], removeFromSiblingGroups: true } });
 		expect(seen[0].method).toBe('PUT');
 		expect(seen[0].path).toBe(`/groups/${IDS.group}/memberships`);
-		expect(seen[0].body).toEqual({ emails: ['ODAI+aptest-1@activepieces.com', 'nobody@x.io'], shouldRemoveFromSiblingGroups: true });
-		expect(result).toMatchObject({ added: ['ODAI+aptest-1@activepieces.com'], notAdded: ['nobody@x.io'] });
+		expect(seen[0].body).toEqual({ emails: ['ODAI+aptest-1@example.com', 'nobody@x.io'], shouldRemoveFromSiblingGroups: true });
+		expect(result).toMatchObject({ added: ['ODAI+aptest-1@example.com'], notAdded: ['nobody@x.io'] });
 	});
 	test('remove members sends DELETE memberships', async () => {
 		const seen = stubFetch(replies([{ body: { success: true } }]));

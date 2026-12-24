@@ -13,7 +13,7 @@ export const aiFillFormAction = createAction({
   audience: 'ai',
   usageHints: {
     description:
-      'Fill a flat, scanned or image form (PDF, PNG or JPG at a public URL) with given values by matching each field label to the form, and save the filled file in Activepieces. Pick it only for forms with no fillable fields; for a normal fillable PDF the PDF piece\'s Fill PDF Form is cheaper and instant, and call Get Form Fields first to learn the labels. Slow action: one page usually takes 1 to 4 minutes, and a dense form with many fields can take 5 to 8, so a long wait is normal and does not mean it is stuck. It waits up to 4 minutes; if Datalab is still working it returns completed=false and a request_id: that is a timeout, not a failure, so pass the request_id to Get Result with operation Fill Form instead of calling Fill Form again. Each run spends Datalab credits.',
+      'Fill a flat, scanned or image form (PDF, PNG or JPG at a public URL) with given values by matching each field label to the form, and save the filled file in the registry. Pick it only for forms with no fillable fields; for a normal fillable PDF the PDF piece\'s Fill PDF Form is cheaper and instant, and call Get Form Fields first to learn the labels. Slow action: one page usually takes 1 to 4 minutes, and a dense form with many fields can take 5 to 8, so a long wait is normal and does not mean it is stuck. It waits up to 4 minutes; if Datalab is still working it returns completed=false and a request_id: that is a timeout, not a failure, so pass the request_id to Get Result with operation Fill Form instead of calling Fill Form again. Each run spends Datalab credits.',
     idempotent: true,
   },
   props: fillOperation.aiProps(),

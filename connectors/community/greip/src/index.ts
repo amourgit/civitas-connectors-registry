@@ -14,12 +14,13 @@ import { spamEmailDetectedTrigger } from './lib/triggers/spam-email-detected';
 import { spamPhoneDetectedTrigger } from './lib/triggers/spam-phone-detected';
 
 export const greip = createConnector({
+  requires: ['public-url'],
   displayName: 'Greip',
   description: 'Detect and prevent fraud in your website or app with Greip\'s Fraud Prevention API. Protect your business from financial losses and gain better insights into your users.',
   auth: greipAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/greip.png',
+  logoUrl: 'asset:logos/greip.png',
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [asnLookup, binLookup, ipLookup, emailValidation, profanityDetection, phoneValidation],
   triggers: [
     proxyConnectionDetectedTrigger,

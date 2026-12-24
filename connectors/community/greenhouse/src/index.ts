@@ -20,9 +20,9 @@ export const greenhouse = createConnector({
   displayName: 'Greenhouse',
   description: 'Recruiting and onboarding software',
   auth: greenhouseAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/greenhouse.png',
+  logoUrl: 'asset:logos/greenhouse.png',
   categories: [ConnectorCategory.HUMAN_RESOURCES],
-  authors: ['onyedikachi-david'],
+  authors: [],
   actions: [
     createCandidateAction,
     createCandidateNoteAction,

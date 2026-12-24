@@ -64,11 +64,12 @@ export const linearAuth = ConnectorAuth.SecretText({
   },
 });
 export const linear = createConnector({
+  requires: ['kv', 'files', 'public-url'],
   displayName: 'Linear',
   description: 'Issue tracking for modern software teams',
   auth: linearAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/linear.png',
-  authors: ['lldiegon', 'kishanprmr', 'abuaboud'],
+  logoUrl: 'asset:logos/linear.png',
+  authors: [],
   categories: [ConnectorCategory.PRODUCTIVITY],
   actions: [
     linearCreateIssue,

@@ -10,9 +10,9 @@ export const googleTranslate = createConnector({
 	displayName: 'Google Translate',
 	description: 'Translate text and detect languages with Google Cloud Translation.',
 	auth: googleTranslateAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/google-translate.png',
+	logoUrl: 'asset:logos/google-translate.png',
 	categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-	authors: ['fabio-kozlowski'],
+	authors: [],
 	actions: [
 		translateTextAction,
 		detectLanguageAction,

@@ -31,12 +31,13 @@ import { contactPageEngagementCreated } from './lib/triggers/contact-page-engage
 import { contactPageEngagementUpdated } from './lib/triggers/contact-page-engagement-updated';
 
 export const sendr = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Sendr',
   description: 'Create personalized landing pages, dynamic audio, video, and manage campaigns with Sendr.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/sendr.png',
+  logoUrl: 'asset:logos/sendr.png',
   categories: [ConnectorCategory.MARKETING],
   auth: sendrAuth,
-  authors: ['cumonvip1'],
+  authors: [],
   actions: [
     getUserInfo,
     listSheets,

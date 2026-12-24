@@ -31,11 +31,12 @@ import { dealEntersStage } from "./lib/triggers/deal_enters_stage";
 import { newNote } from "./lib/triggers/new_note";
 
 export const zendeskSell = createConnector({
+  requires: ['kv'],
   displayName: "Zendesk-sell",
   description: "Sales CRM for pipeline management, lead tracking, and contact organization.",
   auth: zendeskSellAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/zendesk-sell.png",
-  authors: ['Pranith124', 'onyedikachi-david'], 
+  logoUrl: "asset:logos/zendesk-sell.png",
+  authors: [], 
   categories: [ConnectorCategory.SALES_AND_CRM], 
   actions: [
     createContact,

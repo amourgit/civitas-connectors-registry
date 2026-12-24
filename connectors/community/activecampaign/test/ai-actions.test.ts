@@ -70,7 +70,7 @@ describe('AI outputSchemas scored both ways against the live outputs', () => {
     expect(covered.size).toBe(31);
     expect(activeCampaignAiActions.map((action) => action.name).filter((name) => !covered.has(name))).toEqual([]);
     const text = JSON.stringify(CAPTURED_AI_OUTPUTS);
-    expect(text).not.toContain('activepieces95886');
+    expect(text).not.toContain('example95886');
     expect(CAPTURED_AI_OUTPUTS['list_users'].output).toEqual({ items: [{ id: '1', username: 'admin', firstName: 'Alex', lastName: 'Owner', email: 'owner@example.com' }], total: 1 });
     expect(text).not.toMatch(/@(?!example\.com)[a-z0-9.-]+\.[a-z]+/i);
   });

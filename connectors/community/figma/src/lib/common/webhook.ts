@@ -1,6 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { HttpMethod } from '@civitas/connector-common';
-import { DEDUPE_KEY_PROPERTY, Property } from '@civitas/connector-sdk';
+import { DEDUPE_KEY_PROPERTY, Property, CLIENT_NAME } from '@civitas/connector-sdk';
 import { figmaClient, FigmaApiError } from './client';
 
 const WEBHOOK_KEY = 'figma_webhook';
@@ -79,7 +79,7 @@ async function enable({
       context_id: target.contextId,
       endpoint: webhookUrl,
       passcode,
-      description: 'Activepieces',
+      description: CLIENT_NAME,
     },
     redactBody: true,
     scope: WEBHOOK_SCOPE,

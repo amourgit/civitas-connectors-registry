@@ -8,11 +8,12 @@ import { analyzeId } from './lib/actions/analyze-id';
 import { analyzeDocumentAsync } from './lib/actions/analyze-document-async';
 
 export const amazonTextract = createConnector({
+  requires: ['identity:oidc'],
   displayName: 'AWS Textract',
   description:
     'Extract text, forms, tables, signatures, and structured data from documents using AWS Textract.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-textract.png',
-  authors: ["AhmadTash", "ibrahim-abuznaid"],
+  logoUrl: 'asset:logos/amazon-textract.png',
+  authors: [],
   categories: [ConnectorCategory.DEVELOPER_TOOLS],
   auth: amazonTextractAuth,
   actions: [

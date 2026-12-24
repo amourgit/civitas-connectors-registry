@@ -18,10 +18,11 @@ import { newIncomingMessageTrigger } from './lib/triggers/new-incoming-message';
 import { newOutgoingMessageTrigger } from './lib/triggers/new-outgoing-message';
 
 export const respondIo = createConnector({
+  requires: ['public-url'],
   displayName: 'Respond.io',
   auth: respondIoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/respond-io.png',
-  authors: ['aryel780'],
+  logoUrl: 'asset:logos/respond-io.png',
+  authors: [],
   actions: [
     addCommentToConversation,
     addTagToContact,

@@ -44,7 +44,7 @@ export const newCapturedForm = createTrigger({
         queryParams: { api_key: apiKey },
         body: {
           endpoint: webhookUrl,
-          name: 'Activepieces Captured Form Webhook',
+          name: 'Example Captured Form Webhook',
           enabled: true,
         },
         headers: {

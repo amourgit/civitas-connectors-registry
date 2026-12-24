@@ -34,10 +34,11 @@ import { uploadImageAction } from './lib/actions/upload-image';
 export { typeformAuth };
 
 export const typeform = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Typeform',
   description: 'Create beautiful online forms and surveys',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/typeform.png',
+  logoUrl: 'asset:logos/typeform.png',
   categories: [ConnectorCategory.FORMS_AND_SURVEYS],
   actions: [
     getMeAction,
@@ -82,6 +83,6 @@ export const typeform = createConnector({
     }),
   ],
   auth: typeformAuth,
-  authors: ["ashrafsamhouri","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   triggers: [typeformNewSubmission],
 });

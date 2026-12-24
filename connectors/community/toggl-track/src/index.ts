@@ -46,13 +46,14 @@ import { newTimeEntryStarted } from './lib/triggers/new-time-entry-started';
 import { newTag } from './lib/triggers/new-tag';
 
 export const togglTrack = createConnector({
+  requires: ['public-url'],
   displayName: 'Toggl Track',
   description:
     'Toggl Track is a time tracking application that allows users to track their daily activities across different platforms. Works with classic Toggl Track and Toggl 2.0 accounts.',
   auth: togglTrackAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/toggl-track.png',
+  logoUrl: 'asset:logos/toggl-track.png',
   categories: [ConnectorCategory.PRODUCTIVITY],
-  authors: ["Pranith124", "onyedikachi-david", "Talaljaber"],
+  authors: [],
   actions: [
     createClient,
     createProject,

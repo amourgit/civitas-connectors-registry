@@ -41,12 +41,13 @@ import {
 import { pdfCoAuth } from './lib/auth';
 
 export const pdfCo = createConnector({
+  requires: ['files'],
 	displayName: 'PDF.co',
 	description: 'Automate PDF conversion, editing, extraction',
 	categories: [ConnectorCategory.PRODUCTIVITY, ConnectorCategory.CONTENT_AND_FILES],
-	logoUrl: 'https://cdn.activepieces.com/pieces/pdf-co.png',
+	logoUrl: 'asset:logos/pdf-co.png',
 	auth: pdfCoAuth,
-	authors: ['onyedikachi-david', 'kishanprmr'],
+	authors: [],
 	actions: [
 		addBarcodeToPdf,
 		addImageToPdf,

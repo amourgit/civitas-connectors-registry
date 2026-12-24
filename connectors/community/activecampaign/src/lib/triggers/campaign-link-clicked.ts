@@ -23,7 +23,7 @@ export const campaignLinkClickedTrigger = createTrigger({
 			store: context.store,
 			storeKey: STORE_KEY,
 			webhookUrl: context.webhookUrl,
-			hookName: 'Activepieces Campaign Link Click Hook',
+			hookName: 'Example Campaign Link Click Hook',
 			events: ['click'],
 		});
 	},

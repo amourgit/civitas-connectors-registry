@@ -30,9 +30,9 @@ const foreplayCo = createConnector({
   displayName: 'Foreplay',
   description: 'Competitive advertising data and creative insights platform. Search, filter, and analyze ads and brands with live and historical ad creatives, metadata, and competitive intelligence.',
   auth: foreplayCoAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/foreplay-co.png',
+  logoUrl: 'asset:logos/foreplay-co.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['fortunamide', 'onyedikachi-david', 'OdaiAhmed99'],
+  authors: [],
   actions: [
     getAdById,
     getAdsByPage,

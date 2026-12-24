@@ -10,10 +10,10 @@ import { courcePassed } from './lib/triggers/cource-passed';
 export const skyprep = createConnector({
   displayName: 'SkyPrep',
   auth: skyprepAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/skyprep.png',
+  logoUrl: 'asset:logos/skyprep.png',
   description:
     ' SkyPrep is a powerful Learning Management System (LMS) designed to help businesses and organizations deliver effective training and educational content to their employees and users.',
-  authors: ['sanket-a11y'],
+  authors: [],
   actions: [enrollAUserIntoACource, enrollAUserIntoAUserGroup, updateUser],
   triggers: [courceFailed, courcePassed, newUser],
 });

@@ -19,13 +19,14 @@ import { newPublishedPost } from './lib/triggers/new-published-post';
 import { postEvent } from './lib/triggers/post-event';
 
 export const letmepost = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Letmepost',
   description:
     'Publish and schedule posts to Bluesky, X, LinkedIn, Instagram, Threads, Facebook, Pinterest, and TikTok through one API',
-  logoUrl: 'https://cdn.activepieces.com/pieces/letmepost.png',
+  logoUrl: 'asset:logos/letmepost.png',
   categories: [ConnectorCategory.MARKETING],
   auth: letmepostAuth,
-  authors: ['rosekamallove', 'sanket-a11y'],
+  authors: [],
   actions: [
     publishPost,
     publishPostAi,

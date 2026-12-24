@@ -7,9 +7,9 @@ export const modelsLab = createConnector({
   displayName: 'ModelsLab',
   description:
     'ModelsLab is a developer-first AI API platform for text-to-image generation, video creation, voice cloning, and more.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/modelslab.png',
+  logoUrl: 'asset:logos/modelslab.png',
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ['adhikjoshi'],
+  authors: [],
   auth: modelsLabAuth,
   actions: [textToImage],
   triggers: [],

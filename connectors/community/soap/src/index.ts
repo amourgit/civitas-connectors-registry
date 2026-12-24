@@ -8,8 +8,8 @@ export const soap = createConnector({
     'Simple Object Access Protocol for communication between applications',
 
   auth: soapAuth(),
-  logoUrl: 'https://cdn.activepieces.com/pieces/soap.png',
-  authors: ["x7airworker","kishanprmr","abuaboud"],
+  logoUrl: 'asset:logos/soap.png',
+  authors: [],
   categories: [],
   actions: [callMethod],
   triggers: [],

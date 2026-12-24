@@ -32,12 +32,13 @@ import { aiListPublishedPosts } from './lib/actions/ai/list-published-posts';
 import { newPublishedPost } from './lib/triggers/new-published-post';
 
 export const nuelink = createConnector({
+  requires: ['kv'],
   displayName: 'Nuelink',
   description: 'Social media scheduling: create, schedule, edit and track posts across your Nuelink brands and collections.',
   auth: nuelinkAuths,
-  logoUrl: 'https://cdn.activepieces.com/pieces/nuelink.png',
+  logoUrl: 'asset:logos/nuelink.png',
   categories: [ConnectorCategory.CONTENT_AND_FILES, ConnectorCategory.MARKETING],
-  authors: ['AouladLahceneOussama', 'Talaljaber'],
+  authors: [],
   actions: [
     createCollectionPost,
     updatePost,

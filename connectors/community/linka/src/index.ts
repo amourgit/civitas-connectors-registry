@@ -23,12 +23,13 @@ const markdownDescription = `
 `;
 
 export const linka = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Linka',
   description:
     'Linka white-label B2B marketplace platform powers communities and digital storefronts',
   auth: linkaAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/linka.png',
-  authors: ['Trayshmhirk', 'OmarSayed'],
+  logoUrl: 'asset:logos/linka.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [
     addOrUpdateContact,

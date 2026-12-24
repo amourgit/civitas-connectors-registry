@@ -27,7 +27,7 @@ export const newSubscriberCreatedTrigger = createTrigger({
 			publicationId: context.propsValue.publicationId,
 			webhookUrl: context.webhookUrl,
 			eventTypes: ['subscription.created'],
-			description: 'Activepieces trigger: New Subscriber Created',
+			description: 'The registry trigger: New Subscriber Created',
 			store: context.store,
 			storeKey: TRIGGER_KEY,
 		});

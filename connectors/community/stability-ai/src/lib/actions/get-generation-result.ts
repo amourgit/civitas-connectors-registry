@@ -14,7 +14,7 @@ export const getGenerationResult = createAction({
   audience: 'both',
   usageHints: {
     description:
-      'Checks a background Stability AI job started by Creative Upscale or Replace Background and Relight, using its 64-character generation ID. Returns status in-progress while the job runs, or complete with the saved image file. Free and safe to repeat; poll no more than once every 10 seconds. A 404 means the ID is unknown, older than 24 hours, or belongs to another API key. The file format was chosen when the job started; a result over the Activepieces file size limit (10 MB on Cloud) cannot be saved.',
+      'Checks a background Stability AI job started by Creative Upscale or Replace Background and Relight, using its 64-character generation ID. Returns status in-progress while the job runs, or complete with the saved image file. Free and safe to repeat; poll no more than once every 10 seconds. A 404 means the ID is unknown, older than 24 hours, or belongs to another API key. The file format was chosen when the job started; a result over the the registry file size limit (10 MB on Cloud) cannot be saved.',
     idempotent: true,
   },
   props: {

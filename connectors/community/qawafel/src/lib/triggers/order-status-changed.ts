@@ -2,8 +2,7 @@ import { HttpMethod } from '@civitas/connector-common';
 import {
   Property,
   TriggerStrategy,
-  createTrigger,
-} from '@civitas/connector-sdk';
+  createTrigger, CLIENT_NAME } from '@civitas/connector-sdk';
 import { qawafelAuth } from '../common/auth';
 import { qawafelApiCall } from '../common/client';
 
@@ -67,7 +66,7 @@ export const orderStatusChanged = createTrigger({
       body: {
         url: context.webhookUrl,
         event,
-        description: `Activepieces — order status ${event}`,
+        description: `${CLIENT_NAME} — order status ${event}`,
       },
     });
     await context.store.put(

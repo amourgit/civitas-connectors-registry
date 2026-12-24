@@ -1,3 +1,4 @@
+import { CLIENT_NAME } from '@civitas/connector-sdk';
 import { httpClient, HttpMethod } from '@civitas/connector-common';
 import crypto from 'crypto';
 
@@ -212,7 +213,7 @@ function webhookOwner({ webhookUrl }: { webhookUrl: string }): string {
 }
 
 function webhookName({ eventType, webhookUrl }: { eventType: string; webhookUrl: string }): string {
-  return `Activepieces Webhook - ${eventType} - ${webhookOwner({ webhookUrl })}`;
+  return `${CLIENT_NAME} Webhook - ${eventType} - ${webhookOwner({ webhookUrl })}`;
 }
 
 const PAGE_SIZE_FALLBACKS = [50, 20, 10];

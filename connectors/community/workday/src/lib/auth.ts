@@ -77,7 +77,7 @@ The ISU needs a security group with access to the domains and business processes
 		username: Property.ShortText({
 			displayName: 'Username',
 			description:
-				'The ISU username, e.g. `isu_activepieces` (`@<tenant>` is added for SOAP when missing).',
+				'The ISU username, e.g. `isu_connector` (`@<tenant>` is added for SOAP when missing).',
 			required: true,
 		}),
 		password: ConnectorAuth.SecretText({

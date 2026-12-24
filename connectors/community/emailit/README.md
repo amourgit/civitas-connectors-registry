@@ -1,6 +1,6 @@
-# Emailit Piece for Activepieces
+# Emailit Piece for the registry
 
-This piece integrates Emailit's transactional email service (API v2) with Activepieces.
+This piece integrates Emailit's transactional email service (API v2) with the registry.
 
 ## Features
 

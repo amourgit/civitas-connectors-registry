@@ -60,13 +60,14 @@ import { triggers } from './lib/triggers';
 import { wooAuth } from './lib/auth';
 
 export const woocommerce = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'WooCommerce',
   description: 'E-commerce platform built on WordPress',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/woocommerce.png',
+  logoUrl: 'asset:logos/woocommerce.png',
   categories: [ConnectorCategory.COMMERCE],
   auth: wooAuth,
-  authors: ["TaskMagicKyle","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
+  authors: [],
   actions: [
     wooCreateCustomer,
     wooCreateCoupon,

@@ -17,13 +17,14 @@ import { emailOpenedTrigger } from './lib/triggers/email-opened';
 import { newContactTrigger } from './lib/triggers/new-contact';
 
 export const emailoctopus = createConnector({
+  requires: ['public-url'],
   displayName: 'EmailOctopus',
   description:
     'Email marketing platform for list management, campaign sending, tagging & unsubscribes. Automate contact management and campaign engagement tracking.',
   auth: emailOctopusAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/emailoctopus.png',
+  logoUrl: 'asset:logos/emailoctopus.png',
   categories: [ConnectorCategory.MARKETING],
-  authors: ['Pranith124'],
+  authors: [],
   actions: [
     addOrUpdateContactAction,
     unsubscribeContactAction,

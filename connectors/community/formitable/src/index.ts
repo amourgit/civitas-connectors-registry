@@ -38,11 +38,12 @@ export const formitableAuth = ConnectorAuth.SecretText({
 });
 
 export const formitable = createConnector({
+  requires: ['kv', 'public-url'],
   displayName: 'Formitable',
   description: 'Restaurant reservation and guest management platform',
   auth: formitableAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/formitable.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/formitable.png',
+  authors: [],
   categories: [ConnectorCategory.SALES_AND_CRM],
   actions: [],
   triggers: formitableTriggers,

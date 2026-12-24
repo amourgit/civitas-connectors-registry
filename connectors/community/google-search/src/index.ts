@@ -19,8 +19,8 @@ export const googleSearch = createConnector({
   displayName: 'Google Search',
   description: 'Search using Vertex AI Search (Discovery Engine)',
   auth: googleSearchAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-search.png',
-  authors: ['onyedikachi-david'],
+  logoUrl: 'asset:logos/google-search.png',
+  authors: [],
   actions: [searchAction],
   triggers: [],
 });

@@ -33,9 +33,9 @@ export const instabase = createConnector({
   displayName: "Instabase",
   description: "Integrate with Instabase AI Hub to automate document processing and AI workflows",
   auth: instabaseAuth,
-  logoUrl: "https://cdn.activepieces.com/pieces/instabase.png",
+  logoUrl: "asset:logos/instabase.png",
   categories: [ConnectorCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["onyedikachi-david"],
+  authors: [],
   actions: [
     createConversationAction,
     converseWithDocumentAction,

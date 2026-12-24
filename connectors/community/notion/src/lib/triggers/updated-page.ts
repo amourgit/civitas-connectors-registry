@@ -32,7 +32,7 @@ export const updatedPage = createTrigger({
     title: 'Notes: Meeting Feb 25, 2025 at 09:28 GMT+03:00',
     property_values: {
       'Last Edited Time': '2026-06-26T15:56:00.000Z',
-      'Created By': 'Activepieces',
+      'Created By': 'Example',
       Created: '2025-02-28T13:25:00.000Z',
       Type: 'Ad Hoc',
       Participants: 'Jane Doe',
@@ -72,7 +72,7 @@ export const updatedPage = createTrigger({
         created_by: {
           object: 'user',
           id: '1a8fa248-94e2-81d5-9ba3-00274355c726',
-          name: 'Activepieces',
+          name: 'Example',
           avatar_url:
             'https://s3-us-west-2.amazonaws.com/public.notion-static.com/5d61a7cb-299e-46d7-9d21-c8d77b1aab18/256x256logo.svg',
           type: 'bot',
