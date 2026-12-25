@@ -1,0 +1,7 @@
+{
+  "default": { "rateLimitPerMinute": 600 },
+  "clients": {
+    "svc-agents": { "deny": ["amazon-*"], "rateLimitPerMinute": 1200 },
+    "svc-annuaire": { "allow": ["ldap", "keycloak-admin"], "rateLimitPerMinute": 120 }
+  }
+}

@@ -1,0 +1,866 @@
+openapi: 3.1.0
+info:
+  title: API du registre de connecteurs
+  version: 1.0.0
+  description: 'Catalogue, description et exécution de connecteurs. Les appelants sont des clients techniques authentifiés par jeton d''accès
+    OIDC
+
+    (Keycloak) ; le registre ne gère ni utilisateurs ni rôles métier. Erreurs au format RFC 9457 (`application/problem+json`).
+
+    '
+servers:
+- url: http://localhost:4100
+security:
+- oauth2: []
+tags:
+- name: Catalogue
+- name: Exécution
+- name: Exploitation
+paths:
+  /healthz:
+    get:
+      tags:
+      - Exploitation
+      operationId: healthz
+      summary: Vivacité
+      security: []
+      responses:
+        '200':
+          description: Le processus répond
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    const: ok
+                required:
+                - status
+  /readyz:
+    get:
+      tags:
+      - Exploitation
+      operationId: readyz
+      summary: Disponibilité (catalogue chargé)
+      security: []
+      responses:
+        '200':
+          description: Prêt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ready'
+        '503':
+          description: Non prêt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ready'
+  /metrics:
+    get:
+      tags:
+      - Exploitation
+      operationId: metrics
+      summary: Métriques Prometheus
+      security:
+      - oauth2:
+        - connectors:admin
+      responses:
+        '200':
+          description: Format texte Prometheus
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+  /assets/{path}:
+    get:
+      tags:
+      - Catalogue
+      operationId: getAsset
+      summary: Logo ou actif (icône par défaut si absent)
+      security:
+      - oauth2:
+        - connectors:read
+      parameters:
+      - name: path
+        in: path
+        required: true
+        schema:
+          type: string
+        example: logos/_default.svg
+      responses:
+        '200':
+          description: Fichier image
+          content:
+            image/png: {}
+            image/svg+xml: {}
+            image/jpeg: {}
+        '401':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/registries:
+    get:
+      tags:
+      - Catalogue
+      operationId: listRegistries
+      summary: Registres servis par cette instance
+      security:
+      - oauth2:
+        - connectors:read
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Registry'
+                required:
+                - items
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors:
+    get:
+      tags:
+      - Catalogue
+      operationId: listConnectors
+      summary: Catalogue paginé
+      security:
+      - oauth2:
+        - connectors:read
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+        description: Recherche dans le nom, le titre et la description
+      - name: category
+        in: query
+        schema:
+          type: string
+      - name: capability
+        in: query
+        schema:
+          type: string
+          enum:
+          - kv
+          - files
+          - secrets
+          - public-url
+          - identity:oidc
+          - http:internal
+      - name: available
+        in: query
+        schema:
+          type: boolean
+        description: Filtre selon la disponibilité auprès des ports de l'hôte
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - name: cursor
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectorPage'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}:
+    get:
+      tags:
+      - Catalogue
+      operationId: getConnector
+      summary: Description complète (authentification, actions, triggers, propriétés, capacités, disponibilité)
+      security:
+      - oauth2:
+        - connectors:read
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectorDetail'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/auth:validate:
+    post:
+      tags:
+      - Exécution
+      operationId: validateAuth
+      summary: Valider des identifiants auprès du service tiers
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/TimeoutMs'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                auth: {}
+              required:
+              - auth
+      responses:
+        '200':
+          description: Résultat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+                  error:
+                    type: string
+                required:
+                - valid
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/actions/{action}:run:
+    post:
+      tags:
+      - Exécution
+      operationId: runAction
+      summary: Exécuter une action
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: action
+        in: path
+        required: true
+        schema:
+          type: string
+        example: addition_math
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/TimeoutMs'
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          maxLength: 200
+        description: Rejouer la même clé renvoie le résultat déjà obtenu (même entrée requise)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunRequest'
+      responses:
+        '200':
+          description: Résultat
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunResult'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '501':
+          $ref: '#/components/responses/Problem'
+        '502':
+          $ref: '#/components/responses/Problem'
+        '504':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/actions/{action}/properties/{property}:options:
+    post:
+      tags:
+      - Exécution
+      operationId: actionPropertyOptions
+      summary: Options d'une propriété dynamique d'une action
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: action
+        in: path
+        required: true
+        schema:
+          type: string
+        example: addition_math
+      - name: property
+        in: path
+        required: true
+        schema:
+          type: string
+        example: first_number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OptionsRequest'
+      responses:
+        '200':
+          description: Options ou propriétés résolues
+          content:
+            application/json:
+              schema: {}
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/triggers/{trigger}/properties/{property}:options:
+    post:
+      tags:
+      - Exécution
+      operationId: triggerPropertyOptions
+      summary: Options d'une propriété dynamique d'un trigger
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: trigger
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: property
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OptionsRequest'
+      responses:
+        '200':
+          description: Options ou propriétés résolues
+          content:
+            application/json:
+              schema: {}
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/triggers/{trigger}:enable:
+    post:
+      tags:
+      - Exécution
+      operationId: enableTrigger
+      summary: Activer l'abonnement (enregistre webhooks, renvoie la planification suggérée)
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: trigger
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TriggerRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TriggerResult'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/triggers/{trigger}:disable:
+    post:
+      tags:
+      - Exécution
+      operationId: disableTrigger
+      summary: Désactiver l'abonnement
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: trigger
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TriggerRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TriggerResult'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/triggers/{trigger}:test:
+    post:
+      tags:
+      - Exécution
+      operationId: testTrigger
+      summary: Récupérer des exemples d'événements
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: trigger
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TriggerRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TriggerResult'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/triggers/{trigger}:run:
+    post:
+      tags:
+      - Exécution
+      operationId: runTrigger
+      summary: Traiter un événement entrant ou interroger la source
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: trigger
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TriggerRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TriggerResult'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /v1/connectors/{id}/triggers/{trigger}:handshake:
+    post:
+      tags:
+      - Exécution
+      operationId: handshakeTrigger
+      summary: Répondre à une vérification de webhook
+      security:
+      - oauth2:
+        - connectors:execute
+      parameters:
+      - $ref: '#/components/parameters/ConnectorId'
+      - name: trigger
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TriggerRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TriggerResult'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: Jeton d'accès émis par Keycloak (client credentials). `aud` = audience du registre ; client identifié par `azp`.
+      flows:
+        clientCredentials:
+          tokenUrl: https://keycloak.example/realms/civitas/protocol/openid-connect/token
+          scopes:
+            connectors:read: Lire le catalogue
+            connectors:execute: Exécuter des actions et des opérations de trigger
+            connectors:admin: Tout, y compris les métriques
+  parameters:
+    ConnectorId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+      example: math-helper
+    RequestId:
+      name: X-Request-Id
+      in: header
+      schema:
+        type: string
+        maxLength: 128
+      description: Identifiant de corrélation (généré s'il est absent, renvoyé en en-tête)
+    TimeoutMs:
+      name: X-Timeout-Ms
+      in: header
+      schema:
+        type: integer
+        minimum: 1
+      description: Délai demandé, plafonné par la politique du registre
+  responses:
+    Problem:
+      description: Erreur (RFC 9457)
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      - status
+      - code
+      - detail
+      - requestId
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          type: string
+          enum:
+          - CONNECTOR_NOT_FOUND
+          - ACTION_NOT_FOUND
+          - TRIGGER_NOT_FOUND
+          - PROPERTY_NOT_FOUND
+          - INVALID_INPUT
+          - AUTH_REQUIRED
+          - HOST_CAPABILITY_UNAVAILABLE
+          - EXECUTION_FAILED
+          - UNAUTHORIZED
+          - FORBIDDEN
+          - NOT_FOUND
+          - TIMEOUT
+          - MEMORY_LIMIT
+          - OUTPUT_TOO_LARGE
+          - INPUT_TOO_LARGE
+          - TOO_MANY_REQUESTS
+          - WORKER_CRASHED
+          - CANCELLED
+        detail:
+          type: string
+        requestId:
+          type: string
+        details: {}
+    Ready:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ready
+          - not-ready
+        connectors:
+          type: integer
+      required:
+      - status
+    Registry:
+      type: object
+      properties:
+        id:
+          type: string
+        connectors:
+          type: integer
+      required:
+      - id
+      - connectors
+    Availability:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - available
+          - degraded
+          - unavailable
+        missing:
+          type: array
+          items:
+            type: string
+        legacy:
+          type: boolean
+      required:
+      - status
+      - missing
+    ConnectorSummary:
+      type: object
+      properties:
+        name:
+          type: string
+        displayName:
+          type: string
+        description:
+          type: string
+        logoUrl:
+          type: string
+        categories:
+          type: array
+          items:
+            type: string
+        version:
+          type: string
+        group:
+          type: string
+        actions:
+          type: integer
+        triggers:
+          type: integer
+        requires:
+          type: array
+          items:
+            type: string
+        availability:
+          $ref: '#/components/schemas/Availability'
+      required:
+      - name
+      - displayName
+      - availability
+    ConnectorPage:
+      type: object
+      properties:
+        total:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConnectorSummary'
+        nextCursor:
+          type: string
+      required:
+      - total
+      - items
+    ConnectorDetail:
+      type: object
+      properties:
+        name:
+          type: string
+        displayName:
+          type: string
+        description:
+          type: string
+        logoUrl:
+          type: string
+        requires:
+          type: array
+          items:
+            type: string
+        auth: {}
+        actions:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              displayName:
+                type: string
+              description:
+                type: string
+              props:
+                type: object
+            required:
+            - name
+        triggers:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              displayName:
+                type: string
+              type:
+                type: string
+              props:
+                type: object
+            required:
+            - name
+        availability:
+          $ref: '#/components/schemas/Availability'
+      required:
+      - name
+      - displayName
+      - actions
+      - triggers
+      - availability
+    RunRequest:
+      type: object
+      properties:
+        auth:
+          description: Valeur d'authentification du connecteur (fournie à chaque appel
+          jamais conservée): null
+        input:
+          type: object
+          additionalProperties: true
+        timeoutMs:
+          type: integer
+          minimum: 1
+      required: []
+    RunResult:
+      type: object
+      properties:
+        output: {}
+        requestId:
+          type: string
+        durationMs:
+          type: integer
+        replayed:
+          type: boolean
+      required:
+      - requestId
+      - durationMs
+    OptionsRequest:
+      type: object
+      properties:
+        auth: {}
+        input:
+          type: object
+          additionalProperties: true
+        searchValue:
+          type: string
+    TriggerRequest:
+      type: object
+      properties:
+        auth: {}
+        input:
+          type: object
+          additionalProperties: true
+        subscriptionId:
+          type: string
+          description: Identifiant stable de l'abonnement (portée du kv SUBSCRIPTION)
+        isResubscribe:
+          type: boolean
+        webhookUrl:
+          type: string
+          format: uri
+        payload:
+          type: object
+          properties:
+            body: {}
+            headers:
+              type: object
+              additionalProperties:
+                type: string
+            queryParams:
+              type: object
+              additionalProperties:
+                type: string
+    TriggerResult:
+      type: object
+      properties:
+        operation:
+          type: string
+        result: {}
+      required:
+      - operation
+      - result

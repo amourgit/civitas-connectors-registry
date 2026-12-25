@@ -5,3 +5,12 @@
 3. **Persistance** (triggers, `context.store`) : fournissez une `PortsFactory` (ports `kv`, `files`, `secrets`, `identity`) branchée sur Redis/Postgres/S3/Keycloak via la bibliothèque `@civitas/connector-registry`, ou embarquez le registre dans un service dédié.
 4. **Webhooks** : renseignez `REGISTRY_PUBLIC_URL`, les URLs de triggers sont `<url>/webhooks/<connecteur>/<trigger>` (à router vers `POST /connectors/:name/triggers/:trigger/run`).
 5. **Logos** : `CONNECTORS_ASSETS_BASE_URL` pour servir les icônes depuis votre CDN.
+
+## Authentification par Keycloak
+1. Créer un client confidentiel par microservice appelant (`Service accounts enabled`, flux *client credentials*).
+2. Créer des *client scopes* `connectors:read`, `connectors:execute` (et `connectors:admin` pour l'exploitation) et les attribuer aux clients.
+3. Ajouter à chaque client un *mapper* « Audience » dont la valeur est l'identifiant du registre (`AUTH_AUDIENCE`).
+4. Démarrer le registre avec `AUTH_ISSUER=https://<keycloak>/realms/<realm>` ; les clés publiques sont lues sur le JWKS du realm et suivent la rotation.
+5. Restreindre un client à certains connecteurs ou lui fixer un quota : `POLICY_FILE` (voir `policy.example.json`, clé = `azp` du jeton).
+
+Le registre n'enregistre aucun utilisateur : l'identité transmise est celle du service appelant. Si un service agit pour le compte d'une personne, c'est à lui d'appliquer ses propres droits et de fournir au connecteur les identifiants adaptés (`auth`).

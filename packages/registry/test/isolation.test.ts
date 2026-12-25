@@ -166,20 +166,20 @@ describe('réseau sortant (SSRF)', () => {
 
 describe('chemin de production : connecteurs réels, worker, API et métriques', () => {
   it('exécute un vrai connecteur compilé dans un worker et expose /metrics', async () => {
-    const { createRegistryServer, createMetrics } = await import('../src')
+    const { createRegistryServer, createMetrics, ApiKeyAuthenticator } = await import('../src')
     const registry = ConnectorRegistry.fromRepositoryRoot(join(__dirname, '..', '..', '..'))
     const executor = new Executor({ workerEntry, onMetric: (e) => metrics.observe(e) })
     const metrics = createMetrics(executor)
     const runtime = new ConnectorRuntime(registry, () => createInMemoryPorts(), { executor })
-    const server = createRegistryServer(runtime, { apiKey: 'k', metrics })
+    const server = createRegistryServer(runtime, { authenticator: new ApiKeyAuthenticator('k'), metrics, audit: () => undefined })
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
     const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
     const h = { 'x-api-key': 'k', 'content-type': 'application/json' }
     try {
-      const run = await fetch(`${base}/connectors/math-helper/actions/addition_math/run`, { method: 'POST', headers: { ...h, 'x-request-id': 'req-42' }, body: JSON.stringify({ input: { first_number: 40, second_number: 2 } }) })
+      const run = await fetch(`${base}/v1/connectors/math-helper/actions/addition_math:run`, { method: 'POST', headers: { ...h, 'x-request-id': 'req-42' }, body: JSON.stringify({ input: { first_number: 40, second_number: 2 } }) })
       const body = await run.json() as { output: number; requestId: string }
       expect([run.status, body.output, body.requestId]).toEqual([200, 42, 'req-42'])
-      const bad = await fetch(`${base}/connectors/math-helper/actions/addition_math/run`, { method: 'POST', headers: h, body: JSON.stringify({ input: { first_number: 1 } }) })
+      const bad = await fetch(`${base}/v1/connectors/math-helper/actions/addition_math:run`, { method: 'POST', headers: h, body: JSON.stringify({ input: { first_number: 1 } }) })
       expect(bad.status).toBe(400)
       expect((await fetch(`${base}/metrics`)).status).toBe(401)
       const text = await (await fetch(`${base}/metrics`, { headers: h })).text()

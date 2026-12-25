@@ -32,29 +32,32 @@ REGISTRY_API_KEY=secret bun run serve     # API sur :4100
 
 Ou avec Docker : `REGISTRY_API_KEY=secret docker compose up --build`.
 
-## API HTTP
+## API HTTP v1
 
-Toutes les routes, sauf `/health`, exigent l'en-tête `x-api-key` si `REGISTRY_API_KEY` est défini.
+Spécification complète : [openapi/openapi.yaml](openapi/openapi.yaml) (OpenAPI 3.1, testée contre le serveur). Authentification : jeton d'accès OIDC (Keycloak) en `Authorization: Bearer`, portées `connectors:read`, `connectors:execute`, `connectors:admin`. Le registre ne connaît que des clients techniques (`azp`), pas d'utilisateurs ni de rôles métier.
 
-| Route | Rôle |
-|---|---|
-| `GET /health` | état et nombre de connecteurs |
-| `GET /metrics` | métriques Prometheus |
-| `GET /connectors?search=&category=&available=` | catalogue (résumés, capacités requises, disponibilité) |
-| `GET /connectors/:name` | métadonnées complètes : auth, actions, triggers, propriétés, `requires`, `availability` |
-| `POST /connectors/:name/auth/validate` | `{auth}` → `{valid}` |
-| `POST /connectors/:name/actions/:action/run` | `{auth, input, connections}` → `{output, durationMs}` |
-| `POST /connectors/:name/actions/:action/options/:prop` | options d'une liste déroulante / propriétés dynamiques |
-| `POST /connectors/:name/triggers/:trigger/:op` | `op` ∈ enable, disable, test, run, handshake |
+| Route | Portée | Rôle |
+|---|---|---|
+| `GET /healthz`, `GET /readyz` | — | vivacité, disponibilité |
+| `GET /metrics` | admin | métriques Prometheus |
+| `GET /v1/registries` | read | registres servis |
+| `GET /v1/connectors?q=&category=&capability=&available=&limit=&cursor=` | read | catalogue paginé (filtré par la politique du client) |
+| `GET /v1/connectors/{id}` | read | description complète, `requires`, `availability` |
+| `POST /v1/connectors/{id}/auth:validate` | execute | validation d'identifiants |
+| `POST /v1/connectors/{id}/actions/{action}:run` | execute | exécution (`Idempotency-Key`, `X-Request-Id`, `X-Timeout-Ms`) |
+| `POST /v1/connectors/{id}/(actions\|triggers)/{nom}/properties/{prop}:options` | execute | options dynamiques |
+| `POST /v1/connectors/{id}/triggers/{trigger}:(enable\|disable\|test\|run\|handshake)` | execute | cycle de vie d'un trigger |
 
 ```bash
-curl -s -X POST localhost:4100/connectors/math-helper/actions/addition_math/run \
-  -H 'x-api-key: secret' -H 'content-type: application/json' \
+TOKEN=$(curl -s -d grant_type=client_credentials -d client_id=svc-agents -d client_secret=… \
+  https://keycloak.example/realms/civitas/protocol/openid-connect/token | jq -r .access_token)
+curl -s -X POST localhost:4100/v1/connectors/math-helper/actions/addition_math:run \
+  -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
   -d '{"input":{"first_number":2,"second_number":40}}'
-# {"output":42,"durationMs":1}
+# {"output":42,"requestId":"…","durationMs":…}
 ```
 
-Erreurs : `{"error":{"code","message","details"}}` (400 entrée invalide, 401 clé, 404 inconnu, 501 capacité d'hôte absente, 502 échec du connecteur).
+Erreurs : `application/problem+json` (RFC 9457) avec `code`, `detail`, `requestId` (400 entrée invalide, 401 jeton, 403 portée ou politique, 404, 413, 429 + `Retry-After`, 501 capacité d'hôte absente, 502/504 échec ou délai du connecteur).
 
 ## Utilisation en bibliothèque
 
@@ -79,7 +82,9 @@ Voir [docs/CONNECTOR-GUIDE.md](docs/CONNECTOR-GUIDE.md). Les connecteurs de `cus
 
 | Variable | Rôle |
 |---|---|
-| `REGISTRY_API_KEY` | clé API (mode développement ; remplacée par Keycloak en P8) |
+| `AUTH_ISSUER`, `AUTH_AUDIENCE`, `AUTH_JWKS_URI` | validation des jetons (par défaut JWKS = `<issuer>/protocol/openid-connect/certs`). Obligatoires hors développement |
+| `MODE=development` + `AUTH_MODE=apikey\|none` (+ `REGISTRY_API_KEY`) | authentification de développement, refusée sinon |
+| `REGISTRY_ID`, `POLICY_FILE` | identifiant du registre ; politique par client ([policy.example.json](policy.example.json)) |
 | `EXEC_MODE`, `EXEC_*`, `EGRESS_*` | isolation, limites d'exécution et politique réseau : voir [docs/spec/runtime.md](docs/spec/runtime.md) |
 | `REGISTRY_PUBLIC_URL` | URL publique (webhooks, logos servis sur `/assets`) |
 | `CONNECTORS_CLIENT_NAME` | nom sous lequel le registre s'identifie auprès des services tiers (User-Agent, noms de webhooks) ; défaut `connector-registry` |

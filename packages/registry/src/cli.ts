@@ -6,6 +6,8 @@ import { createRegistryServer } from './server'
 import { Executor } from './executor'
 import { egressFromEnv, limitsFromEnv } from './limits'
 import { createMetrics } from './metrics'
+import { authConfigFromEnv, createAuthenticator } from './auth'
+import { PolicyEnforcer } from './policy'
 
 const [command = 'help', ...rest] = process.argv.slice(2)
 const root = resolve(process.env['CONNECTORS_ROOT'] ?? process.cwd())
@@ -27,11 +29,20 @@ async function main(): Promise<void> {
     const metrics = createMetrics(executor)
     if (inline) console.error('ATTENTION : EXEC_MODE=inline — les connecteurs s\'exécutent sans isolation (développement uniquement)')
     const runtime = new ConnectorRuntime(registry, undefined, { executor, onMetric: (e) => metrics.observe(e) })
-    const server = createRegistryServer(runtime, { metrics, port, apiKey: process.env['REGISTRY_API_KEY'], assetsDir: process.env['CONNECTORS_ASSETS_DIR'] ?? resolve(root, 'assets') })
+    const development = process.env['MODE'] === 'development'
+    const authenticator = createAuthenticator(authConfigFromEnv(), { development })
+    if (development && process.env['AUTH_MODE'] !== 'jwt') console.error('ATTENTION : authentification de développement (MODE=development) — ne pas utiliser en production')
+    const server = createRegistryServer(runtime, {
+      registryId: process.env['REGISTRY_ID'] ?? 'default',
+      authenticator,
+      policy: process.env['POLICY_FILE'] ? PolicyEnforcer.fromFile(process.env['POLICY_FILE']) : undefined,
+      metrics,
+      assetsDir: process.env['CONNECTORS_ASSETS_DIR'] ?? resolve(root, 'assets'),
+    })
     server.listen(port, process.env['HOST'] ?? '0.0.0.0', () => console.error(`connector-registry : ${registry.size} connecteurs sur :${port}`))
     for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => server.close(() => process.exit(0)))
   } else {
-    console.error('Usage: connector-registry <list | describe <nom> | serve>   (CONNECTORS_ROOT, PORT, REGISTRY_API_KEY, CONNECTORS_ASSETS_BASE_URL)')
+    console.error('Usage: connector-registry <list | describe <nom> | serve>   (voir README : CONNECTORS_ROOT, PORT, AUTH_*, REGISTRY_ID, POLICY_FILE, EXEC_*)')
     process.exitCode = command === 'help' ? 0 : 1
   }
 }
