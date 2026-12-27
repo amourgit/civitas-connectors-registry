@@ -34,3 +34,26 @@ Toujours présents : `ports.log` (journal structuré) et `ports.clock`.
 
 ## Tests de contrat
 `packages/registry/test/ports.test.ts` vérifie : TTL du kv, alimentation de `context.store`, écriture de fichier, jeton OIDC via le port `identity`, états de disponibilité, refus 501, inférence des capacités et présence de `requires` dans le catalogue.
+
+## Adaptateurs (registry.yaml)
+
+Chaque port peut être fourni par un module exportant `createPort(options)`. Le cœur n'en importe aucun.
+
+```yaml
+registries:
+  - id: civitas-core
+    sources: [{ type: directory, path: connectors }]
+    ports:
+      identity:
+        adapter: '@civitas/adapter-identity-keycloak'
+        options:
+          issuer: https://sso.example.org/realms/civitas
+          clientId: connector-registry
+          clientSecret: ${KEYCLOAK_CLIENT_SECRET}
+          audiences:
+            sts.amazonaws.com: { scope: aws-federation }
+```
+
+Une variable absente, un module introuvable ou un port incomplet bloque le démarrage. Sans `ports`, `kv` et `files` restent en mémoire (développement).
+
+`identity-keycloak` : client credentials, cache jusqu'à expiration, liste fermée d'audiences, et vérification du claim `aud` du jeton obtenu (mapper d'audience requis côté Keycloak).

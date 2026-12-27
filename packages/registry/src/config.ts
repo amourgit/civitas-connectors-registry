@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { z } from 'zod'
+import { loadPorts, PortsSchema } from './adapters'
 import { Executor } from './executor'
 import { IntegrityGuard, loadLock } from './integrity'
 import { DEFAULT_EGRESS, DEFAULT_LIMITS } from './limits'
@@ -30,6 +31,8 @@ const RegistrySchema = z.object({
   catalog: z.string().optional(),
   lock: z.object({ file: z.string(), publicKey: z.string().optional(), requireSignature: z.boolean().optional() }).optional(),
   publicUrl: z.string().optional(),
+  /** Ports fournis par des adaptateurs ; les ports non déclarés kv/files restent ceux en mémoire. */
+  ports: PortsSchema.optional(),
 })
 
 export const RegistryConfigSchema = z.object({ registries: z.array(RegistrySchema).min(1) }).superRefine((cfg, ctx) => {
@@ -108,7 +111,10 @@ export function buildRegistry(def: RegistryDefinition, options: BuildOptions, is
     workerEntry: options.workerEntry,
     onMetric: (e) => options.metrics?.observe({ ...e, registry: def.id } as never),
   })
-  const ports = options.portsFor?.(def) ?? (() => { const p = createInMemoryPorts({ publicUrl: def.publicUrl }); return () => p })()
+  const ports = options.portsFor?.(def) ?? (() => {
+    const p = { ...createInMemoryPorts({ publicUrl: def.publicUrl }), ...(def.ports ? loadPorts(def.ports, options.baseDir) : {}) }
+    return () => p
+  })()
   const handle: RegistryHandle = {
     id: def.id, default: isDefault, registry,
     runtime: undefined as unknown as ConnectorRuntime, executor,

@@ -6,18 +6,19 @@
   "license": "MIT",
   "workspaces": [
     "packages/*",
+    "adapters/*",
     "connectors/core/*",
     "connectors/community/*",
     "connectors/custom/*"
   ],
   "packageManager": "bun@1.5.0",
   "scripts": {
-    "build:base": "for p in utils types sdk common registry; do (cd packages/$p && ../../node_modules/.bin/tsc -p tsconfig.lib.json && cp package.json dist/) || exit 1; done",
+    "build:base": "for p in utils types sdk common registry; do (cd packages/$p && ../../node_modules/.bin/tsc -p tsconfig.lib.json && cp package.json dist/) || exit 1; done && for d in adapters/*; do (cd $d && ../../node_modules/.bin/tsc -p tsconfig.lib.json && cp package.json dist/) || exit 1; done",
     "build:connectors": "tools/build-all.sh",
     "build": "bun run build:base && bun run build:connectors",
     "typecheck": "tools/typecheck-all.sh",
-    "lint": "eslint 'packages/*/src/**/*.ts'",
-    "test": "vitest run --root packages/registry && vitest run --root packages/sdk && vitest run --root packages/common && vitest run --root packages/utils && vitest run --root packages/types",
+    "lint": "eslint 'packages/*/src/**/*.ts' 'adapters/*/src/**/*.ts'",
+    "test": "vitest run --root packages/registry && vitest run --root packages/sdk && vitest run --root packages/common && vitest run --root packages/utils && vitest run --root packages/types --passWithNoTests && for d in adapters/*; do vitest run --root $d || exit 1; done",
     "test:connectors": "tools/test-connectors.sh",
     "catalog": "tsx --tsconfig tsconfig.base.json tools/generate-catalog.ts 0 100000 && tsx --tsconfig tsconfig.base.json tools/generate-catalog.ts merge",
     "new:connector": "node tools/create-connector.mjs",
