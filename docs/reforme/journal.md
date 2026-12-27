@@ -19,3 +19,7 @@
 - **Corrigé** : `bun run test` sortait en échec sur `packages/types` (aucun test) ; la CI ne compilait pas `math-helper`, requis par deux tests du registre.
 - **P10.1** : `ports` dans `registry.yaml` (adaptateurs chargés à l'exécution, `${VAR}`) ; `adapters/identity-keycloak`.
 - Portes : 763 connecteurs compilés en strict ; tests registre 68, sdk 53, common 18, utils 16, keycloak 4 ; lint, marque, licences, audit verts. Non testé contre un vrai Keycloak (à faire avec le compose).
+
+## 2026-12-27 — P10.2 et P10.3
+- **P10.2** : `auth.secretRef` (authentification entière seulement), refus par défaut, octroi par client/connecteur/opération, `custom_api_call` exclu sauf mention ; kv cloisonné par connecteur ; description cassée de `auth` dans `openapi.yaml` corrigée.
+- **P10.3** : `adapters/kv-redis` (ioredis) et `adapters/secrets-openbao` (KV v2, AppRole ou jeton, préfixe non franchissable), testés sur Redis 7.0 et OpenBao 2.7.4 réels ; CI adaptée (non exécutée).

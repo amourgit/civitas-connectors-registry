@@ -1,0 +1,22 @@
+{
+  "name": "@civitas/adapter-kv-redis",
+  "version": "1.0.0",
+  "description": "Port `kv` du registre sur Redis (ou Valkey)",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@civitas/connector-sdk": "workspace:*",
+    "ioredis": "5.8.2",
+    "zod": "4.6.7",
+    "tslib": "2.6.2"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}

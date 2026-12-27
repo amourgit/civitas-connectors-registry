@@ -15,7 +15,7 @@ Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (ob
 | P7 runtime isolé | fait | `docs/spec/runtime.md` |
 | P8 API v1, Keycloak (JWT), OpenAPI | fait | `openapi/openapi.yaml`, `docs/INTEGRATION.md` |
 | P9 multi-registres, versions, lock signé, SBOM, audit | fait | `docs/spec/distribution.md`, `docs/security/DEPENDANCES.md` |
-| P10 adaptateurs + connecteurs maison | **en cours** : P10.1 (ports configurables, identity Keycloak) fait ; reste kv Redis, files S3, secrets (résolution `secretRef` avec autorisation par client, refus par défaut), OTel, connecteurs LDAP/Keycloak/SpacetimeDB, compose + E2E | plan §P10, `journal.md` |
+| P10 adaptateurs + connecteurs maison | **en cours** : P10.1 à P10.3 faits (ports configurables, identity Keycloak, `secretRef`, kv Redis, secrets OpenBao) ; reste files S3, OTel, connecteurs LDAP/Keycloak/SpacetimeDB, compose + E2E | plan §P10, `journal.md` |
 | P11 qualité (contrats, sécurité, perf) | **à faire** | plan §P11 |
 | P12 documentation, release `v1.0.0` | **à faire** | plan §P12 |
 

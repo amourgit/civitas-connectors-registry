@@ -57,3 +57,18 @@ registries:
 Une variable absente, un module introuvable ou un port incomplet bloque le démarrage. Sans `ports`, `kv` et `files` restent en mémoire (développement).
 
 `identity-keycloak` : client credentials, cache jusqu'à expiration, liste fermée d'audiences, et vérification du claim `aud` du jeton obtenu (mapper d'audience requis côté Keycloak).
+
+```yaml
+    ports:
+      kv:
+        adapter: '@civitas/adapter-kv-redis'
+        options: { url: '${REDIS_URL}', prefix: 'civitas-core:' }
+      secrets:
+        adapter: '@civitas/adapter-secrets-openbao'
+        options:
+          address: https://bao.example.org
+          prefix: registry
+          auth: { roleId: '${BAO_ROLE_ID}', secretId: '${BAO_SECRET_ID}' }
+```
+
+L'AppRole ne doit avoir que `read` sur `secret/data/registry/*`. Tests sur serveurs réels : `REDIS_URL=… BAO_ADDR=… bun run test` (ignorés sinon). L'usage de `auth.secretRef` est décrit dans `docs/INTEGRATION.md`.
