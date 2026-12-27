@@ -1,0 +1,23 @@
+{
+  "name": "@civitas/adapter-files-s3",
+  "version": "1.0.0",
+  "description": "Port `files` du registre sur S3 ou un stockage compatible (MinIO, Garage, SeaweedFS)",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.974.0",
+    "@aws-sdk/s3-request-presigner": "3.974.0",
+    "@civitas/connector-sdk": "workspace:*",
+    "zod": "4.6.7",
+    "tslib": "2.6.2"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}

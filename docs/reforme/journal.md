@@ -30,3 +30,6 @@
 - **Corrigé** : adaptateurs non résolus par nom de paquet (ajoutés aux dépendances racine) ; `HEALTHCHECK` du Dockerfile sur `/health` au lieu de `/healthz`.
 - **À traiter en P11** : `internalHttp` lève le blocage réseau privé pour tout le registre ; préférer `egress.allow`.
 - CI (slapd + E2E) écrite mais non exécutée ; Dockerfile toujours non construit.
+
+## 2026-12-27 — P10.5
+- `adapters/files-s3` : URL signée, téléchargement forcé, taille bornée ; 3 tests sur serveur compatible S3 (moto). Non testé sur AWS ni MinIO.

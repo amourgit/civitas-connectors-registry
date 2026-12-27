@@ -72,3 +72,14 @@ Une variable absente, un module introuvable ou un port incomplet bloque le déma
 ```
 
 L'AppRole ne doit avoir que `read` sur `secret/data/registry/*`. Tests sur serveurs réels : `REDIS_URL=… BAO_ADDR=… bun run test` (ignorés sinon). L'usage de `auth.secretRef` est décrit dans `docs/INTEGRATION.md`.
+
+```yaml
+      files:
+        adapter: '@civitas/adapter-files-s3'
+        options:
+          bucket: civitas-registry
+          endpoint: http://minio:9000   # absent pour AWS
+          credentials: { accessKeyId: '${S3_KEY}', secretAccessKey: '${S3_SECRET}' }
+```
+
+L'URL renvoyée est signée et expire (`urlExpiresSeconds`, 1 h par défaut). Le bucket est créé par l'exploitant ; prévoyez une règle de cycle de vie sur le préfixe `connectors/`.
