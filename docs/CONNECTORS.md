@@ -1,6 +1,6 @@
 # Catalogue des connecteurs
 
-Généré par `bun run catalog` — 763 connecteurs.
+Généré par `bun run catalog` — 764 connecteurs.
 
 | Nom | Affichage | Groupe | Actions | Triggers |
 |---|---|---|---|---|
@@ -368,6 +368,7 @@ Généré par `bun run catalog` — 763 connecteurs.
 | `krisp-call` | KrispCall | community | 4 | 5 |
 | `kudosity` | Kudosity | community | 7 | 3 |
 | `kustomer` | Kustomer | community | 6 | 0 |
+| `ldap` | LDAP | custom | 8 | 0 |
 | `lead-connector` | LeadConnector | community | 11 | 4 |
 | `leap-ai` | Leap AI | community | 2 | 0 |
 | `leexi` | Leexi | community | 9 | 1 |

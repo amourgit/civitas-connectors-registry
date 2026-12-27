@@ -1,5 +1,5 @@
 {
- "total": 763,
+ "total": 764,
  "generatedFrom": "connectors/",
  "items": [
   {
@@ -6589,6 +6589,23 @@
    "triggers": 0,
    "auth": [
     "SECRET_TEXT"
+   ]
+  },
+  {
+   "name": "ldap",
+   "displayName": "LDAP",
+   "description": "Annuaire LDAP : recherche, comptes, mots de passe et groupes, limités à une base DN.",
+   "logoUrl": "asset:logos/_default.svg",
+   "categories": [
+    "DEVELOPER_TOOLS"
+   ],
+   "version": "0.0.1",
+   "group": "custom",
+   "requires": [],
+   "actions": 8,
+   "triggers": 0,
+   "auth": [
+    "CUSTOM_AUTH"
    ]
   },
   {

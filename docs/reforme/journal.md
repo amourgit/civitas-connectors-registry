@@ -23,3 +23,10 @@
 ## 2026-12-27 — P10.2 et P10.3
 - **P10.2** : `auth.secretRef` (authentification entière seulement), refus par défaut, octroi par client/connecteur/opération, `custom_api_call` exclu sauf mention ; kv cloisonné par connecteur ; description cassée de `auth` dans `openapi.yaml` corrigée.
 - **P10.3** : `adapters/kv-redis` (ioredis) et `adapters/secrets-openbao` (KV v2, AppRole ou jeton, préfixe non franchissable), testés sur Redis 7.0 et OpenBao 2.7.4 réels ; CI adaptée (non exécutée).
+
+## 2026-12-27 — P10.4 et bout en bout
+- **P10.4** : connecteur `custom/ldap` (8 actions, opérations bornées à la base DN, mots de passe RFC 3062, StartTLS imposé), 6 tests dont 5 sur slapd réel. Catalogue : 764 connecteurs.
+- **E2E** `tools/e2e.mjs` : API → `secretRef` (OpenBao) → connecteur isolé → LDAP, sans secret dans les journaux.
+- **Corrigé** : adaptateurs non résolus par nom de paquet (ajoutés aux dépendances racine) ; `HEALTHCHECK` du Dockerfile sur `/health` au lieu de `/healthz`.
+- **À traiter en P11** : `internalHttp` lève le blocage réseau privé pour tout le registre ; préférer `egress.allow`.
+- CI (slapd + E2E) écrite mais non exécutée ; Dockerfile toujours non construit.
