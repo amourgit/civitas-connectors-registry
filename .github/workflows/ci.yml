@@ -15,6 +15,8 @@ jobs:
         with: { path: ~/.bun/install/cache, key: bun-${{ hashFiles('bun.lock') }} }
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run build:base
+      - name: Connecteur réel requis par les tests du registre
+        run: cd connectors/core/math-helper && bun run build
       - run: bun run lint
       - name: Porte de marque (aucune mention du projet d origine)
         run: bun run check:brand
