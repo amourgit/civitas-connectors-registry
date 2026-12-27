@@ -81,6 +81,13 @@ function sharedInMemoryPorts(): PortsFactory {
   return () => ports
 }
 
+function scopeKv(ports: HostPorts, connector: string): HostPorts {
+  const kv = ports.kv
+  if (!kv) return ports
+  const key = (k: string) => `c:${connector}:${k}`
+  return { ...ports, kv: { get: (k) => kv.get(key(k)), put: (k, v, o) => kv.put(key(k), v, o), delete: (k) => kv.delete(key(k)) } }
+}
+
 const fingerprint = (value: unknown) => createHash('sha256').update(JSON.stringify(value ?? null)).digest('hex')
 
 export class ConnectorRuntime {
@@ -96,6 +103,11 @@ export class ConnectorRuntime {
     this.executor = options.executor
     this.idempotencyTtl = options.idempotencyTtlSeconds ?? 600
     this.onMetric = options.onMetric
+  }
+
+  /** Coffre fourni par l'hôte pour ce connecteur, s'il existe. */
+  secretsFor(connector: string) {
+    return this.portsFactory({ connector }).secrets
   }
 
   /** Disponibilité d'un connecteur au regard des ports fournis par cet hôte. */
@@ -119,6 +131,8 @@ export class ConnectorRuntime {
   /** Exécute un job : dans un worker isolé si un exécuteur est configuré et que le connecteur est compilé, sinon dans le processus. */
   private async dispatch(job: Job, ports: HostPorts, control: Control): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
     const entry = await this.registry.verifiedEntryFor(job.connector)
+    // Le kv est cloisonné par connecteur : aucun ne lit ni n'écrase l'état d'un autre.
+    ports = scopeKv(ports, job.connector.split('@')[0] as string)
     if (this.executor && entry) {
       return this.executor.run({ entry, job, ports, timeoutMs: control.timeoutMs, signal: control.signal })
     }

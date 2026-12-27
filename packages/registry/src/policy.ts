@@ -10,6 +10,17 @@ export type ClientRule = {
   deny?: string[]
   /** Requêtes d'exécution par minute. */
   rateLimitPerMinute?: number
+  /** Secrets utilisables via `auth.secretRef`. Aucun par défaut ; ignoré dans la règle `default`. */
+  secrets?: SecretGrant[]
+}
+
+export type SecretGrant = {
+  /** Motif `*` sur la référence. */
+  ref: string
+  /** Motifs `*` sur les connecteurs autorisés à recevoir le secret. */
+  connectors: string[]
+  /** Motifs `*` sur les actions/triggers. Sans cette liste : tout sauf `custom_api_call` (URL libre). */
+  operations?: string[]
 }
 
 /** Politique d'accès par client technique (`azp`). Aucune notion d'utilisateur ni de rôle métier. */
@@ -41,6 +52,16 @@ export class PolicyEnforcer {
 
   isConnectorVisible(principal: Principal, connector: string): boolean {
     try { this.assertConnector(principal, connector); return true } catch { return false }
+  }
+
+  /** Les octrois viennent uniquement de la règle nominative du client, jamais de `default`. */
+  assertSecret(principal: Principal, ref: string, connector: string, operation: string): void {
+    const any = (globs: string[], value: string) => globs.some((g) => toRegex(g).test(value))
+    const clients = this.policy.clients
+    const grants = clients && Object.prototype.hasOwnProperty.call(clients, principal.client) ? clients[principal.client]?.secrets ?? [] : []
+    const granted = grants.some((g) =>
+      toRegex(g.ref).test(ref) && any(g.connectors, connector) && (g.operations ? any(g.operations, operation) : operation !== 'custom_api_call'))
+    if (!granted) throw new RegistryError('FORBIDDEN', `Le client \"${principal.client}\" ne peut pas utiliser ce secret avec \"${connector}/${operation}\"`)
   }
 
   /** Consomme une exécution du quota du client ; lève 429 si dépassé. */

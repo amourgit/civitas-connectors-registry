@@ -797,8 +797,10 @@ components:
       type: object
       properties:
         auth:
-          description: Valeur d'authentification du connecteur (fournie à chaque appel
-          jamais conservée): null
+          description: >-
+            Valeur d'authentification du connecteur, fournie à chaque appel et jamais conservée.
+            Ou `{ "secretRef": "…" }` (seul champ) pour désigner un secret du coffre : nécessite un octroi
+            explicite dans la politique du client, sinon 403.
         input:
           type: object
           additionalProperties: true

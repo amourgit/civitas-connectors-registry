@@ -6,6 +6,7 @@ import { type Authenticator, type Principal, type Scope } from './auth'
 import { RegistryError } from './errors'
 import type { Metrics } from './metrics'
 import { PolicyEnforcer } from './policy'
+import { resolveAuth } from './secret-ref'
 import type { RegistryHandle } from './config'
 import { ConnectorRuntime } from './runtime'
 
@@ -233,10 +234,11 @@ export function createRegistryServer(source: RegistryHandle[] | ConnectorRuntime
           timeoutMs: Number.isFinite(timeoutHeader) && timeoutHeader > 0 ? timeoutHeader : (typeof body['timeoutMs'] === 'number' ? body['timeoutMs'] : undefined),
         }
         const common = { connector: name, auth: body['auth'], input: body['input'] as Record<string, unknown> | undefined, ...control }
+        const authFor = (operation: string) => resolveAuth(body['auth'], { principal: principal as Principal, connector: name.split('@')[0] as string, operation }, policy, runtime.secretsFor(name))
         // POST /v1/connectors/{id}/auth:validate
         if (parts.length === 4 && parts[3] === 'auth:validate') {
           event.operation = 'auth.validate'
-          return sendJson(res, 200, await runtime.validateAuth(name, body['auth'], 0, control))
+          return sendJson(res, 200, await runtime.validateAuth(name, await authFor('auth:validate'), 0, control))
         }
         // POST /v1/connectors/{id}/actions/{action}:run
         if (parts.length === 5 && parts[3] === 'actions') {
@@ -244,7 +246,7 @@ export function createRegistryServer(source: RegistryHandle[] | ConnectorRuntime
           if (verb === 'run') {
             event.operation = `action.${action}`
             return sendJson(res, 200, await runtime.executeAction({
-              ...common, action, requestId,
+              ...common, auth: await authFor(action), action, requestId,
               idempotencyKey: req.headers['idempotency-key'] as string | undefined,
             }))
           }
@@ -256,7 +258,7 @@ export function createRegistryServer(source: RegistryHandle[] | ConnectorRuntime
             event.operation = `options.${property}`
             const holder = decode(parts[4] as string)
             return sendJson(res, 200, await runtime.options({
-              ...common, property, searchValue: body['searchValue'] as string | undefined,
+              ...common, auth: await authFor(holder), property, searchValue: body['searchValue'] as string | undefined,
               ...(parts[3] === 'actions' ? { action: holder } : { trigger: holder }),
             }))
           }
@@ -267,7 +269,7 @@ export function createRegistryServer(source: RegistryHandle[] | ConnectorRuntime
           if (verb && ['enable', 'disable', 'test', 'run', 'handshake'].includes(verb)) {
             event.operation = `trigger.${trigger}.${verb}`
             return sendJson(res, 200, await runtime.triggerOperation({
-              ...common, trigger, operation: verb as never, payload: body['payload'] as never,
+              ...common, auth: await authFor(trigger), trigger, operation: verb as never, payload: body['payload'] as never,
               webhookUrl: body['webhookUrl'] as string | undefined, subscriptionId: body['subscriptionId'] as string | undefined,
               isResubscribe: body['isResubscribe'] as boolean | undefined, requestId,
             }))

@@ -14,3 +14,15 @@
 5. Restreindre un client à certains connecteurs ou lui fixer un quota : `POLICY_FILE` (voir `policy.example.json`, clé = `azp` du jeton).
 
 Le registre n'enregistre aucun utilisateur : l'identité transmise est celle du service appelant. Si un service agit pour le compte d'une personne, c'est à lui d'appliquer ses propres droits et de fournir au connecteur les identifiants adaptés (`auth`).
+
+## Secrets par référence (`auth.secretRef`)
+
+```json
+{ "clients": { "svc-rh": { "secrets": [
+  { "ref": "ldap/*", "connectors": ["ldap"], "operations": ["search", "create_user", "auth:validate"] }
+] } } }
+```
+
+- Refusé par défaut ; la règle `default` n'accorde jamais de secret.
+- `auth` doit valoir exactement `{ "secretRef": "…" }`.
+- Sans `operations`, tout est permis sauf `custom_api_call`. Listez les opérations pour les secrets sensibles.
