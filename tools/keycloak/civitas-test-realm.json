@@ -1,0 +1,67 @@
+{
+  "realm": "civitas-test",
+  "enabled": true,
+  "passwordPolicy": "length(10)",
+  "groups": [
+    {
+      "name": "agents"
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "user-admin",
+      "secret": "user-admin-secret",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "basic",
+        "email",
+        "kc-admin-api"
+      ]
+    },
+    {
+      "clientId": "login-test",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "registry-caller",
+      "secret": "registry-caller-secret",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "aud-registre",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "connector-registry",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-user-admin",
+      "enabled": true,
+      "serviceAccountClientId": "user-admin",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "query-users",
+          "query-groups"
+        ]
+      }
+    }
+  ]
+}

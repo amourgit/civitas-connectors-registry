@@ -33,3 +33,8 @@
 
 ## 2026-12-27 — P10.5
 - `adapters/files-s3` : URL signée, téléchargement forcé, taille bornée ; 3 tests sur serveur compatible S3 (moto). Non testé sur AWS ni MinIO.
+
+## 2026-12-27 — P10.6
+- **P10.6** : connecteur `custom/keycloak-admin` (11 actions, aucune attribution de rôle), testé sur Keycloak 26.8.4 réel ; adaptateur `identity` vérifié sur le même serveur.
+- **Piège** : Keycloak 26.8 exige la portée `kc-admin-api` sur le client de service, sinon 401 sur toute l'API d'administration.
+- **E2E** : jeton Keycloak (mode `jwt`, 401/403 vérifiés) → registre → `secretRef` → compte Keycloak, puis compte LDAP. `tools/dev-keycloak.sh` + royaume `tools/keycloak/`. Catalogue : 765.

@@ -55,3 +55,17 @@ describe('identity-keycloak', () => {
     expect(() => createPort({ issuer: 'https://x.example', clientId: 'a' })).toThrow()
   })
 })
+
+const real = process.env['KEYCLOAK_URL']
+
+describe.skipIf(!real)('identity-keycloak (Keycloak réel)', () => {
+  const identity = () => createPort({ issuer: `${real}/realms/civitas-test`, clientId: 'registry-caller', clientSecret: 'registry-caller-secret', audiences: { 'connector-registry': {}, 'sts.amazonaws.com': {} } })
+
+  it('obtient un jeton visant l’audience configurée dans le royaume', async () => {
+    expect((await identity().token({ audience: 'connector-registry' })).split('.')).toHaveLength(3)
+  })
+
+  it('refuse une audience que le royaume n’accorde pas', async () => {
+    await expect(identity().token({ audience: 'sts.amazonaws.com' })).rejects.toThrow('ne vise pas')
+  })
+})

@@ -2324,6 +2324,9 @@
       "@civitas/connector-zuora": [
         "connectors/community/zuora/src/index.ts"
       ],
+      "@civitas/connector-keycloak-admin": [
+        "connectors/custom/keycloak-admin/src/index.ts"
+      ],
       "@civitas/connector-ldap": [
         "connectors/custom/ldap/src/index.ts"
       ]

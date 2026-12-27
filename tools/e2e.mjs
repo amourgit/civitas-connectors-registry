@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Bout en bout réel : API du registre → secretRef (OpenBao) → connecteur isolé → annuaire LDAP.
-// Prérequis : build:base, connecteur ldap compilé, slapd (tools/dev-slapd.sh), OpenBao en mode dev.
+// Avec KEYCLOAK_URL : appelant authentifié par un jeton Keycloak, puis création du compte dans Keycloak (keycloak-admin).
+// Prérequis : build:base, connecteurs ldap et keycloak-admin compilés, tools/dev-slapd.sh, OpenBao en mode dev, tools/dev-keycloak.sh (option).
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -23,24 +24,58 @@ const stored = await fetch(`${bao}/v1/secret/data/registry/ldap/admin`, {
 })
 assert.ok(stored.ok, 'écriture du secret')
 
+const kc = process.env.KEYCLOAK_URL?.replace(/\/$/, '')
+const realm = 'civitas-test'
+const formToken = async (realmName, params) => {
+  const res = await fetch(`${kc}/realms/${realmName}/protocol/openid-connect/token`, { method: 'POST', body: new URLSearchParams(params) })
+  assert.ok(res.ok, `jeton Keycloak refusé (${res.status})`)
+  return (await res.json()).access_token
+}
+const callerToken = (scope) => formToken(realm, { grant_type: 'client_credentials', client_id: 'registry-caller', client_secret: 'registry-caller-secret', ...(scope ? { scope } : {}) })
+
+if (kc) {
+  // Portée `connectors:execute` : créée ici, comme le ferait l'exploitant.
+  const admin = await formToken('master', { grant_type: 'password', client_id: 'admin-cli', username: 'admin', password: 'admin' })
+  const api = async (path, method = 'GET', body) => {
+    const res = await fetch(`${kc}/admin/realms/${realm}/${path}`, { method, headers: { authorization: `Bearer ${admin}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) })
+    assert.ok(res.ok || res.status === 409, `administration Keycloak ${method} ${path} : ${res.status}`)
+    const text = await res.text()
+    return text ? JSON.parse(text) : null
+  }
+  await api('client-scopes', 'POST', { name: 'connectors:execute', protocol: 'openid-connect', attributes: { 'include.in.token.scope': 'true' } })
+  const scope = (await api('client-scopes')).find((c) => c.name === 'connectors:execute')
+  const [caller] = await api('clients?clientId=registry-caller')
+  await api(`clients/${caller.id}/optional-client-scopes/${scope.id}`, 'PUT')
+  const secret = await fetch(`${bao}/v1/secret/data/registry/keycloak/admin`, {
+    method: 'POST', headers: { 'x-vault-token': baoToken },
+    body: JSON.stringify({ data: { type: 'CUSTOM_AUTH', props: { baseUrl: kc, realm, clientId: 'user-admin', clientSecret: 'user-admin-secret' } } }),
+  })
+  assert.ok(secret.ok, 'écriture du secret Keycloak')
+}
+const caller = kc ? 'registry-caller' : 'api-key'
+
 // JSON est un sous-ensemble de YAML.
 writeFileSync(join(dir, 'registry.yaml'), JSON.stringify({ registries: [{
   id: 'e2e', sources: [{ type: 'directory', path: join(root, 'connectors', 'custom') }],
-  egress: { allow: [ldap.host] },
+  egress: { allow: [ldap.host, ...(kc ? [new URL(kc).host] : [])] },
   ports: { secrets: { adapter: '@civitas/adapter-secrets-openbao', options: { address: bao, prefix: 'registry', auth: { token: '${BAO_TOKEN}' } } } },
 }] }))
-writeFileSync(join(dir, 'policy.json'), JSON.stringify({ clients: { 'api-key': { secrets: [{ ref: 'ldap/*', connectors: ['ldap'] }] } } }))
+writeFileSync(join(dir, 'policy.json'), JSON.stringify({ clients: { [caller]: { secrets: [{ ref: 'ldap/*', connectors: ['ldap'] }, { ref: 'keycloak/*', connectors: ['keycloak-admin'] }] } } }))
 
 const server = spawn('node', [join(root, 'packages/registry/dist/src/cli.js'), 'serve', '--config', join(dir, 'registry.yaml')], {
   cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
-  env: { ...process.env, PORT: String(port), MODE: 'development', REGISTRY_API_KEY: 'e2e', POLICY_FILE: join(dir, 'policy.json'), BAO_TOKEN: baoToken },
+  env: {
+    ...process.env, PORT: String(port), POLICY_FILE: join(dir, 'policy.json'), BAO_TOKEN: baoToken,
+    ...(kc ? { AUTH_MODE: 'jwt', AUTH_ISSUER: `${kc}/realms/${realm}`, AUTH_AUDIENCE: 'connector-registry', MODE: 'development' } : { MODE: 'development', REGISTRY_API_KEY: 'e2e' }),
+  },
 })
 let logs = ''
 server.stdout.on('data', (d) => (logs += d))
 server.stderr.on('data', (d) => (logs += d))
 
-const call = async (action, input, auth = { secretRef: 'ldap/admin' }) => {
-  const res = await fetch(`http://127.0.0.1:${port}/v1/connectors/ldap/actions/${action}:run`, { method: 'POST', headers: { 'x-api-key': 'e2e' }, body: JSON.stringify({ auth, input }) })
+let headers = { 'x-api-key': 'e2e' }
+const call = async (action, input, auth = { secretRef: 'ldap/admin' }, connector = 'ldap') => {
+  const res = await fetch(`http://127.0.0.1:${port}/v1/connectors/${connector}/actions/${action}:run`, { method: 'POST', headers, body: JSON.stringify({ auth, input }) })
   return { status: res.status, body: await res.json() }
 }
 
@@ -49,6 +84,23 @@ try {
     if (await fetch(`http://127.0.0.1:${port}/healthz`).catch(() => null)) break
     assert.ok(i < 100, `le registre ne démarre pas\n${logs}`)
     await new Promise((r) => setTimeout(r, 200))
+  }
+  if (kc) {
+    headers = {}
+    assert.equal((await call('search_entries', {})).status, 401, 'sans jeton')
+    headers = { authorization: `Bearer ${await callerToken()}` }
+    assert.equal((await call('search_entries', {})).status, 403, 'sans la portée connectors:execute')
+    headers = { authorization: `Bearer ${await callerToken('connectors:execute')}` }
+    const auth = { secretRef: 'keycloak/admin' }
+    const username = `amina-${process.pid}`
+    const made = await call('create_user', { username, lastName: 'Nzé', firstName: 'Amina', password: 'Bienvenue-2026', temporary: false }, auth, 'keycloak-admin')
+    assert.equal(made.status, 200, JSON.stringify(made.body))
+    const found = await call('search_users', { username }, auth, 'keycloak-admin')
+    assert.equal(found.status, 200, JSON.stringify(found.body))
+    assert.ok(JSON.stringify(found.body).includes(username))
+    assert.equal((await call('get_user', { userId: '..' }, auth, 'keycloak-admin')).status >= 400, true)
+    assert.ok(!logs.includes('user-admin-secret'), 'aucun secret Keycloak dans les journaux')
+    console.log('E2E OK : jeton Keycloak → registre → compte Keycloak')
   }
   // L'unité d'organisation de test est créée directement par l'administrateur.
   const { Client } = createRequire(join(root, 'connectors/custom/ldap/package.json'))('ldapts')

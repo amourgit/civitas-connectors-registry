@@ -1,6 +1,6 @@
 # Catalogue des connecteurs
 
-Généré par `bun run catalog` — 764 connecteurs.
+Généré par `bun run catalog` — 765 connecteurs.
 
 | Nom | Affichage | Groupe | Actions | Triggers |
 |---|---|---|---|---|
@@ -355,6 +355,7 @@ Généré par `bun run catalog` — 764 connecteurs.
 | `kallabot-ai` | Kallabot | community | 8 | 1 |
 | `kapso` | Kapso | community | 15 | 2 |
 | `katana` | Katana | community | 4 | 0 |
+| `keycloak-admin` | Keycloak Admin | custom | 11 | 0 |
 | `kimai` | Kimai | community | 2 | 0 |
 | `kissflow` | Kissflow | community | 2 | 0 |
 | `kizeo-forms` | Kizeo Forms | community | 11 | 6 |

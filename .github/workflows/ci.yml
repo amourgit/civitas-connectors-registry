@@ -33,13 +33,20 @@ jobs:
           REDIS_URL: redis://127.0.0.1:6379
           BAO_ADDR: http://127.0.0.1:8200
           S3_ENDPOINT: http://127.0.0.1:5000
-      - name: Connecteur LDAP sur un slapd réel, puis bout en bout
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: LDAP et Keycloak réels (connecteurs maison, identité, bout en bout)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q slapd ldap-utils
           sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.slapd || true
           (cd connectors/custom/ldap && bun run build)
           sh tools/dev-slapd.sh
           (cd connectors/custom/ldap && LDAP_URL=ldap://127.0.0.1:3890 ../../../node_modules/.bin/vitest run)
+          (cd connectors/custom/keycloak-admin && bun run build)
+          sh tools/dev-keycloak.sh
+          export KEYCLOAK_URL=http://127.0.0.1:8180
+          (cd connectors/custom/keycloak-admin && ../../../node_modules/.bin/vitest run)
+          node_modules/.bin/vitest run --root adapters/identity-keycloak
           BAO_ADDR=http://127.0.0.1:8200 node tools/e2e.mjs
       - name: Licences et vulnérabilités des paquets de base
         run: bun run licenses && bun run audit

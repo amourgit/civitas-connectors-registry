@@ -1,5 +1,5 @@
 {
- "total": 764,
+ "total": 765,
  "generatedFrom": "connectors/",
  "items": [
   {
@@ -6346,6 +6346,23 @@
    "triggers": 0,
    "auth": [
     "SECRET_TEXT"
+   ]
+  },
+  {
+   "name": "keycloak-admin",
+   "displayName": "Keycloak Admin",
+   "description": "Administration d'un royaume Keycloak : comptes, mots de passe, sessions et groupes.",
+   "logoUrl": "asset:logos/_default.svg",
+   "categories": [
+    "DEVELOPER_TOOLS"
+   ],
+   "version": "0.0.1",
+   "group": "custom",
+   "requires": [],
+   "actions": 11,
+   "triggers": 0,
+   "auth": [
+    "CUSTOM_AUTH"
    ]
   },
   {
