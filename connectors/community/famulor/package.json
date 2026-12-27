@@ -12,7 +12,7 @@
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
     "dayjs": "1.11.9",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

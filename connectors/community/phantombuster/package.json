@@ -7,7 +7,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "semver": "7.6.0",
+    "semver": "7.8.6",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

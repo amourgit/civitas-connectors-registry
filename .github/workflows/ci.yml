@@ -19,6 +19,12 @@ jobs:
       - name: Porte de marque (aucune mention du projet d origine)
         run: bun run check:brand
       - run: bun run test
+      - name: Licences et vulnérabilités des paquets de base
+        run: bun run licenses && bun run audit
+      - name: SBOM
+        run: bun run sbom
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.cdx.json }
   shards:
     needs: base
     runs-on: ubuntu-latest

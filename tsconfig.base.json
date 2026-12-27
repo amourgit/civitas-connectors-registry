@@ -92,9 +92,6 @@
       "@civitas/connector-activecampaign": [
         "connectors/community/activecampaign/src/index.ts"
       ],
-      "@civitas/connector-actualbudget": [
-        "connectors/community/actualbudget/src/index.ts"
-      ],
       "@civitas/connector-acuity-scheduling": [
         "connectors/community/acuity-scheduling/src/index.ts"
       ],

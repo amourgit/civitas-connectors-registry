@@ -7,7 +7,7 @@
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
     "mongodb": "6.15.0",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

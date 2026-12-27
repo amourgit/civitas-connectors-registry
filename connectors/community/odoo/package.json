@@ -8,7 +8,7 @@
     "@civitas/connector-sdk": "workspace:*",
     "url": "^0.11.3",
     "xmlrpc": "^1.3.2",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

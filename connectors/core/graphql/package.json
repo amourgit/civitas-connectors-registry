@@ -6,7 +6,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "axios": "1.20.0",
+    "axios": "1.23.0",
     "https-proxy-agent": "7.0.4",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"

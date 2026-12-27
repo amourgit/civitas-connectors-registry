@@ -6,7 +6,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "axios": "1.20.0",
+    "axios": "1.23.0",
     "docusign-esign": "8.1.0",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"

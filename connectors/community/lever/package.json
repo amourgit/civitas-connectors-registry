@@ -11,7 +11,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "qs": "6.15.2",
+    "qs": "6.17.2",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

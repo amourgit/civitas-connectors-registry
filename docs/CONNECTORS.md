@@ -1,12 +1,11 @@
 # Catalogue des connecteurs
 
-Généré par `bun run catalog` — 764 connecteurs.
+Généré par `bun run catalog` — 763 connecteurs.
 
 | Nom | Affichage | Groupe | Actions | Triggers |
 |---|---|---|---|---|
 | `0codekit` | 0CodeKit | community | 75 | 0 |
 | `activecampaign` | ActiveCampaign | community | 45 | 13 |
-| `actualbudget` | Actual Budget | community | 15 | 1 |
 | `acuity-scheduling` | Acuity Scheduling | community | 8 | 2 |
 | `acumbamail` | Acumbamail | community | 7 | 0 |
 | `add-event` | AddEvent | community | 9 | 2 |

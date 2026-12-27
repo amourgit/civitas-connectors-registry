@@ -66,7 +66,7 @@ export class Executor {
 
   async run(req: RunRequest): Promise<unknown> {
     const started = Date.now()
-    const label = { connector: req.job.connector, kind: req.job.kind }
+    const label = { connector: req.job.connector.split('@')[0] as string, kind: req.job.kind }
     const serialized = JSON.stringify(req.job)
     if (Buffer.byteLength(serialized) > this.limits.maxInputBytes) {
       throw new RegistryError('INPUT_TOO_LARGE', `L'entrée dépasse ${this.limits.maxInputBytes} octets`)

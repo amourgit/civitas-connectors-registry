@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import semver from 'semver'
 import type { Action, Connector, Trigger } from '@civitas/connector-sdk'
 import { inferCapabilities } from './capabilities'
 import { RegistryError } from './errors'
@@ -24,6 +25,10 @@ export type RegistryOptions = {
   assetsBaseUrl?: string
   /** Dossier du catalogue statique (index.json + connectors/<nom>.json). Détecté automatiquement à la racine du dépôt. */
   catalogDir?: string
+  /** Contrôle exécuté avant de charger un module depuis le disque (vérification d'intégrité). */
+  beforeLoad?: (entry: CatalogEntry) => void | Promise<void>
+  /** Filtre d'admission : seules les entrées acceptées sont servies (politique du registre, manifeste figé). */
+  admit?: (entry: CatalogEntry) => boolean
 }
 
 
@@ -46,7 +51,9 @@ function serializeProps(props: Record<string, any> | undefined) { // eslint-disa
 }
 
 export class ConnectorRegistry {
-  private readonly entries = new Map<string, CatalogEntry>()
+  /** nom -> versions disponibles (la plus récente d'abord). */
+  private readonly entries = new Map<string, CatalogEntry[]>()
+  /** clé `nom@version` -> chargeur (connecteurs enregistrés en mémoire). */
   private readonly loaders = new Map<string, Loader>()
   private readonly cache = new Map<string, Connector<any>>() // eslint-disable-line @typescript-eslint/no-explicit-any
   private catalogDir?: string
@@ -84,69 +91,139 @@ export class ConnectorRegistry {
     }
   }
 
+  /** Découvre les connecteurs installés comme paquets (`<racine>/<scope>/connector-*`), p. ex. `node_modules/@civitas`. */
+  scanPackages(root: string, scope: string): void {
+    const dir = join(resolve(root), scope)
+    if (!existsSync(dir)) return
+    for (const c of readdirSync(dir, { withFileTypes: true })) {
+      if ((c.isDirectory() || c.isSymbolicLink()) && c.name.startsWith('connector-') && existsSync(join(dir, c.name, 'package.json'))) {
+        const pkg = JSON.parse(readFileSync(join(dir, c.name, 'package.json'), 'utf8')) as { main?: string }
+        if (pkg.main) this.addDirectory(join(dir, c.name), 'external')
+      }
+    }
+  }
+
   private addDirectory(directory: string, group: CatalogEntry['group']): void {
     const pkg = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')) as { name: string; version: string; main?: string }
     const name = pkg.name.replace(/^@[^/]+\/connector-/, '')
-    this.entries.set(name, { name, packageName: pkg.name, version: pkg.version, group, directory, main: join(directory, pkg.main ?? './dist/src/index.js') })
+    this.addEntry({ name, packageName: pkg.name, version: pkg.version, group, directory, main: join(directory, pkg.main ?? './dist/src/index.js') })
+  }
+
+  /** Ajoute (ou remplace) une version d'un connecteur. */
+  private addEntry(entry: CatalogEntry): void {
+    if (this.options.admit && !this.options.admit(entry)) return
+    const versions = (this.entries.get(entry.name) ?? []).filter((e) => e.version !== entry.version)
+    versions.push(entry)
+    versions.sort((a, b) => (semver.valid(a.version) && semver.valid(b.version) ? semver.rcompare(a.version, b.version) : b.version.localeCompare(a.version)))
+    this.entries.set(entry.name, versions)
+    this.cache.delete(`${entry.name}@${entry.version}`)
+  }
+
+  /**
+   * Résout `nom` (dernière version stable, sinon la plus récente) ou `nom@plage` (plage semver) vers une entrée.
+   * Une version exacte (`nom@1.2.3`) est aussi une plage valide.
+   */
+  resolve(spec: string): CatalogEntry {
+    const at = spec.indexOf('@', 1)
+    const name = at > 0 ? spec.slice(0, at) : spec
+    const range = at > 0 ? spec.slice(at + 1) : undefined
+    const versions = this.entries.get(name)
+    if (!versions?.length) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
+    if (range === undefined || range === '' || range === 'latest') {
+      return versions.find((e) => !semver.prerelease(e.version)) ?? (versions[0] as CatalogEntry)
+    }
+    if (!semver.validRange(range)) throw new RegistryError('INVALID_INPUT', `Plage de versions invalide : ${range}`)
+    const best = semver.maxSatisfying(versions.map((e) => e.version), range, { includePrerelease: true })
+    const found = best ? versions.find((e) => e.version === best) : undefined
+    if (!found) throw new RegistryError('CONNECTOR_NOT_FOUND', `Aucune version de "${name}" ne satisfait ${range} (disponibles : ${versions.map((e) => e.version).join(', ')})`)
+    return found
   }
 
   /** Enregistre un connecteur déjà instancié (tests, connecteurs maison). */
   register(name: string, connector: Connector<any> | Loader, info: Partial<CatalogEntry> = {}): void { // eslint-disable-line @typescript-eslint/no-explicit-any
-    this.entries.set(name, { name, packageName: info.packageName ?? name, version: info.version ?? '0.0.0', group: info.group ?? 'external', directory: info.directory ?? '', main: info.main ?? '' })
-    this.loaders.set(name, typeof connector === 'function' ? connector : () => connector)
-    this.cache.delete(name)
+    const version = info.version ?? '0.0.0'
+    this.addEntry({ name, packageName: info.packageName ?? name, version, group: info.group ?? 'external', directory: info.directory ?? '', main: info.main ?? '' })
+    this.loaders.set(`${name}@${version}`, typeof connector === 'function' ? connector : () => connector)
   }
 
   /** Chemin du module compilé d'un connecteur découvert sur disque (absent pour un connecteur enregistré en mémoire). */
-  entryFor(name: string): string | undefined {
-    const entry = this.entries.get(name)
-    return entry && !this.loaders.has(name) && entry.main && existsSync(entry.main) ? entry.main : undefined
+  entryFor(spec: string): string | undefined {
+    const entry = this.resolve(spec)
+    return !this.loaders.has(`${entry.name}@${entry.version}`) && entry.main && existsSync(entry.main) ? entry.main : undefined
   }
 
+  /** Comme `entryFor`, après le contrôle d'intégrité : à utiliser avant de confier le module à un worker. */
+  async verifiedEntryFor(spec: string): Promise<string | undefined> {
+    const entry = this.resolve(spec)
+    const path = this.entryFor(spec)
+    if (path) await this.options.beforeLoad?.(entry)
+    return path
+  }
+
+  /** Dernière version de chaque connecteur. */
   list(): CatalogEntry[] {
-    return [...this.entries.values()].sort((a, b) => a.name.localeCompare(b.name))
+    return [...this.entries.values()].map((v) => this.resolve(v[0]!.name)).sort((a, b) => a.name.localeCompare(b.name))
   }
 
-  has(name: string): boolean {
-    return this.entries.has(name)
+  /** Toutes les versions de tous les connecteurs. */
+  listAll(): CatalogEntry[] {
+    return [...this.entries.values()].flat().sort((a, b) => a.name.localeCompare(b.name))
   }
 
+  versionsOf(name: string): string[] {
+    return (this.entries.get(name) ?? []).map((e) => e.version)
+  }
+
+  has(spec: string): boolean {
+    try { this.resolve(spec); return true } catch { return false }
+  }
+
+  /** Nombre de connecteurs (noms distincts). */
   get size(): number {
     return this.entries.size
   }
 
-  async load(name: string): Promise<Connector<any>> { // eslint-disable-line @typescript-eslint/no-explicit-any
-    const cached = this.cache.get(name)
+  /** Vide le cache de chargement (après remplacement de fichiers) ; le prochain appel recharge le module. */
+  clearCache(): void {
+    for (const entry of this.listAll()) {
+      this.cache.delete(`${entry.name}@${entry.version}`)
+      if (entry.main) delete require.cache[require.resolve(entry.main)]
+    }
+  }
+
+  async load(spec: string): Promise<Connector<any>> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const entry = this.resolve(spec)
+    const key = `${entry.name}@${entry.version}`
+    const cached = this.cache.get(key)
     if (cached) return cached
-    const entry = this.entries.get(name)
-    if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
-    const loader = this.loaders.get(name)
+    const loader = this.loaders.get(key)
     let connector: unknown
     if (loader) {
       connector = await loader()
     } else {
       if (!existsSync(entry.main)) {
-        throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur "${name}" non compilé (${entry.main} introuvable). Lancez "bun run build".`)
+        throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur "${entry.name}" non compilé (${entry.main} introuvable). Lancez "bun run build".`)
       }
+      await this.options.beforeLoad?.(entry)
       const mod = require(entry.main) as ConnectorModule // eslint-disable-line @typescript-eslint/no-var-requires
       connector = Object.values(mod).find(isConnector)
     }
-    if (!isConnector(connector)) throw new RegistryError('CONNECTOR_NOT_FOUND', `Le module "${name}" n'exporte aucun connecteur`)
-    this.cache.set(name, connector)
+    if (!isConnector(connector)) throw new RegistryError('CONNECTOR_NOT_FOUND', `Le module "${entry.name}" n'exporte aucun connecteur`)
+    this.cache.set(key, connector)
     return connector
   }
 
-  async getAction(name: string, action: string): Promise<{ connector: Connector<any>; action: Action }> { // eslint-disable-line @typescript-eslint/no-explicit-any
-    const connector = await this.load(name)
+  async getAction(spec: string, action: string): Promise<{ connector: Connector<any>; action: Action }> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const connector = await this.load(spec)
     const found = connector.getAction(action)
-    if (!found) throw new RegistryError('ACTION_NOT_FOUND', `Action inconnue : ${name}/${action}`)
+    if (!found) throw new RegistryError('ACTION_NOT_FOUND', `Action inconnue : ${spec}/${action}`)
     return { connector, action: found }
   }
 
-  async getTrigger(name: string, trigger: string): Promise<{ connector: Connector<any>; trigger: Trigger }> { // eslint-disable-line @typescript-eslint/no-explicit-any
-    const connector = await this.load(name)
+  async getTrigger(spec: string, trigger: string): Promise<{ connector: Connector<any>; trigger: Trigger }> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    const connector = await this.load(spec)
     const found = connector.getTrigger(trigger)
-    if (!found) throw new RegistryError('TRIGGER_NOT_FOUND', `Trigger inconnu : ${name}/${trigger}`)
+    if (!found) throw new RegistryError('TRIGGER_NOT_FOUND', `Trigger inconnu : ${spec}/${trigger}`)
     return { connector, trigger: found }
   }
 
@@ -158,22 +235,23 @@ export class ConnectorRegistry {
   }
 
   /** Métadonnées sérialisables (JSON) d'un connecteur : auth, actions, triggers et leurs propriétés. */
-  async describe(name: string) {
-    const entry = this.entries.get(name)
-    if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
-    const staticFile = this.catalogDir && !this.loaders.has(name) ? join(this.catalogDir, 'connectors', `${name}.json`) : undefined
+  async describe(spec: string) {
+    const entry = this.resolve(spec)
+    const staticFile = this.catalogDir && !this.loaders.has(`${entry.name}@${entry.version}`) ? join(this.catalogDir, 'connectors', `${entry.name}.json`) : undefined
     if (staticFile && existsSync(staticFile)) {
-      const doc = JSON.parse(readFileSync(staticFile, 'utf8')) as { logoUrl: string }
-      return { ...doc, logoUrl: this.logo(doc.logoUrl) } as unknown as Awaited<ReturnType<ConnectorRegistry['describeLive']>>
+      const doc = JSON.parse(readFileSync(staticFile, 'utf8')) as { logoUrl: string; version: string }
+      if (doc.version === entry.version) {
+        return { ...doc, versions: this.versionsOf(entry.name), logoUrl: this.logo(doc.logoUrl) } as unknown as Awaited<ReturnType<ConnectorRegistry['describeLive']>>
+      }
     }
-    return this.describeLive(name)
+    return this.describeLive(spec)
   }
 
   /** Charge réellement le connecteur et calcule ses métadonnées (ignore le catalogue statique). */
-  async describeLive(name: string, options: { resolveAssets?: boolean } = {}) {
-    const entry = this.entries.get(name)
-    if (!entry) throw new RegistryError('CONNECTOR_NOT_FOUND', `Connecteur inconnu : ${name}`)
-    const connector = await this.load(name)
+  async describeLive(spec: string, options: { resolveAssets?: boolean } = {}) {
+    const entry = this.resolve(spec)
+    const name = entry.name
+    const connector = await this.load(spec)
     const meta = connector.metadata()
     const actions = Object.values(meta.actions).map((a: any) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
       name: a.name, displayName: a.displayName, description: a.description, requireAuth: a.requireAuth,
@@ -187,6 +265,7 @@ export class ConnectorRegistry {
       name,
       packageName: entry.packageName,
       version: entry.version,
+      versions: this.versionsOf(name),
       group: entry.group,
       displayName: meta.displayName,
       description: meta.description,
@@ -206,18 +285,18 @@ export class ConnectorRegistry {
     const index = this.catalogDir ? join(this.catalogDir, 'index.json') : undefined
     if (index && existsSync(index)) {
       const { items } = JSON.parse(readFileSync(index, 'utf8')) as { items: Array<{ name: string; logoUrl: string }> }
-      return items.filter((i) => this.entries.has(i.name)).map((i) => ({ ...i, logoUrl: this.logo(i.logoUrl) })) as Array<Awaited<ReturnType<ConnectorRegistry['summarize']>>>
+      return items.filter((i) => this.has(i.name)).map((i) => ({ ...i, versions: this.versionsOf(i.name), logoUrl: this.logo(i.logoUrl) })) as Array<Awaited<ReturnType<ConnectorRegistry['summarize']>>>
     }
     const all = await Promise.all(this.list().map((e) => this.summarize(e.name).catch(() => undefined)))
     return all.filter((s): s is NonNullable<typeof s> => !!s)
   }
 
   /** Vue légère pour le catalogue (sans propriétés). */
-  async summarize(name: string) {
-    const d = await this.describe(name)
+  async summarize(spec: string) {
+    const d = await this.describe(spec)
     return {
       name: d.name, displayName: d.displayName, description: d.description, logoUrl: d.logoUrl, categories: d.categories,
-      version: d.version, group: d.group, actions: d.actions.length, triggers: d.triggers.length, requires: d.requires,
+      version: d.version, versions: d.versions, group: d.group, actions: d.actions.length, triggers: d.triggers.length, requires: d.requires,
     }
   }
 }

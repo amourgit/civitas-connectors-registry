@@ -1,0 +1,22 @@
+# Exemple : deux registres servis par le même binaire (catalogues et politiques distincts).
+#   connector-registry serve --config registry.yaml
+registries:
+  - id: civitas-core
+    default: true
+    sources:
+      - { type: directory, path: connectors/core }
+      - { type: directory, path: connectors/custom }
+    publicUrl: https://connecteurs.example.org
+    # lock: { file: locks/civitas-core.lock.json, publicKey: keys/lock.pub, requireSignature: true }
+  - id: services
+    sources:
+      - { type: directory, path: connectors/community }
+      # Connecteurs distribués comme paquets npm (versions gérées par le gestionnaire de paquets) :
+      # - { type: packages, root: node_modules, scope: "@civitas" }
+    policy:
+      deny: ["amazon-*", "google-cloud-*"]
+    limits: { timeoutMs: 20000, memoryMb: 256, maxConcurrent: 8 }
+    egress:
+      blockPrivate: true
+      allow: []        # ex. ["ldap.interne:636"] pour un connecteur maison
+    catalog: catalog

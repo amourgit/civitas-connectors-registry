@@ -144,7 +144,7 @@ describe('API v1 : authentification par jeton Keycloak, portées, politique et a
   it('expose les registres servis et la pagination par curseur', async () => {
     const token = await sign(keys[0]!)
     const reg = await (await call('/v1/registries', token)).json() as { items: Array<{ id: string; connectors: number }> }
-    expect(reg.items).toEqual([{ id: 'civitas-core', connectors: 2 }])
+    expect(reg.items).toEqual([{ id: 'civitas-core', default: true, connectors: 2, versions: 2 }])
     const page1 = await (await call('/v1/connectors?limit=1', token)).json() as { items: unknown[]; nextCursor?: string; total: number }
     expect([page1.items.length, page1.total, typeof page1.nextCursor]).toEqual([1, 2, 'string'])
     const page2 = await (await call(`/v1/connectors?limit=1&cursor=${page1.nextCursor}`, token)).json() as { items: unknown[]; nextCursor?: string }

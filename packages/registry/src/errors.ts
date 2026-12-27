@@ -17,6 +17,7 @@ export type RegistryErrorCode =
   | 'TOO_MANY_REQUESTS'
   | 'WORKER_CRASHED'
   | 'CANCELLED'
+  | 'INTEGRITY_ERROR'
 
 const HTTP_STATUS: Record<RegistryErrorCode, number> = {
   CONNECTOR_NOT_FOUND: 404,
@@ -37,6 +38,7 @@ const HTTP_STATUS: Record<RegistryErrorCode, number> = {
   TOO_MANY_REQUESTS: 429,
   WORKER_CRASHED: 502,
   CANCELLED: 499,
+  INTEGRITY_ERROR: 500,
 }
 
 export class RegistryError extends Error {

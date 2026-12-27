@@ -6,10 +6,12 @@ import { type Authenticator, type Principal, type Scope } from './auth'
 import { RegistryError } from './errors'
 import type { Metrics } from './metrics'
 import { PolicyEnforcer } from './policy'
-import type { ConnectorRuntime } from './runtime'
+import type { RegistryHandle } from './config'
+import { ConnectorRuntime } from './runtime'
 
 export type AuditEvent = {
   ts: string
+  registry?: string
   requestId: string
   client: string
   subject?: string
@@ -23,7 +25,7 @@ export type AuditEvent = {
 }
 
 export type ServerOptions = {
-  /** Identifiant de ce registre (ex. `civitas-core`). */
+  /** Identifiant du registre quand un seul runtime est fourni (ex. `civitas-core`). */
   registryId?: string
   /** Authentification des appelants. Obligatoire : `createAuthenticator()` refuse les modes non sûrs hors développement. */
   authenticator: Authenticator
@@ -112,16 +114,27 @@ function splitVerb(segment: string): { name: string; verb?: string } {
 /**
  * API HTTP v1 du registre. Spécification : `openapi/openapi.yaml`.
  *
+ * Plusieurs registres : `/v1/registries/{registre}/connectors/…` (mêmes routes) et `POST /v1/registries/{registre}:reload` (admin).
  * Opérations : `/healthz`, `/readyz`, `/metrics`, `/assets/*` ; `/v1/registries` ; `/v1/connectors` ; `/v1/connectors/{id}` ;
  * `/v1/connectors/{id}/auth:validate` ; `/v1/connectors/{id}/actions/{action}:run` ;
  * `/v1/connectors/{id}/(actions|triggers)/{nom}/properties/{prop}:options` ; `/v1/connectors/{id}/triggers/{trigger}:{enable|disable|test|run|handshake}`.
  */
-export function createRegistryServer(runtime: ConnectorRuntime, options: ServerOptions): Server {
+export function createRegistryServer(source: RegistryHandle[] | ConnectorRuntime, options: ServerOptions): Server {
   const limit = options.maxBodyBytes ?? 10 * 1024 * 1024
   const policy = options.policy ?? new PolicyEnforcer()
-  const registryId = options.registryId ?? 'default'
   const audit = options.audit ?? ((e: AuditEvent) => console.error(JSON.stringify({ type: 'audit', ...e })))
-  const { registry } = runtime
+  const handles: RegistryHandle[] = Array.isArray(source)
+    ? source
+    : [{
+        id: options.registryId ?? 'default', default: true, registry: source.registry, runtime: source,
+        reload: async () => ({ connectors: source.registry.size, versions: source.registry.listAll().length }),
+      }]
+  const defaultHandle = handles.find((h) => h.default) ?? (handles[0] as RegistryHandle)
+  const byId = (id: string): RegistryHandle => {
+    const h = handles.find((x) => x.id === id)
+    if (!h) throw new RegistryError('NOT_FOUND', `Registre inconnu : ${id}`)
+    return h
+  }
 
   return createServer(async (req, res) => {
     const started = Date.now()
@@ -136,8 +149,8 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
       // Opérations de santé : sans authentification, sans données.
       if (method === 'GET' && url.pathname === '/healthz') return sendJson(res, 200, { status: 'ok' })
       if (method === 'GET' && url.pathname === '/readyz') {
-        const ready = registry.size > 0
-        return sendJson(res, ready ? 200 : 503, { status: ready ? 'ready' : 'not-ready', connectors: registry.size })
+        const ready = handles.every((h) => h.registry.size > 0)
+        return sendJson(res, ready ? 200 : 503, { status: ready ? 'ready' : 'not-ready', connectors: handles.reduce((n, h) => n + h.registry.size, 0) })
       }
       principal = await options.authenticator.authenticate(req)
 
@@ -155,8 +168,25 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
 
       if (method === 'GET' && parts[1] === 'registries' && parts.length === 2) {
         requireScope(principal, 'connectors:read')
-        return sendJson(res, 200, { items: [{ id: registryId, connectors: registry.size }] })
+        return sendJson(res, 200, { items: handles.map((h) => ({ id: h.id, default: h.default, connectors: h.registry.size, versions: h.registry.listAll().length })) })
       }
+      // /v1/registries/{id}/connectors/... : mêmes routes que /v1/connectors/..., sur le registre nommé
+      let handle = defaultHandle
+      if (parts[1] === 'registries' && parts.length >= 3) {
+        const head0 = splitVerb(parts[2] as string)
+        if (method === 'POST' && parts.length === 3 && head0.verb === 'reload') {
+          requireScope(principal, 'connectors:admin')
+          const target = byId(head0.name)
+          event.registry = target.id
+          event.operation = 'registry.reload'
+          return sendJson(res, 200, { id: target.id, ...(await target.reload()) })
+        }
+        if (parts[3] !== 'connectors') throw new RegistryError('NOT_FOUND', `Route inconnue : ${method} ${url.pathname}`)
+        handle = byId(head0.name)
+        parts.splice(1, 2) // ['v1','registries',id,'connectors',…] -> ['v1','connectors',…]
+      }
+      event.registry = handle.id
+      const { registry, runtime } = handle
       if (parts[1] !== 'connectors') throw new RegistryError('NOT_FOUND', `Route inconnue : ${method} ${url.pathname}`)
 
       // GET /v1/connectors
@@ -184,7 +214,7 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
       const head = splitVerb(parts[2] as string)
       const name = head.name
       event.connector = name
-      policy.assertConnector(principal, name)
+      policy.assertConnector(principal, name.split('@')[0] as string)
 
       // GET /v1/connectors/{id}
       if (method === 'GET' && parts.length === 3 && !head.verb) {
@@ -253,7 +283,7 @@ export function createRegistryServer(runtime: ConnectorRuntime, options: ServerO
     } finally {
       audit({
         ts: new Date().toISOString(), requestId, client: principal?.client ?? 'unauthenticated', subject: principal?.subject,
-        method, route: url.pathname.replace(/\/connectors\/[^/]+/, '/connectors/{id}'), connector: event.connector, operation: event.operation,
+        registry: event.registry, method, route: url.pathname.replace(/\/registries\/[^/:]+/, '/registries/{registry}').replace(/\/connectors\/[^/]+/, '/connectors/{id}'), connector: event.connector, operation: event.operation,
         status: res.statusCode, code: event.code, durationMs: Date.now() - started,
       })
     }

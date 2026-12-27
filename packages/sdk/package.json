@@ -12,9 +12,9 @@
   "dependencies": {
     "@civitas/connector-utils": "workspace:*",
     "@civitas/connector-types": "workspace:*",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "ai": "^6.0.0",
-    "semver": "7.6.0",
+    "semver": "7.8.6",
     "tslib": "2.6.2"
   },
   "devDependencies": {

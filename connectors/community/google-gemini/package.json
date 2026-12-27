@@ -10,7 +10,7 @@
     "@google/generative-ai": "0.21.0",
     "mime-types": "2.1.35",
     "wav": "^1.0.2",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

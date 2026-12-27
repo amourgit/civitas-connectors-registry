@@ -7,3 +7,7 @@ logs/
 coverage/
 tmp/
 .tsconfig.*.json
+packages/registry/test/fixtures/generated/
+sbom.cdx.json
+keys/
+*.key

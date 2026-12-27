@@ -1,5 +1,5 @@
 {
- "total": 764,
+ "total": 763,
  "generatedFrom": "connectors/",
  "items": [
   {
@@ -39,25 +39,6 @@
    ],
    "actions": 45,
    "triggers": 13,
-   "auth": [
-    "CUSTOM_AUTH"
-   ]
-  },
-  {
-   "name": "actualbudget",
-   "displayName": "Actual Budget",
-   "description": "Open-source personal finance app with envelope budgeting (self-hosted)",
-   "logoUrl": "asset:logos/actualbudget.png",
-   "categories": [
-    "ACCOUNTING"
-   ],
-   "version": "0.2.7",
-   "group": "community",
-   "requires": [
-    "kv"
-   ],
-   "actions": 15,
-   "triggers": 1,
    "auth": [
     "CUSTOM_AUTH"
    ]

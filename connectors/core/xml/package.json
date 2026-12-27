@@ -6,7 +6,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "fast-xml-parser": "5.7.0",
+    "fast-xml-parser": "5.12.2",
     "json2xml": "0.1.3",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"

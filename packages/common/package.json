@@ -14,7 +14,7 @@
     "@civitas/connector-sdk": "workspace:*",
     "@civitas/connector-utils": "workspace:*",
     "form-data": "4.0.6",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "tslib": "2.6.2"
   },
   "devDependencies": {

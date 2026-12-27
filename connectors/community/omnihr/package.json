@@ -13,7 +13,7 @@
     "@civitas/connector-sdk": "workspace:*",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*",
-    "zod": "4.3.6"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "tslib": "2.6.2"

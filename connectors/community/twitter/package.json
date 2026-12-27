@@ -8,7 +8,7 @@
     "@civitas/connector-sdk": "workspace:*",
     "mime-types": "2.1.35",
     "twitter-api-v2": "1.15.1",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

@@ -9,7 +9,7 @@
     "snowflake-sdk": "2.3.4",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*",
-    "zod": "4.3.6",
+    "zod": "4.6.7",
     "deepmerge-ts": "8.0.2",
     "form-data": "4.0.6",
     "ipaddr.js": "2.3.0",

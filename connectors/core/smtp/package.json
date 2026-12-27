@@ -12,7 +12,7 @@
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
     "mime-types": "2.1.35",
-    "nodemailer": "10.0.9",
+    "nodemailer": "10.6.11",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

@@ -183,7 +183,7 @@ describe('chemin de production : connecteurs réels, worker, API et métriques',
       expect(bad.status).toBe(400)
       expect((await fetch(`${base}/metrics`)).status).toBe(401)
       const text = await (await fetch(`${base}/metrics`, { headers: h })).text()
-      expect(text).toContain('registry_executions_total{connector="math-helper",kind="action",status="ok"} 1')
+      expect(text).toContain('registry_executions_total{registry="default",connector="math-helper",kind="action",status="ok"} 1')
       expect(text).toContain('registry_executions_inflight 0')
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()))

@@ -118,17 +118,17 @@ export class ConnectorRuntime {
 
   /** Exécute un job : dans un worker isolé si un exécuteur est configuré et que le connecteur est compilé, sinon dans le processus. */
   private async dispatch(job: Job, ports: HostPorts, control: Control): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
-    const entry = this.registry.entryFor(job.connector)
+    const entry = await this.registry.verifiedEntryFor(job.connector)
     if (this.executor && entry) {
       return this.executor.run({ entry, job, ports, timeoutMs: control.timeoutMs, signal: control.signal })
     }
     const started = Date.now()
     try {
       const value = await performJob(await this.registry.load(job.connector), ports, job)
-      this.onMetric?.({ connector: job.connector, kind: job.kind, status: 'ok', durationMs: Date.now() - started })
+      this.onMetric?.({ connector: job.connector.split('@')[0] as string, kind: job.kind, status: 'ok', durationMs: Date.now() - started })
       return value
     } catch (error) {
-      this.onMetric?.({ connector: job.connector, kind: job.kind, status: error instanceof RegistryError ? error.code : 'EXECUTION_FAILED', durationMs: Date.now() - started })
+      this.onMetric?.({ connector: job.connector.split('@')[0] as string, kind: job.kind, status: error instanceof RegistryError ? error.code : 'EXECUTION_FAILED', durationMs: Date.now() - started })
       throw error
     }
   }

@@ -1,6 +1,6 @@
 # CIVITAS Connectors Registry
 
-Registre de connecteurs **autonome** : un SDK, **764 connecteurs** (14 633 actions, 1 660 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Dérivé de la couche « connecteurs » d'un projet open source sous licence MIT (voir [NOTICE.md](NOTICE.md)), sans moteur de workflow, serveur ni interface.
+Registre de connecteurs **autonome** : un SDK, **763 connecteurs** (14 618 actions, 1 659 triggers) et un service HTTP pour les exécuter depuis n'importe quel microservice. Dérivé de la couche « connecteurs » d'un projet open source sous licence MIT (voir [NOTICE.md](NOTICE.md)), sans moteur de workflow, serveur ni interface.
 
 ## Structure
 
@@ -26,7 +26,7 @@ Paquets : `@civitas/connector-sdk | -common | -types | -utils | -registry` et `@
 
 ```bash
 bun install --ignore-scripts
-bun run build            # paquets de base + 764 connecteurs (long : traité par lots)
+bun run build            # paquets de base + 763 connecteurs (long : traité par lots)
 REGISTRY_API_KEY=secret bun run serve     # API sur :4100
 ```
 
@@ -58,6 +58,10 @@ curl -s -X POST localhost:4100/v1/connectors/math-helper/actions/addition_math:r
 ```
 
 Erreurs : `application/problem+json` (RFC 9457) avec `code`, `detail`, `requestId` (400 entrée invalide, 401 jeton, 403 portée ou politique, 404, 413, 429 + `Retry-After`, 501 capacité d'hôte absente, 502/504 échec ou délai du connecteur).
+
+## Plusieurs registres, versions et intégrité
+
+Voir [docs/spec/distribution.md](docs/spec/distribution.md) : configuration `registry.yaml` (deux registres servis par un même binaire), versions côte à côte (`slack@^2`), manifeste figé et signé (`lock create|sign|verify`), SBOM, licences et audit des dépendances.
 
 ## Utilisation en bibliothèque
 
