@@ -47,3 +47,7 @@
 ## 2026-12-28 — P10.7 télémétrie
 - Cœur instrumenté avec `@opentelemetry/api` (sans effet sans SDK) ; `adapters/telemetry-otel` (OTLP/HTTP, échantillonnage, propagation W3C), activé par `telemetry:` dans `registry.yaml`.
 - Tests : export OTLP vers un faux collecteur avec trace appelante ; spans sans entrée ni secret. Non testé contre un collecteur OpenTelemetry réel (à faire avec le compose). Les connecteurs n'émettent pas leurs propres spans (workers isolés).
+
+## 2026-12-28 — P10.8 SpacetimeDB
+- `connectors/custom/spacetimedb` : `call_reducer` (liste fermée optionnelle), `sql_query` (SELECT seul), `get_schema`. 4 tests dont 3 sur SpacetimeDB 2.19.0 réel avec le module `tools/spacetimedb-module`. Catalogue : 766.
+- Limites : pas d'abonnement temps réel (triggers) ; entiers > 2^53 arrondis.

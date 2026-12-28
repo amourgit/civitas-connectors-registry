@@ -1,5 +1,5 @@
 {
- "total": 765,
+ "total": 766,
  "generatedFrom": "connectors/",
  "items": [
   {
@@ -11496,6 +11496,23 @@
    "triggers": 0,
    "auth": [
     "SECRET_TEXT"
+   ]
+  },
+  {
+   "name": "spacetimedb",
+   "displayName": "SpacetimeDB",
+   "description": "Appelle des reducers, lit des tables en SQL et décrit le schéma d'une base SpacetimeDB.",
+   "logoUrl": "asset:logos/_default.svg",
+   "categories": [
+    "DEVELOPER_TOOLS"
+   ],
+   "version": "0.0.1",
+   "group": "custom",
+   "requires": [],
+   "actions": 3,
+   "triggers": 0,
+   "auth": [
+    "CUSTOM_AUTH"
    ]
   },
   {

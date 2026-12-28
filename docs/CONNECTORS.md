@@ -1,6 +1,6 @@
 # Catalogue des connecteurs
 
-Généré par `bun run catalog` — 765 connecteurs.
+Généré par `bun run catalog` — 766 connecteurs.
 
 | Nom | Affichage | Groupe | Actions | Triggers |
 |---|---|---|---|---|
@@ -641,6 +641,7 @@ Généré par `bun run catalog` — 765 connecteurs.
 | `socialkit` | Socialkit | community | 5 | 0 |
 | `softr` | Softr | community | 32 | 1 |
 | `sofya` | Sofya | community | 5 | 0 |
+| `spacetimedb` | SpacetimeDB | custom | 3 | 0 |
 | `sperse` | Sperse | community | 6 | 3 |
 | `splitwise` | Splitwise | community | 1 | 1 |
 | `spotify` | Spotify | community | 42 | 4 |

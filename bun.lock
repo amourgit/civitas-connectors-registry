@@ -10865,6 +10865,20 @@
         "vitest": "5.0.5",
       },
     },
+    "connectors/custom/spacetimedb": {
+      "name": "@civitas/connector-spacetimedb",
+      "version": "0.0.1",
+      "dependencies": {
+        "@civitas/connector-common": "workspace:*",
+        "@civitas/connector-sdk": "workspace:*",
+        "@civitas/connector-types": "workspace:*",
+        "@civitas/connector-utils": "workspace:*",
+        "tslib": "2.6.2",
+      },
+      "devDependencies": {
+        "vitest": "5.0.5",
+      },
+    },
     "packages/common": {
       "name": "@civitas/connector-common",
       "version": "0.15.2",
@@ -12507,6 +12521,8 @@
     "@civitas/connector-softr": ["@civitas/connector-softr@workspace:connectors/community/softr"],
 
     "@civitas/connector-sofya": ["@civitas/connector-sofya@workspace:connectors/community/sofya"],
+
+    "@civitas/connector-spacetimedb": ["@civitas/connector-spacetimedb@workspace:connectors/custom/spacetimedb"],
 
     "@civitas/connector-sperse": ["@civitas/connector-sperse@workspace:connectors/community/sperse"],
 

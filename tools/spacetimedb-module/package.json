@@ -1,0 +1,6 @@
+{
+  "name": "civitas-test-module",
+  "private": true,
+  "type": "module",
+  "dependencies": { "spacetimedb": "2.19.0" }
+}

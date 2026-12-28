@@ -2329,6 +2329,9 @@
       ],
       "@civitas/connector-ldap": [
         "connectors/custom/ldap/src/index.ts"
+      ],
+      "@civitas/connector-spacetimedb": [
+        "connectors/custom/spacetimedb/src/index.ts"
       ]
     },
     "resolveJsonModule": true

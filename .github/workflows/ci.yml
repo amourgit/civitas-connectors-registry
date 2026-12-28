@@ -52,6 +52,11 @@ jobs:
           (cd connectors/custom/keycloak-admin && ../../../node_modules/.bin/vitest run)
           node_modules/.bin/vitest run --root adapters/identity-keycloak
           BAO_ADDR=http://127.0.0.1:8200 node tools/e2e.mjs
+      - name: SpacetimeDB réel (connecteur maison)
+        run: |
+          (cd connectors/custom/spacetimedb && bun run build)
+          sh tools/dev-spacetimedb.sh
+          (cd connectors/custom/spacetimedb && SPACETIMEDB_URL=http://127.0.0.1:3300 ../../../node_modules/.bin/vitest run)
       - name: Licences et vulnérabilités des paquets de base
         run: bun run licenses && bun run audit
       - name: SBOM
