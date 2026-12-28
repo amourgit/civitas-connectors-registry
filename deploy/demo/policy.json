@@ -1,0 +1,10 @@
+{
+  "clients": {
+    "registry-caller": {
+      "secrets": [
+        { "ref": "ldap/*", "connectors": ["ldap"] },
+        { "ref": "keycloak/*", "connectors": ["keycloak-admin"] }
+      ]
+    }
+  }
+}

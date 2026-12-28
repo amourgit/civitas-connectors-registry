@@ -51,3 +51,9 @@
 ## 2026-12-28 — P10.8 SpacetimeDB
 - `connectors/custom/spacetimedb` : `call_reducer` (liste fermée optionnelle), `sql_query` (SELECT seul), `get_schema`. 4 tests dont 3 sur SpacetimeDB 2.19.0 réel avec le module `tools/spacetimedb-module`. Catalogue : 766.
 - Limites : pas d'abonnement temps réel (triggers) ; entiers > 2^53 arrondis.
+
+## 2026-12-28 — P10.9 démonstration conteneurisée
+- `deploy/demo/` : compose (registre, Keycloak, OpenLDAP, Redis, OpenBao, S3 moto, collecteur OTel) et test `smoke` ; job CI `demo` qui construit l'image et vérifie le tout.
+- **Corrigé** : `.dockerignore` (`**/test`) retirait `sdk/src/lib/test`, réexporté par le SDK : l'image ne pouvait pas compiler.
+- Avant push : contexte Docker rejoué (766 compilés) et démo répétée en natif, en mode production. Le câblage des conteneurs n'est validé que par la CI (registres d'images inaccessibles en local), avec l'accord du propriétaire.
+- S3 : moto (simulation), les images officielles MinIO n'étant plus une base sûre.

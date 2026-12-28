@@ -1,0 +1,55 @@
+# Démonstration complète : `docker compose -f deploy/demo/docker-compose.yml up --build`
+# puis `docker compose -f deploy/demo/docker-compose.yml run --rm smoke`. NE PAS utiliser en production.
+name: civitas-registry-demo
+
+services:
+  registry:
+    build: { context: ../.., dockerfile: Dockerfile }
+    image: civitas-connectors-registry:demo
+    command: ['node', 'packages/registry/dist/src/cli.js', 'serve', '--config', 'deploy/demo/registry.yaml']
+    environment:
+      AUTH_MODE: jwt
+      AUTH_ISSUER: http://keycloak:8080/realms/civitas-test
+      AUTH_AUDIENCE: connector-registry
+      POLICY_FILE: /app/deploy/demo/policy.json
+      BAO_TOKEN: root
+    ports: ['127.0.0.1:4100:4100']
+    depends_on: [keycloak, openldap, redis, openbao, s3, otel]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: ['start-dev', '--import-realm']
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://keycloak:8080
+    volumes: ['../../tools/keycloak/civitas-test-realm.json:/opt/keycloak/data/import/realm.json:ro']
+
+  openldap:
+    build: { context: ../.., dockerfile: deploy/demo/slapd.Dockerfile }
+
+  redis:
+    image: redis:7.4-alpine
+
+  openbao:
+    image: openbao/openbao:2.7.4
+    command: ['server', '-dev', '-dev-root-token-id=root', '-dev-listen-address=0.0.0.0:8200']
+
+  s3:
+    build: { context: ../.., dockerfile: deploy/demo/s3.Dockerfile }
+
+  otel:
+    image: otel/opentelemetry-collector:0.167.0
+    command: ['--config=/etc/otel.yaml']
+    volumes: ['./otel.yaml:/etc/otel.yaml:ro']
+
+  smoke:
+    profiles: [test]
+    image: civitas-connectors-registry:demo
+    command: ['sh', '-c', 'node deploy/demo/init.mjs && node tools/e2e.mjs']
+    environment:
+      REGISTRY_URL: http://registry:4100
+      KEYCLOAK_URL: http://keycloak:8080
+      BAO_ADDR: http://openbao:8200
+      LDAP_URL: ldap://openldap:3890
+    depends_on: [registry]

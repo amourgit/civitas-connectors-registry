@@ -17,6 +17,9 @@ const base = 'dc=example,dc=org'
 const ou = `ou=e2e-${process.pid},${base}`
 const dir = mkdtempSync(join(tmpdir(), 'e2e-'))
 const port = 4199
+// REGISTRY_URL : registre déjà démarré (compose) ; sinon le script en lance un.
+const external = process.env.REGISTRY_URL
+const registryUrl = external ?? `http://127.0.0.1:${port}`
 
 const stored = await fetch(`${bao}/v1/secret/data/registry/ldap/admin`, {
   method: 'POST', headers: { 'x-vault-token': baoToken },
@@ -54,35 +57,38 @@ if (kc) {
 }
 const caller = kc ? 'registry-caller' : 'api-key'
 
-// JSON est un sous-ensemble de YAML.
-writeFileSync(join(dir, 'registry.yaml'), JSON.stringify({ registries: [{
-  id: 'e2e', sources: [{ type: 'directory', path: join(root, 'connectors', 'custom') }],
-  egress: { allow: [ldap.host, ...(kc ? [new URL(kc).host] : [])] },
-  ports: { secrets: { adapter: '@civitas/adapter-secrets-openbao', options: { address: bao, prefix: 'registry', auth: { token: '${BAO_TOKEN}' } } } },
-}] }))
-writeFileSync(join(dir, 'policy.json'), JSON.stringify({ clients: { [caller]: { secrets: [{ ref: 'ldap/*', connectors: ['ldap'] }, { ref: 'keycloak/*', connectors: ['keycloak-admin'] }] } } }))
+let server
+if (!external) {
+  // JSON est un sous-ensemble de YAML.
+  writeFileSync(join(dir, 'registry.yaml'), JSON.stringify({ registries: [{
+    id: 'e2e', sources: [{ type: 'directory', path: join(root, 'connectors', 'custom') }],
+    egress: { allow: [ldap.host, ...(kc ? [new URL(kc).host] : [])] },
+    ports: { secrets: { adapter: '@civitas/adapter-secrets-openbao', options: { address: bao, prefix: 'registry', auth: { token: '${BAO_TOKEN}' } } } },
+  }] }))
+  writeFileSync(join(dir, 'policy.json'), JSON.stringify({ clients: { [caller]: { secrets: [{ ref: 'ldap/*', connectors: ['ldap'] }, { ref: 'keycloak/*', connectors: ['keycloak-admin'] }] } } }))
 
-const server = spawn('node', [join(root, 'packages/registry/dist/src/cli.js'), 'serve', '--config', join(dir, 'registry.yaml')], {
-  cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
-  env: {
-    ...process.env, PORT: String(port), POLICY_FILE: join(dir, 'policy.json'), BAO_TOKEN: baoToken,
-    ...(kc ? { AUTH_MODE: 'jwt', AUTH_ISSUER: `${kc}/realms/${realm}`, AUTH_AUDIENCE: 'connector-registry', MODE: 'development' } : { MODE: 'development', REGISTRY_API_KEY: 'e2e' }),
-  },
-})
+  server = spawn('node', [join(root, 'packages/registry/dist/src/cli.js'), 'serve', '--config', join(dir, 'registry.yaml')], {
+    cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
+    env: {
+      ...process.env, PORT: String(port), POLICY_FILE: join(dir, 'policy.json'), BAO_TOKEN: baoToken,
+      ...(kc ? { AUTH_MODE: 'jwt', AUTH_ISSUER: `${kc}/realms/${realm}`, AUTH_AUDIENCE: 'connector-registry', MODE: 'development' } : { MODE: 'development', REGISTRY_API_KEY: 'e2e' }),
+    },
+  })
+}
 let logs = ''
-server.stdout.on('data', (d) => (logs += d))
-server.stderr.on('data', (d) => (logs += d))
+server?.stdout.on('data', (d) => (logs += d))
+server?.stderr.on('data', (d) => (logs += d))
 
 let headers = { 'x-api-key': 'e2e' }
 const call = async (action, input, auth = { secretRef: 'ldap/admin' }, connector = 'ldap') => {
-  const res = await fetch(`http://127.0.0.1:${port}/v1/connectors/${connector}/actions/${action}:run`, { method: 'POST', headers, body: JSON.stringify({ auth, input }) })
+  const res = await fetch(`${registryUrl}/v1/connectors/${connector}/actions/${action}:run`, { method: 'POST', headers, body: JSON.stringify({ auth, input }) })
   return { status: res.status, body: await res.json() }
 }
 
 try {
   for (let i = 0; ; i++) {
-    if (await fetch(`http://127.0.0.1:${port}/healthz`).catch(() => null)) break
-    assert.ok(i < 100, `le registre ne démarre pas\n${logs}`)
+    if (await fetch(`${registryUrl}/healthz`).catch(() => null)) break
+    assert.ok(i < 300, `le registre ne démarre pas\n${logs}`)
     await new Promise((r) => setTimeout(r, 200))
   }
   if (kc) {
@@ -101,6 +107,21 @@ try {
     assert.equal((await call('get_user', { userId: '..' }, auth, 'keycloak-admin')).status >= 400, true)
     assert.ok(!logs.includes('user-admin-secret'), 'aucun secret Keycloak dans les journaux')
     console.log('E2E OK : jeton Keycloak → registre → compte Keycloak')
+  }
+  if (external) {
+    // Démo complète : stockage S3 (URL signée) et idempotence conservée dans Redis.
+    const run = async (extra = {}) => {
+      const res = await fetch(`${registryUrl}/v1/connectors/file-helper/actions/createFile:run`, { method: 'POST', headers: { ...headers, ...extra }, body: JSON.stringify({ input: { content: 'bonjour', fileName: 'demo.txt', encoding: 'utf8' } }) })
+      return { status: res.status, body: await res.json() }
+    }
+    const key = { 'idempotency-key': `demo-${Date.now()}` }
+    const first = await run(key)
+    assert.equal(first.status, 200, JSON.stringify(first.body))
+    const url = JSON.stringify(first.body).match(/https?:[^"]+X-Amz-Signature=[^"]+/)?.[0]
+    assert.ok(url, `URL signée attendue : ${JSON.stringify(first.body)}`)
+    assert.equal(await (await fetch(url)).text(), 'bonjour')
+    assert.deepEqual((await run(key)).body.output, first.body.output, 'rejeu idempotent')
+    console.log('E2E OK : fichier sur S3 et rejeu idempotent (Redis)')
   }
   // L'unité d'organisation de test est créée directement par l'administrateur.
   const { Client } = createRequire(join(root, 'connectors/custom/ldap/package.json'))('ldapts')
@@ -128,6 +149,6 @@ try {
   console.error(logs.slice(-3000))
   throw error
 } finally {
-  server.kill()
+  server?.kill()
   rmSync(dir, { recursive: true, force: true })
 }

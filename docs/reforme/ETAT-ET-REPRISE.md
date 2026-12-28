@@ -2,7 +2,7 @@
 
 Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (objectifs, décisions D1–D12), [01-PLAN-PHASES.md](01-PLAN-PHASES.md) (phases détaillées), [journal.md](journal.md) (historique exact de ce qui a été fait et vérifié).
 
-## Avancement : P0 à P9 terminées, P10 à P12 restantes
+## Avancement : P0 à P10 terminées, P11 et P12 restantes
 | Phase | État | Où lire |
 |---|---|---|
 | P0 base, outils d'audit | fait | `journal.md`, `tools/audit-activepieces.sh` |
@@ -15,7 +15,7 @@ Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (ob
 | P7 runtime isolé | fait | `docs/spec/runtime.md` |
 | P8 API v1, Keycloak (JWT), OpenAPI | fait | `openapi/openapi.yaml`, `docs/INTEGRATION.md` |
 | P9 multi-registres, versions, lock signé, SBOM, audit | fait | `docs/spec/distribution.md`, `docs/security/DEPENDANCES.md` |
-| P10 adaptateurs + connecteurs maison | **en cours** : P10.1 à P10.8 faits (SpacetimeDB, télémétrie, ports, identity Keycloak, `secretRef`, kv Redis, secrets OpenBao, files S3, connecteurs LDAP et Keycloak Admin, E2E jwt réel) ; reste docker compose | plan §P10, `journal.md` |
+| P10 adaptateurs + connecteurs maison | faite : ports, 5 adaptateurs, `secretRef`, LDAP, Keycloak Admin, SpacetimeDB, E2E, `deploy/demo/` (job CI `demo`) | `journal.md` |
 | P11 qualité (contrats, sécurité, perf) | **à faire** | plan §P11 |
 | P12 documentation, release `v1.0.0` | **à faire** | plan §P12 |
 
@@ -37,11 +37,6 @@ Chiffres actuels : 766 connecteurs, 14 640 actions, 1 659 triggers. Paquets `pac
 - Rebrand : la porte `bun run check:brand` doit rester verte ; exceptions assumées dans `tools/denylist.allow` (connectuc, opnform, krisp-call = identifiants imposés par ces fournisseurs).
 
 ## Reste à faire (détail)
-### P10 — adaptateurs d'écosystème et connecteurs maison
-Fait : ports configurables, 5 adaptateurs (dont OpenTelemetry), `secretRef`, connecteurs LDAP et Keycloak Admin, E2E.
-1. `docker compose` de démonstration (Keycloak, OpenLDAP, Redis, MinIO, OpenBao, registre, collecteur OTel).
-2. Optionnel : connecteur IA multi-fournisseurs neutre (Vercel AI SDK).
-
 ### P11 — qualité
 `internalHttp` lève le blocage du réseau privé pour **tous** les connecteurs d'un registre : à restreindre aux connecteurs qui l'exigent. Suite de contrats par connecteur (génération d'un **schéma JSON** des fiches `catalog/connectors/*.json` + validation), règles de lint (`no-platform-terms`, `no-cross-connector-import`, pas d'import de `index.ts` depuis `lib/`, `no-secret-logging`), typecheck **des tests** (helpers aux anciens champs de contexte), budgets de performance (démarrage avec ~760 connecteurs, latence à froid/chaud), pool de workers préchauffés (≈ 5 exéc./s aujourd'hui), fuzzing des entrées, nettoyage du code mort (caches AWS supprimés : `credentialsCache`/`takeFreshCredentials` dans `amazon-lambda`), clés i18n orphelines, vulnérabilités restantes (**3 critiques** : `couchbase`/tar, `mailchain`/elliptic, `mongodb` ≥ 7.8 → montée de majeure ou retrait : voir `docs/security/DEPENDANCES.md`), revue des connecteurs de catégorie E (`docs/reforme/inventaire-connecteurs.csv`, p. ex. `wedof`, `slack`), licences sans déclaration (6 paquets, `node tools/licenses.mjs`).
 

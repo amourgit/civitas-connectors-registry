@@ -1,0 +1,28 @@
+# Démonstration uniquement : secrets factices, aucun TLS.
+registries:
+  - id: demo
+    sources:
+      - { type: directory, path: ../../connectors/core }
+      - { type: directory, path: ../../connectors/community }
+      - { type: directory, path: ../../connectors/custom }
+    egress:
+      allow: ['keycloak:8080', 'openldap:3890']
+    ports:
+      kv:
+        adapter: '@civitas/adapter-kv-redis'
+        options: { url: 'redis://redis:6379' }
+      secrets:
+        adapter: '@civitas/adapter-secrets-openbao'
+        options:
+          address: http://openbao:8200
+          prefix: registry
+          auth: { token: '${BAO_TOKEN}' }
+      files:
+        adapter: '@civitas/adapter-files-s3'
+        options:
+          bucket: civitas-demo
+          endpoint: http://s3:5000
+          credentials: { accessKeyId: demo, secretAccessKey: demo }
+telemetry:
+  adapter: '@civitas/adapter-telemetry-otel'
+  options: { endpoint: 'http://otel:4318/v1/traces' }

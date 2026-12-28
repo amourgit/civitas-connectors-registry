@@ -87,3 +87,30 @@ jobs:
         run: for s in $(seq ${{ matrix.start }} 40 $((${{ matrix.start }} + 120))); do tools/build-batch.sh $s 40; done
       - name: Tests connecteurs (tranche)
         run: SKIP=hubspot TEST_TIMEOUT=240 tools/test-connectors.sh $((${{ matrix.start }} * 258 / 779)) $((160 * 258 / 779 + 1))
+
+  demo:
+    # Construit l'image et exécute la démonstration complète dans des conteneurs.
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COMPOSE_FILE: deploy/demo/docker-compose.yml
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire les images
+        run: docker compose build
+      - name: Démarrer et vérifier de bout en bout
+        run: |
+          docker compose up -d
+          docker compose run --rm smoke
+          sleep 10
+          docker compose logs otel | grep -q 'connector.action'
+          if docker compose logs registry | grep -E 'adminpw|user-admin-secret|Bienvenue-2026'; then echo 'secret dans les journaux'; exit 1; fi
+          for i in $(seq 30); do
+            state=$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q registry)")
+            [ "$state" = healthy ] && exit 0; sleep 3
+          done
+          echo "registre non sain : $state"; exit 1
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 80
