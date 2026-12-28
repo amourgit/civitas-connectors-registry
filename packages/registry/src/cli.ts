@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { loadTelemetry } from './adapters'
 import { authConfigFromEnv, createAuthenticator } from './auth'
 import { buildRegistries, loadRegistryConfig, type RegistryConfig, type RegistryHandle } from './config'
 import { createLock, generateSigningKeys, IntegrityGuard, loadLock, signLock, verifyLockSignature, writeLock } from './integrity'
@@ -56,6 +57,8 @@ async function main(): Promise<void> {
     const inline = process.env['EXEC_MODE'] === 'inline'
     const metrics = createMetrics()
     if (inline) console.error('ATTENTION : EXEC_MODE=inline — les connecteurs s\'exécutent sans isolation (développement uniquement)')
+    const { config, baseDir } = loadConfig()
+    const telemetry = config.telemetry ? loadTelemetry(config.telemetry, baseDir) : undefined
     const handles = open(metrics)
     const authenticator = createAuthenticator(authConfigFromEnv(), { development })
     if (development && process.env['AUTH_MODE'] !== 'jwt') console.error('ATTENTION : authentification de développement (MODE=development) — ne pas utiliser en production')
@@ -66,7 +69,10 @@ async function main(): Promise<void> {
       assetsDir: process.env['CONNECTORS_ASSETS_DIR'] ?? resolve(root, 'assets'),
     })
     server.listen(port, process.env['HOST'] ?? '0.0.0.0', () => console.error(`connector-registry : ${handles.map((h) => `${h.id}(${h.registry.size})`).join(', ')} sur :${port}`))
-    for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => server.close(() => process.exit(0)))
+    for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => server.close(() => {
+      // Les dernières traces partent avant l'arrêt ; un collecteur muet ne le bloque pas.
+      void Promise.race([telemetry?.shutdown(), new Promise((r) => setTimeout(r, 3000))]).finally(() => process.exit(0))
+    }))
   } else if (command === 'lock') {
     const [sub = ''] = rest
     const file = resolve(flag('out') ?? flag('lock') ?? 'registry.lock.json')

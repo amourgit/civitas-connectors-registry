@@ -26,3 +26,15 @@ Le registre n'enregistre aucun utilisateur : l'identité transmise est celle du 
 - Refusé par défaut ; la règle `default` n'accorde jamais de secret.
 - `auth` doit valoir exactement `{ "secretRef": "…" }`.
 - Sans `operations`, tout est permis sauf `custom_api_call`. Listez les opérations pour les secrets sensibles.
+
+## Traces OpenTelemetry
+
+Au premier niveau de `registry.yaml` :
+
+```yaml
+telemetry:
+  adapter: '@civitas/adapter-telemetry-otel'
+  options: { endpoint: 'http://collecteur:4318/v1/traces', serviceName: connector-registry, sampleRatio: 1 }
+```
+
+Un span `connector.<action|trigger|options|validate>` par exécution, rattaché au `traceparent` de l'appelant. Attributs : connecteur, type, opération, identifiant de requête, code d'erreur ; jamais d'entrée, de sortie, de secret ni de message. Les métriques restent sur `/metrics`.

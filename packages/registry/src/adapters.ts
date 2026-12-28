@@ -4,7 +4,7 @@
  */
 import { z } from 'zod'
 
-const Adapter = z.strictObject({
+export const AdapterSchema = z.strictObject({
   /** Nom de paquet, ou chemin relatif au fichier de configuration. */
   adapter: z.string().min(1),
   /** `${VAR}` est remplacé par la variable d'environnement du même nom. */
@@ -12,10 +12,10 @@ const Adapter = z.strictObject({
 })
 
 export const PortsSchema = z.strictObject({
-  kv: Adapter.optional(),
-  files: Adapter.optional(),
-  secrets: Adapter.optional(),
-  identity: Adapter.optional(),
+  kv: AdapterSchema.optional(),
+  files: AdapterSchema.optional(),
+  secrets: AdapterSchema.optional(),
+  identity: AdapterSchema.optional(),
   /** Autorise les connecteurs de ce registre à joindre le réseau interne. */
   internalHttp: z.boolean().optional(),
 })
@@ -37,6 +37,27 @@ export function interpolate(value: unknown, env: NodeJS.ProcessEnv): unknown {
   return value
 }
 
+function load(declared: z.infer<typeof AdapterSchema>, baseDir: string, env: NodeJS.ProcessEnv, factory: 'createPort' | 'createTelemetry') {
+  const file = require.resolve(declared.adapter, { paths: [baseDir, __dirname] })
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const create = (require(file) as Record<string, unknown>)[factory]
+  if (typeof create !== 'function') throw new Error(`le module n'exporte pas \`${factory}\``)
+  return (create as (options: unknown) => Record<string, unknown>)(interpolate(declared.options, env))
+}
+
+export type Telemetry = { shutdown(): Promise<void> }
+
+/** Démarre l'export de traces déclaré ; toute anomalie interrompt le démarrage. */
+export function loadTelemetry(declared: z.infer<typeof AdapterSchema>, baseDir: string, env: NodeJS.ProcessEnv = process.env): Telemetry {
+  try {
+    const telemetry = load(declared, baseDir, env, 'createTelemetry')
+    if (typeof telemetry?.['shutdown'] !== 'function') throw new Error('méthode absente : shutdown')
+    return telemetry as unknown as Telemetry
+  } catch (error) {
+    throw new Error(`Télémétrie (${declared.adapter}) : ${error instanceof Error ? error.message : String(error)}`)
+  }
+}
+
 /** Construit les ports déclarés. Toute anomalie interrompt le démarrage. */
 export function loadPorts(definition: PortsDefinition, baseDir: string, env: NodeJS.ProcessEnv = process.env): Record<string, unknown> {
   const ports: Record<string, unknown> = definition.internalHttp ? { internalHttp: true } : {}
@@ -44,11 +65,7 @@ export function loadPorts(definition: PortsDefinition, baseDir: string, env: Nod
     const declared = definition[name]
     if (!declared) continue
     try {
-      const file = require.resolve(declared.adapter, { paths: [baseDir, __dirname] })
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
-      const module = require(file) as { createPort?: (options: unknown) => Record<string, unknown> }
-      if (typeof module.createPort !== 'function') throw new Error('le module n\'exporte pas `createPort`')
-      const port = module.createPort(interpolate(declared.options, env))
+      const port = load(declared, baseDir, env, 'createPort')
       const missing = METHODS[name].filter((m) => typeof port?.[m] !== 'function')
       if (missing.length > 0) throw new Error(`méthodes absentes : ${missing.join(', ')}`)
       ports[name] = port

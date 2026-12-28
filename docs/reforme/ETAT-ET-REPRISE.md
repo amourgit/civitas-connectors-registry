@@ -15,11 +15,11 @@ Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (ob
 | P7 runtime isolé | fait | `docs/spec/runtime.md` |
 | P8 API v1, Keycloak (JWT), OpenAPI | fait | `openapi/openapi.yaml`, `docs/INTEGRATION.md` |
 | P9 multi-registres, versions, lock signé, SBOM, audit | fait | `docs/spec/distribution.md`, `docs/security/DEPENDANCES.md` |
-| P10 adaptateurs + connecteurs maison | **en cours** : P10.1 à P10.6 faits (ports, identity Keycloak, `secretRef`, kv Redis, secrets OpenBao, files S3, connecteurs LDAP et Keycloak Admin, E2E jwt réel) ; reste OTel, connecteur SpacetimeDB, docker compose | plan §P10, `journal.md` |
+| P10 adaptateurs + connecteurs maison | **en cours** : P10.1 à P10.7 faits (télémétrie, ports, identity Keycloak, `secretRef`, kv Redis, secrets OpenBao, files S3, connecteurs LDAP et Keycloak Admin, E2E jwt réel) ; reste connecteur SpacetimeDB, docker compose | plan §P10, `journal.md` |
 | P11 qualité (contrats, sécurité, perf) | **à faire** | plan §P11 |
 | P12 documentation, release `v1.0.0` | **à faire** | plan §P12 |
 
-Chiffres actuels : 765 connecteurs, 14 637 actions, 1 659 triggers. Paquets `packages/` : `sdk`, `common`, `types`, `utils`, `registry` ; `adapters/` : `identity-keycloak`, `kv-redis`, `secrets-openbao`, `files-s3` ; `connectors/custom/` : `ldap`, `keycloak-admin`. Tests : registre 73, sdk 53, common 18, utils 16, adaptateurs 17 (dont serveurs réels), LDAP 6, Keycloak 7, E2E `tools/e2e.mjs`.
+Chiffres actuels : 765 connecteurs, 14 637 actions, 1 659 triggers. Paquets `packages/` : `sdk`, `common`, `types`, `utils`, `registry` ; `adapters/` : `identity-keycloak`, `kv-redis`, `secrets-openbao`, `files-s3`, `telemetry-otel` ; `connectors/custom/` : `ldap`, `keycloak-admin`. Tests : registre 75, sdk 53, common 18, utils 16, adaptateurs 19 (dont serveurs réels), LDAP 6, Keycloak 7, E2E `tools/e2e.mjs`.
 
 **CI verte sur `main` (90f21319)** : job `base` (serveurs réels, E2E) et 5 tranches (typecheck, build, tests ; `hubspot` exclu).
 
@@ -38,11 +38,10 @@ Chiffres actuels : 765 connecteurs, 14 637 actions, 1 659 triggers. Paquets `pac
 
 ## Reste à faire (détail)
 ### P10 — adaptateurs d'écosystème et connecteurs maison
-Fait : ports configurables, 4 adaptateurs, `secretRef`, connecteurs LDAP et Keycloak Admin, E2E.
-1. Télémétrie OpenTelemetry (traces).
-2. Connecteur maison SpacetimeDB.
-3. `docker compose` de démonstration (Keycloak, OpenLDAP, Redis, MinIO, OpenBao, registre, collecteur OTel).
-4. Optionnel : connecteur IA multi-fournisseurs neutre (Vercel AI SDK).
+Fait : ports configurables, 5 adaptateurs (dont OpenTelemetry), `secretRef`, connecteurs LDAP et Keycloak Admin, E2E.
+1. Connecteur maison SpacetimeDB.
+2. `docker compose` de démonstration (Keycloak, OpenLDAP, Redis, MinIO, OpenBao, registre, collecteur OTel).
+3. Optionnel : connecteur IA multi-fournisseurs neutre (Vercel AI SDK).
 
 ### P11 — qualité
 `internalHttp` lève le blocage du réseau privé pour **tous** les connecteurs d'un registre : à restreindre aux connecteurs qui l'exigent. Suite de contrats par connecteur (génération d'un **schéma JSON** des fiches `catalog/connectors/*.json` + validation), règles de lint (`no-platform-terms`, `no-cross-connector-import`, pas d'import de `index.ts` depuis `lib/`, `no-secret-logging`), typecheck **des tests** (helpers aux anciens champs de contexte), budgets de performance (démarrage avec ~760 connecteurs, latence à froid/chaud), pool de workers préchauffés (≈ 5 exéc./s aujourd'hui), fuzzing des entrées, nettoyage du code mort (caches AWS supprimés : `credentialsCache`/`takeFreshCredentials` dans `amazon-lambda`), clés i18n orphelines, vulnérabilités restantes (**3 critiques** : `couchbase`/tar, `mailchain`/elliptic, `mongodb` ≥ 7.8 → montée de majeure ou retrait : voir `docs/security/DEPENDANCES.md`), revue des connecteurs de catégorie E (`docs/reforme/inventaire-connecteurs.csv`, p. ex. `wedof`, `slack`), licences sans déclaration (6 paquets, `node tools/licenses.mjs`).

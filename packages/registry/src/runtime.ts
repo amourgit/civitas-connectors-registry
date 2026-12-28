@@ -4,6 +4,7 @@ import type { HostPorts } from '@civitas/connector-sdk'
 import type { Executor } from './executor'
 import { HostCapabilityError, RegistryError } from './errors'
 import { isNil, performJob, resolveProps, type Job } from './operations'
+import { traceJob } from './tracing'
 import { createInMemoryPorts } from './ports'
 import type { ConnectorRegistry } from './registry'
 
@@ -129,7 +130,11 @@ export class ConnectorRuntime {
   }
 
   /** Exécute un job : dans un worker isolé si un exécuteur est configuré et que le connecteur est compilé, sinon dans le processus. */
-  private async dispatch(job: Job, ports: HostPorts, control: Control): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  private dispatch(job: Job, ports: HostPorts, control: Control): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+    return traceJob(job, () => this.runJob(job, ports, control))
+  }
+
+  private async runJob(job: Job, ports: HostPorts, control: Control): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
     const entry = await this.registry.verifiedEntryFor(job.connector)
     // Le kv est cloisonné par connecteur : aucun ne lit ni n'écrase l'état d'un autre.
     ports = scopeKv(ports, job.connector.split('@')[0] as string)

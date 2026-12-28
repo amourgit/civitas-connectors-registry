@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { z } from 'zod'
-import { loadPorts, PortsSchema } from './adapters'
+import { AdapterSchema, loadPorts, PortsSchema } from './adapters'
 import { Executor } from './executor'
 import { IntegrityGuard, loadLock } from './integrity'
 import { DEFAULT_EGRESS, DEFAULT_LIMITS } from './limits'
@@ -35,7 +35,11 @@ const RegistrySchema = z.object({
   ports: PortsSchema.optional(),
 })
 
-export const RegistryConfigSchema = z.object({ registries: z.array(RegistrySchema).min(1) }).superRefine((cfg, ctx) => {
+export const RegistryConfigSchema = z.object({
+  registries: z.array(RegistrySchema).min(1),
+  /** Export des traces, commun à tous les registres. */
+  telemetry: AdapterSchema.optional(),
+}).superRefine((cfg, ctx) => {
   const ids = cfg.registries.map((r) => r.id)
   if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'Identifiants de registre en double' })
   if (cfg.registries.filter((r) => r.default).length > 1) ctx.addIssue({ code: 'custom', message: 'Un seul registre peut être « default »' })

@@ -43,3 +43,7 @@
 - P10.1 à P10.6 poussés sur `main`. Les mentions « CI non exécutée » ci-dessus sont levées.
 - **Corrigé** : `ci.yml` était un YAML invalide (expressions `${{ }}` dans des mappings en ligne) : aucun job ne démarrait. `slack` et `math-helper` sont compilés avant les tests du registre.
 - Résultat sur `90f21319` : `base` et les 5 tranches verts. Clone propre : 765 connecteurs compilés en strict.
+
+## 2026-12-28 — P10.7 télémétrie
+- Cœur instrumenté avec `@opentelemetry/api` (sans effet sans SDK) ; `adapters/telemetry-otel` (OTLP/HTTP, échantillonnage, propagation W3C), activé par `telemetry:` dans `registry.yaml`.
+- Tests : export OTLP vers un faux collecteur avec trace appelante ; spans sans entrée ni secret. Non testé contre un collecteur OpenTelemetry réel (à faire avec le compose). Les connecteurs n'émettent pas leurs propres spans (workers isolés).

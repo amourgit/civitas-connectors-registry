@@ -25,7 +25,8 @@
     "rate-limiter-flexible": "5.0.5",
     "semver": "7.8.6",
     "yaml": "2.9.1",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@opentelemetry/api": "1.9.0"
   },
   "devDependencies": {
     "vitest": "5.0.5",

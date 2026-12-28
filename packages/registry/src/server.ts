@@ -7,6 +7,7 @@ import { RegistryError } from './errors'
 import type { Metrics } from './metrics'
 import { PolicyEnforcer } from './policy'
 import { resolveAuth } from './secret-ref'
+import { continueTrace } from './tracing'
 import type { RegistryHandle } from './config'
 import { ConnectorRuntime } from './runtime'
 
@@ -137,7 +138,9 @@ export function createRegistryServer(source: RegistryHandle[] | ConnectorRuntime
     return h
   }
 
-  return createServer(async (req, res) => {
+  return createServer((req, res) => continueTrace(req.headers, () => handle(req, res)))
+
+  async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const started = Date.now()
     const requestId = String(req.headers['x-request-id'] ?? randomUUID()).slice(0, 128)
     res.setHeader('x-request-id', requestId)
@@ -289,5 +292,5 @@ export function createRegistryServer(source: RegistryHandle[] | ConnectorRuntime
         status: res.statusCode, code: event.code, durationMs: Date.now() - started,
       })
     }
-  })
+  }
 }

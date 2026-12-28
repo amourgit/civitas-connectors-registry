@@ -58,6 +58,7 @@
     "@civitas/adapter-identity-keycloak": "workspace:*",
     "@civitas/adapter-kv-redis": "workspace:*",
     "@civitas/adapter-secrets-openbao": "workspace:*",
-    "@civitas/adapter-files-s3": "workspace:*"
+    "@civitas/adapter-files-s3": "workspace:*",
+    "@civitas/adapter-telemetry-otel": "workspace:*"
   }
 }
