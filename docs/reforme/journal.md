@@ -38,3 +38,8 @@
 - **P10.6** : connecteur `custom/keycloak-admin` (11 actions, aucune attribution de rôle), testé sur Keycloak 26.8.4 réel ; adaptateur `identity` vérifié sur le même serveur.
 - **Piège** : Keycloak 26.8 exige la portée `kc-admin-api` sur le client de service, sinon 401 sur toute l'API d'administration.
 - **E2E** : jeton Keycloak (mode `jwt`, 401/403 vérifiés) → registre → `secretRef` → compte Keycloak, puis compte LDAP. `tools/dev-keycloak.sh` + royaume `tools/keycloak/`. Catalogue : 765.
+
+## 2026-12-28 — push et première CI réelle
+- P10.1 à P10.6 poussés sur `main`. Les mentions « CI non exécutée » ci-dessus sont levées.
+- **Corrigé** : `ci.yml` était un YAML invalide (expressions `${{ }}` dans des mappings en ligne) : aucun job ne démarrait. `slack` et `math-helper` sont compilés avant les tests du registre.
+- Résultat sur `90f21319` : `base` et les 5 tranches verts. Clone propre : 765 connecteurs compilés en strict.

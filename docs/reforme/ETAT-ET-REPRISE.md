@@ -1,4 +1,4 @@
-# État de la réforme et reprise (2026-12-26)
+# État de la réforme et reprise (2026-12-28)
 
 Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (objectifs, décisions D1–D12), [01-PLAN-PHASES.md](01-PLAN-PHASES.md) (phases détaillées), [journal.md](journal.md) (historique exact de ce qui a été fait et vérifié).
 
@@ -19,9 +19,15 @@ Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (ob
 | P11 qualité (contrats, sécurité, perf) | **à faire** | plan §P11 |
 | P12 documentation, release `v1.0.0` | **à faire** | plan §P12 |
 
-Chiffres actuels : 763 connecteurs, 14 618 actions, 1 659 triggers. Paquets : `sdk`, `common`, `types`, `utils`, `registry` (`packages/`). Tests : registre 65, sdk 53, common 18, utils 16 ; tous les tests de connecteurs verts.
+Chiffres actuels : 765 connecteurs, 14 637 actions, 1 659 triggers. Paquets `packages/` : `sdk`, `common`, `types`, `utils`, `registry` ; `adapters/` : `identity-keycloak`, `kv-redis`, `secrets-openbao`, `files-s3` ; `connectors/custom/` : `ldap`, `keycloak-admin`. Tests : registre 73, sdk 53, common 18, utils 16, adaptateurs 17 (dont serveurs réels), LDAP 6, Keycloak 7, E2E `tools/e2e.mjs`.
+
+**CI verte sur `main` (90f21319)** : job `base` (serveurs réels, E2E) et 5 tranches (typecheck, build, tests ; `hubspot` exclu).
 
 ## Environnement et pièges connus
+- Serveurs de test : `tools/dev-slapd.sh` (slapd :3890), `tools/dev-keycloak.sh` (Keycloak 26.8.4 :8180, Java 21), OpenBao en mode dev, `redis-server`, `moto_server`. Variables : `BAO_ADDR`, `REDIS_URL`, `S3_ENDPOINT`, `LDAP_URL`, `KEYCLOAK_URL` (tests ignorés sinon).
+- Keycloak 26.8 : le client de service doit porter la portée `kc-admin-api`, sinon 401 sur toute l'API d'administration. L'import d'un royaume avec `clientScopes` supprime les portées natives.
+- Un Keycloak lancé en arrière-plan survit à la commande : l'arrêter (`kill $(pgrep -f 'kc[.]script')`), sinon les essais suivants interrogent l'ancienne instance.
+- `.gitignore` : `logs/` a déjà exclu des sources. Valider depuis un clone propre avant une livraison importante.
 - Machine de dev : 1 CPU, 3 Go, **300 s max par commande** : tout traitement long se fait par lots (`tools/build-batch.sh <début> 40`, `tools/typecheck-batch.sh`, `tools/test-connectors.sh <début> <nombre>` avec `SKIP=hubspot`). `hubspot` : lancer seul (≈ 2 min).
 - Réseau limité : npm/GitHub oui, **CDN d'origine des logos non**.
 - Après tout changement de `packages/*` : reconstruire (`bun run build:base` ou `tsc -p tsconfig.lib.json` + `cp package.json dist/` dans chaque paquet), puis les connecteurs concernés, puis régénérer le catalogue : `rm -rf catalog && tsx --tsconfig tsconfig.base.json tools/generate-catalog.ts 0 100000 && … merge`.
@@ -32,17 +38,17 @@ Chiffres actuels : 763 connecteurs, 14 618 actions, 1 659 triggers. Paquets : `s
 
 ## Reste à faire (détail)
 ### P10 — adaptateurs d'écosystème et connecteurs maison
-1. Paquets `adapters/*` séparés (jamais importés par `registry-core`) : `adapter-keycloak` (port `identity` : échange de jeton / client credentials ; la validation JWT existe déjà dans `packages/registry/src/auth.ts`), `adapter-kv-redis` (port `kv`, TTL), `adapter-files-s3` (S3/MinIO), `adapter-secrets-vault` (Vault/OpenBao ou base chiffrée, `secretRef`), `adapter-otel` (traces).
-2. `PortsFactory` configurable dans `registry.yaml` (aujourd'hui uniquement des ports en mémoire, `config.ts`).
-3. Connecteurs maison dans `connectors/custom/` via `node tools/create-connector.mjs` : **LDAP** (recherche, lecture, création, modification, désactivation), **Keycloak admin** (utilisateurs, groupes, rôles), **SpacetimeDB** (reducers, requêtes) — *confirmer que « spacedb » = SpacetimeDB*. Utiliser des bibliothèques existantes (ex. `ldapts`, client HTTP Keycloak, SDK SpacetimeDB). Autoriser leur réseau interne par `egress.allow` ou le port `http:internal`.
-4. Environnement `docker compose` de démonstration (Keycloak, OpenLDAP, Redis, MinIO, registre, collecteur OTel) + test E2E : appelant avec jeton Keycloak → création d'un utilisateur LDAP via le connecteur maison, secret fourni par l'adaptateur.
-5. Optionnel : connecteur « IA multi-fournisseurs » neutre pour remplacer `ai` (retiré), basé sur le Vercel AI SDK ; vos agents IA appellent déjà les connecteurs via l'API (`usageHints` conservé dans les métadonnées).
+Fait : ports configurables, 4 adaptateurs, `secretRef`, connecteurs LDAP et Keycloak Admin, E2E.
+1. Télémétrie OpenTelemetry (traces).
+2. Connecteur maison SpacetimeDB.
+3. `docker compose` de démonstration (Keycloak, OpenLDAP, Redis, MinIO, OpenBao, registre, collecteur OTel).
+4. Optionnel : connecteur IA multi-fournisseurs neutre (Vercel AI SDK).
 
 ### P11 — qualité
-Suite de contrats par connecteur (génération d'un **schéma JSON** des fiches `catalog/connectors/*.json` + validation), règles de lint (`no-platform-terms`, `no-cross-connector-import`, pas d'import de `index.ts` depuis `lib/`, `no-secret-logging`), typecheck **des tests** (helpers aux anciens champs de contexte), budgets de performance (démarrage avec ~760 connecteurs, latence à froid/chaud), pool de workers préchauffés (≈ 5 exéc./s aujourd'hui), fuzzing des entrées, nettoyage du code mort (caches AWS supprimés : `credentialsCache`/`takeFreshCredentials` dans `amazon-lambda`), clés i18n orphelines, vulnérabilités restantes (**3 critiques** : `couchbase`/tar, `mailchain`/elliptic, `mongodb` ≥ 7.8 → montée de majeure ou retrait : voir `docs/security/DEPENDANCES.md`), revue des connecteurs de catégorie E (`docs/reforme/inventaire-connecteurs.csv`, p. ex. `wedof`, `slack`), licences sans déclaration (6 paquets, `node tools/licenses.mjs`).
+`internalHttp` lève le blocage du réseau privé pour **tous** les connecteurs d'un registre : à restreindre aux connecteurs qui l'exigent. Suite de contrats par connecteur (génération d'un **schéma JSON** des fiches `catalog/connectors/*.json` + validation), règles de lint (`no-platform-terms`, `no-cross-connector-import`, pas d'import de `index.ts` depuis `lib/`, `no-secret-logging`), typecheck **des tests** (helpers aux anciens champs de contexte), budgets de performance (démarrage avec ~760 connecteurs, latence à froid/chaud), pool de workers préchauffés (≈ 5 exéc./s aujourd'hui), fuzzing des entrées, nettoyage du code mort (caches AWS supprimés : `credentialsCache`/`takeFreshCredentials` dans `amazon-lambda`), clés i18n orphelines, vulnérabilités restantes (**3 critiques** : `couchbase`/tar, `mailchain`/elliptic, `mongodb` ≥ 7.8 → montée de majeure ou retrait : voir `docs/security/DEPENDANCES.md`), revue des connecteurs de catégorie E (`docs/reforme/inventaire-connecteurs.csv`, p. ex. `wedof`, `slack`), licences sans déclaration (6 paquets, `node tools/licenses.mjs`).
 
 ### P12 — documentation et release
-Réécrire `docs/CONNECTOR-GUIDE.md`, créer `docs/PORTAGE.md` (récupérer de futurs connecteurs amont sans réintroduire le couplage, avec les codemods `tools/codemods/`), guide d'exploitation (déploiement, sauvegarde, rotation des clés, mise à jour), politique de versions et dépréciation, **tester le `Dockerfile`** (jamais construit), vérifier que la **CI GitHub tourne réellement** (jamais exécutée ; le jeton doit avoir la permission « Workflows »), tag `v1.0.0`, image signée, plan de retour arrière.
+Réécrire `docs/CONNECTOR-GUIDE.md`, créer `docs/PORTAGE.md` (récupérer de futurs connecteurs amont sans réintroduire le couplage, avec les codemods `tools/codemods/`), guide d'exploitation (déploiement, sauvegarde, rotation des clés, mise à jour), politique de versions et dépréciation, **tester le `Dockerfile`** (jamais construit), actions CI encore en Node 20 (à monter) ; jeton : permission « Workflows » nécessaire, tag `v1.0.0`, image signée, plan de retour arrière.
 
 ## Décisions et points ouverts à demander au propriétaire
 - Logos : télécharger depuis une machine autorisée (`LOGO_SOURCE=… bun run fetch:logos`) **après** vérification des droits (marques de tiers).
