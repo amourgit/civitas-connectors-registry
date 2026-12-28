@@ -1,6 +1,11 @@
 node_modules
 **/node_modules
+**/dist
 logs
 .git
 **/*.test.ts
-**/test
+# Uniquement les dossiers de tests : `**/test` excluait aussi des sources (sdk/src/lib/test).
+packages/*/test
+adapters/*/test
+connectors/*/*/test
+tools/spacetimedb-module
