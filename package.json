@@ -52,7 +52,8 @@
     "katex": "0.19.2",
     "prosemirror-view": "1.45.0",
     "zod": "4.6.7",
-    "ws": "8.23.4"
+    "ws": "8.23.4",
+    "elliptic": "6.6.1"
   },
   "dependencies": {
     "@civitas/adapter-identity-keycloak": "workspace:*",

@@ -1,14 +1,11 @@
 # Registre des vulnérabilités de dépendances (connecteurs)
 
-État au 2026-12-27 — généré par `node tools/audit.mjs`. Les paquets de base (`packages/*`) n'ont **aucune** vulnérabilité de gravité ≥ high ; la CI échoue si elle réapparaît.
+État au 2026-12-28 — généré par `node tools/audit.mjs`. Les paquets de base (`packages/*`) n'ont **aucune** vulnérabilité de gravité ≥ high ; la CI échoue si elle réapparaît, ou si une vulnérabilité **critique** touche un connecteur.
 
 Les entrées ci-dessous ne concernent que des connecteurs précis : leur correction passe par une montée de version majeure de la bibliothèque (changement d'API) ou par le retrait du connecteur. À traiter en P11. Mesures de contention en attendant : exécution isolée (processus, mémoire, délai, réseau filtré), politique par client pour masquer un connecteur (`deny`).
 
 | Gravité | Paquet | Connecteurs concernés | Exemple d'avis |
 |---|---|---|---|
-| critical | `elliptic@6.5.4` | 1 : `mailchain` | Elliptic's private key extraction in ECDSA upon signing a malformed input (e.g.  |
-| critical | `mongodb@6.15.0` | 1 : `mongodb` | MongoDB Node.js driver SRV validation can redirect database traffic outside the  |
-| critical | `tar@6.2.1` | 1 : `couchbase` | node-tar Vulnerable to Arbitrary File Creation/Overwrite via Hardlink Path Trave |
 | high | `@fastify/busboy@2.1.1` | 1 : `qdrant` | @fastify/busboy vulnerable to Denial of Service via prototype-named multipart pa |
 | high | `basic-ftp@5.3.1` | 2 : `apify`, `scrapeless` | basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory- |
 | high | `domutils@3.2.2` | 4 : `gmail`, `imap`, `youtube`, `zoho-mail` | domutils: Many nodes from deeply nested or wide documents cause excessive CPU us |
@@ -20,6 +17,7 @@ Les entrées ci-dessous ne concernent que des connecteurs précis : leur correct
 | high | `parse5@7.3.0` | 2 : `youtube`, `text-helper` | parse5: denial of service through incorrect low-surrogate pairing |
 | high | `protobufjs@6.11.6` | 1 : `clarifai` | protobuf.js: Code injection through bytes field defaults in generated toObject c |
 | high | `snowflake-sdk@2.3.4` | 1 : `snowflake` | Snowflake drivers writes sensitive information to logs |
+| high | `tar@7.5.24` | 1 : `couchbase` | node-tar UnpackSync never completes sync-stream extraction after any failing ent |
 | high | `toml@3.0.0` | 1 : `snowflake` | toml-node: Uncontrolled Recursion |
 | high | `undici@5.29.0` | 1 : `qdrant` | Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch A |
 | high | `xlsx@0.18.5` | 1 : `csv` | Prototype Pollution in sheetJS |
@@ -30,6 +28,7 @@ Les entrées ci-dessous ne concernent que des connecteurs précis : leur correct
 | moderate | `glob@10.5.0` | 12 : `gmail`, `google-bigquery`, `google-calendar`, `google-contacts`, `google-docs`, `google-drive`… | Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal |
 | moderate | `i18next@23.13.0` | 1 : `bokio` | i18next deepExtend recurses into inherited built-ins, allowing corruption of sha |
 | moderate | `minimatch@9.0.9` | 12 : `gmail`, `google-bigquery`, `google-calendar`, `google-contacts`, `google-docs`, `google-drive`… | minimatch has potential denial of service via globparts amplification |
+| moderate | `node-forge@1.4.5` | 1 : `gcloud-pubsub` | Forge: Certificates can be issued for a different name if a name has characters  |
 | moderate | `nodemailer@10.0.9` | 3 : `gmail`, `imap`, `zoho-mail` | Nodemailer: Quadratic backtracking in SMTP AUTH mechanism detection regexes allo |
 | moderate | `showdown@2.1.0` | 1 : `text-helper` | Showdown vulnerable to Regular Expression Denial of Service (ReDoS) in link/anch |
 | moderate | `uuid@3.4.0` | 1 : `jira-cloud` | uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided |

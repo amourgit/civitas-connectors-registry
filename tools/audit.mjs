@@ -84,3 +84,6 @@ for (const [pkg, v] of Object.entries(perPackage).sort((a, b) => ORDER.indexOf(b
 if (arg('report')) writeFileSync(arg('report'), JSON.stringify({ counts, byWorkspace, blocking }, null, 2))
 if (blocking.length) { console.error(`Vulnérabilités >= ${failOn} atteignant les paquets de base :\n  ${blocking.join('\n  ')}`); process.exit(1) }
 console.log(`Aucune vulnérabilité >= ${failOn} dans les paquets de base`)
+// Aucune critique n'est tolérée, même limitée à un connecteur.
+const critical = connectorHits.flatMap(([ws, hits]) => hits.filter((h) => h.severity === 'critical').map((h) => `${ws} -> ${h.package}`))
+if (critical.length) { console.error(`Vulnérabilités critiques :\n  ${critical.join('\n  ')}`); process.exit(1) }

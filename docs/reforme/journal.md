@@ -60,3 +60,8 @@
 
 ## 2026-12-28 — P11.1 réseau interne
 - `ports.internalHttp` devient une liste fermée de connecteurs ; `true` (ouverture pour les 766) est refusé au démarrage. Test : un connecteur non listé n'atteint pas une adresse privée. Changement incompatible assumé avant la v1.0.
+
+## 2026-12-28 — P11.2 vulnérabilités critiques
+- `elliptic` 6.6.1 (override), `couchbase` 4.8.1 (`tar` corrigé), pilote `mongodb` 7.10.1. Plus aucune critique ; l'audit échoue désormais sur toute critique.
+- MongoDB : 2 tests sur serveur réel 8.0 (`tools/dev-mongodb.sh`, job CI). `couchbase` et `mailchain` : compilés et chargés, **non testés** contre un service.
+- Le pilote 7 exige Node >= 20.19.

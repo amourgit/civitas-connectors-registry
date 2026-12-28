@@ -6,7 +6,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "mongodb": "6.15.0",
+    "mongodb": "7.10.1",
     "zod": "4.6.7",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
