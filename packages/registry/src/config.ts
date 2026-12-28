@@ -117,7 +117,9 @@ export function buildRegistry(def: RegistryDefinition, options: BuildOptions, is
   })
   const ports = options.portsFor?.(def) ?? (() => {
     const p = { ...createInMemoryPorts({ publicUrl: def.publicUrl }), ...(def.ports ? loadPorts(def.ports, options.baseDir) : {}) }
-    return () => p
+    const internal = new Set(def.ports?.internalHttp ?? [])
+    // `slack@^2` désigne le connecteur `slack`.
+    return ({ connector }: { connector: string }) => (internal.has(connector.split('@')[0] as string) ? { ...p, internalHttp: true } : p)
   })()
   const handle: RegistryHandle = {
     id: def.id, default: isDefault, registry,

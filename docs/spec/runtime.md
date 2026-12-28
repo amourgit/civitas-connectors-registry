@@ -18,7 +18,7 @@ Chaque appel (action, validation d'authentification, options dynamiques, opérat
 | Rejeu | `Idempotency-Key` : résultat conservé dans le port `kv` (10 min) ; même clé avec une autre entrée refusée | `INVALID_INPUT` (400) |
 
 ## Réseau sortant
-`EGRESS_BLOCK_PRIVATE` (défaut `true`) et `EGRESS_ALLOW` (liste `hôte:port`, `ip`, ou CIDR) définissent la politique. Les connecteurs maison (LDAP, SpacetimeDB…) ouvrent des exceptions explicites ; un hôte qui fournit le port `http:internal` désactive le blocage pour toutes ses exécutions.
+`EGRESS_BLOCK_PRIVATE` (défaut `true`) et `EGRESS_ALLOW` (liste `hôte:port`, `ip`, ou CIDR) définissent la politique. Les connecteurs maison (LDAP, SpacetimeDB…) ouvrent des exceptions explicites ; `ports.internalHttp: [ldap, …]` dans `registry.yaml` désactive le blocage pour les seuls connecteurs nommés (l'ancienne valeur `true` bloque le démarrage). Préférez `egress.allow`, plus précis.
 
 ## Ports
 Le worker reçoit des mandataires : `kv`, `files`, `secrets`, `identity` appellent le parent par IPC (le worker n'a pas accès aux implémentations). `log` est relayé et masqué.

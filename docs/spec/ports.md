@@ -11,7 +11,7 @@ Un connecteur ne parle à son environnement qu'à travers des **ports**. L'hôte
 | `secrets` | `ports.secrets` | `resolve(ref) → string`. Référence de secret au lieu d'une valeur en clair dans l'appel. |
 | `identity:oidc` | `ports.identity` | `token({audience, scopes?}) → jeton`. Utilisé par les connecteurs AWS/GCP en authentification fédérée. Exposé aux connecteurs existants sous `server.mintOidcToken` (présent seulement si le port existe). |
 | `public-url` | `ports.publicUrl` | URL publique du registre (webhooks, redirections). |
-| `http:internal` | `ports.internalHttp` | Autorise les adresses privées (connecteurs maison). Politique appliquée par le runtime (P7). |
+| `http:internal` | `ports.internalHttp: [noms]` | Autorise les adresses privées aux seuls connecteurs nommés. |
 | `legacy:host-api` | — | **Jamais fourni.** Marque l'usage de l'ancienne API serveur (`server.apiUrl`/`server.token`). Disparaît en P5. |
 
 Toujours présents : `ports.log` (journal structuré) et `ports.clock`.

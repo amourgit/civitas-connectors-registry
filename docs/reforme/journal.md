@@ -57,3 +57,6 @@
 - **Corrigé** : `.dockerignore` (`**/test`) retirait `sdk/src/lib/test`, réexporté par le SDK : l'image ne pouvait pas compiler.
 - Avant push : contexte Docker rejoué (766 compilés) et démo répétée en natif, en mode production. Le câblage des conteneurs n'est validé que par la CI (registres d'images inaccessibles en local), avec l'accord du propriétaire.
 - S3 : moto (simulation), les images officielles MinIO n'étant plus une base sûre.
+
+## 2026-12-28 — P11.1 réseau interne
+- `ports.internalHttp` devient une liste fermée de connecteurs ; `true` (ouverture pour les 766) est refusé au démarrage. Test : un connecteur non listé n'atteint pas une adresse privée. Changement incompatible assumé avant la v1.0.

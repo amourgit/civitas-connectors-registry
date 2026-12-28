@@ -16,8 +16,11 @@ export const PortsSchema = z.strictObject({
   files: AdapterSchema.optional(),
   secrets: AdapterSchema.optional(),
   identity: AdapterSchema.optional(),
-  /** Autorise les connecteurs de ce registre à joindre le réseau interne. */
-  internalHttp: z.boolean().optional(),
+  /**
+   * Connecteurs (noms exacts) dispensés du blocage des adresses privées. Préférez `egress.allow`, qui nomme les destinations.
+   * Liste fermée : il n'existe plus d'ouverture pour tout un registre.
+   */
+  internalHttp: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]*$/)).optional(),
 })
 
 export type PortsDefinition = z.infer<typeof PortsSchema>
@@ -60,7 +63,7 @@ export function loadTelemetry(declared: z.infer<typeof AdapterSchema>, baseDir: 
 
 /** Construit les ports déclarés. Toute anomalie interrompt le démarrage. */
 export function loadPorts(definition: PortsDefinition, baseDir: string, env: NodeJS.ProcessEnv = process.env): Record<string, unknown> {
-  const ports: Record<string, unknown> = definition.internalHttp ? { internalHttp: true } : {}
+  const ports: Record<string, unknown> = {}
   for (const name of Object.keys(METHODS) as Array<keyof typeof METHODS>) {
     const declared = definition[name]
     if (!declared) continue
