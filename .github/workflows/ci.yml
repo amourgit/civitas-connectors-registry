@@ -19,8 +19,8 @@ jobs:
           key: bun-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run build:base
-      - name: Connecteur réel requis par les tests du registre
-        run: cd connectors/core/math-helper && bun run build
+      - name: Connecteurs réels requis par les tests du registre
+        run: for c in core/math-helper community/slack; do (cd connectors/$c && bun run build) || exit 1; done
       - run: bun run lint
       - name: Porte de marque (aucune mention du projet d origine)
         run: bun run check:brand
