@@ -2,7 +2,9 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
-concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   base:
     runs-on: ubuntu-latest
@@ -12,7 +14,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.5.0 }
       - uses: actions/cache@v4
-        with: { path: ~/.bun/install/cache, key: bun-${{ hashFiles('bun.lock') }} }
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run build:base
       - name: Connecteur réel requis par les tests du registre
@@ -67,7 +71,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.5.0 }
       - uses: actions/cache@v4
-        with: { path: ~/.bun/install/cache, key: bun-${{ hashFiles('bun.lock') }} }
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run build:base
       - name: Typecheck strict (tranche)
