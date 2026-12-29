@@ -4,8 +4,10 @@
  * aux secrets de l'hôte ni son environnement). Les identifiants du job n'existent qu'ici, en mémoire.
  */
 import type { HostPorts } from '@civitas/connector-sdk'
+import { format } from 'node:util'
 import { installEgressGuard } from './egress'
 import { RegistryError } from './errors'
+import { scrub } from './redact'
 import { performJob, type Job } from './operations'
 import { isConnector } from './registry'
 import type { EgressPolicy } from './limits'
@@ -68,8 +70,26 @@ function proxyPorts(meta: JobMessage['ports']): HostPorts {
   }
 }
 
+/**
+ * La sortie standard du worker est ignorée : sans ce relais, les avertissements des connecteurs seraient perdus.
+ * Seuls `warn` et `error` remontent (les autres niveaux sont du débogage) ; le parent masque les secrets du job.
+ */
+function relayConsole(): void {
+  let budget = 50
+  const relay = (level: 'warn' | 'error') => (...args: unknown[]) => {
+    if (budget-- <= 0) return
+    // Une erreur HTTP porte souvent la requête entière : seuls son nom et son message sortent.
+    const text = format(...args.map((a) => (a instanceof Error ? `${a.name}: ${a.message}` : a)))
+    process.send?.({ type: 'log', level, message: scrub(text) })
+  }
+  console.warn = relay('warn')
+  console.error = relay('error')
+  console.log = console.info = console.debug = () => undefined
+}
+
 async function run(msg: JobMessage): Promise<void> {
   try {
+    relayConsole()
     installEgressGuard(msg.egress)
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const mod = require(msg.entry) as Record<string, unknown>

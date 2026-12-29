@@ -1,0 +1,17 @@
+{
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" },
+  "plugins": ["@typescript-eslint", "unused-imports", "import"],
+  "ignorePatterns": ["dist", "node_modules", "*.test.ts"],
+  "rules": {
+    "no-restricted-syntax": ["error",
+      {
+        "selector": "CallExpression[callee.object.name='console'] Identifier[name=/^(auth|(?!page|next|sync|continuation).*(token|secret|password|passwd|apikey|api_key|credential|authorization)s?)$/i]",
+        "message": "Ne journalisez jamais un identifiant, un jeton ou un secret."
+      }
+    ],
+    "no-restricted-imports": ["error", { "patterns": [{ "group": ["@civitas/connector-*", "!@civitas/connector-sdk", "!@civitas/connector-common", "!@civitas/connector-types", "!@civitas/connector-utils"], "message": "Un connecteur ne dépend d'aucun autre connecteur." }] }],
+    "import/no-relative-packages": "error"
+  }
+}

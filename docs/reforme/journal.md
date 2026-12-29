@@ -69,3 +69,10 @@
 ## 2026-12-29 — P11.3 schéma du catalogue
 - `docs/spec/connector.schema.json` (JSON Schema 2020-12) et `tools/validate-catalog.mjs` (`bun run check:catalog`, CI) : schéma, unicité des opérations, `index.json` à jour, une fiche par dossier.
 - **Noms d'opérations corrigés (incompatible, avant v1.0)** : 15 actions `woocommerce` « Create Coupon » → `create_coupon_form` (etc.) ; triggers `woocommerce` préfixés d'un `$` littéral (coquille héritée) ; `chargekeep` `addOrUpdateContact(extended)` → `addOrUpdateContactExtended` ; `krisp-call` `OutboundSMS/MMS` → `outboundSmsMms`.
+
+## 2026-12-29 — P11.4 lint et journaux des connecteurs
+- `bun run lint:connectors` (CI) : pas d'identifiant ni de secret dans `console.*`, aucun import d'un autre connecteur.
+- **Corrigé** : `moonclerk`, `oncehub`, `simpliroute` journalisaient la clé d'API.
+- **Corrigé** : en mode isolé, les avertissements des connecteurs étaient perdus ; `console.warn/error` sont relayés, secrets et jetons masqués, 50 au plus par exécution. `log/info/debug` restent ignorés.
+- **Écarté** : retrait en masse des `console.*` (des diagnostics voulus sont vérifiés par les tests).
+- **Dette** : environ 1 900 imports `src/lib` → `src/index` (cycles) ; la règle n'est pas activée. En mode non isolé, la console n'est pas filtrée.

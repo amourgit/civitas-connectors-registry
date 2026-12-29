@@ -25,6 +25,12 @@ exports.abuse = createConnector({
     action('rejection', async () => { Promise.reject(new Error('rejet non géré')); await sleep(5000) }),
     action('counter', async (c) => { const n = ((await c.store.get('n')) || 0) + 1; await c.store.put('n', n); return { n } }),
     action('leak', async (c) => { c.log.error(`clé utilisée : ${c.auth.secret_text ?? c.auth}`); throw new Error(`échec avec ${c.auth.secret_text ?? c.auth}`) }),
+    action('chatter', async (c) => {
+      console.log('débogage ignoré')
+      console.warn('avertissement %s', c.auth.secret_text ?? c.auth)
+      console.error(new Error('échec avec Bearer abcdefgh12345678'))
+      return { ok: true }
+    }),
     action('fetch_url', async (c) => { const res = await fetch(c.propsValue.url); return { status: res.status, body: await res.text() } }, { url: Property.ShortText({ displayName: 'URL', required: true }) }),
   ],
 })

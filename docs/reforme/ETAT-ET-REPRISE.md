@@ -16,10 +16,10 @@ Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (ob
 | P8 API v1, Keycloak (JWT), OpenAPI | fait | `openapi/openapi.yaml`, `docs/INTEGRATION.md` |
 | P9 multi-registres, versions, lock signé, SBOM, audit | fait | `docs/spec/distribution.md`, `docs/security/DEPENDANCES.md` |
 | P10 adaptateurs + connecteurs maison | faite : ports, 5 adaptateurs, `secretRef`, LDAP, Keycloak Admin, SpacetimeDB, E2E, `deploy/demo/` (job CI `demo`) | `journal.md` |
-| P11 qualité (contrats, sécurité, perf) | **en cours** : P11.1, P11.2, P11.3 (schéma du catalogue) | plan §P11 |
+| P11 qualité (contrats, sécurité, perf) | **en cours** : P11.1 à P11.4 (lint des connecteurs, relais de console) | plan §P11 |
 | P12 documentation, release `v1.0.0` | **à faire** | plan §P12 |
 
-Chiffres actuels : 766 connecteurs, 14 640 actions, 1 659 triggers. Paquets `packages/` : `sdk`, `common`, `types`, `utils`, `registry` ; `adapters/` : `identity-keycloak`, `kv-redis`, `secrets-openbao`, `files-s3`, `telemetry-otel` ; `connectors/custom/` : `ldap`, `keycloak-admin`, `spacetimedb`. Tests : registre 77, sdk 53, common 18, utils 16, adaptateurs 19 (dont serveurs réels), LDAP 6, Keycloak 7, SpacetimeDB 4, E2E `tools/e2e.mjs`.
+Chiffres actuels : 766 connecteurs, 14 640 actions, 1 659 triggers. Paquets `packages/` : `sdk`, `common`, `types`, `utils`, `registry` ; `adapters/` : `identity-keycloak`, `kv-redis`, `secrets-openbao`, `files-s3`, `telemetry-otel` ; `connectors/custom/` : `ldap`, `keycloak-admin`, `spacetimedb`. Tests : registre 79, sdk 53, common 18, utils 16, adaptateurs 19 (dont serveurs réels), LDAP 6, Keycloak 7, SpacetimeDB 4, E2E `tools/e2e.mjs`.
 
 **CI verte sur `main` (90f21319)** : job `base` (serveurs réels, E2E) et 5 tranches (typecheck, build, tests ; `hubspot` exclu).
 
@@ -38,7 +38,7 @@ Chiffres actuels : 766 connecteurs, 14 640 actions, 1 659 triggers. Paquets `pac
 
 ## Reste à faire (détail)
 ### P11 — qualité
-P11.2 fait (aucune vulnérabilité critique). P11.1 fait (`internalHttp` limité aux connecteurs nommés). Règles de lint (`no-platform-terms`, `no-cross-connector-import`, pas d'import de `index.ts` depuis `lib/`, `no-secret-logging`), typecheck **des tests** (helpers aux anciens champs de contexte), budgets de performance (démarrage avec ~760 connecteurs, latence à froid/chaud), pool de workers préchauffés (≈ 5 exéc./s aujourd'hui), fuzzing des entrées, nettoyage du code mort (caches AWS supprimés : `credentialsCache`/`takeFreshCredentials` dans `amazon-lambda`), clés i18n orphelines, vulnérabilités « high » restantes des connecteurs (`docs/security/DEPENDANCES.md`), revue des connecteurs de catégorie E (`docs/reforme/inventaire-connecteurs.csv`, p. ex. `wedof`, `slack`), licences sans déclaration (6 paquets, `node tools/licenses.mjs`).
+P11.2 fait (aucune vulnérabilité critique). P11.1 fait (`internalHttp` limité aux connecteurs nommés). Dette : imports `lib/` → `index.ts` (environ 1 900, cycles), typecheck **des tests** (helpers aux anciens champs de contexte), budgets de performance (démarrage avec ~760 connecteurs, latence à froid/chaud), pool de workers préchauffés (≈ 5 exéc./s aujourd'hui), fuzzing des entrées, nettoyage du code mort (caches AWS supprimés : `credentialsCache`/`takeFreshCredentials` dans `amazon-lambda`), clés i18n orphelines, vulnérabilités « high » restantes des connecteurs (`docs/security/DEPENDANCES.md`), revue des connecteurs de catégorie E (`docs/reforme/inventaire-connecteurs.csv`, p. ex. `wedof`, `slack`), licences sans déclaration (6 paquets, `node tools/licenses.mjs`).
 
 ### P12 — documentation et release
 Réécrire `docs/CONNECTOR-GUIDE.md`, créer `docs/PORTAGE.md` (récupérer de futurs connecteurs amont sans réintroduire le couplage, avec les codemods `tools/codemods/`), guide d'exploitation (déploiement, sauvegarde, rotation des clés, mise à jour), politique de versions et dépréciation, **tester le `Dockerfile`** (jamais construit), actions CI encore en Node 20 (à monter) ; jeton : permission « Workflows » nécessaire, tag `v1.0.0`, image signée, plan de retour arrière.

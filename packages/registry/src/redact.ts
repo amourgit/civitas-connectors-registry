@@ -20,3 +20,11 @@ export function redact(text: string, secrets: Iterable<string>): string {
   }
   return result
 }
+
+/** Masque les jetons dérivés (inconnus du parent) dans un message libre, puis borne sa taille. */
+export function scrub(text: string): string {
+  return text
+    .replace(/\b(Bearer|Basic|Token)\s+[A-Za-z0-9._~+/=-]{8,}/gi, '$1 [REDACTED]')
+    .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/g, '[REDACTED]')
+    .slice(0, 1000)
+}

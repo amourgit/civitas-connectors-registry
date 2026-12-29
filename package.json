@@ -33,7 +33,8 @@
     "audit:fix": "node tools/audit-fix.mjs",
     "lock:create": "node packages/registry/dist/src/cli.js lock create",
     "lock:verify": "node packages/registry/dist/src/cli.js lock verify",
-    "check:catalog": "node tools/validate-catalog.mjs"
+    "check:catalog": "node tools/validate-catalog.mjs",
+    "lint:connectors": "eslint --no-eslintrc -c .eslintrc.connectors.json --no-inline-config 'connectors/*/*/src/**/*.ts'"
   },
   "devDependencies": {
     "@types/node": "24.11.0",
@@ -44,7 +45,8 @@
     "tsx": "4.21.0",
     "typescript": "5.5.4",
     "vitest": "5.0.5",
-    "ajv": "8.17.1"
+    "ajv": "8.17.1",
+    "eslint-plugin-import": "2.32.0"
   },
   "overrides": {
     "@supabase/auth-js": "2.121.0",

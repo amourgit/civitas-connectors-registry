@@ -24,6 +24,8 @@ jobs:
       - name: Catalogue conforme au schéma
         run: bun run check:catalog
       - run: bun run lint
+      - name: Règles des connecteurs (secrets journalisés, imports croisés)
+        run: bun run lint:connectors
       - name: Porte de marque (aucune mention du projet d origine)
         run: bun run check:brand
       - name: Redis et OpenBao réels pour les tests d'adaptateurs
