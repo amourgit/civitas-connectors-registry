@@ -11,7 +11,7 @@ import { wooPathId } from '../common/path-id';
 import { getOrderOutputSchema } from '../output-schemas';
 
 export const wooGetOrder = createAction({
-  name: 'Get Order',
+  name: 'get_order_form',
   classification: 'READ',
   displayName: 'Get Order',
   description: 'Retrieve a single order by its ID',

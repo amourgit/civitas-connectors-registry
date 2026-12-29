@@ -10,7 +10,7 @@ import { wooAuth } from '../auth';
 import { findCustomerOutputSchema } from '../output-schemas';
 
 export const wooFindCustomer = createAction({
-  name: 'Find Customer',
+  name: 'find_customer_form',
   classification: 'READ',
   displayName: 'Find Customer',
   description: 'Find a customer by their email address',

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civitas:connector-registry:connector:1",
+  "title": "Fiche de connecteur du catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "packageName", "version", "versions", "group", "displayName", "description", "logoUrl", "categories", "authors", "deprecated", "requires", "actions", "triggers"],
+  "properties": {
+    "name": { "$ref": "#/$defs/slug" },
+    "packageName": { "type": "string", "pattern": "^@civitas/connector-[a-z0-9-]+$" },
+    "version": { "$ref": "#/$defs/semver" },
+    "versions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/semver" } },
+    "group": { "enum": ["core", "community", "custom"] },
+    "displayName": { "$ref": "#/$defs/text" },
+    "description": { "type": "string" },
+    "logoUrl": { "$ref": "#/$defs/text" },
+    "categories": { "type": "array", "items": { "type": "string" } },
+    "authors": { "type": "array", "items": { "type": "string" } },
+    "deprecated": { "type": "boolean" },
+    "requires": { "type": "array", "uniqueItems": true, "items": { "enum": ["kv", "files", "secrets", "public-url", "identity:oidc", "http:internal", "legacy:host-api"] } },
+    "auth": { "oneOf": [{ "$ref": "#/$defs/auth" }, { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/auth" } }] },
+    "actions": { "type": "array", "items": { "$ref": "#/$defs/action" } },
+    "triggers": { "type": "array", "items": { "$ref": "#/$defs/trigger" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "semver": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$" },
+    "text": { "type": "string", "minLength": 1 },
+    "operationName": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$" },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["ARRAY", "CHECKBOX", "COLOR", "DATE_RANGE", "DATE_TIME", "DROPDOWN", "DYNAMIC", "FILE", "JSON", "LONG_TEXT", "MARKDOWN", "MULTI_SELECT_DROPDOWN", "NUMBER", "OBJECT", "RICH_TEXT", "SECRET_TEXT", "SHORT_TEXT", "STATIC_DROPDOWN", "STATIC_MULTI_SELECT_DROPDOWN", "CUSTOM", "CUSTOM_AUTH", "OAUTH2", "BASIC_AUTH"] },
+          "displayName": { "type": "string" },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "required": ["type", "displayName", "required"],
+      "properties": {
+        "type": { "enum": ["SECRET_TEXT", "BASIC_AUTH", "OAUTH2", "CUSTOM_AUTH", "CLIENT_IDENTITY", "OIDC"] },
+        "displayName": { "type": "string" },
+        "required": { "type": "boolean" },
+        "props": { "$ref": "#/$defs/props" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "displayName", "description", "props", "requireAuth"],
+      "properties": {
+        "name": { "$ref": "#/$defs/operationName" },
+        "displayName": { "$ref": "#/$defs/text" },
+        "description": { "type": "string" },
+        "props": { "$ref": "#/$defs/props" },
+        "requireAuth": { "type": "boolean" },
+        "classification": { "type": "string" }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "displayName", "description", "props", "requireAuth", "type"],
+      "properties": {
+        "name": { "$ref": "#/$defs/operationName" },
+        "displayName": { "$ref": "#/$defs/text" },
+        "description": { "type": "string" },
+        "props": { "$ref": "#/$defs/props" },
+        "requireAuth": { "type": "boolean" },
+        "type": { "type": "string" },
+        "sampleData": {}
+      }
+    }
+  }
+}

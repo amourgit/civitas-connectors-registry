@@ -15,7 +15,7 @@ import { wooPathId } from '../common/path-id';
 import { updateProductOutputSchema } from '../output-schemas';
 
 export const wooUpdateProduct = createAction({
-  name: 'Update Product',
+  name: 'update_product_form',
   classification: 'WRITE',
   displayName: 'Update Product',
   description: 'Update a product, for example its price or stock level',

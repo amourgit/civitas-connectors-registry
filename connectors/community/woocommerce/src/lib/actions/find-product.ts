@@ -11,7 +11,7 @@ import { wooPathId } from '../common/path-id';
 import { findProductOutputSchema } from '../output-schemas';
 
 export const wooFindProduct = createAction({
-  name: 'Find Product',
+  name: 'find_product_form',
   classification: 'READ',
   displayName: 'Find Product',
   description: 'Get a product by its ID',

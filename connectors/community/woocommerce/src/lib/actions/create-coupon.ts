@@ -16,7 +16,7 @@ import { wooAuth } from '../auth';
 import { createCouponOutputSchema } from '../output-schemas';
 
 export const wooCreateCoupon = createAction({
-  name: 'Create Coupon',
+  name: 'create_coupon_form',
   classification: 'WRITE',
   displayName: 'Create Coupon',
   description: 'Create a discount coupon customers can use at checkout',

@@ -65,3 +65,7 @@
 - `elliptic` 6.6.1 (override), `couchbase` 4.8.1 (`tar` corrigé), pilote `mongodb` 7.10.1. Plus aucune critique ; l'audit échoue désormais sur toute critique.
 - MongoDB : 2 tests sur serveur réel 8.0 (`tools/dev-mongodb.sh`, job CI). `couchbase` et `mailchain` : compilés et chargés, **non testés** contre un service.
 - Le pilote 7 exige Node >= 20.19.
+
+## 2026-12-29 — P11.3 schéma du catalogue
+- `docs/spec/connector.schema.json` (JSON Schema 2020-12) et `tools/validate-catalog.mjs` (`bun run check:catalog`, CI) : schéma, unicité des opérations, `index.json` à jour, une fiche par dossier.
+- **Noms d'opérations corrigés (incompatible, avant v1.0)** : 15 actions `woocommerce` « Create Coupon » → `create_coupon_form` (etc.) ; triggers `woocommerce` préfixés d'un `$` littéral (coquille héritée) ; `chargekeep` `addOrUpdateContact(extended)` → `addOrUpdateContactExtended` ; `krisp-call` `OutboundSMS/MMS` → `outboundSmsMms`.

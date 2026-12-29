@@ -93,7 +93,7 @@ describe('metadata', () => {
     }
   });
   it('keeps action and trigger names', () => {
-    expect(Object.keys(chargekeep.actions())).toEqual(expect.arrayContaining(['addOrUpdateContact', 'addOrUpdateContact(extended)', 'addOrUpdateSubscription', 'createInvoice', 'createProduct', 'getContactDetails']));
+    expect(Object.keys(chargekeep.actions())).toEqual(expect.arrayContaining(['addOrUpdateContact', 'addOrUpdateContactExtended', 'addOrUpdateSubscription', 'createInvoice', 'createProduct', 'getContactDetails']));
     expect(Object.keys(chargekeep.triggers()).sort()).toEqual(['new_lead', 'new_payment', 'new_subscription']);
   });
 });
@@ -170,7 +170,7 @@ describe('custom API call', () => {
 describe('contacts', () => {
   it('extended: nickName/nameSuffix, jobTitle/isEmployed, calendly/zoom are not swapped; star top-level; contactId 0 not sent', async () => {
     const spy = mockSeq({ contactId: 5, leadId: 6 });
-    const out = await run({ name: 'addOrUpdateContact(extended)', propsValue: {
+    const out = await run({ name: 'addOrUpdateContactExtended', propsValue: {
       importType: 'Lead',
       contactId: 0,
       firstName: 'A',
@@ -196,7 +196,7 @@ describe('contacts', () => {
     expect(out).toEqual({ contactId: 5, leadId: 6, userId: null });
   });
   it('extended defaults do not create users or send welcome emails', () => {
-    const props = chargekeep.actions()['addOrUpdateContact(extended)'].props;
+    const props = chargekeep.actions()['addOrUpdateContactExtended'].props;
     expect(Reflect.get(props['createUser'], 'defaultValue')).toBe(false);
     expect(Reflect.get(props['sendWelcomeEmail'], 'defaultValue')).toBe(false);
   });
@@ -410,7 +410,7 @@ describe('webhook triggers', () => {
   });
   it('extended contact accepts an identity given only as work email 2 or 3', async () => {
     mockSeq({ contactId: 1, leadId: null });
-    await expect(run({ name: 'addOrUpdateContact(extended)', propsValue: { importType: 'Lead', workEmail3: 'w3@example.com' } })).resolves.toMatchObject({ contactId: 1 });
+    await expect(run({ name: 'addOrUpdateContactExtended', propsValue: { importType: 'Lead', workEmail3: 'w3@example.com' } })).resolves.toMatchObject({ contactId: 1 });
   });
   it('drops retried deliveries', async () => {
     const store = memoryStore();

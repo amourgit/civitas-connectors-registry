@@ -38,3 +38,7 @@ telemetry:
 ```
 
 Un span `connector.<action|trigger|options|validate>` par exécution, rattaché au `traceparent` de l'appelant. Attributs : connecteur, type, opération, identifiant de requête, code d'erreur ; jamais d'entrée, de sortie, de secret ni de message. Les métriques restent sur `/metrics`.
+
+## Contrat du catalogue
+
+Chaque fiche de `catalog/connectors/` respecte `docs/spec/connector.schema.json`. Les noms d’opération correspondent à `^[A-Za-z0-9][A-Za-z0-9_.-]*$` : ils s’emploient tels quels dans les URL.

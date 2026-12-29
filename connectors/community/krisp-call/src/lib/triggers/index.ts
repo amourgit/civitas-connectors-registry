@@ -75,7 +75,7 @@ export const triggers = [
         },
     },
     {
-        name: 'OutboundSMS/MMS',
+        name: 'outboundSmsMms',
         displayName: 'New Outbound SMS or MMS',
         description: 'Runs when an SMS or MMS is sent from one of your KrispCall numbers.',
         event: 'SMS or MMS you send',

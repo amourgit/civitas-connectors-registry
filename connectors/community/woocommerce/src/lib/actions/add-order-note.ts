@@ -11,7 +11,7 @@ import { wooPathId } from '../common/path-id';
 import { addOrderNoteOutputSchema } from '../output-schemas';
 
 export const wooAddOrderNote = createAction({
-  name: 'Add Order Note',
+  name: 'add_order_note_form',
   classification: 'WRITE',
   displayName: 'Add Order Note',
   description: 'Add a note to an order, optionally visible to the customer',

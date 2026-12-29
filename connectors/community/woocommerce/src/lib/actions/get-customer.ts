@@ -11,7 +11,7 @@ import { wooPathId } from '../common/path-id';
 import { getCustomerOutputSchema } from '../output-schemas';
 
 export const wooGetCustomer = createAction({
-  name: 'Get Customer',
+  name: 'get_customer_form',
   classification: 'READ',
   displayName: 'Get Customer',
   description: 'Retrieve a single customer by their ID',

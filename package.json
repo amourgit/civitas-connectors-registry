@@ -32,7 +32,8 @@
     "audit": "node tools/audit.mjs",
     "audit:fix": "node tools/audit-fix.mjs",
     "lock:create": "node packages/registry/dist/src/cli.js lock create",
-    "lock:verify": "node packages/registry/dist/src/cli.js lock verify"
+    "lock:verify": "node packages/registry/dist/src/cli.js lock verify",
+    "check:catalog": "node tools/validate-catalog.mjs"
   },
   "devDependencies": {
     "@types/node": "24.11.0",
@@ -42,7 +43,8 @@
     "eslint-plugin-unused-imports": "4.4.1",
     "tsx": "4.21.0",
     "typescript": "5.5.4",
-    "vitest": "5.0.5"
+    "vitest": "5.0.5",
+    "ajv": "8.17.1"
   },
   "overrides": {
     "@supabase/auth-js": "2.121.0",

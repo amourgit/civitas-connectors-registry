@@ -10,7 +10,7 @@ import { wooAuth } from '../auth';
 import { findOrdersOutputSchema } from '../output-schemas';
 
 export const wooFindOrders = createAction({
-  name: 'Find Orders',
+  name: 'find_orders_form',
   classification: 'READ',
   displayName: 'Find Orders',
   description: 'Search orders by status, customer or creation date',

@@ -10,7 +10,7 @@ import { wooAuth } from '../auth';
 import { createOrderOutputSchema } from '../output-schemas';
 
 export const wooCreateOrder = createAction({
-  name: 'Create Order',
+  name: 'create_order_form',
   classification: 'WRITE',
   displayName: 'Create Order',
   description: 'Create an order with one or more line items',

@@ -14,7 +14,7 @@ import { wooAuth } from '../auth';
 import { createCustomerOutputSchema } from '../output-schemas';
 
 export const wooCreateCustomer = createAction({
-  name: 'Create Customer',
+  name: 'create_customer_form',
   classification: 'WRITE',
   displayName: 'Create Customer',
   description: 'Create a customer account in your store',

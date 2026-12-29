@@ -21,6 +21,8 @@ jobs:
       - run: bun run build:base
       - name: Connecteurs réels requis par les tests du registre
         run: for c in core/math-helper community/slack; do (cd connectors/$c && bun run build) || exit 1; done
+      - name: Catalogue conforme au schéma
+        run: bun run check:catalog
       - run: bun run lint
       - name: Porte de marque (aucune mention du projet d origine)
         run: bun run check:brand

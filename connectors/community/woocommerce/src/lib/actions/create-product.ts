@@ -10,7 +10,7 @@ import { wooAuth } from '../auth';
 import { createProductOutputSchema } from '../output-schemas';
 
 export const wooCreateProduct = createAction({
-  name: 'Create Product',
+  name: 'create_product_form',
   classification: 'WRITE',
   displayName: 'Create Product',
   description: 'Add a new product to your store',

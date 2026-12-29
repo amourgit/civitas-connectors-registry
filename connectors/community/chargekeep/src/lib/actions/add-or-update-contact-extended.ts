@@ -6,7 +6,7 @@ import { contactCommon } from '../common/contact';
 import { chargekeepOutputSchemas } from '../common/output-schemas';
 
 export const addOrUpdateContactExtended = createAction({
-  name: 'addOrUpdateContact(extended)',
+  name: 'addOrUpdateContactExtended',
   classification: 'WRITE',
   displayName: 'Add or Update Contact (Extended)',
   description: 'Adds or updates a contact with every field ChargeKeep supports.',

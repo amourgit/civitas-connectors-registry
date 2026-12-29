@@ -15,7 +15,7 @@ import { wooPathId } from '../common/path-id';
 import { updateCouponOutputSchema } from '../output-schemas';
 
 export const wooUpdateCoupon = createAction({
-  name: 'Update Coupon',
+  name: 'update_coupon_form',
   classification: 'WRITE',
   displayName: 'Update Coupon',
   description: 'Update a coupon amount, description, expiry or usage limit',

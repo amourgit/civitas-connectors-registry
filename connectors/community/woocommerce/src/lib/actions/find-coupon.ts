@@ -11,7 +11,7 @@ import { wooPathId } from '../common/path-id';
 import { findCouponOutputSchema } from '../output-schemas';
 
 export const wooFindCoupon = createAction({
-  name: 'Find Coupon',
+  name: 'find_coupon_form',
   classification: 'READ',
   displayName: 'Find Coupon',
   description: 'Get a coupon by its ID',
