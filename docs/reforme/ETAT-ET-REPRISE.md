@@ -16,7 +16,7 @@ Document de passage de relais. Lire d'abord : [00-REFORME.md](00-REFORME.md) (ob
 | P8 API v1, Keycloak (JWT), OpenAPI | fait | `openapi/openapi.yaml`, `docs/INTEGRATION.md` |
 | P9 multi-registres, versions, lock signé, SBOM, audit | fait | `docs/spec/distribution.md`, `docs/security/DEPENDANCES.md` |
 | P10 adaptateurs + connecteurs maison | faite : ports, 5 adaptateurs, `secretRef`, LDAP, Keycloak Admin, SpacetimeDB, E2E, `deploy/demo/` (job CI `demo`) | `journal.md` |
-| P11 qualité (contrats, sécurité, perf) | **en cours** : P11.1 à P11.4 (lint des connecteurs, relais de console) | plan §P11 |
+| P11 qualité (contrats, sécurité, perf) | **en cours** : P11.1 à P11.5 (high : 50 → 33) | plan §P11 |
 | P12 documentation, release `v1.0.0` | **à faire** | plan §P12 |
 
 Chiffres actuels : 766 connecteurs, 14 640 actions, 1 659 triggers. Paquets `packages/` : `sdk`, `common`, `types`, `utils`, `registry` ; `adapters/` : `identity-keycloak`, `kv-redis`, `secrets-openbao`, `files-s3`, `telemetry-otel` ; `connectors/custom/` : `ldap`, `keycloak-admin`, `spacetimedb`. Tests : registre 79, sdk 53, common 18, utils 16, adaptateurs 19 (dont serveurs réels), LDAP 6, Keycloak 7, SpacetimeDB 4, E2E `tools/e2e.mjs`.

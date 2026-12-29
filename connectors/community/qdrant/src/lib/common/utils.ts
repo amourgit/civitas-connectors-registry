@@ -61,7 +61,7 @@ function toConditions({ fields }: { fields?: Record<string, unknown> }): QdrantC
 		const value = parseFilterValue({ value: rawValue });
 
 		if (['id', 'ids'].includes(key.toLocaleLowerCase())) {
-			return [{ has_id: (value instanceof Array ? value : [value]).map(toPointId) }];
+			return [{ has_id: (value instanceof Array ? value : [value]).map((id) => parsePointId({ id })) }];
 		}
 
 		if (value instanceof Array) {

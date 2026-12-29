@@ -61,6 +61,12 @@ jobs:
           docker run -d --name mongo -p 127.0.0.1:27099:27017 -e MONGO_INITDB_ROOT_USERNAME=registry -e MONGO_INITDB_ROOT_PASSWORD='p@ss:word/1' mongo:8.0
           for i in $(seq 40); do docker exec mongo mongosh --quiet -u registry -p 'p@ss:word/1' --eval 'db.adminCommand({ping:1})' >/dev/null 2>&1 && break; sleep 2; done
           (cd connectors/community/mongodb && bun run build && MONGODB_URL=127.0.0.1:27099 ../../../node_modules/.bin/vitest run)
+      - name: Qdrant réel
+        run: |
+          curl -sfL https://github.com/qdrant/qdrant/releases/download/v1.21.0/qdrant-x86_64-unknown-linux-musl.tar.gz | tar xz -C /tmp
+          (cd connectors/community/qdrant && bun run build)
+          QDRANT=/tmp/qdrant sh tools/dev-qdrant.sh
+          (cd connectors/community/qdrant && QDRANT_URL=http://127.0.0.1:6333 ../../../node_modules/.bin/vitest run)
       - name: SpacetimeDB réel (connecteur maison)
         run: |
           (cd connectors/custom/spacetimedb && bun run build)

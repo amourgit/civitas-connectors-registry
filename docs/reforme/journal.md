@@ -76,3 +76,8 @@
 - **Corrigé** : en mode isolé, les avertissements des connecteurs étaient perdus ; `console.warn/error` sont relayés, secrets et jetons masqués, 50 au plus par exécution. `log/info/debug` restent ignorés.
 - **Écarté** : retrait en masse des `console.*` (des diagnostics voulus sont vérifiés par les tests).
 - **Dette** : environ 1 900 imports `src/lib` → `src/index` (cycles) ; la règle n'est pas activée. En mode non isolé, la console n'est pas filtrée.
+
+## 2026-12-29 — P11.5 vulnérabilités « high »
+- Montées : `snowflake-sdk` 3.5.0, `@qdrant/js-client-rest` 1.17.0, `node-forge` 1.6.0, `basic-ftp` 6.2.8, `linkify-it` 5.0.4, `markdown-it` 14.3.4. High : 50 → 33 (25 → 18 paquets).
+- Vérifié : conversion Markdown → ADF de Jira identique (témoin), 176 tests Snowflake simulés (aucun compte réel), Qdrant sur serveur 1.21.0 réel.
+- **Corrigé dans `qdrant`** (hérité) : vecteur négatif lu depuis le positif et additionné ; identifiants numériques saisis en texte refusés (ajout et filtre).

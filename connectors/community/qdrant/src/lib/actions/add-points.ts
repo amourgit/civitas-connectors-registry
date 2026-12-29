@@ -85,7 +85,7 @@ export const addPointsToCollection = createAction({
     }
 
     const embeddingsIds = (propsValue.embeddingsIds ?? []).map(
-      qdrantUtils.toPointId
+      (id) => qdrantUtils.parsePointId({ id })
     );
 
     const autoEmbeddingsIds = embeddingsIds.length === 0;

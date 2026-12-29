@@ -6,7 +6,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "@qdrant/js-client-rest": "1.7.0",
+    "@qdrant/js-client-rest": "1.17.0",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*"
   },

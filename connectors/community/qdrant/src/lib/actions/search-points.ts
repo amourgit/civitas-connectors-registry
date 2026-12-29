@@ -54,7 +54,7 @@ export const searchPoints = createAction({
     );
     const negativeVector = propsValue.negativeVector
       ? Array.from(
-          qdrantUtils.decodeEmbeddings({ data: propsValue.vector.data })[0]
+          qdrantUtils.decodeEmbeddings({ data: propsValue.negativeVector.data })[0]
         )
       : undefined;
 
@@ -67,7 +67,7 @@ export const searchPoints = createAction({
     const limit = propsValue.limitResult ?? 20;
 
     if (negativeVector) {
-      vector = vector.map((vec, i) => vec * 2 + negativeVector[i]);
+      vector = vector.map((vec, i) => vec * 2 - negativeVector[i]);
     }
     return await client.search(propsValue.collectionName, {
       vector,

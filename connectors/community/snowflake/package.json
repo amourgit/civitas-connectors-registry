@@ -6,7 +6,7 @@
   "dependencies": {
     "@civitas/connector-common": "workspace:*",
     "@civitas/connector-sdk": "workspace:*",
-    "snowflake-sdk": "2.3.4",
+    "snowflake-sdk": "3.5.0",
     "@civitas/connector-types": "workspace:*",
     "@civitas/connector-utils": "workspace:*",
     "zod": "4.6.7",
