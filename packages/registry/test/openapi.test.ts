@@ -68,7 +68,9 @@ describe('contrat OpenAPI', () => {
     const res = await fetch(`${base}/v1/connectors/zzz`, { headers: { 'x-api-key': 'k' } })
     const body = await res.json() as Record<string, unknown>
     for (const field of ['type', 'title', 'status', 'code', 'detail', 'requestId']) expect(body).toHaveProperty(field)
-    const codes = (spec.paths['/v1/connectors']!['get']!.responses as unknown as Record<string, { content: Record<string, { schema: { properties: { code: { enum: string[] } } } }> }>)['401']!.content['application/problem+json']!.schema.properties.code.enum
+    type Problem = { content: Record<string, { schema: { properties: { code: { enum: string[] } } } }> }
+    const { responses } = spec.paths['/v1/connectors']!['get'] as unknown as { responses: Record<string, Problem> }
+    const codes = responses['401']!.content['application/problem+json']!.schema.properties.code.enum
     expect(codes).toContain(body['code'])
   })
 })

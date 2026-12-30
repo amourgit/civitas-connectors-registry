@@ -5,7 +5,7 @@ import { createTrigger, TriggerStrategy } from '../src/lib/trigger/trigger';
 import { createConnector } from '../src/lib/connector';
 import { connectorTranslation } from '../src/lib/i18n';
 import { ConnectorAuth, Property } from '../src/lib/property';
-import { ConnectorMetadataModel } from '../src/lib/connector-metadata';
+import { ConnectorMetadata } from '../src/lib/connector-metadata';
 
 const action = createAction({
   name: 'update_item',
@@ -39,7 +39,7 @@ const trigger = createTrigger({
   run: async () => [],
 });
 
-const translate = (i18n: Record<string, string>): ConnectorMetadataModel => {
+const translate = (i18n: Record<string, string>): ConnectorMetadata => {
   const metadata = createConnector({
     displayName: 'Test',
     logoUrl: 'https://example.com/logo.png',
@@ -48,12 +48,11 @@ const translate = (i18n: Record<string, string>): ConnectorMetadataModel => {
     actions: [action],
     triggers: [trigger],
   }).metadata();
-  const connector: ConnectorMetadataModel = {
+  const connector: ConnectorMetadata = {
     ...metadata,
     authors: [],
     name: '@civitas/connector-test',
     version: '0.0.1',
-    projectUsage: 0,
     i18n: { [LocalesEnum.GERMAN]: i18n },
   };
   return connectorTranslation.translateConnector({ connector, locale: LocalesEnum.GERMAN });

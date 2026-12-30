@@ -81,3 +81,7 @@
 - Montées : `snowflake-sdk` 3.5.0, `@qdrant/js-client-rest` 1.17.0, `node-forge` 1.6.0, `basic-ftp` 6.2.8, `linkify-it` 5.0.4, `markdown-it` 14.3.4. High : 50 → 33 (25 → 18 paquets).
 - Vérifié : conversion Markdown → ADF de Jira identique (témoin), 176 tests Snowflake simulés (aucun compte réel), Qdrant sur serveur 1.21.0 réel.
 - **Corrigé dans `qdrant`** (hérité) : vecteur négatif lu depuis le positif et additionné ; identifiants numériques saisis en texte refusés (ajout et filtre).
+
+## 2026-12-30 — P11.6 typecheck des tests
+- `bun run typecheck:tests` (CI) : strict sur `packages/`, `adapters/`, `connectors/custom/` et les tests écrits pour `jira-cloud`, `mongodb`, `qdrant`. 20 erreurs corrigées (fixtures sans `authors`/`description`, type disparu, champ `projectUsage`).
+- **Dette** : les tests de connecteurs hérités ne sont pas typés (plus de 3 000 erreurs sur 200 connecteurs, surtout des mocks bâtis sur `project`/`flows`/`connections`). Ils s'exécutent et passent ; à nettoyer avec le code mort, connecteur par connecteur.

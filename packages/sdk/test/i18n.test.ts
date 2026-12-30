@@ -5,16 +5,17 @@ import { createAction } from '../src/lib/action/action';
 import { connectorTranslation } from '../src/lib/i18n';
 import { OutputSchemaField } from '../src/lib/output-schema';
 import { createConnector } from '../src/lib/connector';
-import { ConnectorMetadataModel } from '../src/lib/connector-metadata';
+import { ConnectorMetadata } from '../src/lib/connector-metadata';
 import { ConnectorAuth, Property } from '../src/lib/property';
 import { createTrigger, TriggerStrategy } from '../src/lib/trigger/trigger';
 
-const buildConnector = (categories: ConnectorCategory[] = []): ConnectorMetadataModel => JSON.parse(JSON.stringify({
+const buildConnector = (categories: ConnectorCategory[] = []): ConnectorMetadata => JSON.parse(JSON.stringify({
   ...createConnector({
     displayName: 'Mailer',
     categories,
     description: 'Send mail',
     logoUrl: 'https://example.com/logo.png',
+    authors: [],
     auth: ConnectorAuth.SecretText({ displayName: 'API key', description: 'Your API key', required: true }),
     actions: [
       createAction({
@@ -34,6 +35,7 @@ const buildConnector = (categories: ConnectorCategory[] = []): ConnectorMetadata
       createAction({
         name: 'archive',
         displayName: 'Archive',
+        description: '',
         props: {},
         run: async () => undefined,
       }),
@@ -126,7 +128,7 @@ const french: Record<string, string> = {
   'List Rows': 'Lister les lignes',
 };
 
-const build = (auth: Parameters<typeof createConnector>[0]['auth']): ConnectorMetadataModel => ({
+const build = (auth: Parameters<typeof createConnector>[0]['auth']): ConnectorMetadata => ({
   ...createConnector({
     displayName: 'Baserow',
     description: 'Read and write rows in Baserow.',
@@ -143,12 +145,12 @@ const build = (auth: Parameters<typeof createConnector>[0]['auth']): ConnectorMe
 });
 
 const translate = (auth: Parameters<typeof createConnector>[0]['auth']) =>
-  connectorTranslation.translateConnector<ConnectorMetadataModel>({
+  connectorTranslation.translateConnector<ConnectorMetadata>({
     connector: build(auth),
     locale: LocalesEnum.FRENCH,
   });
 
-const methods = (auth: ConnectorMetadataModel['auth']) => (Array.isArray(auth) ? auth : []);
+const methods = (auth: ConnectorMetadata['auth']) => (Array.isArray(auth) ? auth : []);
 
 describe('connectorTranslation.translateConnector', () => {
   it('translates every configured path', () => {
@@ -328,21 +330,23 @@ describe('translateConnector on a connector exposing a single auth method', () =
 });
 
 const translateWith = ({ auth, extra }: { auth: Parameters<typeof createConnector>[0]['auth'], extra: Record<string, string> }) =>
-  connectorTranslation.translateConnector<ConnectorMetadataModel>({
+  connectorTranslation.translateConnector<ConnectorMetadata>({
     connector: { ...build(auth), i18n: { [LocalesEnum.FRENCH]: { ...french, ...extra } } },
     locale: LocalesEnum.FRENCH,
   });
 
-const buildCrmConnector = (): ConnectorMetadataModel => JSON.parse(JSON.stringify({
+const buildCrmConnector = (): ConnectorMetadata => JSON.parse(JSON.stringify({
   ...createConnector({
     displayName: 'CRM',
     description: 'Manage contacts',
     logoUrl: 'https://example.com/logo.png',
+    authors: [],
     auth: ConnectorAuth.SecretText({ displayName: 'API Key', description: 'Your CRM key', required: true }),
     actions: [
       createAction({
         name: 'create_contact',
         displayName: 'Create Contact',
+        description: '',
         props: {
           email: Property.ShortText({ displayName: 'Email', placeholder: 'jane@example.com', required: true }),
           stage: Property.StaticDropdown({
@@ -386,6 +390,7 @@ const buildCrmConnector = (): ConnectorMetadataModel => JSON.parse(JSON.stringif
       createTrigger({
         name: 'new_contact',
         displayName: 'New Contact',
+        description: '',
         props: {},
         type: TriggerStrategy.POLLING,
         sampleData: {},
@@ -423,7 +428,7 @@ const crmFrench: Record<string, string> = {
 };
 
 const translateCrm = (translations: Record<string, string> = crmFrench) =>
-  connectorTranslation.translateConnector<ConnectorMetadataModel>({
+  connectorTranslation.translateConnector<ConnectorMetadata>({
     connector: { ...buildCrmConnector(), i18n: { [LocalesEnum.FRENCH]: translations } },
     locale: LocalesEnum.FRENCH,
   });
@@ -501,12 +506,13 @@ describe('translateConnector on the connection label, repeatable rows, hint text
   });
 });
 
-const buildDropboxConnector = ({ categories = [], auth = ConnectorAuth.SecretText({ displayName: 'API key', description: 'Your API key', required: true }) }: BuildDropboxConnectorParams = {}): ConnectorMetadataModel => JSON.parse(JSON.stringify({
+const buildDropboxConnector = ({ categories = [], auth = ConnectorAuth.SecretText({ displayName: 'API key', description: 'Your API key', required: true }) }: BuildDropboxConnectorParams = {}): ConnectorMetadata => JSON.parse(JSON.stringify({
   ...createConnector({
     displayName: 'Dropbox',
     categories,
     description: 'Cloud storage',
     logoUrl: 'https://example.com/logo.png',
+    authors: [],
     auth,
     actions: [
       createAction({
@@ -522,7 +528,7 @@ const buildDropboxConnector = ({ categories = [], auth = ConnectorAuth.SecretTex
           mode: Property.StaticDropdown({
             displayName: 'Write Mode',
             required: true,
-            options: { options: [{ label: 'Add', value: 'add' }, { label: 'Overwrite', value: 'overwrite' }, { label: 'Ten', value: 10 }, { label: 'Off', value: false }] },
+            options: { options: [{ label: 'Add', value: 'add' }, { label: 'Overwrite', value: 'overwrite' }, { label: 'Ten', value: 10 }, { label: 'Off', value: false }] as never },
           }),
           dupes: Property.StaticDropdown({
             displayName: 'Duplicates',
@@ -585,7 +591,7 @@ describe('connectorTranslation.translatableTextByJsonPath', () => {
     const mode = connector.actions['upload_file'].props['mode'];
     const reordered = structuredClone(connector);
     const options = [{ label: 'New', value: 'new' }, { label: 'Overwrite', value: 'overwrite' }, { label: 'Add', value: 'add' }];
-    reordered.actions['upload_file'].props['mode'] = { ...mode, options: { disabled: false, options } };
+    reordered.actions['upload_file'].props['mode'] = { ...mode, options: { disabled: false, options } } as never;
 
     const paths = connectorTranslation.translatableTextByJsonPath({ connector: reordered });
 
@@ -607,7 +613,7 @@ describe('connectorTranslation.translatableTextByJsonPath', () => {
       },
     });
 
-    expect(connectorTranslation.translatableTextByJsonPath({ connector: buildDropboxConnector({ auth }) })).toMatchObject({
+    expect(connectorTranslation.translatableTextByJsonPath({ connector: buildDropboxConnector({ auth: auth as never }) })).toMatchObject({
       'auth.description': 'Connect',
       'auth.props.region.displayName': 'Region',
       'auth.props.region.options.options[value=eu].label': 'Europe',

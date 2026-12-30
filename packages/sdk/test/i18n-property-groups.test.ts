@@ -3,7 +3,7 @@ import { LocalesEnum } from '@civitas/connector-utils';
 import { createAction } from '../src/lib/action/action';
 import { connectorTranslation } from '../src/lib/i18n';
 import { createConnector } from '../src/lib/connector';
-import { ConnectorMetadataModel } from '../src/lib/connector-metadata';
+import { ConnectorMetadata } from '../src/lib/connector-metadata';
 import { Property } from '../src/lib/property';
 
 describe('translateConnector and property groups', () => {
@@ -38,7 +38,7 @@ describe('translateConnector and property groups', () => {
   });
 });
 
-function buildConnector(): ConnectorMetadataModel {
+function buildConnector(): ConnectorMetadata {
   const metadata = createConnector({
     displayName: 'Contacts',
     logoUrl: 'https://example.com/logo.png',
@@ -67,7 +67,6 @@ function buildConnector(): ConnectorMetadataModel {
     name: '@civitas/connector-contacts',
     version: '0.1.0',
     authors: [],
-    projectUsage: 0,
     i18n: {
       [LocalesEnum.GERMAN]: {
         Name: 'Name (de)',

@@ -34,7 +34,8 @@
     "lock:create": "node packages/registry/dist/src/cli.js lock create",
     "lock:verify": "node packages/registry/dist/src/cli.js lock verify",
     "check:catalog": "node tools/validate-catalog.mjs",
-    "lint:connectors": "eslint --no-eslintrc -c .eslintrc.connectors.json --no-inline-config 'connectors/*/*/src/**/*.ts'"
+    "lint:connectors": "eslint --no-eslintrc -c .eslintrc.connectors.json --no-inline-config 'connectors/*/*/src/**/*.ts'",
+    "typecheck:tests": "tools/typecheck-tests.sh"
   },
   "devDependencies": {
     "@types/node": "24.11.0",

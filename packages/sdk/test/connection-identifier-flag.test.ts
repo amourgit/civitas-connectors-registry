@@ -6,6 +6,7 @@ const build = (auth: Parameters<typeof createConnector>[0]['auth']) =>
   createConnector({
     displayName: 'Test',
     logoUrl: 'https://example.com/logo.png',
+    authors: [],
     auth,
     actions: [],
     triggers: [],

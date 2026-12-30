@@ -23,6 +23,8 @@ jobs:
         run: for c in core/math-helper community/slack; do (cd connectors/$c && bun run build) || exit 1; done
       - name: Catalogue conforme au schéma
         run: bun run check:catalog
+      - name: Typecheck des tests (notre code)
+        run: bun run typecheck:tests
       - run: bun run lint
       - name: Règles des connecteurs (secrets journalisés, imports croisés)
         run: bun run lint:connectors
